@@ -31,6 +31,21 @@ The [BASIC performance-revisit proposal](sinclair-zx-spectrum/basic/performance-
 
 The [Spectrum assembly opening review](sinclair-zx-spectrum/assembly/course-review.md) and replacement direction are approved. The [opening design](sinclair-zx-spectrum/assembly/opening.md) and [Meteor Storm brief](sinclair-zx-spectrum/games/meteor-storm/brief.md) define the selected first native trial; the [implemented prototype](sinclair-zx-spectrum/games/meteor-storm/prototype.md) is accepted after native play. Its [teaching progression](sinclair-zx-spectrum/games/meteor-storm/lesson-brief.md) now supports the approved, published twenty-four-lesson course; the separate [Meet the Machine / Meet Assembly introduction](sinclair-zx-spectrum/assembly/meet-assembly.md) supplies the first experiments before the game checkpoints. Review evidence separates builds and smoke execution from teaching suitability.
 
+## Track expansion proposals
+
+These are proposals for owner review. None of them changes a lineup, commissions a build or adds anything to the site.
+
+| System | Proposal | Status |
+|---|---|---|
+| ZX Spectrum | [Signwriter](sinclair-zx-spectrum/games/signwriter/brief.md) | BASIC screen and UDG designer tool; its output gives Volley, Brick Bash and Sonar loading screens and drawn titles |
+| Commodore 64 | [Bandstand](commodore-64/games/bandstand/brief.md) | Assembly music tracker tool before SID Symphony, using the tune-sequencer contract |
+| Commodore 64 | [Meet the Machine briefing](commodore-64/machine/proposal.md) | Shared `machine` track, modelled on the Spectrum's |
+| Commodore Amiga | [Copperplate](commodore-amiga/games/copperplate/brief.md) | 40K intro demo to replace the How the Copper Works interval |
+| NES | [Family BASIC feasibility](nintendo-entertainment-system/basic/family-basic-feasibility.md) | Support-surface questions only; not a lineup proposal |
+| BBC Micro | [BBC BASIC ladder](bbc-micro/basic/ladder.md) | New-system track sequence; [support-surface gaps](bbc-micro/support-surface.md) must close first |
+
+The [lineup overlap review](../audit/2026-11-lineup-overlap/REPORT.md) compares coming-soon slots across all nine tracks and recommends swaps, differentiations, drops and renames that keep each slot's technique.
+
 ## Amiga language course proposals
 
 The [AMOS course brief](commodore-amiga/amos/course-brief.md) and
