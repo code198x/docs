@@ -45,12 +45,14 @@ End with the complete source of the moving diver. The first game takes that code
 
 ## 3. Room puzzle
 
-**Finished game.** Explore three small connected rooms and work out how switches change the route to the exit. A second short chapter gives the player a reason to cross a bank boundary.
+**Finished game.** Explore three small connected rooms and work out how switches change the route to the exit. A second short chapter gives the player a reason to cross a bank boundary and a playable case for comparing period cartridge expansions.
 
 1. **Build one room.** Use floor and wall bits for grid movement and draw the same map. Check that walls drawn on screen match the positions that block movement.
 2. **Make the sides independent.** Rewrite the playfield partway through the scanline. Build a room that needs different walls on either side and use the debugger to find the timing window.
 3. **Connect rooms.** Add a switch, linked doors and room transitions. Preserve switch state when leaving and returning. Check a complete solution and how the player recovers from an unhelpful move.
 4. **Add a banked chapter.** Try an F8 two-bank build and use a second small room set to motivate the switch. Trace the bank selection and control transfer. Verify chapter entry, return or finale, and reset from either bank with the intended persistent state.
+5. **Give the game more working memory.** Make an F8SC version with Superchip's 128 extra bytes of cartridge RAM. Use them for a writable room map that remembers a moved object when the player leaves and returns. Trace a write and read through the cartridge's separate RAM windows. Compare the amount of live state with the plain F8 build. [Stella's Superchip documentation]
+6. **Load a bonus chapter from tape.** Package a small playable chapter for the Starpath Supercharger. Follow the loader as it brings the program into the cartridge's 6 KB of RAM, then boot and play the chapter. Check the audio load on the intended hardware or describe the image boot if the emulator loads directly. [Supercharger developer interview] · [Stella's Supercharger documentation]
 
 **Trial question.** Can a player infer what a switch changed, and can a learner design and verify a new room? [Existing tile-map pattern][tile map] · [Darrell Spice Jr. on bank switching]
 
@@ -103,7 +105,8 @@ End with the complete source of the moving diver. The first game takes that code
 2. **Drive one bend.** Add acceleration, braking and a clear off-road cost. Build a compact route into a complete run. Replay a bend at two speeds and test the finish boundary and best-time update.
 3. **Spend the display budget.** Compare a road updated each scanline with a paired-line version. Measure the busiest line and show what the cheaper version leaves for car graphics or scenery. Schedule engine pitch and a short effect across the TIA channels.
 4. **Draw the finish.** Use a wider text kernel for split times or results. Measure what the text costs in cycles, memory and vertical resolution against the earlier numeric result.
-5. **Build the assisted edition.** Try one concrete upgrade, such as denser roadside detail. Preserve route, controls and scoring so the comparison means something. Trace what the cartridge's ARM prepares and what the 6507 still sends to the TIA. Identify the required cartridge and emulator configuration and test the same timed drive in both editions.
+5. **Build the assisted edition.** Introduce cartridge assistance through David Crane's DPC in *Pitfall II*, which helps supply graphics data and generate music. Build the rally comparison with CDFJ and try one concrete upgrade, such as denser roadside detail. Preserve the route, controls and scoring. Trace what the cartridge's ARM prepares and what the 6507 sends to the TIA. Test the same timed drive in both editions. Compare newer ELF-based development on Phantom Logic's PXE/Chameleon Cart as a further case study. Use a second assisted build only if it teaches a distinct division of work and the toolchain trial succeeds. [Crane's DPC patent] · [Crane on DPC sound] · [Phantom Logic's Chameleon Cart] · [Gopher2600 cartridge debugging documentation]
+6. **Keep a record between sessions.** Try a SaveKey or AtariVox EEPROM build that loads a saved best time and replaces it after a faster run. Test a first run with empty storage and a power cycle after saving. A PlusCart and PlusROM time submission could extend the same results screen if a later trial justifies adding a network service. [Stella's SaveKey and AtariVox documentation] · [PlusCart and PlusROM documentation]
 
 **Trial question.** Can a player improve by reading the road and braking earlier? Can a learner author and verify a second route? [Stella guide] · [Text kernel examples and source] · [SpiceWare's CDFJ overview] · [Gopher2600 cartridge debugging documentation]
 
@@ -115,7 +118,7 @@ End with the complete source of the moving diver. The first game takes that code
 - **Test what the learner sees.** For each checkpoint record a visible result or trace, a meaningful boundary, and any deliberate setup. Count frames and scanlines where relevant, measure the busiest paths and exercise rules in a runtime that models TIA collisions. Inspect visuals in motion and listen to sound. A first-time learner trial checks whether the written instructions and debugger steps work.
 - **Ship each accepted game.** Provide controls, understandable feedback, a complete play and retry loop, maintained source, a reproducible cartridge build and execution evidence for the named targets. Keep working states in code-samples and use `CodeFromFile` for lesson listings. Verify the site delivery path independently before promising embedded assembly or play. Keep the advanced work inside its game module and link any reusable technique back to its working context.
 
-Resolve the controller targets, advanced display compatibility and CDFJ build path with small executable trials before writing the affected lessons. Game titles, balance, layouts and individual release decisions follow their own briefs and playtests. The existing system delivery order remains in the [current work list].
+Resolve the controller targets, advanced display compatibility and cartridge build paths with small executable trials before writing the affected lessons. For cartridge comparisons record the board or mapper, region, load method and runtime. The Atari 2600+ uses emulation and is a separate compatibility target from original hardware. Game titles, balance, layouts and individual release decisions follow their own briefs and playtests. The existing system delivery order remains in the [current work list]. [Atari 2600+ FAQ]
 
 [unit specification]: ../../../specifications/unit.md
 [production workflow]: ../../../specifications/content-creation-workflow.md
@@ -134,3 +137,12 @@ Resolve the controller targets, advanced display compatibility and CDFJ build pa
 [Text kernel examples and source]: https://forums.atariage.com/topic/317782-text-kernel-approaches/
 [SpiceWare's CDFJ overview]: https://forums.atariage.com/topic/297759-part-1-cdfj-overview/
 [Gopher2600 cartridge debugging documentation]: https://github.com/JetSetIlly/Gopher2600#readme
+[Stella's Superchip documentation]: https://stella-emu.github.io/changelog.html
+[Supercharger developer interview]: https://www.atarimania.com/mags/pdf/atari-2600-connection-014.pdf
+[Stella's Supercharger documentation]: https://stella-emu.github.io/docs/index.html
+[Crane's DPC patent]: https://patents.google.com/patent/US4644495A/en
+[Crane on DPC sound]: https://forums.atariage.com/topic/28149-pitfall-2-how-does-the-sound-travel-from-the-cart/
+[Phantom Logic's Chameleon Cart]: https://phantomlogicstudios.com/
+[Stella's SaveKey and AtariVox documentation]: https://stella-emu.github.io/docs/
+[PlusCart and PlusROM documentation]: https://pcart.firmaplus.de/pico/
+[Atari 2600+ FAQ]: https://atari.com/products/atari-2600-plus
