@@ -1,0 +1,874 @@
+# ZX Spectrum skill tree: the single record of the Spectrum curriculum.
+#
+# Every production in every Spectrum track, published or proposed, with the
+# techniques it introduces and uses and the earlier productions it builds on.
+# scripts/skill_tree.py validates this file and renders curriculum.md beside
+# it; edit this file, then run `python scripts/skill_tree.py --write`.
+#
+# Published entries mirror the website catalogues: same slug, same `after`
+# edges as the catalogue's `suggests`, same thread and reason. Run the script
+# with --website to check they still agree.
+#
+# Fields
+#   id          track/slug; for published work the slug is the catalogue's
+#   kind        briefing, teaching, reference, game, demo, tool or app
+#   status      published, agreed, proposal or retiring
+#   after       productions this one builds on: a list of tables with
+#               `production`, and optionally `thread` and `why`
+#   introduces  technique ids this production teaches
+#   uses        technique ids it needs; each must be introduced by a
+#               production it can follow through `after`
+#   rung, genre, evidence, skills, proposal, note: shown in the map
+
+[[track]]
+id = "machine"
+name = "Machine briefing"
+note = "What the Spectrum is and why it shaped everything written for it. Every Spectrum track links to it; none requires it."
+
+[[track]]
+id = "basic"
+name = "Sinclair BASIC"
+note = "Closed at Meet BASIC and fifteen games. Remaining work: the [polish pass](../../audit/2026-09-basic-polish/REPORT.md) to the 1982 to 1983 bar, tracked in [work.md](../../work.md), and Signwriter."
+
+[[track]]
+id = "assembly"
+name = "Z80 assembly"
+owner = "assembly/ladder.md"
+note = "The full ladder: rungs 0 to 22, a capstone and branches. Every rung is an original game, agreed one at a time through a brief. Demos, tools and apps sit beside the rung whose technique they need. Post-period enhancements (SD storage, ULAplus, enhanced sound, Spectranet) join classic productions where they change what a program can do; see the ladder's post-period section."
+
+[[track]]
+id = "next-basic"
+name = "Spectrum Next: NextBASIC"
+owner = "assembly/ladder.md#post-period-enhancements"
+note = "An independent entry for the Spectrum Next. First draft for review: genres are suggestions."
+
+[[track]]
+id = "next-z80n"
+name = "Spectrum Next: Z80N assembly"
+owner = "assembly/ladder.md#post-period-enhancements"
+note = "Next hardware from assembly, after Z80 basics. First draft for review: genres are suggestions."
+
+# ---------------------------------------------------------------- machine
+
+[[production]]
+id = "machine/meet-the-machine"
+name = "Meet the Machine"
+kind = "briefing"
+track = "machine"
+status = "published"
+introduces = ["spectrum-history", "z80-overview", "attribute-colour", "one-bit-sound", "memory-map"]
+note = "Five units. Live but not yet linked from the Spectrum pages; its catalogue still says in progress."
+
+# ---------------------------------------------------------------- BASIC
+
+[[production]]
+id = "basic/meet-basic"
+name = "Meet BASIC"
+kind = "teaching"
+track = "basic"
+status = "published"
+skills = ["Keyword entry and editing", "PRINT, LET and INPUT", "Strings and readable output", "Saving and recovering a program"]
+
+[[production]]
+id = "basic/bright-spark"
+name = "Bright Spark"
+kind = "game"
+track = "basic"
+status = "published"
+skills = ["Strings as growing sequences", "STR$ / VAL / LEN / indexing", "The flash (BRIGHT + BEEP)", "The game loop (show, repeat, check, grow)"]
+after = [{ production = "basic/meet-basic", thread = "Where the data lives", why = "explore variables, input and shared routines in smaller programs first if useful" }]
+
+[[production]]
+id = "basic/volley"
+name = "Volley"
+kind = "game"
+track = "basic"
+status = "published"
+skills = ["Continuous movement and keyboard polling", "Direction, boundaries and paddle contact", "Score, serve and retry", "PAPER shapes and selective redrawing"]
+after = [{ production = "basic/bright-spark", thread = "Moving in real time", why = "compare a game that waits for a response with one that keeps moving" }]
+
+[[production]]
+id = "basic/touchdown"
+name = "Touchdown"
+kind = "game"
+track = "basic"
+status = "published"
+skills = ["Position, velocity, gravity and thrust", "Fuel and simultaneous keyboard controls", "Terrain arrays and contact checks", "Custom characters and consecutive erase/redraw"]
+after = [{ production = "basic/volley", thread = "Moving in real time", why = "explore continuous movement and contact before adding acceleration" }]
+
+[[production]]
+id = "basic/sonar"
+name = "Sonar"
+kind = "game"
+track = "basic"
+status = "published"
+skills = ["Two-dimensional arrays and recorded knowledge", "Coordinate validation and distance bands", "Repeated probes and redraw from state", "Random rounds, retry and tape saving"]
+after = [{ production = "basic/touchdown", thread = "Reading a world", why = "compare a terrain height array with a search board addressed by row and column" }]
+
+[[production]]
+id = "basic/crates"
+name = "Crates"
+kind = "game"
+track = "basic"
+status = "published"
+skills = ["Four-character tiles and a separate player overlay", "Grid-based movement and safe two-cell pushes", "Target preservation and completion counts", "Readable maps, validation and room progression"]
+after = [
+  { production = "basic/sonar", thread = "Reading a world", why = "extend a remembered board into a world that changes with each accepted move" },
+  { production = "basic/touchdown", thread = "Where the data lives", why = "build on custom characters and DATA to draw and describe a room" },
+]
+
+[[production]]
+id = "basic/locksmith"
+name = "Locksmith"
+kind = "game"
+track = "basic"
+status = "published"
+skills = ["Editable input and numeric arrays", "Exact positions and repeated-digit counts", "Retained clues and deduction", "Hidden codes, endings and replay"]
+after = [{ production = "basic/sonar", thread = "Reading a world", why = "combine separate clues while keeping one hidden answer fixed" }]
+
+[[production]]
+id = "basic/three-in-a-row"
+name = "Three in a Row"
+kind = "game"
+track = "basic"
+status = "published"
+skills = ["A numbered board stored in an array", "Winning triples in DATA", "Ordered rules and visible move reasons", "Forks and the limits of one-move decisions"]
+after = [{ production = "basic/sonar", thread = "Reading a board", why = "a grid can store clues or the marks that a rule examines" }]
+
+[[production]]
+id = "basic/cipher"
+name = "Cipher"
+kind = "game"
+track = "basic"
+status = "published"
+skills = ["Strings, character positions and slice assignment", "Key validation and free repeat guesses", "Stored alphabet and selective screen updates", "DATA word lists, random selection and replay"]
+after = [{ production = "basic/locksmith", thread = "Reading hidden information", why = "compare numeric clues about a code with revealed letters in a word" }]
+
+[[production]]
+id = "basic/tail-chase"
+name = "Tail Chase"
+kind = "game"
+track = "basic"
+status = "published"
+skills = ["Clocked movement and queued turns", "Ordered positions and circular storage", "Growth and grid-based occupancy", "Random food, completion and replay"]
+after = [
+  { production = "basic/crates", thread = "Reading a world", why = "preserve safe state changes while the world keeps moving" },
+  { production = "basic/volley", thread = "Moving in real time", why = "recall continuous movement before adding a following body" },
+]
+
+[[production]]
+id = "basic/brick-bash"
+name = "Brick Bash"
+kind = "game"
+track = "basic"
+status = "published"
+skills = ["Pixel and character coordinates", "Rectangle overlap and axis-by-axis contact", "Stored bricks and regular-wall lookup", "Paddle aiming, completion and replay"]
+after = [
+  { production = "basic/volley", thread = "Moving in real time", why = "extend reflection and paddle contact to pixel movement" },
+  { production = "basic/crates", thread = "Reading a world", why = "keep destructible state separate from its picture" },
+]
+
+[[production]]
+id = "basic/drift"
+name = "Drift"
+kind = "game"
+track = "basic"
+status = "published"
+skills = ["Direction tables and rotating vector artwork", "Separate position, heading and velocity", "Thrust, coasting and counterthrust", "Readable motion and geometric docking"]
+after = [
+  { production = "basic/touchdown", thread = "Moving in real time", why = "compare braking against gravity with changing a free-flight velocity" },
+  { production = "basic/brick-bash", thread = "Reading a world", why = "build on pixel coordinates and geometric contact tests" },
+]
+
+[[production]]
+id = "basic/quickstep"
+name = "Quickstep"
+kind = "game"
+track = "basic"
+status = "published"
+skills = ["Cyclic positions and rotating character strings", "Independent lane countdowns", "Contact before and after movement", "Buffered input and route planning"]
+after = [
+  { production = "basic/tail-chase", thread = "Moving in real time", why = "build on clocked movement while several lanes change independently" },
+  { production = "basic/crates", thread = "Reading a world", why = "keep cell occupancy separate from the picture" },
+]
+
+[[production]]
+id = "basic/the-caverns"
+name = "The Caverns"
+kind = "game"
+track = "basic"
+status = "published"
+skills = ["Named rooms and a table of connections", "Changing treasure flags and directional clues", "An independent patrol and an escape turn", "Update order and useful warnings"]
+after = [
+  { production = "basic/sonar", thread = "Reading a world", why = "clues describe hidden state beyond the place you can see" },
+  { production = "basic/three-in-a-row", thread = "Rules and their order", why = "the order of decisions changes the result of a turn" },
+]
+
+[[production]]
+id = "basic/yearfall"
+name = "Yearfall"
+kind = "game"
+track = "basic"
+status = "published"
+skills = ["Shared resource budgets and fed-worker limits", "Draft plans, number editing and validation", "Yearly accounting, population and land trading", "Traveller choices and continued state across decades"]
+after = [{ production = "basic/the-caverns", thread = "Rules and their order", why = "compare warnings about an unseen place with a budget that limits the next turn" }]
+
+[[production]]
+id = "basic/night-patrol"
+name = "Night Patrol"
+kind = "game"
+track = "basic"
+status = "published"
+skills = ["Facing and predictable patrol routes", "Map-based collision and wall-blocked sightlines", "Visible danger, cover and a return objective"]
+
+[[production]]
+id = "basic/basic-reference"
+name = "Sinclair BASIC reference lessons"
+kind = "reference"
+track = "basic"
+status = "published"
+
+[[production]]
+id = "basic/signwriter"
+name = "Signwriter"
+kind = "tool"
+track = "basic"
+status = "proposal"
+proposal = "games/signwriter/brief.md"
+after = [{ production = "basic/touchdown", thread = "Where the data lives", why = "draw custom characters instead of calculating their bytes" }]
+note = "Screen and character designer whose output gives Volley, Brick Bash and Sonar loading screens and drawn titles. Optional post-period exercise: save, reopen and export a sign on DivMMC with esxDOS."
+
+# Old hidden catalogue slots, retired on 30 November 2026. Remove each entry
+# here once the website catalogue no longer lists it.
+[[production]]
+id = "basic/the-hungry-maze"
+name = "The Hungry Maze"
+kind = "game"
+track = "basic"
+status = "retiring"
+
+[[production]]
+id = "basic/blockstorm"
+name = "Blockstorm"
+kind = "game"
+track = "basic"
+status = "retiring"
+
+[[production]]
+id = "basic/rooftops-pt1"
+name = "Rooftops"
+kind = "game"
+track = "basic"
+status = "retiring"
+
+[[production]]
+id = "basic/stonefall-pt1"
+name = "Stonefall"
+kind = "game"
+track = "basic"
+status = "retiring"
+
+[[production]]
+id = "basic/rooftops-pt2"
+name = "Skyhold"
+kind = "game"
+track = "basic"
+status = "retiring"
+
+[[production]]
+id = "basic/stonefall-pt2"
+name = "Deepworks"
+kind = "game"
+track = "basic"
+status = "retiring"
+
+[[production]]
+id = "basic/dorin-pt1"
+name = "Dungeons of Dorin"
+kind = "game"
+track = "basic"
+status = "retiring"
+
+[[production]]
+id = "basic/thornwood-pt1"
+name = "Thornwood Manor"
+kind = "game"
+track = "basic"
+status = "retiring"
+
+[[production]]
+id = "basic/dorin-pt2"
+name = "Dungeons of Dorin II"
+kind = "game"
+track = "basic"
+status = "retiring"
+
+[[production]]
+id = "basic/thornwood-pt2"
+name = "Thornwood Manor II"
+kind = "game"
+track = "basic"
+status = "retiring"
+
+# ---------------------------------------------------------------- assembly
+
+[[production]]
+id = "assembly/meet-assembly"
+name = "Meet Assembly"
+kind = "teaching"
+track = "assembly"
+status = "published"
+rung = "0"
+skills = ["Instructions, registers and memory", "Bits, pixels and drawing routines", "Input and frame timing", "Debugging with evidence"]
+introduces = ["z80-registers-memory", "screen-bytes", "keyboard-input", "frame-interrupts", "debugging"]
+
+[[production]]
+id = "assembly/meteor-storm"
+name = "Meteor Storm"
+kind = "game"
+track = "assembly"
+status = "published"
+rung = "1"
+genre = "dodge and collect"
+skills = ["Pixel drawing and independent object state", "Contact, events and fixed pools", "Frame timing and boost", "Drawing budgets and session records"]
+introduces = ["pixel-sprites", "object-pools", "collision", "frame-clock", "beeper-effects", "loading-screen"]
+note = "The agreed extension adds sound for every event, colour by place, an explosion, a voyage of harder storms, an attract screen and a loading screen."
+
+[[production]]
+id = "assembly/meet-the-machine"
+name = "Meet the Machine (assembly experiments)"
+kind = "teaching"
+track = "assembly"
+status = "retiring"
+note = "The original 16-unit assembly on-ramp, superseded by Meet Assembly. Mine its experiments for later productions, then retire it with redirects."
+
+[[production]]
+id = "assembly/rung-2"
+name = "Rung 2 game"
+kind = "game"
+track = "assembly"
+status = "proposal"
+rung = "2"
+genre = "falling-block puzzle"
+evidence = "general"
+introduces = ["rotation-tables", "line-clears", "fair-random-generator"]
+uses = ["pixel-sprites", "frame-clock"]
+after = [{ production = "assembly/meteor-storm" }]
+
+[[production]]
+id = "assembly/rung-3"
+name = "Rung 3 game"
+kind = "game"
+track = "assembly"
+status = "proposal"
+rung = "3"
+genre = "fixed-screen shooter"
+evidence = "yes"
+introduces = ["formations", "projectiles", "attribute-clash-handling"]
+uses = ["pixel-sprites", "object-pools", "collision"]
+after = [{ production = "assembly/rung-2" }]
+
+[[production]]
+id = "assembly/rung-4"
+name = "Rung 4 game"
+kind = "game"
+track = "assembly"
+status = "proposal"
+rung = "4"
+genre = "single-screen platformer"
+evidence = "yes"
+introduces = ["masked-sprites", "tile-maps", "fixed-point-physics"]
+uses = ["pixel-sprites", "collision"]
+after = [{ production = "assembly/rung-3" }]
+
+[[production]]
+id = "assembly/rung-5"
+name = "Rung 5 game"
+kind = "game"
+track = "assembly"
+status = "proposal"
+rung = "5"
+genre = "maze chase"
+evidence = "general"
+introduces = ["grid-pathfinding", "enemy-state-machines"]
+uses = ["tile-maps"]
+after = [{ production = "assembly/rung-4" }]
+
+[[production]]
+id = "assembly/rung-6"
+name = "Rung 6 game"
+kind = "game"
+track = "assembly"
+status = "proposal"
+rung = "6"
+genre = "text and graphics adventure"
+evidence = "needs source"
+introduces = ["two-word-parser", "text-compression", "location-pictures"]
+after = [{ production = "assembly/rung-5" }]
+
+[[production]]
+id = "assembly/rung-7"
+name = "Rung 7 game"
+kind = "game"
+track = "assembly"
+status = "proposal"
+rung = "7"
+genre = "flip-screen arcade-adventure"
+evidence = "yes; beeper and Follin engine references"
+introduces = ["world-data", "persistent-state", "tape-save", "beeper-title-tune"]
+uses = ["tile-maps", "masked-sprites"]
+after = [{ production = "assembly/rung-6" }]
+proposal = "https://github.com/code198x/docs/pull/324"
+note = "Candidate: the flooded-complex exploration game (a workboat, changing water levels and route choices that carry between recoveries)."
+
+[[production]]
+id = "assembly/rung-8"
+name = "Rung 8 game"
+kind = "game"
+track = "assembly"
+status = "proposal"
+rung = "8"
+genre = "bat and ball"
+evidence = "Z80 timings, ULA contention"
+introduces = ["dirty-rectangles", "compiled-sprites", "stack-blits", "frame-budget-profiling"]
+uses = ["masked-sprites", "frame-clock"]
+after = [{ production = "assembly/rung-7" }]
+
+[[production]]
+id = "assembly/rung-9"
+name = "Rung 9 game"
+kind = "game"
+track = "assembly"
+status = "proposal"
+rung = "9"
+genre = "pool or snooker"
+evidence = "general"
+introduces = ["circle-collisions", "friction", "fixed-point-angles"]
+uses = ["fixed-point-physics"]
+after = [{ production = "assembly/rung-8" }]
+
+[[production]]
+id = "assembly/rung-10"
+name = "Rung 10 game"
+kind = "game"
+track = "assembly"
+status = "proposal"
+rung = "10"
+genre = "board game against the computer"
+evidence = "general"
+introduces = ["move-generation", "minimax", "alpha-beta-pruning"]
+after = [{ production = "assembly/rung-9" }]
+
+[[production]]
+id = "assembly/rung-11"
+name = "Rung 11 game"
+kind = "game"
+track = "assembly"
+status = "proposal"
+rung = "11"
+genre = "scrolling shooter"
+evidence = "yes"
+introduces = ["software-scrolling", "back-buffer"]
+uses = ["frame-budget-profiling", "projectiles"]
+after = [{ production = "assembly/rung-10" }]
+
+[[production]]
+id = "assembly/rung-12"
+name = "Rung 12 game"
+kind = "game"
+track = "assembly"
+status = "proposal"
+rung = "12"
+genre = "isometric exploration"
+evidence = "general"
+introduces = ["isometric-projection", "depth-sorting"]
+uses = ["masked-sprites", "world-data"]
+after = [{ production = "assembly/rung-11" }]
+
+[[production]]
+id = "assembly/rung-13"
+name = "Rung 13 game"
+kind = "game"
+track = "assembly"
+status = "proposal"
+rung = "13"
+genre = "music-driven action game"
+evidence = "beeper and Follin engine references"
+introduces = ["two-channel-beeper-music"]
+uses = ["beeper-title-tune", "frame-budget-profiling"]
+after = [{ production = "assembly/rung-12" }]
+
+[[production]]
+id = "assembly/beeper-music-editor"
+name = "Beeper music editor"
+kind = "tool"
+track = "assembly"
+status = "proposal"
+uses = ["two-channel-beeper-music"]
+after = [{ production = "assembly/rung-13", why = "write the tunes a two-channel player performs" }]
+note = "Candidate tool beside rung 13."
+
+[[production]]
+id = "assembly/rung-14"
+name = "Rung 14 game"
+kind = "game"
+track = "assembly"
+status = "proposal"
+rung = "14"
+genre = "scrolling beat-'em-up"
+evidence = "128K paging, AY-3-8910"
+introduces = ["128k-paging", "ay-music-on-interrupts"]
+uses = ["frame-clock", "software-scrolling"]
+after = [{ production = "assembly/rung-13" }]
+
+[[production]]
+id = "assembly/enhanced-sound"
+name = "Enhanced sound production"
+kind = "demo"
+track = "assembly"
+status = "proposal"
+uses = ["ay-music-on-interrupts"]
+after = [{ production = "assembly/rung-14", why = "arrange an original tune so the extra channels are audible" }]
+note = "Post-period: a small sound production for enhanced sound hardware, beside rung 14."
+
+[[production]]
+id = "assembly/rung-15"
+name = "Rung 15 game"
+kind = "game"
+track = "assembly"
+status = "proposal"
+rung = "15"
+genre = "eight-direction run-and-gun"
+evidence = "paging yes; screen flipping needs source"
+introduces = ["shadow-screen-double-buffering"]
+uses = ["128k-paging"]
+after = [{ production = "assembly/rung-14" }]
+
+[[production]]
+id = "assembly/rung-16"
+name = "Rung 16 game"
+kind = "game"
+track = "assembly"
+status = "proposal"
+rung = "16"
+genre = "turn-based strategy"
+evidence = "general"
+introduces = ["paged-large-maps", "influence-maps", "fog-of-war"]
+uses = ["128k-paging", "grid-pathfinding"]
+after = [{ production = "assembly/rung-15" }]
+
+[[production]]
+id = "assembly/rung-17"
+name = "Rung 17 game"
+kind = "game"
+track = "assembly"
+status = "proposal"
+rung = "17"
+genre = "racer"
+evidence = "needs source"
+introduces = ["pseudo-3d-road", "sprite-scaling-tables"]
+uses = ["shadow-screen-double-buffering"]
+after = [{ production = "assembly/rung-16" }]
+
+[[production]]
+id = "assembly/rung-18"
+name = "Rung 18 game"
+kind = "game"
+track = "assembly"
+status = "proposal"
+rung = "18"
+genre = "3D combat, tank or flight"
+evidence = "needs source"
+introduces = ["filled-3d", "clipping", "fixed-point-trigonometry"]
+uses = ["fixed-point-angles", "shadow-screen-double-buffering"]
+after = [{ production = "assembly/rung-17" }]
+
+[[production]]
+id = "assembly/capstone"
+name = "Capstone release"
+kind = "game"
+track = "assembly"
+status = "proposal"
+rung = "capstone"
+genre = "scrolling or flip-screen world"
+evidence = "TZX yes; compression needs source"
+introduces = ["turbo-loader", "compressed-levels", "multiload"]
+uses = ["world-data", "software-scrolling", "ay-music-on-interrupts", "128k-paging", "tape-save", "loading-screen"]
+after = [{ production = "assembly/rung-18" }]
+
+[[production]]
+id = "assembly/networked-card-game"
+name = "Networked card game"
+kind = "game"
+track = "assembly"
+status = "proposal"
+genre = "turn-based card game for two machines"
+evidence = "Interface 1 reference"
+introduces = ["turn-agreement", "resuming-a-match"]
+after = [{ production = "assembly/capstone" }]
+note = "Networking branch. Rachel, Steve's own card game, is one candidate: period ZX Net, then a complete local Spectranet match. The branch can take other networked productions too."
+
+[[production]]
+id = "assembly/rung-19"
+name = "Rung 19 game"
+kind = "game"
+track = "assembly"
+status = "proposal"
+rung = "19"
+genre = "arcade game with graphics in the border"
+evidence = "ULA timing and snow"
+introduces = ["cycle-exact-timing", "contended-memory", "border-effects", "floating-bus"]
+uses = ["frame-budget-profiling"]
+after = [{ production = "assembly/capstone" }]
+
+[[production]]
+id = "assembly/rung-20"
+name = "Rung 20 game"
+kind = "game"
+track = "assembly"
+status = "proposal"
+rung = "20"
+genre = "top-down role-playing game"
+evidence = "needs source"
+introduces = ["multicolour"]
+uses = ["cycle-exact-timing"]
+after = [{ production = "assembly/rung-19" }]
+
+[[production]]
+id = "assembly/eight-by-one"
+name = "Eight by One"
+kind = "demo"
+track = "assembly"
+status = "proposal"
+proposal = "https://github.com/code198x/docs/pull/310"
+uses = ["cycle-exact-timing", "multicolour", "border-effects", "ay-music-on-interrupts"]
+after = [{ production = "assembly/rung-20", why = "a party demo built on per-scanline colour and border timing" }]
+note = "Multicolour party demo for the 48K, 128K, +2, +2A, +3 and Pentagon. It may be built before its rung; it explains its own timing."
+
+[[production]]
+id = "assembly/rung-21"
+name = "Rung 21 game"
+kind = "game"
+track = "assembly"
+status = "proposal"
+rung = "21"
+genre = "sports game with a spoken commentator"
+evidence = "partly"
+introduces = ["sampled-sound"]
+uses = ["ay-music-on-interrupts", "cycle-exact-timing"]
+after = [{ production = "assembly/rung-20" }]
+
+[[production]]
+id = "assembly/rung-22"
+name = "Rung 22 game"
+kind = "game"
+track = "assembly"
+status = "proposal"
+rung = "22"
+genre = "space trading and exploration"
+evidence = "general"
+introduces = ["procedural-worlds"]
+uses = ["fair-random-generator", "paged-large-maps"]
+after = [{ production = "assembly/rung-21" }]
+
+# Old hidden catalogue slots, retired on 30 November 2026.
+[[production]]
+id = "assembly/lamplight"
+name = "Lamplight"
+kind = "game"
+track = "assembly"
+status = "retiring"
+
+[[production]]
+id = "assembly/ricochet"
+name = "Ricochet"
+kind = "game"
+track = "assembly"
+status = "retiring"
+
+[[production]]
+id = "assembly/deepdelve"
+name = "Deepdelve"
+kind = "game"
+track = "assembly"
+status = "retiring"
+
+[[production]]
+id = "assembly/nibble-run"
+name = "Nibble Run"
+kind = "game"
+track = "assembly"
+status = "retiring"
+
+[[production]]
+id = "assembly/skyhawk"
+name = "Skyhawk"
+kind = "game"
+track = "assembly"
+status = "retiring"
+
+[[production]]
+id = "assembly/greypeak"
+name = "Greypeak"
+kind = "game"
+track = "assembly"
+status = "retiring"
+
+[[production]]
+id = "assembly/starfall"
+name = "Starfall"
+kind = "game"
+track = "assembly"
+status = "retiring"
+
+[[production]]
+id = "assembly/hard-rain"
+name = "Hard Rain"
+kind = "game"
+track = "assembly"
+status = "retiring"
+
+[[production]]
+id = "assembly/wyrmhold"
+name = "Wyrmhold"
+kind = "game"
+track = "assembly"
+status = "retiring"
+
+[[production]]
+id = "assembly/spectral-legacy"
+name = "Spectral Legacy"
+kind = "game"
+track = "assembly"
+status = "retiring"
+
+# ---------------------------------------------------------------- Spectrum Next
+# First draft for review. Evidence: the SpecNext wiki snapshot in reference/
+# (contextual; primary sources still to collect).
+
+[[production]]
+id = "next-basic/rung-1"
+name = "NextBASIC rung 1 game"
+kind = "game"
+track = "next-basic"
+status = "proposal"
+rung = "1"
+genre = "single-screen arcade game"
+evidence = "SpecNext wiki snapshot"
+introduces = ["nextbasic-editing", "hardware-sprites-basic"]
+note = "The independent entry: a small finished game using hardware sprites."
+
+[[production]]
+id = "next-basic/rung-2"
+name = "NextBASIC rung 2 game"
+kind = "game"
+track = "next-basic"
+status = "proposal"
+rung = "2"
+genre = "puzzle game on a bitmap screen"
+evidence = "SpecNext wiki snapshot"
+introduces = ["layer-2-basic", "palettes"]
+uses = ["nextbasic-editing"]
+after = [{ production = "next-basic/rung-1" }]
+
+[[production]]
+id = "next-basic/rung-3"
+name = "NextBASIC rung 3 game"
+kind = "game"
+track = "next-basic"
+status = "proposal"
+rung = "3"
+genre = "larger adventure with tile screens"
+evidence = "SpecNext wiki snapshot"
+introduces = ["tilemap-basic", "memory-banks-basic", "procedures"]
+uses = ["nextbasic-editing", "hardware-sprites-basic"]
+after = [{ production = "next-basic/rung-2" }]
+
+[[production]]
+id = "next-z80n/rung-1"
+name = "Z80N rung 1 game"
+kind = "game"
+track = "next-z80n"
+status = "proposal"
+rung = "1"
+genre = "arcade game with many sprites"
+evidence = "SpecNext wiki snapshot"
+introduces = ["z80n-instructions", "next-registers", "hardware-sprites"]
+uses = ["z80-registers-memory", "frame-interrupts"]
+after = [{ production = "assembly/meet-assembly", why = "Z80 basics; the Z80N adds instructions" }]
+
+[[production]]
+id = "next-z80n/rung-2"
+name = "Z80N rung 2 game"
+kind = "game"
+track = "next-z80n"
+status = "proposal"
+rung = "2"
+genre = "scrolling route-planning game"
+evidence = "SpecNext wiki snapshot"
+introduces = ["layer-2", "hardware-scrolling", "clip-windows"]
+uses = ["next-registers", "hardware-sprites"]
+after = [{ production = "next-z80n/rung-1" }]
+note = "The scrolling route-planning game is the candidate named in the post-period direction."
+
+[[production]]
+id = "next-z80n/rung-3"
+name = "Z80N rung 3 game"
+kind = "game"
+track = "next-z80n"
+status = "proposal"
+rung = "3"
+genre = "platformer"
+evidence = "SpecNext wiki snapshot"
+introduces = ["tilemap", "copper", "layer-priority"]
+uses = ["layer-2", "hardware-sprites"]
+after = [{ production = "next-z80n/rung-2" }]
+
+[[production]]
+id = "next-z80n/rung-4"
+name = "Z80N rung 4 game"
+kind = "game"
+track = "next-z80n"
+status = "proposal"
+rung = "4"
+genre = "rhythm game"
+evidence = "SpecNext wiki snapshot"
+introduces = ["dma", "sampled-playback"]
+uses = ["next-registers"]
+after = [{ production = "next-z80n/rung-3" }]
+
+[[production]]
+id = "next-z80n/turbosound-demo"
+name = "TurboSound music demo"
+kind = "demo"
+track = "next-z80n"
+status = "proposal"
+introduces = ["turbosound"]
+uses = ["dma", "copper"]
+after = [{ production = "next-z80n/rung-4", why = "three AY chips and sampled sound driven together" }]
+note = "Candidate demo beside rung 4."
+
+[[production]]
+id = "next-z80n/rung-5"
+name = "Z80N rung 5 game"
+kind = "game"
+track = "next-z80n"
+status = "proposal"
+rung = "5"
+genre = "large-world role-playing game"
+evidence = "SpecNext wiki snapshot"
+introduces = ["mmu-paging", "streaming-world-data"]
+uses = ["tilemap", "dma"]
+after = [{ production = "next-z80n/rung-4" }]
+
+[[production]]
+id = "next-z80n/capstone"
+name = "Next capstone release"
+kind = "game"
+track = "next-z80n"
+status = "proposal"
+rung = "capstone"
+genre = "to choose"
+introduces = ["nex-release"]
+uses = ["mmu-paging", "copper", "hardware-scrolling", "sampled-playback"]
+after = [{ production = "next-z80n/rung-5" }]
