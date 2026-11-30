@@ -1,6 +1,6 @@
 # Code198x documentation
 
-Start with **[PROJECT.md](PROJECT.md)** for the goals, audience, scope and teaching principles. This README is the documentation index. [Current work](work.md) identifies the next bounded tasks and proposals; it does not redefine project policy.
+Start with **[PROJECT.md](PROJECT.md)** for the goals, audience, scope and teaching principles. This README is the documentation index. [Release readiness](launch-readiness.md) lists the required checks and evidence for the next website release. [Current work](work.md) identifies the next bounded tasks and proposals; it does not redefine project policy.
 
 Original prose is licensed under **CC BY 4.0**. See [LICENSE.md](LICENSE.md) for scope, attribution and exclusions; software and third-party material retain their own terms.
 
