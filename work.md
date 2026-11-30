@@ -64,6 +64,10 @@ After the 1 December 2026 visual review, the owner chose a late-era look for Met
 
 The owner agreed the direction in principle: Meet the Atari 2600 followed by eight games, with advanced display and cartridge techniques taught inside the games. The [course proposal](platforms/atari-2600/assembly/course-proposal.md) sets out the checkpoint sequence, target configurations and tool verification. The first bounded delivery proposed there is the gate game and the introductory build-and-run path. Review the introduction and game brief before commissioning that delivery.
 
+## Proposal for a 48K Spectrum exploration game
+
+The [exploration game and wider Spectrum lineup](platforms/sinclair-zx-spectrum/games/flooded-complex/brief.md) are open for a second opinion. The game centres on changing water levels, moving equipment by boat and making route choices that carry from one recovery to the next. The proposed three-screen opening and two-job prototype test those decisions before a full game or teaching sequence is commissioned.
+
 ## Do next
 
 1. **ZX Spectrum.** Focus near-term curriculum delivery on the Spectrum. Start with the [BASIC first session](guides/first-session/README.md). Use a Codex walkthrough of the published instructions to check that the activity is easy to find and that the steps to run, change, save and reopen the program work as written. Record the configuration and any reproducible issues, then fix confirmed blockers. The assembly entry through Meet Assembly and Meteor Storm is the other Spectrum route to verify.
