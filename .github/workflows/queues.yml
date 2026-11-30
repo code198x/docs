@@ -4,7 +4,8 @@ name: Queues
 # every reference they make within this repository. None of these checks reads
 # the website or GitHub, so a website edit never turns an unrelated docs pull
 # request red. The queues' website paths and blocking issues are checked in
-# queues-external.yml.
+# queues-external.yml, and the skill tree's comparison with the website runs in
+# skill-tree.yml.
 
 on:
   pull_request:

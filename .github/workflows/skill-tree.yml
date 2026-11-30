@@ -1,0 +1,58 @@
+name: Skill tree
+# Checks that each system's skill tree agrees with the website's module
+# catalogues: the same published modules, links, threads and reasons.
+#
+# It runs only when a change touches a skill tree, and once a day to catch
+# drift from website changes, so an ordinary website edit never turns an
+# unrelated docs pull request red. The tree's own validity and its rendered
+# map are checked by the unit tests in queues.yml, which need no website.
+
+on:
+  pull_request:
+    paths:
+      - "platforms/*/skill-tree.toml"
+      - "platforms/*/curriculum.md"
+      - "specifications/skill-branches.toml"
+      - "scripts/skill_tree.py"
+      - "scripts/test_skill_tree.py"
+      - ".github/workflows/skill-tree.yml"
+  push:
+    branches: [main]
+    paths:
+      - "platforms/*/skill-tree.toml"
+      - "platforms/*/curriculum.md"
+      - "specifications/skill-branches.toml"
+      - "scripts/skill_tree.py"
+      - "scripts/test_skill_tree.py"
+      - ".github/workflows/skill-tree.yml"
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: skill-tree-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  website:
+    name: Skill tree agrees with the website
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: code198x/website
+          path: website
+          sparse-checkout: src/content/modules
+          filter: blob:none
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Compare the Spectrum skill tree with the website catalogues
+        run: python scripts/skill_tree.py --website website
