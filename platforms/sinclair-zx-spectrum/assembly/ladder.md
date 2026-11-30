@@ -1,129 +1,76 @@
-# Spectrum assembly — technique ladder
+# Spectrum assembly — the track and its techniques
 
-**Status:** Meet Assembly, Meteor Storm and its extension are agreed, as is the
-[direction for post-period enhancements](#post-period-enhancements). The
-[replacement opening](opening.md) records the opening sequence. The remaining
-classic ladder is a proposal. Rungs are agreed one at a time and may then gain a
-[brief](../../../specifications/brief.md). Genres are suggestions, not
-commissioned games. Each game goes [as far as it reasonably can](../../../PROJECT.md#what-makes-a-finished-game),
-and the ladder covers as many genres as practical. Per the [charter](../../../PROJECT.md#public-presentation-and-publishing),
-nothing on this ladder appears on the site until it is agreed.
+**Status:** Meet Assembly, Meteor Storm and its extension are agreed and
+published, as is the [direction for post-period enhancements](#post-period-enhancements).
+The [replacement opening](opening.md) records the opening sequence. Every other
+production is a proposal until it is agreed through a
+[brief](../../../specifications/brief.md). Per the
+[charter](../../../PROJECT.md#public-presentation-and-publishing), nothing
+unagreed appears on the site.
 
-## How to read it
+The track's techniques live in the Spectrum [skill tree](../skill-tree.toml):
+each sits on a family-wide [skill branch](../../../specifications/skill-branches.toml)
+and names the techniques it builds on. The [curriculum map](../curriculum.md)
+renders them. This page explains how the track grows from them.
 
-The track [ladders up](../../../PROJECT.md#entry-and-progression): each rung
-teaches the next technique a reader is ready for, through a game that needs it.
-There are no fixed counts. Most readers stop somewhere on the ladder; each game
-stands on its own. The capstone gathers the track, and the tiers past it go as
-far as the machine goes.
+## How the track grows
 
-Every rung is a [finished production, not a tech demo](../../../PROJECT.md#entry-and-progression):
-a full game or, where one fits, a full demo or a finished tool. Sound, loaders and
-timing tricks enter the track inside a production that needs them. The one exception is rung 0, Meet Assembly, which is already
-published as exercises.
+On 30 November 2026 the owner replaced this page's numbered ladder of 22
+rungs with the skill tree. The ladder's techniques stay; its rung order and
+genres do not. Most of its links between rungs were needed by nothing the rungs
+taught, so the order hid the track's real shape: a few foundations that many
+techniques need, and branches that readers can take in any order.
 
-**Evidence** records what `198x/reference/` already supports.
-**Needs source** means the rung depends on general knowledge that must be
-sourced into `reference/` before the rung is agreed.
+A technique that no production introduces yet is an **open slot**. New
+productions are designed to fill slots, good games first: start with a game
+worth playing that needs a group of open techniques, then check its
+prerequisites in the tree. A proposal follows whatever teaches what it needs;
+a prerequisite nothing teaches yet is reported as a gap, to be taught by the
+proposal itself or by an earlier production.
 
-## Tier 1: the machine as documented (1982 to 1984)
+Every step is a [finished game, not a tech demo](../../../PROJECT.md#entry-and-progression).
+Sound, loaders and timing tricks enter the track inside a production that
+needs them. The one exception is Meet Assembly, which is published as
+exercises. Every new game is original: the suggested rebuilds of published
+BASIC games were withdrawn. A rebuild needs its own agreed teaching purpose, as
+the charter requires for any revisit.
 
-| Rung | New technique | Genre | Evidence |
-|---|---|---|---|
-| 0 | *Meet Assembly (published):* instructions, screen memory, loops, routines, keys, frame interrupts, debugging | exercises | yes |
-| 1 | *Meteor Storm (published), pushed further:* pre-shifted pixel sprite, frame clock, object pool, collision, scoring, phases; then sound for every event, colour by place, an explosion, a voyage of harder storms, an attract screen and a loading screen | dodge and collect | yes; beeper yes |
-| 2 | Grid rules: rotation tables, line clears, a fair random generator | falling-block puzzle | general |
-| 3 | Formations, projectiles, attribute clash handled deliberately | fixed-screen shooter | yes |
-| 4 | Masked sprites over scenery, tile maps, fixed-point jump physics | single-screen platformer | yes |
-| 5 | Enemy behaviour: grid pathfinding, state machines, personalities | maze chase | general |
+Demos, tools and apps sit beside a game whose technique they need. Each is an
+extra finished production that teaches something the games do not; it never
+replaces a game.
 
 Meteor Storm is published with one impact sound, a black border, a cyan HUD
 and a white playfield. The [proposed extension](../games/meteor-storm/brief.md#proposed-extension)
 adds the rest in new units after unit 24, so the published units keep their URLs.
 The extension is agreed.
 
-## Tier 2: commercial craft (1984 to 1986)
+## Evidence
 
-| Rung | New technique | Genre | Evidence |
-|---|---|---|---|
-| 6 | A two-word parser, text compression, compact location pictures | text and graphics adventure | needs source |
-| 7 | World data: compact rooms, objects, inventory, persistent state, a save; a beeper title tune | flip-screen arcade-adventure | yes; beeper and Follin engine references |
-| 8 | Speed: dirty rectangles, compiled sprites, stack blits, a profiled frame budget | bat and ball | Z80 timings, ULA contention |
-| 9 | Vector physics: circle collisions, friction, fixed-point angles | pool or snooker | general |
-| 10 | Game-tree search: a move generator, minimax, alpha-beta pruning | board game against the computer | general |
-| 11 | Smooth software scrolling: character, then pixel, with a back buffer | scrolling shooter | yes |
-| 12 | Isometric projection and depth sorting | isometric exploration | general |
-| 13 | Two-channel beeper music during play, and what it costs the frame | music-driven action game | beeper and Follin engine references |
+A technique marked **needs source** depends on general knowledge that must be
+sourced into `198x/reference/` before a production that teaches it is agreed.
+The map shows the mark beside each technique.
 
-## Tier 3: the 128K and the technical peak (1986 to 1989)
+## Genres
 
-| Rung | New technique | Genre | Evidence |
-|---|---|---|---|
-| 14 | 128K paging for large animation sets; AY music and effects on interrupts | scrolling beat-'em-up | 128K paging, AY-3-8910 |
-| 15 | Double buffering with the 128K shadow screen | eight-direction run-and-gun | paging yes; screen flipping needs source |
-| 16 | Large maps in paged memory, influence-map AI, fog of war | turn-based strategy | general |
-| 17 | Pseudo-3D road and table-driven sprite scaling | racer | needs source |
-| 18 | Filled 3D: vectors, clipping, fixed-point trigonometry | 3D combat, tank or flight | needs source |
+The track still aims to cover as many genres as practical. The old ladder
+suggested puzzle, fixed and scrolling shooters, run-and-gun, platform, maze,
+text and arcade adventure, bat and ball, cue sports, a commentated sports game,
+a board game against the computer, isometric exploration, a music-driven game,
+beat-'em-up, strategy, racing, 3D combat, role-playing and trading. These are
+starting points for choosing games, not slots. One-on-one fighting, pinball,
+light-gun games and management simulation are not yet considered.
 
-**Capstone:** a full release that gathers the track: a scrolling or
-flip-screen world, AY soundtrack, a save, and tape as part of the design:
-a loading screen, its own turbo loader, compressed levels and multiload.
-Evidence: TZX yes; compression needs source.
+## Further directions
 
-## Tier 4: past the period (demoscene and modern homebrew)
+These directions sit beside the techniques in the tree. Each becomes
+productions only through a brief.
 
-| Rung | New technique | Genre | Evidence |
-|---|---|---|---|
-| 19 | Cycle-exact timing: racing the beam, contended memory, border effects, the floating bus | arcade game with graphics in the border | ULA timing and snow |
-| 20 | Multicolour: attribute changes per scanline beyond the 8×8 limit | top-down role-playing game | needs source |
-| 21 | Sampled sound on the beeper and the AY | sports game with a spoken commentator | partly |
-| 22 | Procedural worlds: seeded generation of galaxies and landscapes | space trading and exploration | general |
-
-## Genre coverage
-
-The ladder covers puzzle, shooters (fixed, scrolling, run-and-gun), platform,
-maze, adventure (text and arcade), bat and ball, sports (cue and commentated),
-board game, isometric, music, beat-'em-up, strategy, racing, 3D combat,
-role-playing and trading. The branches add a card game and a construction kit.
-
-Not yet placed: one-on-one fighting, pinball, and light-gun games. A
-Yearfall revisit would place management simulation. Each needs a technique the ladder does not already teach
-through another genre, or a peripheral branch.
-
-## Revisits of BASIC games
-
-Some rungs could be a published BASIC game rebuilt in assembly, with the
-speed, sound and detail it could not have in BASIC. A revisit still teaches
-its rung's technique, and it must explain its own rules and data for a reader
-who comes straight to assembly. Before any public copy says BASIC could not
-do something, the [performance-revisit thread](../basic/performance-revisits.md)
-must measure it.
-
-| Rung | Candidate revisit | What assembly gives it |
-|---|---|---|
-| 5 | Night Patrol, in place of the maze chase | patrols with sight lines, many guards, smooth movement; adds stealth as a genre |
-| 6 | The Caverns | a parser, compressed text and location pictures |
-| 8 | Volley or Brick Bash | pixel movement, several balls, a frame-rate cadence; the thread's first Volley experiment gives the evidence |
-| 9 | Touchdown or Drift, in place of pool | fine-grained physics, rotation and smooth scrolling terrain |
-| 10 | Three in a Row, grown to a larger board | an opponent that searches ahead instead of following fixed rules |
-| 13 | Bright Spark | music and animation that keep running while the player answers |
-| 16 | Yearfall, beside or in place of the strategy game | a larger settlement in 128K; places management simulation |
-
-Not yet placed: Tail Chase (several snakes, pixel movement) and Quickstep
-(many lanes of smooth traffic) would suit tier 1 or rung 8. Sonar, Locksmith,
-Cipher and Crates are paced by the player and have little to gain from speed.
-Each can still grow in BASIC.
-
-## Branches beyond the ladder
-
-The proposed branches below sit beyond the classic capstone. The agreed
-[post-period coverage](#post-period-enhancements) has its own sequence.
-
-- **Networking.** Interface 1's ZX Net joins Spectrums with a cable. A
-  turn-based card game suits it: little data per move, and a real reason for
-  two machines to talk. The intended game is a port of **Rachel**, Steve's own
-  card game. The period networking approach provides context for the
-  [Spectranet project](#post-period-enhancements). Evidence: Interface 1 reference.
+- **Networking.** Interface 1's ZX Net joins Spectrums with a cable, and
+  Spectranet adds modern networking. A turn-based card game suits a first
+  networked production: little data per move, and a real reason for two
+  machines to talk. **Rachel**, Steve's own card game, is one candidate. The
+  direction can hold other networked games, demos, tools and apps. Evidence:
+  Interface 1 reference.
 - **Period peripherals.** The +3 disk controller, the Kempston and AMX mice,
   Currah µSpeech and SpecDrum. Evidence: peripherals references, partly.
 - **Relatives.** The Pentagon's uncontended timing, and the Timex TC2048's
@@ -132,7 +79,7 @@ The proposed branches below sit beyond the classic capstone. The agreed
   on-machine level and sprite editor that players use. The deeper tools (an
   assembler, a small compiler, a replacement ROM) connect to Asm198x and
   Foundations rather than this track.
-- **Across the Z80 family.** Porting the capstone game to the Amstrad CPC
+- **Across the Z80 family.** Porting a finished game to the Amstrad CPC
   and MSX, to learn portable engine design in assembly.
 
 ## Post-period enhancements
@@ -154,17 +101,19 @@ design and verify its target configuration before developing lessons.
   explain which screen-layout limits remain in standard screen mode. Develop
   a separate small sound production around an original tune whose arrangement
   makes the extra channels audible. [ULAplus specification](https://zxdesign.itch.io/ulaplus)
-- **Networking.** Use Rachel to explore multiplayer once it plays well and a
-  two-machine configuration is verified. Compare with the period Interface 1
-  ZX Net. Start with a complete local Spectranet match, then handle interruption
-  and resuming play. Teach how two machines track whose turn it is and agree
-  on the current game state.
+- **Networking.** Explore multiplayer once a networked production plays well
+  and a two-machine configuration is verified. Compare with the period
+  Interface 1 ZX Net. Start with a complete local Spectranet match, then handle
+  interruption and resuming play. Teach how two machines track whose turn it
+  is and agree on the current game state. Rachel is one candidate; the
+  networking direction can hold others.
   [Spectranet manual](https://www.bytedelight.com/wp-content/uploads/2023/03/Spectranet-Manual.pdf)
-- **Spectrum Next.** Offer an independent NextBASIC entry alongside the classic
-  routes, starting with a small finished game using hardware sprites. Follow it
-  with an original Z80N game whose rules make use of what the Next adds. A
-  scrolling route-planning game is one candidate. Explain the effect of
-  hardware sprites, scrolling and display layers on both design and code.
+- **Spectrum Next.** A full track of its own, alongside the classic routes:
+  NextBASIC games from an independent entry, then Z80N assembly through
+  hardware sprites, Layer 2, the tilemap, the copper, DMA and memory paging.
+  A scrolling route-planning game is one candidate. The skill tree holds the
+  first draft of both tracks' techniques. Explain the effect of hardware
+  sprites, scrolling and display layers on both design and code.
   [NextBASIC](https://wiki.specnext.dev/NextBASIC),
   [Sprites](https://wiki.specnext.dev/Sprites),
   [Layer 2](https://wiki.specnext.dev/Layer_2)
@@ -180,6 +129,8 @@ behaviour it teaches and review the instructions through a Codex walkthrough.
 
 - **Meet Assembly.** It is published as exercises. Decide whether it should
   end in a small game of its own, so the whole track keeps the full-games rule.
-
-- **Period references.** The historical comparisons implied by the game shapes
-  are unchecked and must be sourced before any appears in public copy.
+- **Z80N entry.** The Z80N techniques build on Meet Assembly's Z80 basics.
+  Decide whether the Next needs its own introduction for readers who start
+  there.
+- **Period references.** The historical comparisons implied by the genres are
+  unchecked and must be sourced before any appears in public copy.

@@ -494,18 +494,21 @@ after = ["tile-maps"]
 id = "two-word-parser"
 branch = "words"
 track = "assembly"
+evidence = "needs source"
 after = ["keyboard-input"]
 
 [[technique]]
 id = "text-compression"
 branch = "words"
 track = "assembly"
+evidence = "needs source"
 after = ["z80-registers-memory"]
 
 [[technique]]
 id = "location-pictures"
 branch = "drawing"
 track = "assembly"
+evidence = "needs source"
 after = ["screen-bytes"]
 
 [[technique]]
@@ -656,6 +659,7 @@ after = ["frame-clock", "beeper-effects"]
 id = "shadow-screen-double-buffering"
 branch = "drawing"
 track = "assembly"
+evidence = "paging yes; screen flipping needs source"
 after = ["128k-paging", "back-buffer"]
 
 [[technique]]
@@ -680,36 +684,42 @@ after = ["paged-large-maps"]
 id = "sprite-scaling-tables"
 branch = "drawing"
 track = "assembly"
+evidence = "needs source"
 after = ["compiled-sprites"]
 
 [[technique]]
 id = "pseudo-3d-road"
 branch = "drawing"
 track = "assembly"
+evidence = "needs source"
 after = ["sprite-scaling-tables", "shadow-screen-double-buffering"]
 
 [[technique]]
 id = "fixed-point-trigonometry"
 branch = "numbers"
 track = "assembly"
+evidence = "needs source"
 after = ["fixed-point-angles", "multiplying-and-dividing"]
 
 [[technique]]
 id = "clipping"
 branch = "drawing"
 track = "assembly"
+evidence = "needs source"
 after = ["screen-bytes"]
 
 [[technique]]
 id = "filled-3d"
 branch = "drawing"
 track = "assembly"
+evidence = "needs source"
 after = ["fixed-point-trigonometry", "clipping", "shadow-screen-double-buffering"]
 
 [[technique]]
 id = "compressed-levels"
 branch = "data"
 track = "assembly"
+evidence = "needs source"
 after = ["text-compression", "world-data"]
 
 [[technique]]
@@ -746,12 +756,14 @@ after = ["cycle-exact-timing"]
 id = "multicolour"
 branch = "drawing"
 track = "assembly"
+evidence = "needs source"
 after = ["cycle-exact-timing", "attribute-clash-handling"]
 
 [[technique]]
 id = "sampled-sound"
 branch = "sound"
 track = "assembly"
+evidence = "partly"
 after = ["cycle-exact-timing", "ay-music-on-interrupts"]
 
 [[technique]]
