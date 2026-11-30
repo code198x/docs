@@ -1235,6 +1235,16 @@ status = "retiring"
 note = "The original 16-unit assembly on-ramp, superseded by Meet Assembly. Mine its experiments for later productions, then retire it with redirects."
 
 [[production]]
+id = "assembly/allotment"
+name = "Allotment"
+kind = "game"
+track = "assembly"
+status = "proposal"
+proposal = "games/allotment/brief.md"
+introduces = ["tile-maps", "grid-pathfinding", "enemy-state-machines", "joystick-interfaces", "menus-and-options"]
+note = "Working title. Pests path to a prize marrow through hedges the player plants, so the player builds the maze; a planting that seals the marrow off is refused."
+
+[[production]]
 id = "assembly/flooded-complex"
 name = "Flooded complex"
 kind = "game"

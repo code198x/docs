@@ -31,7 +31,7 @@ Continuous movement, velocity, gravity, jumps, physics and steering.
 
 Characters, pixels, sprites, masks, colour limits, scrolling, layers, projection and 3D.
 
-36 techniques, 21 open.
+36 techniques, 20 open.
 
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
@@ -46,7 +46,7 @@ Characters, pixels, sprites, masks, colour limits, scrolling, layers, projection
 | Pixel sprites | Z80 assembly | Screen bytes | Meteor Storm |
 | Attribute clash handling | Z80 assembly | Pixel sprites | *open slot* |
 | Masked sprites | Z80 assembly | Pixel sprites | *open slot* |
-| Tile maps | Z80 assembly | Screen bytes | *open slot* |
+| Tile maps | Z80 assembly | Screen bytes | Allotment |
 | Location pictures (needs source) | Z80 assembly | Screen bytes | *open slot* |
 | Dirty rectangles | Z80 assembly | Masked sprites, Frame budget profiling | *open slot* |
 | Compiled sprites | Z80 assembly | Masked sprites, Frame budget profiling | *open slot* |
@@ -139,14 +139,14 @@ Game loops, turns, update order, game rules, scoring, economies and fairness.
 
 Reading the player: keyboards, joysticks, paddles, light guns, analogue sticks, mice and touch; debouncing, chords, repeats and deadzones.
 
-4 techniques, 1 open.
+4 techniques, 0 open.
 
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
 | BASIC keyboard polling | Sinclair BASIC | BASIC game loop | Volley |
 | BASIC buffered input | Sinclair BASIC | BASIC keyboard polling | Quickstep |
 | Keyboard input | Z80 assembly | Z80 registers memory | Meet Assembly |
-| Joystick interfaces | Z80 assembly | Keyboard input | *open slot* |
+| Joystick interfaces | Z80 assembly | Keyboard input | Allotment |
 
 ### Numbers
 
@@ -180,15 +180,15 @@ Strings, printing and wrapping text, parsing commands, dictionaries, dialogue, t
 
 Opponents and enemies: fixed rules, patrols, state machines, pathfinding, search and influence.
 
-9 techniques, 6 open.
+9 techniques, 4 open.
 
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
 | BASIC rule based opponent | Sinclair BASIC | BASIC two dimensional board | Three in a Row |
 | BASIC independent patrol | Sinclair BASIC |  | The Caverns |
 | BASIC sightlines | Sinclair BASIC |  | Night Patrol |
-| Enemy state machines | Z80 assembly | Object pools | *open slot* |
-| Grid pathfinding | Z80 assembly | Tile maps | *open slot* |
+| Enemy state machines | Z80 assembly | Object pools | Allotment |
+| Grid pathfinding | Z80 assembly | Tile maps | Allotment |
 | Move generation | Z80 assembly | Z80 registers memory | *open slot* |
 | Minimax | Z80 assembly | Move generation | *open slot* |
 | Alpha beta pruning | Z80 assembly | Minimax | *open slot* |
@@ -239,14 +239,14 @@ Frame clocks, interrupts, budgets, contention, beam timing, and processors that 
 
 Dealing with people: menus, editing, text entry, mice, windows and on-machine editors.
 
-5 techniques, 2 open.
+5 techniques, 1 open.
 
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
 | BASIC editable input | Sinclair BASIC | BASIC variables and input | Locksmith |
 | BASIC number editing | Sinclair BASIC | BASIC variables and input | Yearfall |
 | BASIC on machine editor | Sinclair BASIC | BASIC editable input, BASIC custom characters | Signwriter |
-| Menus and options | Z80 assembly | Keyboard input, Screen bytes | *open slot* |
+| Menus and options | Z80 assembly | Keyboard input, Screen bytes | Allotment |
 | On machine editor | Z80 assembly | Menus and options | *open slot* |
 
 ### The system underneath
@@ -387,12 +387,16 @@ Detail: [assembly/track.md](assembly/track.md)
 flowchart TD
   assembly_meet_assembly["Meet Assembly"]
   assembly_meteor_storm["Meteor Storm"]
+  assembly_allotment["Allotment"]
   assembly_flooded_complex["Flooded complex"]
   assembly_beeper_music_editor(["Beeper music editor"])
   assembly_enhanced_sound(["Enhanced sound production"])
   assembly_networked_card_game["Networked card game"]
   assembly_eight_by_one(["Eight by One"])
   assembly_meet_assembly --> assembly_meteor_storm
+  assembly_meet_assembly -.-> assembly_allotment
+  assembly_meteor_storm -.-> assembly_allotment
+  assembly_allotment -.-> assembly_flooded_complex
   assembly_meteor_storm -.-> assembly_flooded_complex
   assembly_flooded_complex -.-> assembly_networked_card_game
 ```
@@ -401,7 +405,8 @@ flowchart TD
 |---|---|---|---|---|---|
 | Meet Assembly | teaching | Published | Where the data lives, Drawing the screen, Input, Time and coordination |  | Z80 registers memory, Screen bytes, Keyboard input, Frame interrupts, Debugging with evidence |
 | Meteor Storm | game | Published | Drawing the screen, Where the data lives, Moving in real time, Time and coordination, Sound, Beyond the machine | Meet Assembly | Pixel sprites, Object pools, Collision, Frame clock, Drawing budgets, Beeper effects, Loading screen |
-| Flooded complex | game | Proposal | Reading a world, Beyond the machine, Sound | Meteor Storm (derived) | World data, Persistent state, Tape save, Beeper title tune |
+| Allotment | game | Proposal | Drawing the screen, Minds, Input, Interfaces | Meet Assembly (derived), Meteor Storm (derived) | Tile maps, Grid pathfinding, Enemy state machines, Joystick interfaces, Menus and options |
+| Flooded complex | game | Proposal | Reading a world, Beyond the machine, Sound | Allotment (derived), Meteor Storm (derived) | World data, Persistent state, Tape save, Beeper title tune |
 | Beeper music editor | tool | Proposal | Sound |  | Music editing |
 | Enhanced sound production | demo | Proposal | Sound |  | Enhanced sound arrangement |
 | Networked card game | game | Proposal | Beyond the machine | Flooded complex (derived) | Turn agreement, Resuming a match |
@@ -410,6 +415,7 @@ flowchart TD
 Notes:
 
 - **Meteor Storm**: Its extension, units 24 to 35, adds sound for every event, colour by place, an explosion, a voyage of harder storms, an attract screen and a loading screen.
+- **Allotment**: Working title. Pests path to a prize marrow through hedges the player plants, so the player builds the maze; a planting that seals the marrow off is refused. [Proposal](games/allotment/brief.md).
 - **Flooded complex**: Candidate: a workboat, changing water levels and route choices that carry between recoveries. [Proposal](https://github.com/code198x/docs/pull/324).
 - **Beeper music editor**: Candidate tool: write the tunes a two-channel beeper player performs.
 - **Enhanced sound production**: Post-period: a small sound production around an original tune.
@@ -460,7 +466,7 @@ Notes:
 
 Techniques a proposal needs that no production introduces yet. Each is either taught by the proposal itself when it is designed, or waits for a production that fills the slot.
 
-- **Flooded complex** needs Tile maps, ROM routines.
+- **Flooded complex** needs ROM routines.
 - **Beeper music editor** needs Two channel beeper music, On machine editor.
 - **Enhanced sound production** needs AY music on interrupts.
 - **Eight by One** needs Contended memory, Attribute clash handling.
