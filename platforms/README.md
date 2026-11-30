@@ -82,18 +82,16 @@ with Blitz and other languages following the same evidence-led method.
 | ZX Spectrum | [Cipher](sinclair-zx-spectrum/games/cipher/brief.md) |
 | ZX Spectrum | [Crates](sinclair-zx-spectrum/games/crates/brief.md) |
 | ZX Spectrum | [Dice Roller](sinclair-zx-spectrum/games/dice-roller/brief.md) |
-| ZX Spectrum | [Gloaming](sinclair-zx-spectrum/games/gloaming/brief.md) |
 | ZX Spectrum | [Locksmith](sinclair-zx-spectrum/games/locksmith/brief.md) |
 | ZX Spectrum | [Lucky Number](sinclair-zx-spectrum/games/lucky-number/brief.md) |
 | ZX Spectrum | [Oracle Stone](sinclair-zx-spectrum/games/oracle-stone/brief.md) |
-| ZX Spectrum | [Shadowkeep](sinclair-zx-spectrum/games/shadowkeep/brief.md) |
 | ZX Spectrum | [Sonar](sinclair-zx-spectrum/games/sonar/brief.md) |
 | ZX Spectrum | [Story Builder](sinclair-zx-spectrum/games/story-builder/brief.md) |
 | ZX Spectrum | [The Caverns](sinclair-zx-spectrum/games/the-caverns/brief.md) |
 | ZX Spectrum | [Three in a Row](sinclair-zx-spectrum/games/three-in-a-row/brief.md) |
 | ZX Spectrum | [Yearfall](sinclair-zx-spectrum/games/yearfall/brief.md) |
 
-Additional designs without a `brief.md` are [Blockstorm](sinclair-zx-spectrum/games/blockstorm/spec.md) and [Dorin](sinclair-zx-spectrum/games/dorin/spec.md). The [NES Dash investigation](nintendo-entertainment-system/games/dash/design-stress-2026-07-05.md) and [The Long Night investigation](sinclair-zx-spectrum/games/the-long-night/design-stress-2026-07-05.md) also remain useful review evidence. Other files beside the briefs contain specific game specifications, prototype observations or development plans. Source and executable evidence remain in the sample repository; this directory does not prove the current build or playability of a game.
+Additional designs without a `brief.md` are [Blockstorm](sinclair-zx-spectrum/games/blockstorm/spec.md) and [Dorin](sinclair-zx-spectrum/games/dorin/spec.md). The [NES Dash investigation](nintendo-entertainment-system/games/dash/design-stress-2026-07-05.md) also remains useful review evidence. Other files beside the briefs contain specific game specifications, prototype observations or development plans. Source and executable evidence remain in the sample repository; this directory does not prove the current build or playability of a game.
 
 When a design is re-specified, replace obsolete passages and retire redundant companion files rather than appending amendment banners. Create new game briefs only for agreed review work, using the [brief specification](../specifications/brief.md).
 
