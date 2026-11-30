@@ -92,7 +92,7 @@ Ready to start, one website pull request each. After each one, update the skill 
 
 Waiting for the owner:
 
-1. **The next assembly production.** The flooded-complex brief (docs#324) is the one candidate in review. It needs tile maps and ROM routines, which nothing teaches yet, so its brief must teach them itself or follow a production that does.
+1. **The next assembly production.** The owner chose a game for the tile-map techniques: [Allotment](platforms/sinclair-zx-spectrum/games/allotment/brief.md) (working title), whose brief awaits review. The flooded-complex brief (docs#324) follows it in the tree and still needs ROM routines, which its brief must teach.
 2. **The Signwriter brief**, the BASIC tool that closes the BASIC track, with its optional DivMMC save exercise.
 3. **The Spectrum Next tracks.** Their techniques in the tree are a first draft.
 4. **The track page's [open questions](platforms/sinclair-zx-spectrum/assembly/track.md#open-questions):** whether Meet Assembly ends in a game, and whether the Next needs its own Z80N introduction.
