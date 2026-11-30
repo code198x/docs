@@ -1,8 +1,8 @@
 # Spectrum assembly — the track and its techniques
 
-**Status:** Meet Assembly and Meteor Storm are published. Meteor Storm's
-[extension](#meteor-storms-extension) and the
-[direction for post-period enhancements](#post-period-enhancements) are agreed.
+**Status:** Meet Assembly and Meteor Storm, with Meteor Storm's
+[extension](#meteor-storm), are published. The
+[direction for post-period enhancements](#post-period-enhancements) is agreed.
 The [replacement opening](opening.md) records the opening sequence. Every other
 production is a proposal until it is agreed through a
 [brief](../../../specifications/brief.md). Per the
@@ -39,11 +39,12 @@ Demos, tools and apps sit beside a game whose technique they need. Each is an
 extra finished production that teaches something the games do not; it never
 replaces a game.
 
-### Meteor Storm's extension
+### Meteor Storm
 
-Meteor Storm is published with one impact sound, a black border, a cyan HUD
-and a white playfield. The agreed [extension](../games/meteor-storm/brief.md#proposed-extension)
-adds the rest in new units after unit 24, so the published units keep their URLs.
+Meteor Storm runs to 36 units. Its [extension](../games/meteor-storm/brief.md#proposed-extension),
+units 24 to 35, adds a sound for every event and its cost in the frame, an
+explosion, colour by place, a voyage of harder storms with a score wider than a
+byte, an attract mode and a loading screen. Unit 36 keeps and shares the game.
 
 ## Evidence
 

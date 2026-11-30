@@ -15,7 +15,7 @@ Use original code, graphics, sound, wording and presentation. Check reuse licenc
 For later expansion, the owner chose to deepen the existing systems before adding the BBC Micro and to review overlap across the current lineups. Each item is a proposal awaiting agreement under the content factory's track and production gates. None changes the current delivery queue.
 
 1. **Existing systems** ([index](platforms/README.md#track-expansion-proposals)): the Signwriter and Bandstand tools, the Copperplate intro, a C64 `machine` briefing and a Family BASIC feasibility note. Copperplate would supply the real OS-return requirement that the "Loading recovery and OS return" item below waits for.
-2. **Lineup overlap** ([review](audit/2026-11-lineup-overlap/REPORT.md)): agree or reject each recommended change to a coming-soon slot. Pinball and the card game also appear on the Spectrum assembly ladder, and golf appears in both the BBC ladder and the AMOS swap, so each needs one agreed home.
+2. **Lineup overlap** ([review](audit/2026-11-lineup-overlap/REPORT.md)): agree or reject each recommended change to a coming-soon slot. The Spectrum's coming-soon slots are being retired under the [Spectrum skill tree](platforms/sinclair-zx-spectrum/curriculum.md), so the review's Spectrum recommendations lapse. Golf appears in both the BBC ladder and the AMOS swap, so it needs one agreed home.
 3. **BBC Micro BASIC** ([ladder](platforms/bbc-micro/basic/ladder.md)): agree the sequence, then close the [support-surface gaps](platforms/bbc-micro/support-surface.md) before setting `devReady` or writing lessons.
 
 ## Proposal for an Atari 2600 assembly course
@@ -81,7 +81,23 @@ The agreed Spectrum BASIC rewrite is complete and published; the catalogue in `w
 
 No further BASIC game is commissioned. Progression work deepens the existing games through the queue above.
 
-Spectrum assembly is a separate rewrite. The published opening is Meet Assembly → Meteor Storm. The next production after Meteor Storm is open. The additional Meet the Machine experiments are available as a reference.
+Spectrum assembly grows from the open techniques in the [Spectrum skill tree](platforms/sinclair-zx-spectrum/curriculum.md), as the [track page](platforms/sinclair-zx-spectrum/assembly/track.md) explains. Meet Assembly and Meteor Storm are published. Each further production is agreed through its own brief.
+
+Ready to start, one website pull request each. After each one, update the skill tree in the same session so its website check stays green.
+
+1. Remove the 20 hidden coming-soon Spectrum slots from `basic.yaml` and `assembly.yaml`, and drop them from the tree.
+2. Link the five-unit machine briefing from the Spectrum system page and both track pages, mark it complete, and give `/systems/sinclair-zx-spectrum/machine/` a page.
+3. Merge the "Reading a board" and "Reading hidden information" threads into "Reading a world".
+4. Mine the old assembly Meet the Machine units for experiments worth keeping, then retire the module with redirects.
+
+Waiting for the owner:
+
+1. **The next assembly production.** The flooded-complex brief (docs#324) is the one candidate in review. It needs tile maps and ROM routines, which nothing teaches yet, so its brief must teach them itself or follow a production that does.
+2. **The Signwriter brief**, the BASIC tool that closes the BASIC track, with its optional DivMMC save exercise.
+3. **The Spectrum Next tracks.** Their techniques in the tree are a first draft.
+4. **The track page's [open questions](platforms/sinclair-zx-spectrum/assembly/track.md#open-questions):** whether Meet Assembly ends in a game, and whether the Next needs its own Z80N introduction.
+
+Later, render the tree on the site from published productions only.
 
 ## Website components
 

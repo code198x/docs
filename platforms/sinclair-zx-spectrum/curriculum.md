@@ -409,7 +409,7 @@ flowchart TD
 
 Notes:
 
-- **Meteor Storm**: The agreed extension adds sound for every event, colour by place, an explosion, a voyage of harder storms, an attract screen and a loading screen.
+- **Meteor Storm**: Its extension, units 24 to 35, adds sound for every event, colour by place, an explosion, a voyage of harder storms, an attract screen and a loading screen.
 - **Flooded complex**: Candidate: a workboat, changing water levels and route choices that carry between recoveries. [Proposal](https://github.com/code198x/docs/pull/324).
 - **Beeper music editor**: Candidate tool: write the tunes a two-channel beeper player performs.
 - **Enhanced sound production**: Post-period: a small sound production around an original tune.
