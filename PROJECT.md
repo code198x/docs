@@ -169,7 +169,7 @@ Teach development on the target, historical cross-development and the modern wor
 
 Original configurations are useful starting points, not permanent limits. For an expansion or modern peripheral, specify what it provides, what the original machine still does, how they communicate, which constraint changes and where the new bottleneck appears. Keep stock, expanded and successor-machine claims distinct.
 
-The Spectrum curriculum includes post-period enhancements. Expand classic Spectrum projects where new capabilities change what readers can make, and develop a full Spectrum Next track: an independent NextBASIC entry, then Z80N assembly. The [Spectrum enhancement direction](platforms/sinclair-zx-spectrum/assembly/ladder.md#post-period-enhancements) sets out the coverage and sequence.
+The Spectrum curriculum includes post-period enhancements. Expand classic Spectrum projects where new capabilities change what readers can make, and develop a full Spectrum Next track: an independent NextBASIC entry, then Z80N assembly. The [Spectrum enhancement direction](platforms/sinclair-zx-spectrum/assembly/track.md#post-period-enhancements) sets out the coverage and sequence.
 
 ## Evidence and responsible history
 

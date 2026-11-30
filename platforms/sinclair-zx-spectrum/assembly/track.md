@@ -1,7 +1,8 @@
 # Spectrum assembly — the track and its techniques
 
-**Status:** Meet Assembly, Meteor Storm and its extension are agreed and
-published, as is the [direction for post-period enhancements](#post-period-enhancements).
+**Status:** Meet Assembly and Meteor Storm are published. Meteor Storm's
+[extension](#meteor-storms-extension) and the
+[direction for post-period enhancements](#post-period-enhancements) are agreed.
 The [replacement opening](opening.md) records the opening sequence. Every other
 production is a proposal until it is agreed through a
 [brief](../../../specifications/brief.md). Per the
@@ -15,11 +16,10 @@ renders them. This page explains how the track grows from them.
 
 ## How the track grows
 
-On 30 November 2026 the owner replaced this page's numbered ladder of 22
-rungs with the skill tree. The ladder's techniques stay; its rung order and
-genres do not. Most of its links between rungs were needed by nothing the rungs
-taught, so the order hid the track's real shape: a few foundations that many
-techniques need, and branches that readers can take in any order.
+The track has no fixed sequence of games. A few foundations carry most of its
+techniques, and readers can take the branches above them in any order. A fixed
+sequence would hide that shape, so the tree records only what each technique
+needs.
 
 A technique that no production introduces yet is an **open slot**. New
 productions are designed to fill slots, good games first: start with a game
@@ -39,10 +39,11 @@ Demos, tools and apps sit beside a game whose technique they need. Each is an
 extra finished production that teaches something the games do not; it never
 replaces a game.
 
+### Meteor Storm's extension
+
 Meteor Storm is published with one impact sound, a black border, a cyan HUD
-and a white playfield. The [proposed extension](../games/meteor-storm/brief.md#proposed-extension)
+and a white playfield. The agreed [extension](../games/meteor-storm/brief.md#proposed-extension)
 adds the rest in new units after unit 24, so the published units keep their URLs.
-The extension is agreed.
 
 ## Evidence
 
@@ -52,8 +53,7 @@ The map shows the mark beside each technique.
 
 ## Genres
 
-The track still aims to cover as many genres as practical. The old ladder
-suggested puzzle, fixed and scrolling shooters, run-and-gun, platform, maze,
+The track aims to cover as many genres as practical. Candidates include puzzle, fixed and scrolling shooters, run-and-gun, platform, maze,
 text and arcade adventure, bat and ball, cue sports, a commentated sports game,
 a board game against the computer, isometric exploration, a music-driven game,
 beat-'em-up, strategy, racing, 3D combat, role-playing and trading. These are
@@ -68,7 +68,7 @@ productions only through a brief.
 - **Networking.** Interface 1's ZX Net joins Spectrums with a cable, and
   Spectranet adds modern networking. A turn-based card game suits a first
   networked production: little data per move, and a real reason for two
-  machines to talk. **Rachel**, Steve's own card game, is one candidate. The
+  machines to talk. **Rachel**, the owner's card game, is one candidate. The
   direction can hold other networked games, demos, tools and apps. Evidence:
   Interface 1 reference.
 - **Period peripherals.** The +3 disk controller, the Kempston and AMX mice,

@@ -381,7 +381,7 @@ Retiring: The Hungry Maze, Blockstorm, Rooftops, Stonefall, Skyhold, Deepworks, 
 
 Meet Assembly and Meteor Storm are published. Every other technique is an open slot or has a candidate: new games are designed to fill slots, good games first, and each is agreed through a brief. Post-period enhancements join classic productions where they change what a program can do.
 
-Detail: [assembly/ladder.md](assembly/ladder.md)
+Detail: [assembly/track.md](assembly/track.md)
 
 ```mermaid
 flowchart TD
@@ -422,7 +422,7 @@ Retiring: Meet the Machine (assembly experiments), Lamplight, Ricochet, Deepdelv
 
 An independent entry for the Spectrum Next. First draft for review.
 
-Detail: [assembly/ladder.md#post-period-enhancements](assembly/ladder.md#post-period-enhancements)
+Detail: [assembly/track.md#post-period-enhancements](assembly/track.md#post-period-enhancements)
 
 ```mermaid
 flowchart TD
@@ -441,7 +441,7 @@ Notes:
 
 Next hardware from assembly, after Z80 basics. First draft for review. Evidence: the SpecNext wiki snapshot in reference/ (contextual; primary sources still to collect).
 
-Detail: [assembly/ladder.md#post-period-enhancements](assembly/ladder.md#post-period-enhancements)
+Detail: [assembly/track.md#post-period-enhancements](assembly/track.md#post-period-enhancements)
 
 ```mermaid
 flowchart TD

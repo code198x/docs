@@ -29,19 +29,19 @@ note = "Closed at Meet BASIC and fifteen games. Remaining work: the [polish pass
 [[track]]
 id = "assembly"
 name = "Z80 assembly"
-owner = "assembly/ladder.md"
+owner = "assembly/track.md"
 note = "Meet Assembly and Meteor Storm are published. Every other technique is an open slot or has a candidate: new games are designed to fill slots, good games first, and each is agreed through a brief. Post-period enhancements join classic productions where they change what a program can do."
 
 [[track]]
 id = "next-basic"
 name = "Spectrum Next: NextBASIC"
-owner = "assembly/ladder.md#post-period-enhancements"
+owner = "assembly/track.md#post-period-enhancements"
 note = "An independent entry for the Spectrum Next. First draft for review."
 
 [[track]]
 id = "next-z80n"
 name = "Spectrum Next: Z80N assembly"
-owner = "assembly/ladder.md#post-period-enhancements"
+owner = "assembly/track.md#post-period-enhancements"
 note = "Next hardware from assembly, after Z80 basics. First draft for review. Evidence: the SpecNext wiki snapshot in reference/ (contextual; primary sources still to collect)."
 
 # ---------------------------------------------------------------- techniques: machine briefing

@@ -102,6 +102,7 @@ inside the assembly lesson; unavailable shared lessons cannot be prerequisites.
 
 Only then choose lesson boundaries and prepare a replacement publication plan.
 Existing URLs should continue to reach useful material during the transition.
-The later assembly lineup remains open; a [proposed technique ladder](ladder.md)
-sets out candidate rungs for agreement one at a time. BASIC performance revisits
+The later assembly track grows from the open techniques in the
+[skill tree](../skill-tree.toml), as the [track page](track.md) explains, and
+each production is agreed through a brief. BASIC performance revisits
 remain a separate investigation rather than an entry requirement.
