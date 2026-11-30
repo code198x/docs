@@ -394,8 +394,8 @@ flowchart TD
   assembly_networked_card_game["Networked card game"]
   assembly_eight_by_one(["Eight by One"])
   assembly_meet_assembly --> assembly_meteor_storm
-  assembly_meet_assembly -.-> assembly_allotment
-  assembly_meteor_storm -.-> assembly_allotment
+  assembly_meet_assembly --> assembly_allotment
+  assembly_meteor_storm --> assembly_allotment
   assembly_allotment -.-> assembly_flooded_complex
   assembly_meteor_storm -.-> assembly_flooded_complex
   assembly_flooded_complex -.-> assembly_networked_card_game
@@ -405,7 +405,7 @@ flowchart TD
 |---|---|---|---|---|---|
 | Meet Assembly | teaching | Published | Where the data lives, Drawing the screen, Input, Time and coordination |  | Z80 registers memory, Screen bytes, Keyboard input, Frame interrupts, Debugging with evidence |
 | Meteor Storm | game | Published | Drawing the screen, Where the data lives, Moving in real time, Time and coordination, Sound, Beyond the machine | Meet Assembly | Pixel sprites, Object pools, Collision, Frame clock, Drawing budgets, Beeper effects, Loading screen |
-| Allotment | game | Proposal | Drawing the screen, Minds, Input, Interfaces | Meet Assembly (derived), Meteor Storm (derived) | Tile maps, Grid pathfinding, Enemy state machines, Joystick interfaces, Menus and options |
+| Allotment | game | Agreed | Drawing the screen, Minds, Input, Interfaces | Meet Assembly, Meteor Storm | Tile maps, Grid pathfinding, Enemy state machines, Joystick interfaces, Menus and options |
 | Flooded complex | game | Proposal | Reading a world, Beyond the machine, Sound | Allotment (derived), Meteor Storm (derived) | World data, Persistent state, Tape save, Beeper title tune |
 | Beeper music editor | tool | Proposal | Sound |  | Music editing |
 | Enhanced sound production | demo | Proposal | Sound |  | Enhanced sound arrangement |
