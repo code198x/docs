@@ -165,6 +165,8 @@ Teach development on the target, historical cross-development and the modern wor
 
 Original configurations are useful starting points, not permanent limits. For an expansion or modern peripheral, specify what it provides, what the original machine still does, how they communicate, which constraint changes and where the new bottleneck appears. Keep stock, expanded and successor-machine claims distinct.
 
+The Spectrum curriculum includes post-period enhancements. Expand classic Spectrum projects where new capabilities change what readers can make, and develop a dedicated Spectrum Next route with an independent NextBASIC entry and an original Z80N production. The [Spectrum enhancement direction](platforms/sinclair-zx-spectrum/assembly/ladder.md#post-period-enhancements) sets out the coverage and sequence.
+
 ## Evidence and responsible history
 
 Check technical and historical claims against reliable sources, preferring primary evidence where appropriate. Identify the original publication, author, edition, issue, page, section or other precise locator so a claim can be checked. Public material, including open-source repositories, must cite the original source or relevant public pages, not private research locations or unavailable local collections.

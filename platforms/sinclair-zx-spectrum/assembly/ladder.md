@@ -1,8 +1,9 @@
 # Spectrum assembly — technique ladder
 
-**Status:** Proposal. Nothing here is agreed beyond the route the
-[replacement opening](opening.md) already records (Meet Assembly, then
-Meteor Storm) and Meteor Storm's extension. Rungs are agreed one at a time; an agreed rung may then gain a
+**Status:** Meet Assembly, Meteor Storm and its extension are agreed, as is the
+[direction for post-period enhancements](#post-period-enhancements). The
+[replacement opening](opening.md) records the opening sequence. The remaining
+classic ladder is a proposal. Rungs are agreed one at a time and may then gain a
 [brief](../../../specifications/brief.md). Genres are suggestions, not
 commissioned games. Each game goes [as far as it reasonably can](../../../PROJECT.md#what-makes-a-finished-game),
 and the ladder covers as many genres as practical. Per the [charter](../../../PROJECT.md#public-presentation-and-publishing),
@@ -115,14 +116,14 @@ Each can still grow in BASIC.
 
 ## Branches beyond the ladder
 
-Branches start after the capstone. They are not rungs: each is its own
-direction.
+The proposed branches below sit beyond the classic capstone. The agreed
+[post-period coverage](#post-period-enhancements) has its own sequence.
 
 - **Networking.** Interface 1's ZX Net joins Spectrums with a cable. A
   turn-based card game suits it: little data per move, and a real reason for
   two machines to talk. The intended game is a port of **Rachel**, Steve's own
-  card game. Modern networking hardware (Spectranet) would add online play;
-  see the scope question below. Evidence: Interface 1 reference.
+  card game. The period networking approach provides context for the
+  [Spectranet project](#post-period-enhancements). Evidence: Interface 1 reference.
 - **Period peripherals.** The +3 disk controller, the Kempston and AMX mice,
   Currah µSpeech and SpecDrum. Evidence: peripherals references, partly.
 - **Relatives.** The Pentagon's uncontended timing, and the Timex TC2048's
@@ -134,13 +135,51 @@ direction.
 - **Across the Z80 family.** Porting the capstone game to the Amstrad CPC
   and MSX, to learn portable engine design in assembly.
 
+## Post-period enhancements
+
+Teach enhancements when they change what a program can do. The following
+coverage and sequence are agreed. Use a brief to settle each production's
+design and verify its target configuration before developing lessons.
+
+- **Storage and firmware.** Introduce SD storage with the first project whose
+  output is worth keeping. Signwriter is the proposed vehicle for an optional
+  DivMMC and esxDOS exercise that saves an editable sign, reopens it and
+  exports it for another program. Explain the difference between launching a
+  tape image and having a program load and save its own files. Compare the
+  original +3 with the +3e to show what storage and firmware together can add.
+  [DivMMC manual](https://vym.cz/download/zx/divmmc-sindikat-manual-en.pdf),
+  [+3e documentation](https://www.worldofspectrum.net/zxplus3e/)
+- **Graphics and sound.** Follow the classic screen lesson with a short
+  ULAplus palette animation. Show the same scene with standard attributes and
+  explain which screen-layout limits remain in standard screen mode. Develop
+  a separate small sound production around an original tune whose arrangement
+  makes the extra channels audible. [ULAplus specification](https://zxdesign.itch.io/ulaplus)
+- **Networking.** Use Rachel to explore multiplayer once it plays well and a
+  two-machine configuration is verified. Compare with the period Interface 1
+  ZX Net. Start with a complete local Spectranet match, then handle interruption
+  and resuming play. Teach how two machines track whose turn it is and agree
+  on the current game state.
+  [Spectranet manual](https://www.bytedelight.com/wp-content/uploads/2023/03/Spectranet-Manual.pdf)
+- **Spectrum Next.** Offer an independent NextBASIC entry alongside the classic
+  routes, starting with a small finished game using hardware sprites. Follow it
+  with an original Z80N game whose rules make use of what the Next adds. A
+  scrolling route-planning game is one candidate. Explain the effect of
+  hardware sprites, scrolling and display layers on both design and code.
+  [NextBASIC](https://wiki.specnext.dev/NextBASIC),
+  [Sprites](https://wiki.specnext.dev/Sprites),
+  [Layer 2](https://wiki.specnext.dev/Layer_2)
+
+Cover compatible recreations such as ZX-Uno in setup guidance and give their
+distinct features a runnable activity where they change the programming task.
+For each runnable lesson, record the tested machine or emulator and the
+firmware or core version where relevant. Build and run each release, check the
+behaviour it teaches and review the instructions through a Codex walkthrough.
+[ZX-Uno documentation](https://uto.speccy.org/zxunofaq_en.html)
+
 ## Open questions
 
 - **Meet Assembly.** It is published as exercises. Decide whether it should
   end in a small game of its own, so the whole track keeps the full-games rule.
 
-- **Scope of modern hardware.** DivMMC, Spectranet and the ZX Spectrum Next
-  are outside the period. Decide whether they belong in the curriculum, in the
-  Vault only, or (for the Next) in a separate track.
 - **Period references.** The historical comparisons implied by the game shapes
   are unchecked and must be sourced before any appears in public copy.
