@@ -102,7 +102,7 @@ Within a game, provide a guided development sequence. Readers are not expected t
 - **Each step is a finished production, not a tech demo.** Games are the spine of a track. A demo, tool or app sits beside a game whose technique it needs, as an extra finished production that teaches something the games do not. A tech demo, a narrow exploration of one technique, is not a step. A technique enters the track inside a production that needs it. Sound, loaders and timing tricks arrive as part of a production, not as standalone showpieces, and a tool is a step only when it is finished as a tool in its own right.
 - **A track covers as many genres as practical.** For demos, the scene's own formats play the part of genres, from size-limited intros to full demos; for tools, the kind of tool does, such as an editor, a music tracker or a game maker. Where two productions could teach the same technique, prefer the genre, format or kind the track has not yet covered.
 - **A track aims for a capstone:** one larger game that brings together what the track taught. It is an aim for the track's shape, not a reserved slot or a promised release.
-- **A unit introduces one new idea where it can.** A unit that needs two new ideas is usually two units.
+- **A game introduces the techniques its play needs; a unit introduces one new idea where it can.** A game has no quota of techniques: it brings in the group its play depends on, and no technique it does not need. Its units take them one at a time. A unit that needs two new ideas is usually two units.
 - **AMOS and Blitz are peers of Amiga assembly.** They are full tracks in their own right, never a stepping stone to assembly.
 
 ## What makes a finished game
