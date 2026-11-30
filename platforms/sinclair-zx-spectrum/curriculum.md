@@ -375,8 +375,6 @@ Notes:
 
 - **Signwriter**: Screen and character designer whose output gives Volley, Brick Bash and Sonar loading screens and drawn titles, with an optional DivMMC save-and-reopen exercise. [Proposal](games/signwriter/brief.md).
 
-Retiring: The Hungry Maze, Blockstorm, Rooftops, Stonefall, Skyhold, Deepworks, Dungeons of Dorin, Thornwood Manor, Dungeons of Dorin II, Thornwood Manor II.
-
 ### Z80 assembly
 
 Meet Assembly and Meteor Storm are published. Every other technique is an open slot or has a candidate: new games are designed to fill slots, good games first, and each is agreed through a brief. Post-period enhancements join classic productions where they change what a program can do.
@@ -422,7 +420,7 @@ Notes:
 - **Networked card game**: Rachel, Steve's own card game, is one candidate; the networking techniques can hold other productions too.
 - **Eight by One**: Multicolour party demo for the 48K, 128K, +2, +2A, +3 and Pentagon. It explains its own timing, so it can be built before the games it would otherwise follow. [Proposal](https://github.com/code198x/docs/pull/310).
 
-Retiring: Meet the Machine (assembly experiments), Lamplight, Ricochet, Deepdelve, Nibble Run, Skyhawk, Greypeak, Starfall, Hard Rain, Wyrmhold, Spectral Legacy.
+Retiring: Meet the Machine (assembly experiments).
 
 ### Spectrum Next: NextBASIC
 

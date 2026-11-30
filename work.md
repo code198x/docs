@@ -15,7 +15,7 @@ Use original code, graphics, sound, wording and presentation. Check reuse licenc
 For later expansion, the owner chose to deepen the existing systems before adding the BBC Micro and to review overlap across the current lineups. Each item is a proposal awaiting agreement under the content factory's track and production gates. None changes the current delivery queue.
 
 1. **Existing systems** ([index](platforms/README.md#track-expansion-proposals)): the Signwriter and Bandstand tools, the Copperplate intro, a C64 `machine` briefing and a Family BASIC feasibility note. Copperplate would supply the real OS-return requirement that the "Loading recovery and OS return" item below waits for.
-2. **Lineup overlap** ([review](audit/2026-11-lineup-overlap/REPORT.md)): agree or reject each recommended change to a coming-soon slot. The Spectrum's coming-soon slots are being retired under the [Spectrum skill tree](platforms/sinclair-zx-spectrum/curriculum.md), so the review's Spectrum recommendations lapse. Golf appears in both the BBC ladder and the AMOS swap, so it needs one agreed home.
+2. **Lineup overlap** ([review](audit/2026-11-lineup-overlap/REPORT.md)): agree or reject each recommended change to a coming-soon slot. The Spectrum's coming-soon slots are retired under the [Spectrum skill tree](platforms/sinclair-zx-spectrum/curriculum.md), so the review's Spectrum recommendations lapse. Golf appears in both the BBC ladder and the AMOS swap, so it needs one agreed home.
 3. **BBC Micro BASIC** ([ladder](platforms/bbc-micro/basic/ladder.md)): agree the sequence, then close the [support-surface gaps](platforms/bbc-micro/support-surface.md) before setting `devReady` or writing lessons.
 
 ## Proposal for an Atari 2600 assembly course
@@ -87,10 +87,9 @@ The next assembly game is agreed: [Allotment](platforms/sinclair-zx-spectrum/gam
 
 Ready to start, one website pull request each. After each one, update the skill tree in the same session so its website check stays green.
 
-1. Remove the 20 hidden coming-soon Spectrum slots from `basic.yaml` and `assembly.yaml`, and drop them from the tree.
-2. Link the five-unit machine briefing from the Spectrum system page and both track pages, mark it complete, and give `/systems/sinclair-zx-spectrum/machine/` a page.
-3. Merge the "Reading a board" and "Reading hidden information" threads into "Reading a world".
-4. Mine the old assembly Meet the Machine units for experiments worth keeping, then retire the module with redirects.
+1. Link the five-unit machine briefing from the Spectrum system page and both track pages, mark it complete, and give `/systems/sinclair-zx-spectrum/machine/` a page.
+2. Merge the "Reading a board" and "Reading hidden information" threads into "Reading a world".
+3. Mine the old assembly Meet the Machine units for experiments worth keeping, then retire the module with redirects.
 
 Waiting for the owner:
 
