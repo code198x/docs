@@ -20,6 +20,7 @@ verification and how to add activities after the first learner observations.
 | [Recurring progressions](specifications/recurring-progressions.md) | Eight connected learning threads, existing-game placements, gaps and implementation priorities |
 | [Data, memory and tools](specifications/experiments/data-memory-tools.md) | Asset representations, small converters, validation, storage and runtime costs |
 | [Whole-game studies](specifications/game-studies.md) | Play, design, inspirations, culture, production and reception; people, institutions and Vault follow-through |
+| [Where does the £1.99 go?](guides/game-production/cassette-economics/README.md) | Optional production-economics pilot: a period price, a recalled royalty deal, advances and recoupment, with an assessor key |
 | [Spacewar study](studies/spacewar/README.md) | First published investigation and its evidence, companions and capture records |
 | [Adventure study draft](studies/adventure/README.md) | Second investigation: words, world state, caving and home adaptations; owner review pending |
 | [Monty Mole study draft](studies/monty-mole/README.md) | Play, coal, Sheffield, character and the platform adventure |
