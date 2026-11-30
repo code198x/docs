@@ -6,7 +6,7 @@
 
 ## Scope and method
 
-This review compares every module in the nine track catalogues in `website/src/content/modules/` (Spectrum BASIC, assembly and machine; C64 BASIC and assembly; Amiga assembly, AMOS and Blitz; NES assembly). It also covers the [Spectrum assembly ladder](../../platforms/sinclair-zx-spectrum/assembly/ladder.md) proposal and the briefs under [platforms](../../platforms/README.md).
+This review compares every module in the nine track catalogues in `website/src/content/modules/` (Spectrum BASIC, assembly and machine; C64 BASIC and assembly; Amiga assembly, AMOS and Blitz; NES assembly). It also covers the [Spectrum assembly ladder](../../platforms/sinclair-zx-spectrum/assembly/track.md) proposal and the briefs under [platforms](../../platforms/README.md).
 
 The catalogues hold 147 modules: 30 complete games, 104 coming-soon games, 12 teaching modules and one interval.
 

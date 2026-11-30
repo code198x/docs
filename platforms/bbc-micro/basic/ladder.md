@@ -49,7 +49,7 @@ introduction in the shape of the published Spectrum and C64 on-ramps.
 
 **Distinct** records the nearest existing game or retained proposal, checked
 against every module catalogue in `website/src/content/modules/` and the
-[Spectrum assembly ladder](../../sinclair-zx-spectrum/assembly/ladder.md) on
+[Spectrum assembly track](../../sinclair-zx-spectrum/assembly/track.md) on
 29 November 2026. **Evidence** records family material that already supports
 the rung; "to verify" marks claims not yet checked against a primary source or
 a native run.
