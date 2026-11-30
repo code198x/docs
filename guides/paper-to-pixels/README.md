@@ -3,7 +3,7 @@
 **Spectrum BASIC Crates · Optional pilot · 20 minutes with a working program**
 
 Can you predict which parts of a room change when the player moves, and which
-parts survive for a restart? Use the map loader from [Crates Unit 7](https://github.com/code198x/website/blob/3da1fde4ac47fb310f2f2f8b97df90f1526d492d/src/content/curriculum/sinclair-zx-spectrum/basic/crates/unit-07-read-the-room-from-a-map.mdx).
+parts survive for a restart? Use the map loader from [Crates Unit 7](https://code198x.com/systems/sinclair-zx-spectrum/basic/crates/unit-07-read-the-room-from-a-map/).
 Start with its [complete BASIC program](https://github.com/code198x/code-samples/blob/b8013a2e227afac58b256dceeec72a8b09aff053/sinclair-zx-spectrum/basic/crates/teaching/unit-07/steps/step-01.bas). Keep a copy of that program
 so you can get back to the original room.
 
@@ -70,8 +70,8 @@ same move succeeds. The wall is a test of the movement rule. Your own design
 can instead move the target or change the route and test the new solution.
 
 For a machine-focused extension, trace how lines 4020–4100 decode a row once
-at load time. Compare that with decoding a symbol on every move. Count the
-64 runtime grid elements before estimating bytes. A Spectrum BASIC numeric
-array is a different representation from a one-byte-per-cell buffer.
+at load time. Compare that with decoding a symbol on every move. For what
+the grid costs in memory, see Unit 7’s
+[Count cells before counting bytes](https://code198x.com/systems/sinclair-zx-spectrum/basic/crates/unit-07-read-the-room-from-a-map/#count-cells-before-counting-bytes).
 
 [Assessor notes and expected results](ASSESSOR.md)

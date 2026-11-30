@@ -52,6 +52,7 @@ verification and how to add activities after the first learner observations.
 | [Vault packing and authoring batches](audit/2026-10-28-packing-and-authoring/README.md) | Sixteen draft entries, retained candidate identities, source evidence and uncommissioned follow-ups |
 | [Pattern Library](specifications/pattern-library.md) | Low-level routines, reusable techniques, progression and implementation evidence |
 | [Game loops and ownership](guides/game-loops.md) | Reusable core-system waits, BBC/Electron MOS reuse, execution records and wider-system next steps |
+| [From paper to pixels](guides/paper-to-pixels/README.md) | Optional Spectrum BASIC Crates pilot: one room traced from paper through DATA to runtime state, with assessor notes |
 | [Pattern Library capability inventory](audit/2026-10-19-pattern-library/README.md) | Existing patterns, lessons and sources; per-system gaps, proposed first tranche and wider-system candidates |
 | [Lineup overlap review](audit/2026-11-lineup-overlap/REPORT.md) | Repeated experiences across the nine track lineups and proposed changes to coming-soon slots |
 | [Track expansion proposals](platforms/README.md#track-expansion-proposals) | Tools, a demo and a machine briefing for existing systems, and the proposed BBC Micro BASIC ladder |
