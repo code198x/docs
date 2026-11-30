@@ -4,7 +4,7 @@ Use the [learner worksheet](README.md) on paper or give the learner an editable 
 
 ## Check the evidence first
 
-- **£1.99** is a period listing for the Amstrad CPC cassette. It does not establish the price paid on each sale or what the publisher received. [*Amstrad Action* no. 18, March 1987, p. 54](https://www.electronicsandbooks.com/edt/manual/Magazine/A/Amstrad%20Action%20UK/AmstradAction018%20c20110308%20%5B84%5D.pdf#page=54)
+- **£1.99** is a period listing: the price printed with *Amstrad Action*’s review of the Amstrad CPC cassette. It does not establish the price paid on each sale or what the publisher received. [*Amstrad Action* no. 18, March 1987, p. 54](https://archive.org/download/Amstrad_Action_Issue_018/Amstrad_Action_Issue_018.pdf#page=54)
 - **10p**, **£2,000** and **£10,000** come from the developers’ retrospective. £10,000 is their recollection of a royalty estimate given during the deal, rather than a cash payment made at signing. No exact sales count, signed recoupment clause or allocation of the shop price follows from their account. [Oliver Twins, *Super Robin Hood*](https://www.olivertwins.com/games/super-robin-hood#making-the-game)
 - Use the [Vault’s Budget Games entry](https://code198x.com/vault/distribution/budget-games/) to discuss distributors, retailers and physical production. Its separate £6.95 example does not establish a split for *Super Robin Hood*.
 

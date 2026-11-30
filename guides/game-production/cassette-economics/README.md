@@ -2,7 +2,7 @@
 
 **Pilot worksheet · 15–20 minutes · Paper or editable copy**
 
-In March 1987, [*Amstrad Action* no. 18, p. 54](https://www.electronicsandbooks.com/edt/manual/Magazine/A/Amstrad%20Action%20UK/AmstradAction018%20c20110308%20%5B84%5D.pdf#page=54) listed the Amstrad CPC cassette of *Super Robin Hood* at **£1.99**. The [Oliver Twins later recalled](https://www.olivertwins.com/games/super-robin-hood#making-the-game) **10p per copy sold**, a **£2,000 advance** and **£10,000** as an estimate of royalties. A royalty is a payment linked to sales. An advance is money paid before those sales generate royalties.
+In March 1987, [*Amstrad Action* no. 18, p. 54](https://archive.org/download/Amstrad_Action_Issue_018/Amstrad_Action_Issue_018.pdf#page=54) reviewed the Amstrad CPC cassette of *Super Robin Hood* and printed its price: **£1.99**. The [Oliver Twins later recalled](https://www.olivertwins.com/games/super-robin-hood#making-the-game) **10p per copy sold**, a **£2,000 advance** and **£10,000** as an estimate of royalties. A royalty is a payment linked to sales. An advance is money paid before those sales generate royalties.
 
 ## 1. Read the evidence
 
