@@ -1,8 +1,9 @@
 # Allotment — game brief
 
-**Status:** Proposal, chosen by the owner on 30 November 2026 to teach the
-tile-map techniques in the [Spectrum skill tree](../../curriculum.md). Not
-agreed; nothing is built. "Allotment" is a working title.
+**Status:** Agreed by the owner on 30 November 2026, to teach the tile-map
+techniques in the [Spectrum skill tree](../../curriculum.md). Nothing is built
+yet; the next step is a native prototype of the central planting decision.
+"Allotment" is a working title.
 **Target:** Stock 48K ZX Spectrum, PAL, Z80 assembly. Keyboard, or a Kempston
 or Sinclair joystick. Tape loading.
 **Role:** An assembly game after Meteor Storm that introduces tile maps, grid

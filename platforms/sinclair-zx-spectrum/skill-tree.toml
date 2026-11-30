@@ -1239,7 +1239,11 @@ id = "assembly/allotment"
 name = "Allotment"
 kind = "game"
 track = "assembly"
-status = "proposal"
+status = "agreed"
+after = [
+  { production = "assembly/meet-assembly", thread = "Drawing the screen", why = "draw the plot's tiles from the screen bytes and read the keys Meet Assembly taught" },
+  { production = "assembly/meteor-storm", thread = "Where the data lives", why = "drive every pest from Meteor Storm's object pool" },
+]
 proposal = "games/allotment/brief.md"
 introduces = ["tile-maps", "grid-pathfinding", "enemy-state-machines", "joystick-interfaces", "menus-and-options"]
 note = "Working title. Pests path to a prize marrow through hedges the player plants, so the player builds the maze; a planting that seals the marrow off is refused."
