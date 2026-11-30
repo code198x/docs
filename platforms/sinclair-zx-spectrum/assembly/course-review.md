@@ -1,5 +1,7 @@
 # Spectrum Z80 assembly — opening review
 
+This review records the earlier opening. Gloaming, The Long Night and Shadowkeep have since been retired. The [current work list](../../../work.md#spectrum-sequences) records the published sequence.
+
 **Status:** The user read and approved the review and replacement direction.
 Existing games, engine, sequence and lessons have no protected place in the new
 course. Meteor Storm is selected for the first native trial. Approval does not authorise

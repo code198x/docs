@@ -76,7 +76,7 @@ The agreed Spectrum BASIC rewrite is complete and published; the catalogue in `w
 
 No further BASIC game is commissioned. Progression work deepens the existing games through the queue above.
 
-Spectrum assembly is a separate rewrite. The published opening is Meet Assembly → Meteor Storm. The later modules in the catalogue (Gloaming, The Long Night, Shadowkeep and Meet the Machine) are authored material whose place in the revised route is not yet agreed; the assembly session owns that reconciliation.
+Spectrum assembly is a separate rewrite. The published opening is Meet Assembly → Meteor Storm. The next production after Meteor Storm is open. The additional Meet the Machine experiments are available as a reference.
 
 ## Website components
 

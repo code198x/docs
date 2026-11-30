@@ -142,8 +142,5 @@ direction.
 - **Scope of modern hardware.** DivMMC, Spectranet and the ZX Spectrum Next
   are outside the period. Decide whether they belong in the curriculum, in the
   Vault only, or (for the Next) in a separate track.
-- **Published games.** Gloaming, The Long Night and Shadowkeep are published
-  but have no agreed place. Each stays only if it teaches a rung cleanly;
-  otherwise it is retired, with redirects, as its own change.
 - **Period references.** The historical comparisons implied by the game shapes
   are unchecked and must be sourced before any appears in public copy.
