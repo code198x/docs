@@ -88,7 +88,7 @@ a native run.
    input, Chime Box sound, an event queue for fires and crews, and assembly
    where it pays.
 
-Each rung introduces one technique family; within it,
+Each rung introduces the techniques its game needs; within it,
 [a unit introduces one new idea](../../../PROJECT.md#entry-and-progression).
 
 ## Genre coverage
