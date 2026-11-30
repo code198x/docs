@@ -1,0 +1,67 @@
+name: Queues against the website
+# Checks every path the two work queues name in the website, which is checked
+# out sparsely beside this repository, and every tool issue that blocks their
+# work on GitHub.
+#
+# It runs only when a change touches the queues or their checkers, and once a
+# day to catch drift from website and issue changes, so an ordinary website
+# edit never turns an unrelated docs pull request red. The queues' own shape is
+# checked on every change by queues.yml.
+
+on:
+  pull_request:
+    paths:
+      - "vault-candidates.csv"
+      - "content-candidates.csv"
+      - "scripts/check_vault_candidates.py"
+      - "scripts/check_content_candidates.py"
+      - "scripts/tool_demand.py"
+      - ".github/workflows/queues-external.yml"
+  push:
+    branches: [main]
+    paths:
+      - "vault-candidates.csv"
+      - "content-candidates.csv"
+      - "scripts/check_vault_candidates.py"
+      - "scripts/check_content_candidates.py"
+      - "scripts/tool_demand.py"
+      - ".github/workflows/queues-external.yml"
+  schedule:
+    - cron: "23 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: queues-external-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  external:
+    name: Queues agree with the website and GitHub
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: code198x/website
+          path: website
+          sparse-checkout: src
+          filter: blob:none
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Vault queue against the website
+        run: python scripts/check_vault_candidates.py --website website
+      - name: Content queue against the website
+        run: python scripts/check_content_candidates.py --website website
+      - name: Tool issues that block queued work
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python scripts/tool_demand.py --website website
+          python scripts/tool_demand.py --check-issues
