@@ -2,7 +2,7 @@
 
 **Status.** The course direction is agreed in principle: a separate introductory module followed by eight games in the order below. The checkpoint designs, finished-game scope and target configurations are proposals for review. Pearl Diver has a playable prototype. The other game designs await their first trials.
 
-**Good games are the priority.** Playtest each game's central decision before expanding it into a lesson sequence. Give each technique a purpose in the game. If a technique weakens the play, revise how it is used or teach it in a later playable version of the game.
+**[Good games are the priority](../../../PROJECT.md#what-makes-a-finished-game).** Playtest each game's central decision. Introduce advanced display and cartridge techniques in playable builds where they improve the game.
 
 A beginner starts by playing a cartridge, changing one visible thing and seeing what the machine did. They then make a one-button game they can share. By the end of the course they can build a scrolling game, measure its display budget and explain which work a modern cartridge can take over. Each module starts with a playable destination and develops the source in working stages. The course has an independent entry point for learners new to programming and assembly.
 

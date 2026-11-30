@@ -98,7 +98,7 @@ Within a game, provide a guided development sequence. Readers are not expected t
 
 **How a track is shaped.** These are defaults, applied with judgement:
 
-- **A track ladders up.** Each game exists to teach the next technique, and the order follows what each game teaches. This is the one that matters most.
+- **A track ladders up.** Order games so each builds on what learners already know and gives them a reason to learn the next technique.
 - **Each step is a finished production, not a tech demo.** A step ends in a full game, a full demo or a finished tool. A tech demo, a narrow exploration of one technique, is not a step. A technique enters the track inside a production that needs it. Sound, loaders and timing tricks arrive as part of a production, not as standalone showpieces, and a tool is a step only when it is finished as a tool in its own right.
 - **A track covers as many genres as practical.** For demos, the scene's own formats play the part of genres, from size-limited intros to full demos; for tools, the kind of tool does, such as an editor, a music tracker or a game maker. Where two productions could teach the same technique, prefer the genre, format or kind the track has not yet covered.
 - **A track aims for a capstone:** one larger game that brings together what the track taught. It is an aim for the track's shape, not a reserved slot or a promised release.
@@ -106,6 +106,8 @@ Within a game, provide a guided development sequence. Readers are not expected t
 - **AMOS and Blitz are peers of Amiga assembly.** They are full tracks in their own right, never a stepping stone to assembly.
 
 ## What makes a finished game
+
+**Good games are the priority.** Across Code198x, start with a game worth playing. Playtest the decisions and feedback at its heart before expanding it into a lesson sequence. Give each technique a purpose in the game. If it weakens play, rethink how it is used or save it for a later game where it fits.
 
 A game should be complete, enjoyable, readable, responsive and deliberately finished for its agreed scope. BASIC games meet commercial standards of polish at the scale of the machine's early releases (1982 to 1983 on the Spectrum and C64), not its late-1980s peak: simpler games, finished just as carefully. A published BASIC game can keep growing when it has more to give. A single room, a small puzzle or a short session can fulfil a worthwhile promise.
 
