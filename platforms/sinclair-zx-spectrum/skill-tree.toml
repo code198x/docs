@@ -1224,7 +1224,7 @@ track = "assembly"
 status = "published"
 introduces = ["pixel-sprites", "object-pools", "collision", "frame-clock", "drawing-budgets", "beeper-effects", "loading-screen"]
 after = [{ production = "assembly/meet-assembly", thread = "Where the data lives", why = "use the registers, memory addresses, calls and branches from Meet Assembly" }]
-note = "The agreed extension adds sound for every event, colour by place, an explosion, a voyage of harder storms, an attract screen and a loading screen."
+note = "Its extension, units 24 to 35, adds sound for every event, colour by place, an explosion, a voyage of harder storms, an attract screen and a loading screen."
 
 [[production]]
 id = "assembly/meet-the-machine"
