@@ -31,7 +31,7 @@ python3.13 scripts/check_content_candidates.py --website ../website --surface pr
 PYTHONDONTWRITEBYTECODE=1 python3.13 -m unittest discover -s scripts -p 'test_*.py'
 ```
 
-The checker reads the Vault backlog too, so every `VC-` reference must name a real Vault candidate. With `--website`, it also checks systems and paths. The Queues workflow runs both queues' checkers and all the tests on every pull request.
+The checker reads the Vault backlog too, so every `VC-` reference must name a real Vault candidate. With `--website`, it also checks systems and paths. The Queues workflow runs both queues' checkers without `--website`, and all the tests, on every pull request. The Queues against the website workflow adds `--website` when a pull request touches a queue or its checkers, and once a day.
 
 ## Blocked work
 
@@ -52,4 +52,4 @@ The report ranks tool issues by how many items each one blocks, then by the Vaul
 
 `--unblock` asks GitHub about each blocker. An item whose issue closed as completed goes back to `in-progress` if it has a work issue, or `ready` if not, with a dated note saying its gates must run again. An issue closed as not planned or as a duplicate leaves its items blocked and is reported: they need a decision or the surviving issue. The script doesn't check that the fix has been released, so run the gates against the released tool. If they still fail, `--block` puts the item back with a note saying what failed.
 
-`--check-issues` fails if a blocker names a missing issue or a pull request. The Queues workflow runs it on every pull request.
+`--check-issues` fails if a blocker names a missing issue or a pull request. The Queues against the website workflow runs it when a pull request touches a queue or its checkers, and once a day.
