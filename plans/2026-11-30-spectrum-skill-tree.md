@@ -7,8 +7,10 @@ The owner settled the shape of the whole Spectrum curriculum on 30 November 2026
 - **Tracks:** a machine briefing, Sinclair BASIC, Z80 assembly, post-period enhancements folded into classic work, and a full Spectrum Next track (NextBASIC games, then Z80N).
 - **Machine briefing:** the five published units are the shared starting point, linked from every track. The old 16-unit assembly "Meet the Machine" is mined for experiments and then retired with redirects.
 - **BASIC:** closed at Meet BASIC and the 15 published games. The polish pass and Signwriter remain. The ten hidden BASIC slots are retired.
-- **Assembly:** the full ladder, rungs 0 to 22, a capstone and branches. Every rung is an original game; the BASIC-rebuild suggestions are withdrawn. Rung 7's candidate is the flooded-complex game in docs#324. The ten hidden assembly titles are retired.
-- **Games are the spine.** A demo, tool or app sits beside the rung whose technique it needs, as an extra finished production. Eight by One (docs#310) sits beside rungs 19 and 20 and may be built earlier.
+- **Assembly:** every technique the old ladder lists stays; its rung order and genres do not. The suggested rebuilds of BASIC games are withdrawn, so every new game is original. The flooded-complex game in docs#324 is a candidate for the world-data techniques. The ten hidden assembly titles are retired.
+- **Skill branches organise the tree.** Nine branches run across every Spectrum track: Moving in real time, Drawing the screen, Reading a world, Where the data lives, Rules and their order, Minds, Sound, Timing, and Beyond the machine. They grow from the website's existing threads; "Reading a board" and "Reading hidden information" merge into "Reading a world". Each technique sits on one branch and names the techniques it builds on.
+- **Productions say only what they introduce.** What a production needs, and which productions it follows, is derived from its techniques' prerequisites. A technique no production teaches yet is an open slot on its branch; new games are designed to fill slots, good games first.
+- **Games are the spine.** A demo, tool or app sits beside a game whose technique it needs, as an extra finished production. Eight by One (docs#310) is one; it may be built before the games it follows.
 - **Networking** is a branch with more than one production; Rachel is one candidate.
 - **Apps** get a finished-production standard next to games, demos and tools.
 

@@ -1,0 +1,80 @@
+# Skill branches: the family-wide branches of every system's skill tree.
+#
+# A branch is a kind of skill a reader builds across games, tracks and
+# systems. Branches are named for what programs do, not for any machine's
+# chips, so one set serves every system. Each technique in a system's tree
+# (platforms/<system>/skill-tree.toml) sits on exactly one branch.
+#
+# Website threads name a branch or one of its aliases. Add a branch only when
+# a technique on some system fits none of these; see specifications/curriculum.md.
+
+[[branch]]
+id = "moving"
+name = "Moving in real time"
+holds = "Continuous movement, velocity, gravity, jumps, physics and steering."
+
+[[branch]]
+id = "drawing"
+name = "Drawing the screen"
+holds = "Characters, pixels, sprites, masks, colour limits, scrolling, layers, projection and 3D."
+
+[[branch]]
+id = "world"
+name = "Reading a world"
+aliases = ["Reading a board", "Reading hidden information"]
+holds = "Boards, maps, rooms, hidden information, and what the player can and cannot see."
+
+[[branch]]
+id = "data"
+name = "Where the data lives"
+holds = "Variables, arrays, records, pools, memory layout, encoding, compression and paging."
+
+[[branch]]
+id = "rules"
+name = "Rules and their order"
+holds = "Game loops, turns, update order, game rules, scoring, economies and fairness."
+
+[[branch]]
+id = "input"
+name = "Input"
+holds = "Reading the player: keyboards, joysticks, paddles, light guns, analogue sticks, mice and touch; debouncing, chords, repeats and deadzones."
+
+[[branch]]
+id = "numbers"
+name = "Numbers"
+holds = "Arithmetic on the machine: multi-byte and signed values, multiplying and dividing without hardware help, decimal and BCD, fixed point, lookup tables, trigonometry and random numbers."
+
+[[branch]]
+id = "words"
+name = "Words and text"
+holds = "Strings, printing and wrapping text, parsing commands, dictionaries, dialogue, text compression and character sets."
+
+[[branch]]
+id = "minds"
+name = "Minds"
+holds = "Opponents and enemies: fixed rules, patrols, state machines, pathfinding, search and influence."
+
+[[branch]]
+id = "sound"
+name = "Sound"
+holds = "Effects, tunes, several voices, sound chips, samples and composing for them."
+
+[[branch]]
+id = "time"
+name = "Time and coordination"
+holds = "Frame clocks, interrupts, budgets, contention, beam timing, and processors that work in parallel."
+
+[[branch]]
+id = "interfaces"
+name = "Interfaces"
+holds = "Dealing with people: menus, editing, text entry, mice, windows and on-machine editors."
+
+[[branch]]
+id = "system"
+name = "The system underneath"
+holds = "What the machine provides: ROM routines, operating system calls, libraries, files and multitasking."
+
+[[branch]]
+id = "beyond"
+name = "Beyond the machine"
+holds = "Tape, disks, loaders, peripherals, networks and sharing work between machines."

@@ -4,9 +4,287 @@
 
 **Status:** The shape of the curriculum below was agreed on 30 November 2026. Each production keeps its own status: a proposal still needs its brief agreed before it is built, and nothing unagreed appears on the site.
 
-This map is a view of the [skill tree](skill-tree.toml), the single record of every Spectrum track. Games are the spine of each track. A demo, tool or app sits beside the game whose technique it needs. *Builds on* names the earlier productions that help; it never locks anything, because every track can be entered on its own.
+This map is a view of the Spectrum [skill tree](skill-tree.toml). Techniques form the tree: each sits on one of the family-wide [skill branches](../../specifications/skill-branches.toml) and builds on earlier techniques. Productions introduce techniques. A technique nothing introduces yet is an **open slot**, where a new game, demo, tool or app could go. *Follows* names the earlier productions that help; it never locks anything, because every track can be entered on its own.
 
-## Machine briefing
+## Skill branches
+
+### Moving in real time
+
+Continuous movement, velocity, gravity, jumps, physics and steering.
+
+10 techniques, 6 open.
+
+| Technique | Track | Builds on | Taught in |
+|---|---|---|---|
+| BASIC velocity and gravity | Sinclair BASIC | BASIC keyboard polling | Touchdown |
+| BASIC rectangle contact | Sinclair BASIC | BASIC keyboard polling | Brick Bash |
+| BASIC heading and velocity | Sinclair BASIC | BASIC velocity and gravity | Drift |
+| Collision | Z80 assembly | Pixel sprites, Keyboard input | Meteor Storm |
+| Fixed point motion | Z80 assembly | Collision, Fixed point numbers | *open slot* |
+| Formations | Z80 assembly | Object pools, Collision | *open slot* |
+| Projectiles | Z80 assembly | Object pools, Collision | *open slot* |
+| Circle collisions | Z80 assembly | Fixed point motion | *open slot* |
+| Friction | Z80 assembly | Fixed point motion | *open slot* |
+| Fixed point angles | Z80 assembly | Fixed point motion | *open slot* |
+
+### Drawing the screen
+
+Characters, pixels, sprites, masks, colour limits, scrolling, layers, projection and 3D.
+
+36 techniques, 21 open.
+
+| Technique | Track | Builds on | Taught in |
+|---|---|---|---|
+| Attribute colour | Machine briefing |  | Meet the Machine |
+| BASIC selective redraw | Sinclair BASIC |  | Volley |
+| BASIC custom characters | Sinclair BASIC | BASIC selective redraw | Touchdown |
+| BASIC tiles and overlay | Sinclair BASIC | BASIC custom characters | Crates |
+| BASIC pixel coordinates | Sinclair BASIC | BASIC selective redraw | Brick Bash |
+| BASIC rotating vector art | Sinclair BASIC | BASIC pixel coordinates | Drift |
+| BASIC drawn titles | Sinclair BASIC | BASIC custom characters | Signwriter |
+| Screen bytes | Z80 assembly | Z80 registers memory | Meet Assembly |
+| Pixel sprites | Z80 assembly | Screen bytes | Meteor Storm |
+| Attribute clash handling | Z80 assembly | Pixel sprites | *open slot* |
+| Masked sprites | Z80 assembly | Pixel sprites | *open slot* |
+| Tile maps | Z80 assembly | Screen bytes | *open slot* |
+| Location pictures | Z80 assembly | Screen bytes | *open slot* |
+| Dirty rectangles | Z80 assembly | Masked sprites, Frame budget profiling | *open slot* |
+| Compiled sprites | Z80 assembly | Masked sprites, Frame budget profiling | *open slot* |
+| Stack blits | Z80 assembly | Compiled sprites | *open slot* |
+| Back buffer | Z80 assembly | Dirty rectangles | *open slot* |
+| Software scrolling | Z80 assembly | Back buffer, Tile maps | *open slot* |
+| Isometric projection | Z80 assembly | Masked sprites, World data | *open slot* |
+| Depth sorting | Z80 assembly | Isometric projection | *open slot* |
+| Shadow screen double buffering | Z80 assembly | 128K paging, Back buffer | *open slot* |
+| Sprite scaling tables | Z80 assembly | Compiled sprites | *open slot* |
+| Pseudo 3D road | Z80 assembly | Sprite scaling tables, Shadow screen double buffering | *open slot* |
+| Clipping | Z80 assembly | Screen bytes | *open slot* |
+| Filled 3D | Z80 assembly | Fixed point trigonometry, Clipping, Shadow screen double buffering | *open slot* |
+| Border effects | Z80 assembly | Cycle exact timing | Eight by One |
+| Multicolour | Z80 assembly | Cycle exact timing, Attribute clash handling | Eight by One |
+| ULAplus palette | Z80 assembly | Attribute clash handling | *open slot* |
+| Hardware sprites BASIC | Spectrum Next: NextBASIC | NextBASIC editing | NextBASIC entry game |
+| Layer 2 BASIC | Spectrum Next: NextBASIC | NextBASIC editing | *open slot* |
+| Palettes BASIC | Spectrum Next: NextBASIC | Layer 2 BASIC | *open slot* |
+| Hardware sprites | Spectrum Next: Z80N assembly | Next registers | *open slot* |
+| Layer 2 | Spectrum Next: Z80N assembly | Next registers | Scrolling route-planning game |
+| Hardware scrolling | Spectrum Next: Z80N assembly | Layer 2 | Scrolling route-planning game |
+| Clip windows | Spectrum Next: Z80N assembly | Layer 2 | Scrolling route-planning game |
+| Layer priority | Spectrum Next: Z80N assembly | Layer 2, Hardware sprites | *open slot* |
+
+### Reading a world
+
+Boards, maps, rooms, hidden information, and what the player can and cannot see.
+
+15 techniques, 6 open.
+
+| Technique | Track | Builds on | Taught in |
+|---|---|---|---|
+| BASIC terrain array | Sinclair BASIC |  | Touchdown |
+| BASIC two dimensional board | Sinclair BASIC | BASIC terrain array | Sonar |
+| BASIC safe grid changes | Sinclair BASIC | BASIC two dimensional board | Crates |
+| BASIC retained clues | Sinclair BASIC | BASIC two dimensional board | Locksmith |
+| BASIC grid occupancy | Sinclair BASIC | BASIC safe grid changes | Tail Chase |
+| BASIC rooms and connections | Sinclair BASIC | BASIC two dimensional board | The Caverns |
+| BASIC map collision | Sinclair BASIC |  | Night Patrol |
+| World data | Z80 assembly | Tile maps | Flooded complex |
+| Persistent state | Z80 assembly | World data | Flooded complex |
+| Paged large maps | Z80 assembly | World data, 128K paging | *open slot* |
+| Fog of war | Z80 assembly | Paged large maps | *open slot* |
+| Procedural worlds | Z80 assembly | Fair random generator, Paged large maps | *open slot* |
+| Tilemap BASIC | Spectrum Next: NextBASIC | Hardware sprites BASIC | *open slot* |
+| Tilemap | Spectrum Next: Z80N assembly | Next registers | *open slot* |
+| Streaming world data | Spectrum Next: Z80N assembly | MMU paging, DMA, Tilemap | *open slot* |
+
+### Where the data lives
+
+Variables, arrays, records, pools, memory layout, encoding, compression and paging.
+
+14 techniques, 6 open.
+
+| Technique | Track | Builds on | Taught in |
+|---|---|---|---|
+| Z80 overview | Machine briefing |  | Meet the Machine |
+| Memory map | Machine briefing |  | Meet the Machine |
+| BASIC variables and input | Sinclair BASIC |  | Meet BASIC |
+| BASIC circular storage | Sinclair BASIC |  | Tail Chase |
+| Z80 registers memory | Z80 assembly |  | Meet Assembly |
+| Debugging with evidence | Z80 assembly | Z80 registers memory | Meet Assembly |
+| Object pools | Z80 assembly | Z80 registers memory | Meteor Storm |
+| Rotation tables | Z80 assembly | Z80 registers memory | *open slot* |
+| 128K paging | Z80 assembly | Z80 registers memory | *open slot* |
+| Compressed levels | Z80 assembly | Text compression, World data | *open slot* |
+| NextBASIC editing | Spectrum Next: NextBASIC |  | NextBASIC entry game |
+| Memory banks BASIC | Spectrum Next: NextBASIC | NextBASIC editing | *open slot* |
+| Z80N instructions | Spectrum Next: Z80N assembly | Z80 registers memory | *open slot* |
+| MMU paging | Spectrum Next: Z80N assembly | Next registers | *open slot* |
+
+### Rules and their order
+
+Game loops, turns, update order, game rules, scoring, economies and fairness.
+
+7 techniques, 2 open.
+
+| Technique | Track | Builds on | Taught in |
+|---|---|---|---|
+| BASIC game loop | Sinclair BASIC | BASIC variables and input | Bright Spark |
+| BASIC score and retry | Sinclair BASIC | BASIC game loop | Volley |
+| BASIC ordered rules | Sinclair BASIC | BASIC game loop | Three in a Row |
+| BASIC update order | Sinclair BASIC | BASIC ordered rules | The Caverns |
+| BASIC resource budgets | Sinclair BASIC | BASIC update order | Yearfall |
+| Line clears | Z80 assembly | Tile maps | *open slot* |
+| Procedures BASIC | Spectrum Next: NextBASIC | NextBASIC editing | *open slot* |
+
+### Input
+
+Reading the player: keyboards, joysticks, paddles, light guns, analogue sticks, mice and touch; debouncing, chords, repeats and deadzones.
+
+4 techniques, 1 open.
+
+| Technique | Track | Builds on | Taught in |
+|---|---|---|---|
+| BASIC keyboard polling | Sinclair BASIC | BASIC game loop | Volley |
+| BASIC buffered input | Sinclair BASIC | BASIC keyboard polling | Quickstep |
+| Keyboard input | Z80 assembly | Z80 registers memory | Meet Assembly |
+| Joystick interfaces | Z80 assembly | Keyboard input | *open slot* |
+
+### Numbers
+
+Arithmetic on the machine: multi-byte and signed values, multiplying and dividing without hardware help, decimal and BCD, fixed point, lookup tables, trigonometry and random numbers.
+
+5 techniques, 5 open.
+
+| Technique | Track | Builds on | Taught in |
+|---|---|---|---|
+| Fixed point numbers | Z80 assembly | Z80 registers memory | *open slot* |
+| Multiplying and dividing | Z80 assembly | Z80 registers memory | *open slot* |
+| Decimal scores | Z80 assembly | Z80 registers memory | *open slot* |
+| Fair random generator | Z80 assembly | Z80 registers memory | *open slot* |
+| Fixed point trigonometry | Z80 assembly | Fixed point angles, Multiplying and dividing | *open slot* |
+
+### Words and text
+
+Strings, printing and wrapping text, parsing commands, dictionaries, dialogue, text compression and character sets.
+
+5 techniques, 3 open.
+
+| Technique | Track | Builds on | Taught in |
+|---|---|---|---|
+| BASIC strings | Sinclair BASIC | BASIC variables and input | Bright Spark |
+| BASIC string slicing | Sinclair BASIC | BASIC strings | Cipher |
+| Printing text | Z80 assembly | Screen bytes | *open slot* |
+| Two word parser | Z80 assembly | Keyboard input | *open slot* |
+| Text compression | Z80 assembly | Z80 registers memory | *open slot* |
+
+### Minds
+
+Opponents and enemies: fixed rules, patrols, state machines, pathfinding, search and influence.
+
+9 techniques, 6 open.
+
+| Technique | Track | Builds on | Taught in |
+|---|---|---|---|
+| BASIC rule based opponent | Sinclair BASIC | BASIC two dimensional board | Three in a Row |
+| BASIC independent patrol | Sinclair BASIC |  | The Caverns |
+| BASIC sightlines | Sinclair BASIC |  | Night Patrol |
+| Enemy state machines | Z80 assembly | Object pools | *open slot* |
+| Grid pathfinding | Z80 assembly | Tile maps | *open slot* |
+| Move generation | Z80 assembly | Z80 registers memory | *open slot* |
+| Minimax | Z80 assembly | Move generation | *open slot* |
+| Alpha beta pruning | Z80 assembly | Minimax | *open slot* |
+| Influence maps | Z80 assembly | Grid pathfinding, Paged large maps | *open slot* |
+
+### Sound
+
+Effects, tunes, several voices, sound chips, samples and composing for them.
+
+12 techniques, 6 open.
+
+| Technique | Track | Builds on | Taught in |
+|---|---|---|---|
+| One bit sound | Machine briefing |  | Meet the Machine |
+| BASIC beep | Sinclair BASIC |  | Bright Spark |
+| BASIC sound in play | Sinclair BASIC | BASIC beep, BASIC game loop | *open slot* |
+| Beeper effects | Z80 assembly | Z80 registers memory | Meteor Storm |
+| Beeper title tune | Z80 assembly | Beeper effects | Flooded complex |
+| Two channel beeper music | Z80 assembly | Beeper title tune, Frame budget profiling | *open slot* |
+| AY music on interrupts | Z80 assembly | Frame clock, Beeper effects | *open slot* |
+| Sampled sound | Z80 assembly | Cycle exact timing, AY music on interrupts | *open slot* |
+| Music editing | Z80 assembly | Two channel beeper music, On machine editor | Beeper music editor |
+| Enhanced sound arrangement | Z80 assembly | AY music on interrupts | Enhanced sound production |
+| Sampled playback | Spectrum Next: Z80N assembly | DMA | *open slot* |
+| Turbosound | Spectrum Next: Z80N assembly | Next registers | *open slot* |
+
+### Time and coordination
+
+Frame clocks, interrupts, budgets, contention, beam timing, and processors that work in parallel.
+
+11 techniques, 5 open.
+
+| Technique | Track | Builds on | Taught in |
+|---|---|---|---|
+| BASIC clocked movement | Sinclair BASIC | BASIC keyboard polling | Tail Chase |
+| BASIC independent countdowns | Sinclair BASIC | BASIC clocked movement | Quickstep |
+| Frame interrupts | Z80 assembly | Z80 registers memory | Meet Assembly |
+| Frame clock | Z80 assembly | Frame interrupts | Meteor Storm |
+| Drawing budgets | Z80 assembly | Frame clock, Pixel sprites | Meteor Storm |
+| Frame budget profiling | Z80 assembly | Drawing budgets | *open slot* |
+| Contended memory | Z80 assembly | Frame budget profiling | *open slot* |
+| Cycle exact timing | Z80 assembly | Contended memory | Eight by One |
+| Floating bus | Z80 assembly | Cycle exact timing | *open slot* |
+| Copper | Spectrum Next: Z80N assembly | Next registers | *open slot* |
+| DMA | Spectrum Next: Z80N assembly | Next registers | *open slot* |
+
+### Interfaces
+
+Dealing with people: menus, editing, text entry, mice, windows and on-machine editors.
+
+5 techniques, 2 open.
+
+| Technique | Track | Builds on | Taught in |
+|---|---|---|---|
+| BASIC editable input | Sinclair BASIC | BASIC variables and input | Locksmith |
+| BASIC number editing | Sinclair BASIC | BASIC variables and input | Yearfall |
+| BASIC on machine editor | Sinclair BASIC | BASIC editable input, BASIC custom characters | Signwriter |
+| Menus and options | Z80 assembly | Keyboard input, Screen bytes | *open slot* |
+| On machine editor | Z80 assembly | Menus and options | *open slot* |
+
+### The system underneath
+
+What the machine provides: ROM routines, operating system calls, libraries, files and multitasking.
+
+4 techniques, 4 open.
+
+| Technique | Track | Builds on | Taught in |
+|---|---|---|---|
+| BASIC calling machine code | Sinclair BASIC | BASIC variables and input | *open slot* |
+| ROM routines | Z80 assembly | Z80 registers memory | *open slot* |
+| NextZXOS calls | Spectrum Next: NextBASIC | NextBASIC editing | *open slot* |
+| Next registers | Spectrum Next: Z80N assembly | Z80N instructions | *open slot* |
+
+### Beyond the machine
+
+Tape, disks, loaders, peripherals, networks and sharing work between machines.
+
+11 techniques, 3 open.
+
+| Technique | Track | Builds on | Taught in |
+|---|---|---|---|
+| Spectrum history | Machine briefing |  | Meet the Machine |
+| BASIC saving a program | Sinclair BASIC |  | Meet BASIC |
+| BASIC saving data to tape | Sinclair BASIC | BASIC saving a program | Sonar |
+| SD storage esxDOS | Sinclair BASIC | BASIC saving a program | Signwriter |
+| Loading screen | Z80 assembly | Screen bytes | Meteor Storm |
+| Tape save | Z80 assembly | Persistent state, ROM routines | Flooded complex |
+| Turbo loader | Z80 assembly | Loading screen, Contended memory | *open slot* |
+| Multiload | Z80 assembly | Turbo loader, Compressed levels | *open slot* |
+| Turn agreement | Z80 assembly | Persistent state | Networked card game |
+| Resuming a match | Z80 assembly | Turn agreement | Networked card game |
+| NEX release | Spectrum Next: Z80N assembly | MMU paging | *open slot* |
+
+## Tracks
+
+### Machine briefing
 
 What the Spectrum is and why it shaped everything written for it. Every Spectrum track links to it; none requires it.
 
@@ -15,15 +293,15 @@ flowchart TD
   machine_meet_the_machine["Meet the Machine"]
 ```
 
-| Rung | Production | Kind | Status | Builds on | Introduces |
+| Production | Kind | Status | Branches | Follows | Introduces |
 |---|---|---|---|---|---|
-|  | Meet the Machine | briefing | Published |  | Spectrum history, Z80 overview, Attribute colour, One bit sound, Memory map |
+| Meet the Machine | briefing | Published | Beyond the machine, Where the data lives, Drawing the screen, Sound |  | Spectrum history, Z80 overview, Attribute colour, One bit sound, Memory map |
 
 Notes:
 
 - **Meet the Machine**: Five units. Live but not yet linked from the Spectrum pages; its catalogue still says in progress.
 
-## Sinclair BASIC
+### Sinclair BASIC
 
 Closed at Meet BASIC and fifteen games. Remaining work: the [polish pass](../../audit/2026-09-basic-polish/REPORT.md) to the 1982 to 1983 bar, tracked in [work.md](../../work.md), and Signwriter.
 
@@ -67,39 +345,41 @@ flowchart TD
   basic_sonar --> basic_the_caverns
   basic_three_in_a_row --> basic_the_caverns
   basic_the_caverns --> basic_yearfall
-  basic_touchdown --> basic_signwriter
+  basic_locksmith -.-> basic_signwriter
+  basic_touchdown -.-> basic_signwriter
+  basic_meet_basic -.-> basic_signwriter
 ```
 
-| Rung | Production | Kind | Status | Builds on | Introduces |
+| Production | Kind | Status | Branches | Follows | Introduces |
 |---|---|---|---|---|---|
-|  | Meet BASIC | teaching | Published |  | Keyword entry and editing; PRINT, LET and INPUT; Strings and readable output; Saving and recovering a program |
-|  | Bright Spark | game | Published | Meet BASIC | Strings as growing sequences; STR$ / VAL / LEN / indexing; The flash (BRIGHT + BEEP); The game loop (show, repeat, check, grow) |
-|  | Volley | game | Published | Bright Spark | Continuous movement and keyboard polling; Direction, boundaries and paddle contact; Score, serve and retry; PAPER shapes and selective redrawing |
-|  | Touchdown | game | Published | Volley | Position, velocity, gravity and thrust; Fuel and simultaneous keyboard controls; Terrain arrays and contact checks; Custom characters and consecutive erase/redraw |
-|  | Sonar | game | Published | Touchdown | Two-dimensional arrays and recorded knowledge; Coordinate validation and distance bands; Repeated probes and redraw from state; Random rounds, retry and tape saving |
-|  | Crates | game | Published | Sonar, Touchdown | Four-character tiles and a separate player overlay; Grid-based movement and safe two-cell pushes; Target preservation and completion counts; Readable maps, validation and room progression |
-|  | Locksmith | game | Published | Sonar | Editable input and numeric arrays; Exact positions and repeated-digit counts; Retained clues and deduction; Hidden codes, endings and replay |
-|  | Three in a Row | game | Published | Sonar | A numbered board stored in an array; Winning triples in DATA; Ordered rules and visible move reasons; Forks and the limits of one-move decisions |
-|  | Cipher | game | Published | Locksmith | Strings, character positions and slice assignment; Key validation and free repeat guesses; Stored alphabet and selective screen updates; DATA word lists, random selection and replay |
-|  | Tail Chase | game | Published | Crates, Volley | Clocked movement and queued turns; Ordered positions and circular storage; Growth and grid-based occupancy; Random food, completion and replay |
-|  | Brick Bash | game | Published | Volley, Crates | Pixel and character coordinates; Rectangle overlap and axis-by-axis contact; Stored bricks and regular-wall lookup; Paddle aiming, completion and replay |
-|  | Drift | game | Published | Touchdown, Brick Bash | Direction tables and rotating vector artwork; Separate position, heading and velocity; Thrust, coasting and counterthrust; Readable motion and geometric docking |
-|  | Quickstep | game | Published | Tail Chase, Crates | Cyclic positions and rotating character strings; Independent lane countdowns; Contact before and after movement; Buffered input and route planning |
-|  | The Caverns | game | Published | Sonar, Three in a Row | Named rooms and a table of connections; Changing treasure flags and directional clues; An independent patrol and an escape turn; Update order and useful warnings |
-|  | Yearfall | game | Published | The Caverns | Shared resource budgets and fed-worker limits; Draft plans, number editing and validation; Yearly accounting, population and land trading; Traveller choices and continued state across decades |
-|  | Night Patrol | game | Published |  | Facing and predictable patrol routes; Map-based collision and wall-blocked sightlines; Visible danger, cover and a return objective |
-|  | Sinclair BASIC reference lessons | reference | Published |  |  |
-|  | Signwriter | tool | Proposal | Touchdown |  |
+| Meet BASIC | teaching | Published | Where the data lives, Beyond the machine |  | BASIC variables and input, BASIC saving a program |
+| Bright Spark | game | Published | Words and text, Rules and their order, Sound | Meet BASIC | BASIC strings, BASIC game loop, BASIC beep |
+| Volley | game | Published | Input, Drawing the screen, Rules and their order | Bright Spark | BASIC keyboard polling, BASIC selective redraw, BASIC score and retry |
+| Touchdown | game | Published | Moving in real time, Drawing the screen, Reading a world | Volley | BASIC velocity and gravity, BASIC custom characters, BASIC terrain array |
+| Sonar | game | Published | Reading a world, Beyond the machine | Touchdown | BASIC two dimensional board, BASIC saving data to tape |
+| Crates | game | Published | Drawing the screen, Reading a world | Sonar, Touchdown | BASIC tiles and overlay, BASIC safe grid changes |
+| Locksmith | game | Published | Reading a world, Interfaces | Sonar | BASIC retained clues, BASIC editable input |
+| Three in a Row | game | Published | Minds, Rules and their order | Sonar | BASIC rule based opponent, BASIC ordered rules |
+| Cipher | game | Published | Words and text | Locksmith | BASIC string slicing |
+| Tail Chase | game | Published | Time and coordination, Where the data lives, Reading a world | Crates, Volley | BASIC clocked movement, BASIC circular storage, BASIC grid occupancy |
+| Brick Bash | game | Published | Drawing the screen, Moving in real time | Volley, Crates | BASIC pixel coordinates, BASIC rectangle contact |
+| Drift | game | Published | Moving in real time, Drawing the screen | Touchdown, Brick Bash | BASIC heading and velocity, BASIC rotating vector art |
+| Quickstep | game | Published | Time and coordination, Input | Tail Chase, Crates | BASIC independent countdowns, BASIC buffered input |
+| The Caverns | game | Published | Reading a world, Minds, Rules and their order | Sonar, Three in a Row | BASIC rooms and connections, BASIC independent patrol, BASIC update order |
+| Yearfall | game | Published | Rules and their order, Interfaces | The Caverns | BASIC resource budgets, BASIC number editing |
+| Night Patrol | game | Published | Minds, Reading a world |  | BASIC sightlines, BASIC map collision |
+| Sinclair BASIC reference lessons | reference | Published |  |  |  |
+| Signwriter | tool | Proposal | Interfaces, Drawing the screen, Beyond the machine | Locksmith (derived), Touchdown (derived), Meet BASIC (derived) | BASIC on machine editor, BASIC drawn titles, SD storage esxDOS |
 
 Notes:
 
-- **Signwriter**: Screen and character designer whose output gives Volley, Brick Bash and Sonar loading screens and drawn titles. Optional post-period exercise: save, reopen and export a sign on DivMMC with esxDOS. [Proposal](games/signwriter/brief.md).
+- **Signwriter**: Screen and character designer whose output gives Volley, Brick Bash and Sonar loading screens and drawn titles, with an optional DivMMC save-and-reopen exercise. [Proposal](games/signwriter/brief.md).
 
 Retiring: The Hungry Maze, Blockstorm, Rooftops, Stonefall, Skyhold, Deepworks, Dungeons of Dorin, Thornwood Manor, Dungeons of Dorin II, Thornwood Manor II.
 
-## Z80 assembly
+### Z80 assembly
 
-The full ladder: rungs 0 to 22, a capstone and branches. Every rung is an original game, agreed one at a time through a brief. Demos, tools and apps sit beside the rung whose technique they need. Post-period enhancements (SD storage, ULAplus, enhanced sound, Spectranet) join classic productions where they change what a program can do; see the ladder's post-period section.
+Meet Assembly and Meteor Storm are published. Every other technique is an open slot or has a candidate: new games are designed to fill slots, good games first, and each is agreed through a brief. Post-period enhancements join classic productions where they change what a program can do.
 
 Detail: [assembly/ladder.md](assembly/ladder.md)
 
@@ -107,292 +387,84 @@ Detail: [assembly/ladder.md](assembly/ladder.md)
 flowchart TD
   assembly_meet_assembly["Meet Assembly"]
   assembly_meteor_storm["Meteor Storm"]
-  assembly_rung_2["Rung 2 game"]
-  assembly_rung_3["Rung 3 game"]
-  assembly_rung_4["Rung 4 game"]
-  assembly_rung_5["Rung 5 game"]
-  assembly_rung_6["Rung 6 game"]
-  assembly_rung_7["Rung 7 game"]
-  assembly_rung_8["Rung 8 game"]
-  assembly_rung_9["Rung 9 game"]
-  assembly_rung_10["Rung 10 game"]
-  assembly_rung_11["Rung 11 game"]
-  assembly_rung_12["Rung 12 game"]
-  assembly_rung_13["Rung 13 game"]
+  assembly_flooded_complex["Flooded complex"]
   assembly_beeper_music_editor(["Beeper music editor"])
-  assembly_rung_14["Rung 14 game"]
   assembly_enhanced_sound(["Enhanced sound production"])
-  assembly_rung_15["Rung 15 game"]
-  assembly_rung_16["Rung 16 game"]
-  assembly_rung_17["Rung 17 game"]
-  assembly_rung_18["Rung 18 game"]
-  assembly_capstone["Capstone release"]
   assembly_networked_card_game["Networked card game"]
-  assembly_rung_19["Rung 19 game"]
-  assembly_rung_20["Rung 20 game"]
   assembly_eight_by_one(["Eight by One"])
-  assembly_rung_21["Rung 21 game"]
-  assembly_rung_22["Rung 22 game"]
-  assembly_meteor_storm --> assembly_rung_2
-  assembly_rung_2 --> assembly_rung_3
-  assembly_rung_3 --> assembly_rung_4
-  assembly_rung_4 --> assembly_rung_5
-  assembly_rung_5 --> assembly_rung_6
-  assembly_rung_6 --> assembly_rung_7
-  assembly_rung_7 --> assembly_rung_8
-  assembly_rung_8 --> assembly_rung_9
-  assembly_rung_9 --> assembly_rung_10
-  assembly_rung_10 --> assembly_rung_11
-  assembly_rung_11 --> assembly_rung_12
-  assembly_rung_12 --> assembly_rung_13
-  assembly_rung_13 --> assembly_beeper_music_editor
-  assembly_rung_13 --> assembly_rung_14
-  assembly_rung_14 --> assembly_enhanced_sound
-  assembly_rung_14 --> assembly_rung_15
-  assembly_rung_15 --> assembly_rung_16
-  assembly_rung_16 --> assembly_rung_17
-  assembly_rung_17 --> assembly_rung_18
-  assembly_rung_18 --> assembly_capstone
-  assembly_capstone --> assembly_networked_card_game
-  assembly_capstone --> assembly_rung_19
-  assembly_rung_19 --> assembly_rung_20
-  assembly_rung_20 --> assembly_eight_by_one
-  assembly_rung_20 --> assembly_rung_21
-  assembly_rung_21 --> assembly_rung_22
+  assembly_meet_assembly --> assembly_meteor_storm
+  assembly_meteor_storm -.-> assembly_flooded_complex
+  assembly_flooded_complex -.-> assembly_networked_card_game
 ```
 
-| Rung | Production | Kind | Status | Builds on | Introduces |
+| Production | Kind | Status | Branches | Follows | Introduces |
 |---|---|---|---|---|---|
-| 0 | Meet Assembly | teaching | Published |  | Z80 registers memory, Screen bytes, Keyboard input, Frame interrupts, Debugging |
-| 1 | Meteor Storm | game | Published |  | Pixel sprites, Object pools, Collision, Frame clock, Beeper effects, Loading screen |
-| 2 | Rung 2 game | game | Proposal | Meteor Storm | Rotation tables, Line clears, Fair random generator |
-| 3 | Rung 3 game | game | Proposal | Rung 2 game | Formations, Projectiles, Attribute clash handling |
-| 4 | Rung 4 game | game | Proposal | Rung 3 game | Masked sprites, Tile maps, Fixed point physics |
-| 5 | Rung 5 game | game | Proposal | Rung 4 game | Grid pathfinding, Enemy state machines |
-| 6 | Rung 6 game | game | Proposal | Rung 5 game | Two word parser, Text compression, Location pictures |
-| 7 | Rung 7 game | game | Proposal | Rung 6 game | World data, Persistent state, Tape save, Beeper title tune |
-| 8 | Rung 8 game | game | Proposal | Rung 7 game | Dirty rectangles, Compiled sprites, Stack blits, Frame budget profiling |
-| 9 | Rung 9 game | game | Proposal | Rung 8 game | Circle collisions, Friction, Fixed point angles |
-| 10 | Rung 10 game | game | Proposal | Rung 9 game | Move generation, Minimax, Alpha beta pruning |
-| 11 | Rung 11 game | game | Proposal | Rung 10 game | Software scrolling, Back buffer |
-| 12 | Rung 12 game | game | Proposal | Rung 11 game | Isometric projection, Depth sorting |
-| 13 | Rung 13 game | game | Proposal | Rung 12 game | Two channel beeper music |
-|  | Beeper music editor | tool | Proposal | Rung 13 game |  |
-| 14 | Rung 14 game | game | Proposal | Rung 13 game | 128K paging, AY music on interrupts |
-|  | Enhanced sound production | demo | Proposal | Rung 14 game |  |
-| 15 | Rung 15 game | game | Proposal | Rung 14 game | Shadow screen double buffering |
-| 16 | Rung 16 game | game | Proposal | Rung 15 game | Paged large maps, Influence maps, Fog of war |
-| 17 | Rung 17 game | game | Proposal | Rung 16 game | Pseudo 3D road, Sprite scaling tables |
-| 18 | Rung 18 game | game | Proposal | Rung 17 game | Filled 3D, Clipping, Fixed point trigonometry |
-| capstone | Capstone release | game | Proposal | Rung 18 game | Turbo loader, Compressed levels, Multiload |
-|  | Networked card game | game | Proposal | Capstone release | Turn agreement, Resuming a match |
-| 19 | Rung 19 game | game | Proposal | Capstone release | Cycle exact timing, Contended memory, Border effects, Floating bus |
-| 20 | Rung 20 game | game | Proposal | Rung 19 game | Multicolour |
-|  | Eight by One | demo | Proposal | Rung 20 game |  |
-| 21 | Rung 21 game | game | Proposal | Rung 20 game | Sampled sound |
-| 22 | Rung 22 game | game | Proposal | Rung 21 game | Procedural worlds |
+| Meet Assembly | teaching | Published | Where the data lives, Drawing the screen, Input, Time and coordination |  | Z80 registers memory, Screen bytes, Keyboard input, Frame interrupts, Debugging with evidence |
+| Meteor Storm | game | Published | Drawing the screen, Where the data lives, Moving in real time, Time and coordination, Sound, Beyond the machine | Meet Assembly | Pixel sprites, Object pools, Collision, Frame clock, Drawing budgets, Beeper effects, Loading screen |
+| Flooded complex | game | Proposal | Reading a world, Beyond the machine, Sound | Meteor Storm (derived) | World data, Persistent state, Tape save, Beeper title tune |
+| Beeper music editor | tool | Proposal | Sound |  | Music editing |
+| Enhanced sound production | demo | Proposal | Sound |  | Enhanced sound arrangement |
+| Networked card game | game | Proposal | Beyond the machine | Flooded complex (derived) | Turn agreement, Resuming a match |
+| Eight by One | demo | Proposal | Time and coordination, Drawing the screen |  | Cycle exact timing, Border effects, Multicolour |
 
 Notes:
 
-- **Meteor Storm**: genre: dodge and collect. The agreed extension adds sound for every event, colour by place, an explosion, a voyage of harder storms, an attract screen and a loading screen.
-- **Rung 2 game**: genre: falling-block puzzle; evidence: general
-- **Rung 3 game**: genre: fixed-screen shooter; evidence: yes
-- **Rung 4 game**: genre: single-screen platformer; evidence: yes
-- **Rung 5 game**: genre: maze chase; evidence: general
-- **Rung 6 game**: genre: text and graphics adventure; evidence: needs source
-- **Rung 7 game**: genre: flip-screen arcade-adventure; evidence: yes; beeper and Follin engine references. Candidate: the flooded-complex exploration game (a workboat, changing water levels and route choices that carry between recoveries). [Proposal](https://github.com/code198x/docs/pull/324).
-- **Rung 8 game**: genre: bat and ball; evidence: Z80 timings, ULA contention
-- **Rung 9 game**: genre: pool or snooker; evidence: general
-- **Rung 10 game**: genre: board game against the computer; evidence: general
-- **Rung 11 game**: genre: scrolling shooter; evidence: yes
-- **Rung 12 game**: genre: isometric exploration; evidence: general
-- **Rung 13 game**: genre: music-driven action game; evidence: beeper and Follin engine references
-- **Beeper music editor**: Candidate tool beside rung 13.
-- **Rung 14 game**: genre: scrolling beat-'em-up; evidence: 128K paging, AY-3-8910
-- **Enhanced sound production**: Post-period: a small sound production for enhanced sound hardware, beside rung 14.
-- **Rung 15 game**: genre: eight-direction run-and-gun; evidence: paging yes; screen flipping needs source
-- **Rung 16 game**: genre: turn-based strategy; evidence: general
-- **Rung 17 game**: genre: racer; evidence: needs source
-- **Rung 18 game**: genre: 3D combat, tank or flight; evidence: needs source
-- **Capstone release**: genre: scrolling or flip-screen world; evidence: TZX yes; compression needs source
-- **Networked card game**: genre: turn-based card game for two machines; evidence: Interface 1 reference. Networking branch. Rachel, Steve's own card game, is one candidate: period ZX Net, then a complete local Spectranet match. The branch can take other networked productions too.
-- **Rung 19 game**: genre: arcade game with graphics in the border; evidence: ULA timing and snow
-- **Rung 20 game**: genre: top-down role-playing game; evidence: needs source
-- **Eight by One**: Multicolour party demo for the 48K, 128K, +2, +2A, +3 and Pentagon. It may be built before its rung; it explains its own timing. [Proposal](https://github.com/code198x/docs/pull/310).
-- **Rung 21 game**: genre: sports game with a spoken commentator; evidence: partly
-- **Rung 22 game**: genre: space trading and exploration; evidence: general
+- **Meteor Storm**: The agreed extension adds sound for every event, colour by place, an explosion, a voyage of harder storms, an attract screen and a loading screen.
+- **Flooded complex**: Candidate: a workboat, changing water levels and route choices that carry between recoveries. [Proposal](https://github.com/code198x/docs/pull/324).
+- **Beeper music editor**: Candidate tool: write the tunes a two-channel beeper player performs.
+- **Enhanced sound production**: Post-period: a small sound production around an original tune.
+- **Networked card game**: Rachel, Steve's own card game, is one candidate; the networking techniques can hold other productions too.
+- **Eight by One**: Multicolour party demo for the 48K, 128K, +2, +2A, +3 and Pentagon. It explains its own timing, so it can be built before the games it would otherwise follow. [Proposal](https://github.com/code198x/docs/pull/310).
 
 Retiring: Meet the Machine (assembly experiments), Lamplight, Ricochet, Deepdelve, Nibble Run, Skyhawk, Greypeak, Starfall, Hard Rain, Wyrmhold, Spectral Legacy.
 
-## Spectrum Next: NextBASIC
+### Spectrum Next: NextBASIC
 
-An independent entry for the Spectrum Next. First draft for review: genres are suggestions.
-
-Detail: [assembly/ladder.md#post-period-enhancements](assembly/ladder.md#post-period-enhancements)
-
-```mermaid
-flowchart TD
-  next_basic_rung_1["NextBASIC rung 1 game"]
-  next_basic_rung_2["NextBASIC rung 2 game"]
-  next_basic_rung_3["NextBASIC rung 3 game"]
-  next_basic_rung_1 --> next_basic_rung_2
-  next_basic_rung_2 --> next_basic_rung_3
-```
-
-| Rung | Production | Kind | Status | Builds on | Introduces |
-|---|---|---|---|---|---|
-| 1 | NextBASIC rung 1 game | game | Proposal |  | NextBASIC editing, Hardware sprites BASIC |
-| 2 | NextBASIC rung 2 game | game | Proposal | NextBASIC rung 1 game | Layer 2 BASIC, Palettes |
-| 3 | NextBASIC rung 3 game | game | Proposal | NextBASIC rung 2 game | Tilemap BASIC, Memory banks BASIC, Procedures |
-
-Notes:
-
-- **NextBASIC rung 1 game**: genre: single-screen arcade game; evidence: SpecNext wiki snapshot. The independent entry: a small finished game using hardware sprites.
-- **NextBASIC rung 2 game**: genre: puzzle game on a bitmap screen; evidence: SpecNext wiki snapshot
-- **NextBASIC rung 3 game**: genre: larger adventure with tile screens; evidence: SpecNext wiki snapshot
-
-## Spectrum Next: Z80N assembly
-
-Next hardware from assembly, after Z80 basics. First draft for review: genres are suggestions.
+An independent entry for the Spectrum Next. First draft for review.
 
 Detail: [assembly/ladder.md#post-period-enhancements](assembly/ladder.md#post-period-enhancements)
 
 ```mermaid
 flowchart TD
-  next_z80n_rung_1["Z80N rung 1 game"]
-  next_z80n_rung_2["Z80N rung 2 game"]
-  next_z80n_rung_3["Z80N rung 3 game"]
-  next_z80n_rung_4["Z80N rung 4 game"]
-  next_z80n_turbosound_demo(["TurboSound music demo"])
-  next_z80n_rung_5["Z80N rung 5 game"]
-  next_z80n_capstone["Next capstone release"]
-  assembly_meet_assembly["Meet Assembly"]
-  assembly_meet_assembly --> next_z80n_rung_1
-  next_z80n_rung_1 --> next_z80n_rung_2
-  next_z80n_rung_2 --> next_z80n_rung_3
-  next_z80n_rung_3 --> next_z80n_rung_4
-  next_z80n_rung_4 --> next_z80n_turbosound_demo
-  next_z80n_rung_4 --> next_z80n_rung_5
-  next_z80n_rung_5 --> next_z80n_capstone
+  next_basic_entry_game["NextBASIC entry game"]
 ```
 
-| Rung | Production | Kind | Status | Builds on | Introduces |
+| Production | Kind | Status | Branches | Follows | Introduces |
 |---|---|---|---|---|---|
-| 1 | Z80N rung 1 game | game | Proposal | Meet Assembly | Z80N instructions, Next registers, Hardware sprites |
-| 2 | Z80N rung 2 game | game | Proposal | Z80N rung 1 game | Layer 2, Hardware scrolling, Clip windows |
-| 3 | Z80N rung 3 game | game | Proposal | Z80N rung 2 game | Tilemap, Copper, Layer priority |
-| 4 | Z80N rung 4 game | game | Proposal | Z80N rung 3 game | DMA, Sampled playback |
-|  | TurboSound music demo | demo | Proposal | Z80N rung 4 game | Turbosound |
-| 5 | Z80N rung 5 game | game | Proposal | Z80N rung 4 game | MMU paging, Streaming world data |
-| capstone | Next capstone release | game | Proposal | Z80N rung 5 game | NEX release |
+| NextBASIC entry game | game | Proposal | Where the data lives, Drawing the screen |  | NextBASIC editing, Hardware sprites BASIC |
 
 Notes:
 
-- **Z80N rung 1 game**: genre: arcade game with many sprites; evidence: SpecNext wiki snapshot
-- **Z80N rung 2 game**: genre: scrolling route-planning game; evidence: SpecNext wiki snapshot. The scrolling route-planning game is the candidate named in the post-period direction.
-- **Z80N rung 3 game**: genre: platformer; evidence: SpecNext wiki snapshot
-- **Z80N rung 4 game**: genre: rhythm game; evidence: SpecNext wiki snapshot
-- **TurboSound music demo**: Candidate demo beside rung 4.
-- **Z80N rung 5 game**: genre: large-world role-playing game; evidence: SpecNext wiki snapshot
-- **Next capstone release**: genre: to choose
+- **NextBASIC entry game**: A small finished game using hardware sprites, as the post-period direction sets out.
 
-## Techniques
+### Spectrum Next: Z80N assembly
 
-Where each technique is introduced and which later productions use it.
+Next hardware from assembly, after Z80 basics. First draft for review. Evidence: the SpecNext wiki snapshot in reference/ (contextual; primary sources still to collect).
 
-| Technique | Introduced by | Used by |
-|---|---|---|
-| 128K paging | Rung 14 game | Rung 15 game, Rung 16 game, Capstone release |
-| Alpha beta pruning | Rung 10 game |  |
-| Attribute clash handling | Rung 3 game |  |
-| Attribute colour | Meet the Machine |  |
-| AY music on interrupts | Rung 14 game | Enhanced sound production, Capstone release, Eight by One, Rung 21 game |
-| Back buffer | Rung 11 game |  |
-| Beeper effects | Meteor Storm |  |
-| Beeper title tune | Rung 7 game | Rung 13 game |
-| Border effects | Rung 19 game | Eight by One |
-| Circle collisions | Rung 9 game |  |
-| Clip windows | Z80N rung 2 game |  |
-| Clipping | Rung 18 game |  |
-| Collision | Meteor Storm | Rung 3 game, Rung 4 game |
-| Compiled sprites | Rung 8 game |  |
-| Compressed levels | Capstone release |  |
-| Contended memory | Rung 19 game |  |
-| Copper | Z80N rung 3 game | TurboSound music demo, Next capstone release |
-| Cycle exact timing | Rung 19 game | Rung 20 game, Eight by One, Rung 21 game |
-| Debugging | Meet Assembly |  |
-| Depth sorting | Rung 12 game |  |
-| Dirty rectangles | Rung 8 game |  |
-| DMA | Z80N rung 4 game | TurboSound music demo, Z80N rung 5 game |
-| Enemy state machines | Rung 5 game |  |
-| Fair random generator | Rung 2 game | Rung 22 game |
-| Filled 3D | Rung 18 game |  |
-| Fixed point angles | Rung 9 game | Rung 18 game |
-| Fixed point physics | Rung 4 game | Rung 9 game |
-| Fixed point trigonometry | Rung 18 game |  |
-| Floating bus | Rung 19 game |  |
-| Fog of war | Rung 16 game |  |
-| Formations | Rung 3 game |  |
-| Frame budget profiling | Rung 8 game | Rung 11 game, Rung 13 game, Rung 19 game |
-| Frame clock | Meteor Storm | Rung 2 game, Rung 8 game, Rung 14 game |
-| Frame interrupts | Meet Assembly | Z80N rung 1 game |
-| Friction | Rung 9 game |  |
-| Grid pathfinding | Rung 5 game | Rung 16 game |
-| Hardware scrolling | Z80N rung 2 game | Next capstone release |
-| Hardware sprites | Z80N rung 1 game | Z80N rung 2 game, Z80N rung 3 game |
-| Hardware sprites BASIC | NextBASIC rung 1 game | NextBASIC rung 3 game |
-| Influence maps | Rung 16 game |  |
-| Isometric projection | Rung 12 game |  |
-| Keyboard input | Meet Assembly |  |
-| Layer 2 | Z80N rung 2 game | Z80N rung 3 game |
-| Layer 2 BASIC | NextBASIC rung 2 game |  |
-| Layer priority | Z80N rung 3 game |  |
-| Line clears | Rung 2 game |  |
-| Loading screen | Meteor Storm | Capstone release |
-| Location pictures | Rung 6 game |  |
-| Masked sprites | Rung 4 game | Rung 7 game, Rung 8 game, Rung 12 game |
-| Memory banks BASIC | NextBASIC rung 3 game |  |
-| Memory map | Meet the Machine |  |
-| Minimax | Rung 10 game |  |
-| MMU paging | Z80N rung 5 game | Next capstone release |
-| Move generation | Rung 10 game |  |
-| Multicolour | Rung 20 game | Eight by One |
-| Multiload | Capstone release |  |
-| NEX release | Next capstone release |  |
-| Next registers | Z80N rung 1 game | Z80N rung 2 game, Z80N rung 4 game |
-| NextBASIC editing | NextBASIC rung 1 game | NextBASIC rung 2 game, NextBASIC rung 3 game |
-| Object pools | Meteor Storm | Rung 3 game |
-| One bit sound | Meet the Machine |  |
-| Paged large maps | Rung 16 game | Rung 22 game |
-| Palettes | NextBASIC rung 2 game |  |
-| Persistent state | Rung 7 game |  |
-| Pixel sprites | Meteor Storm | Rung 2 game, Rung 3 game, Rung 4 game |
-| Procedural worlds | Rung 22 game |  |
-| Procedures | NextBASIC rung 3 game |  |
-| Projectiles | Rung 3 game | Rung 11 game |
-| Pseudo 3D road | Rung 17 game |  |
-| Resuming a match | Networked card game |  |
-| Rotation tables | Rung 2 game |  |
-| Sampled playback | Z80N rung 4 game | Next capstone release |
-| Sampled sound | Rung 21 game |  |
-| Screen bytes | Meet Assembly |  |
-| Shadow screen double buffering | Rung 15 game | Rung 17 game, Rung 18 game |
-| Software scrolling | Rung 11 game | Rung 14 game, Capstone release |
-| Spectrum history | Meet the Machine |  |
-| Sprite scaling tables | Rung 17 game |  |
-| Stack blits | Rung 8 game |  |
-| Streaming world data | Z80N rung 5 game |  |
-| Tape save | Rung 7 game | Capstone release |
-| Text compression | Rung 6 game |  |
-| Tile maps | Rung 4 game | Rung 5 game, Rung 7 game |
-| Tilemap | Z80N rung 3 game | Z80N rung 5 game |
-| Tilemap BASIC | NextBASIC rung 3 game |  |
-| Turbo loader | Capstone release |  |
-| Turbosound | TurboSound music demo |  |
-| Turn agreement | Networked card game |  |
-| Two channel beeper music | Rung 13 game | Beeper music editor |
-| Two word parser | Rung 6 game |  |
-| World data | Rung 7 game | Rung 12 game, Capstone release |
-| Z80 overview | Meet the Machine |  |
-| Z80 registers memory | Meet Assembly | Z80N rung 1 game |
-| Z80N instructions | Z80N rung 1 game |  |
+Detail: [assembly/ladder.md#post-period-enhancements](assembly/ladder.md#post-period-enhancements)
+
+```mermaid
+flowchart TD
+  next_z80n_route_planner["Scrolling route-planning game"]
+```
+
+| Production | Kind | Status | Branches | Follows | Introduces |
+|---|---|---|---|---|---|
+| Scrolling route-planning game | game | Proposal | Drawing the screen |  | Layer 2, Hardware scrolling, Clip windows |
+
+Notes:
+
+- **Scrolling route-planning game**: The candidate named in the post-period direction.
+
+## Gaps in proposals
+
+Techniques a proposal needs that no production introduces yet. Each is either taught by the proposal itself when it is designed, or waits for a production that fills the slot.
+
+- **Flooded complex** needs Tile maps, ROM routines.
+- **Beeper music editor** needs Two channel beeper music, On machine editor.
+- **Enhanced sound production** needs AY music on interrupts.
+- **Eight by One** needs Contended memory, Attribute clash handling.
+- **Scrolling route-planning game** needs Next registers.
+- **Beeper music editor** waits for a game to sit beside.
+- **Enhanced sound production** waits for a game to sit beside.
+- **Eight by One** waits for a game to sit beside.

@@ -1,8 +1,9 @@
 """Validate a system's skill tree and render its curriculum map.
 
-The tree (platforms/<system>/skill-tree.toml) is the single record of a
-system's curriculum: every production, published or proposed, with the
-techniques it introduces and uses and the productions it builds on.
+Techniques form the tree: each sits on a family-wide skill branch
+(specifications/skill-branches.toml) and names the techniques it builds on.
+Productions say which techniques they introduce. What a production needs, and
+which productions it follows, comes from those prerequisites.
 
     python scripts/skill_tree.py                  # validate; fail if the map is stale
     python scripts/skill_tree.py --write          # validate and rewrite the map
@@ -16,19 +17,23 @@ import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+BRANCHES = ROOT / "specifications" / "skill-branches.toml"
 SYSTEM = "sinclair-zx-spectrum"
 TREE = ROOT / "platforms" / SYSTEM / "skill-tree.toml"
 MAP = ROOT / "platforms" / SYSTEM / "curriculum.md"
 
 KINDS = ["briefing", "teaching", "reference", "game", "demo", "tool", "app"]
 STATUSES = ["published", "agreed", "proposal", "retiring"]
+COMMITTED = {"published", "agreed"}
 BESIDE_KINDS = {"demo", "tool", "app"}
-PRODUCTION_FIELDS = {
-    "id", "name", "kind", "track", "status", "after", "introduces", "uses",
-    "rung", "genre", "evidence", "skills", "proposal", "note",
+PREFERENCE = {"published": 0, "agreed": 1, "proposal": 2}
+FIELDS = {
+    "branch": {"id", "name", "aliases", "holds"},
+    "track": {"id", "name", "owner", "note"},
+    "technique": {"id", "branch", "track", "after", "note"},
+    "production": {"id", "name", "kind", "track", "status", "after", "introduces", "proposal", "note"},
+    "after": {"production", "thread", "why"},
 }
-AFTER_FIELDS = {"production", "thread", "why"}
-TRACK_FIELDS = {"id", "name", "owner", "note"}
 # Catalogue status -> tree statuses it may correspond to.
 CATALOGUE_STATUS = {
     "complete": {"published", "retiring"},
@@ -42,33 +47,69 @@ def load(path=TREE):
         return tomllib.load(handle)
 
 
-def validate(tree):
-    """Return a list of problems; an empty list means the tree is sound."""
-    problems = []
-    tracks = tree.get("track", [])
-    productions = tree.get("production", [])
+def load_branches(path=BRANCHES):
+    return load(path)["branch"]
+
+
+class Analysis:
+    """The result of checking a tree: problems, derived links and gaps."""
+
+    def __init__(self):
+        self.problems = []
+        self.derived = {}  # production -> [(introducer, technique)]
+        self.gaps = {}  # production -> [technique]
+        self.waiting = []  # demos, tools and apps with no game before them yet
+
+
+def analyse(tree, branches):
+    result = Analysis()
+    problems = result.problems
+
+    branch_ids, thread_names = set(), set()
+    for branch in branches:
+        _fields(branch, "branch", problems)
+        if branch.get("id") in branch_ids:
+            problems.append(f"branch {branch.get('id')}: duplicate id")
+        branch_ids.add(branch.get("id"))
+        thread_names.add(branch.get("name"))
+        thread_names.update(branch.get("aliases", []))
 
     track_ids = set()
-    for track in tracks:
-        extra = set(track) - TRACK_FIELDS
-        if extra:
-            problems.append(f"track {track.get('id')}: unknown fields {sorted(extra)}")
+    for track in tree.get("track", []):
+        _fields(track, "track", problems)
         if track.get("id") in track_ids:
             problems.append(f"track {track.get('id')}: duplicate id")
         track_ids.add(track.get("id"))
 
-    by_id = {}
-    for prod in productions:
+    techniques = {}
+    for tech in tree.get("technique", []):
+        tid = tech.get("id", "<missing id>")
+        _fields(tech, "technique", problems)
+        if tid in techniques:
+            problems.append(f"technique {tid}: duplicate id")
+        techniques[tid] = tech
+        if tech.get("branch") not in branch_ids:
+            problems.append(f"technique {tid}: unknown branch {tech.get('branch')!r}")
+        if tech.get("track") not in track_ids:
+            problems.append(f"technique {tid}: unknown track {tech.get('track')!r}")
+    for tid, tech in techniques.items():
+        for prerequisite in tech.get("after", []):
+            if prerequisite not in techniques:
+                problems.append(f"technique {tid}: builds on unknown technique {prerequisite!r}")
+    cycle = _find_cycle({t: tech.get("after", []) for t, tech in techniques.items()})
+    if cycle:
+        problems.append("technique cycle: " + " -> ".join(cycle))
+
+    productions = {}
+    for prod in tree.get("production", []):
         pid = prod.get("id", "<missing id>")
-        extra = set(prod) - PRODUCTION_FIELDS
-        if extra:
-            problems.append(f"{pid}: unknown fields {sorted(extra)}")
+        _fields(prod, "production", problems)
         for field in ("id", "name", "kind", "track", "status"):
             if not prod.get(field):
                 problems.append(f"{pid}: missing {field}")
-        if pid in by_id:
+        if pid in productions:
             problems.append(f"{pid}: duplicate id")
-        by_id[pid] = prod
+        productions[pid] = prod
         if prod.get("kind") not in KINDS:
             problems.append(f"{pid}: unknown kind {prod.get('kind')!r}")
         if prod.get("status") not in STATUSES:
@@ -77,77 +118,135 @@ def validate(tree):
             problems.append(f"{pid}: unknown track {prod.get('track')!r}")
         elif not pid.startswith(prod["track"] + "/"):
             problems.append(f"{pid}: id must start with its track, {prod['track']}/")
+        for technique in prod.get("introduces", []):
+            if technique not in techniques:
+                problems.append(f"{pid}: introduces unknown technique {technique!r}")
+            elif techniques[technique].get("track") != prod.get("track"):
+                problems.append(f"{pid}: introduces {technique}, which belongs to the {techniques[technique].get('track')} track")
         for edge in prod.get("after", []):
-            extra = set(edge) - AFTER_FIELDS
-            if extra:
-                problems.append(f"{pid}: unknown after fields {sorted(extra)}")
+            _fields(edge, "after", problems, f"{pid} after")
+            thread = edge.get("thread")
+            if thread is not None and thread not in thread_names:
+                problems.append(f"{pid}: thread {thread!r} names no skill branch")
 
-    for pid, prod in by_id.items():
+    for pid, prod in productions.items():
         for edge in prod.get("after", []):
             target = edge.get("production")
             if target == pid:
                 problems.append(f"{pid}: builds on itself")
-            elif target not in by_id:
+            elif target not in productions:
                 problems.append(f"{pid}: builds on unknown production {target!r}")
-            elif prod.get("status") == "published" and by_id[target].get("status") != "published":
-                problems.append(f"{pid}: published, but builds on {target}, which is {by_id[target].get('status')}")
-            elif by_id[target].get("status") == "retiring" and prod.get("status") != "retiring":
+            elif prod.get("status") == "published" and productions[target].get("status") != "published":
+                problems.append(f"{pid}: published, but builds on {target}, which is {productions[target].get('status')}")
+            elif productions[target].get("status") == "retiring" and prod.get("status") != "retiring":
                 problems.append(f"{pid}: builds on {target}, which is retiring")
-        if prod.get("kind") in BESIDE_KINDS and prod.get("status") != "retiring":
-            if not any(by_id.get(e.get("production"), {}).get("kind") == "game" for e in prod.get("after", [])):
-                problems.append(f"{pid}: a {prod['kind']} sits beside a game, so it must build on one")
+    if problems:
+        return result
 
-    cycle = _find_cycle(by_id)
+    introducers = {}
+    for pid, prod in productions.items():
+        if prod["status"] == "retiring":
+            continue
+        for technique in prod.get("introduces", []):
+            introducers.setdefault(technique, []).append(pid)
+    for technique in introducers:
+        introducers[technique].sort(key=lambda p: PREFERENCE[productions[p]["status"]])
+
+    explicit = {pid: [e["production"] for e in prod.get("after", [])] for pid, prod in productions.items()}
+    for pid, prod in productions.items():
+        if prod["status"] == "retiring":
+            continue
+        own = set(prod.get("introduces", []))
+        needed = []
+        for technique in prod.get("introduces", []):
+            for prerequisite in techniques[technique].get("after", []):
+                if prerequisite not in own and prerequisite not in needed:
+                    needed.append(prerequisite)
+        known = _introduced_by(_ancestors(pid, explicit), productions)
+        for technique in needed:
+            if technique in known:
+                continue
+            if prod["status"] in COMMITTED:
+                problems.append(f"{pid}: needs {technique}, which nothing it builds on introduces")
+                continue
+            source = next((q for q in introducers.get(technique, []) if q != pid), None)
+            if source is None:
+                result.gaps.setdefault(pid, []).append(technique)
+            else:
+                result.derived.setdefault(pid, []).append((source, technique))
+
+    links = {pid: list(targets) for pid, targets in explicit.items()}
+    for pid, derived in result.derived.items():
+        for source, _ in derived:
+            if source not in links[pid]:
+                links[pid].append(source)
+    cycle = _find_cycle(links)
     if cycle:
-        problems.append("cycle: " + " -> ".join(cycle))
-        return problems
+        problems.append("production cycle: " + " -> ".join(cycle))
+        return result
 
-    for pid, prod in by_id.items():
-        available = set()
-        for ancestor in _ancestors(pid, by_id):
-            available.update(by_id[ancestor].get("introduces", []))
-        for technique in prod.get("uses", []):
-            if technique not in available:
-                problems.append(f"{pid}: uses {technique}, which nothing it builds on introduces")
-    return problems
+    for pid, prod in productions.items():
+        if prod["kind"] not in BESIDE_KINDS or prod["status"] == "retiring":
+            continue
+        if not any(productions[a]["kind"] == "game" for a in _ancestors(pid, links)):
+            if prod["status"] in COMMITTED:
+                problems.append(f"{pid}: a {prod['kind']} sits beside a game, so it must follow one")
+            else:
+                result.waiting.append(pid)
+    return result
 
 
-def _find_cycle(by_id):
+def validate(tree, branches=None):
+    return analyse(tree, load_branches() if branches is None else branches).problems
+
+
+def _fields(entry, kind, problems, label=None):
+    extra = set(entry) - FIELDS[kind]
+    if extra:
+        problems.append(f"{label or kind + ' ' + str(entry.get('id'))}: unknown fields {sorted(extra)}")
+
+
+def _find_cycle(graph):
     state = {}
 
-    def visit(pid, path):
-        state[pid] = "open"
-        for edge in by_id[pid].get("after", []):
-            target = edge.get("production")
-            if target not in by_id:
+    def visit(node, path):
+        state[node] = "open"
+        for target in graph.get(node, []):
+            if target not in graph:
                 continue
             if state.get(target) == "open":
-                return path + [pid, target]
+                return path + [node, target]
             if target not in state:
-                found = visit(target, path + [pid])
+                found = visit(target, path + [node])
                 if found:
                     return found
-        state[pid] = "done"
+        state[node] = "done"
         return None
 
-    for pid in by_id:
-        if pid not in state:
-            found = visit(pid, [])
+    for node in graph:
+        if node not in state:
+            found = visit(node, [])
             if found:
                 return found[found.index(found[-1]):]
     return None
 
 
-def _ancestors(pid, by_id):
-    seen = set()
-    stack = [e.get("production") for e in by_id[pid].get("after", [])]
+def _ancestors(pid, links):
+    seen, stack = set(), list(links.get(pid, []))
     while stack:
         current = stack.pop()
-        if current in seen or current not in by_id:
+        if current in seen or current not in links:
             continue
         seen.add(current)
-        stack.extend(e.get("production") for e in by_id[current].get("after", []))
+        stack.extend(links[current])
     return seen
+
+
+def _introduced_by(pids, productions):
+    found = set()
+    for pid in pids:
+        found.update(productions[pid].get("introduces", []))
+    return found
 
 
 # ------------------------------------------------------------- website catalogues
@@ -161,7 +260,7 @@ def read_catalogue(text):
     """
     modules = []
     current = None
-    block = None  # "suggests", "requires" or another list we skip
+    block = None
     edge = None
     for number, raw in enumerate(text.splitlines(), 1):
         line = raw.rstrip()
@@ -232,8 +331,7 @@ def compare_with_website(tree, catalogues):
     seen = set()
     for track, modules in catalogues.items():
         for module in modules:
-            slug = module.get("slug")
-            pid = f"{track}/{slug}"
+            pid = f"{track}/{module.get('slug')}"
             seen.add(pid)
             prod = by_id.get(pid)
             status = module.get("status")
@@ -282,12 +380,25 @@ def read_website(website):
 # ------------------------------------------------------------- the map
 
 STATUS_LABEL = {"published": "Published", "agreed": "Agreed", "proposal": "Proposal", "retiring": "Retiring"}
+ACRONYMS = {
+    "z80": "Z80", "z80n": "Z80N", "ay": "AY", "dma": "DMA", "128k": "128K", "mmu": "MMU", "nex": "NEX",
+    "nextbasic": "NextBASIC", "nextzxos": "NextZXOS", "basic": "BASIC", "3d": "3D", "rom": "ROM",
+    "ulaplus": "ULAplus", "esxdos": "esxDOS", "sd": "SD",
+}
 
 
-def render(tree):
+def render(tree, branches, analysis):
     tracks = tree.get("track", [])
-    productions = tree.get("production", [])
+    techniques = tree.get("technique", [])
+    productions = [p for p in tree.get("production", [])]
     by_id = {p["id"]: p for p in productions}
+    taught = {}
+    for prod in productions:
+        if prod["status"] != "retiring":
+            for technique in prod.get("introduces", []):
+                taught.setdefault(technique, []).append(prod["name"])
+    track_names = {t["id"]: t["name"] for t in tracks}
+
     out = [
         "# ZX Spectrum curriculum map",
         "",
@@ -295,83 +406,126 @@ def render(tree):
         "",
         "**Status:** The shape of the curriculum below was agreed on 30 November 2026. Each production keeps its own status: a proposal still needs its brief agreed before it is built, and nothing unagreed appears on the site.",
         "",
-        "This map is a view of the [skill tree](skill-tree.toml), the single record of every Spectrum track. Games are the spine of each track. A demo, tool or app sits beside the game whose technique it needs. *Builds on* names the earlier productions that help; it never locks anything, because every track can be entered on its own.",
+        "This map is a view of the Spectrum [skill tree](skill-tree.toml). Techniques form the tree: each sits on one of the family-wide [skill branches](../../specifications/skill-branches.toml) and builds on earlier techniques. Productions introduce techniques. A technique nothing introduces yet is an **open slot**, where a new game, demo, tool or app could go. *Follows* names the earlier productions that help; it never locks anything, because every track can be entered on its own.",
+        "",
+        "## Skill branches",
         "",
     ]
+    for branch in branches:
+        members = [t for t in techniques if t["branch"] == branch["id"]]
+        if not members:
+            continue
+        open_count = sum(1 for t in members if t["id"] not in taught)
+        out += [f"### {branch['name']}", "", branch.get("holds", ""), "",
+                f"{len(members)} techniques, {open_count} open.", "",
+                "| Technique | Track | Builds on | Taught in |", "|---|---|---|---|"]
+        for tech in _topological(members):
+            builds = ", ".join(_label(p) for p in tech.get("after", []))
+            where = ", ".join(taught.get(tech["id"], [])) or "*open slot*"
+            out.append(f"| {_label(tech['id'])} | {track_names[tech['track']]} | {builds} | {where} |")
+        out.append("")
+
+    out += ["## Tracks", ""]
     for track in tracks:
         members = [p for p in productions if p["track"] == track["id"]]
         live = [p for p in members if p["status"] != "retiring"]
         retiring = [p for p in members if p["status"] == "retiring"]
-        out += [f"## {track['name']}", ""]
+        out += [f"### {track['name']}", ""]
         if track.get("note"):
             out += [track["note"], ""]
         if track.get("owner"):
             out += [f"Detail: [{track['owner']}]({track['owner']})", ""]
         if live:
-            out += _diagram(live, by_id)
-            out += ["| Rung | Production | Kind | Status | Builds on | Introduces |", "|---|---|---|---|---|---|"]
+            out += _diagram(live, by_id, analysis)
+            out += ["| Production | Kind | Status | Branches | Follows | Introduces |", "|---|---|---|---|---|---|"]
             for prod in live:
-                out.append(_row(prod, by_id))
+                out.append(_row(prod, by_id, tree, branches, analysis))
             out.append("")
-            notes = [p for p in live if p.get("note") or p.get("genre") or p.get("proposal")]
+            notes = [p for p in live if p.get("note") or p.get("proposal")]
             if notes:
                 out += ["Notes:", ""]
                 for prod in notes:
-                    out.append(f"- **{prod['name']}**: {_details(prod)}")
+                    text = prod.get("note", "")
+                    if prod.get("proposal"):
+                        text += f" [Proposal]({prod['proposal']})."
+                    out.append(f"- **{prod['name']}**: {text.strip()}")
                 out.append("")
         if retiring:
-            names = ", ".join(p["name"] for p in retiring)
-            out += [f"Retiring: {names}.", ""]
-    out += _technique_index(productions)
+            out += [f"Retiring: {', '.join(p['name'] for p in retiring)}.", ""]
+
+    out += ["## Gaps in proposals", "",
+            "Techniques a proposal needs that no production introduces yet. Each is either taught by the proposal itself when it is designed, or waits for a production that fills the slot.", ""]
+    if analysis.gaps or analysis.waiting:
+        for pid, missing in analysis.gaps.items():
+            out.append(f"- **{by_id[pid]['name']}** needs {', '.join(_label(t) for t in missing)}.")
+        for pid in analysis.waiting:
+            out.append(f"- **{by_id[pid]['name']}** waits for a game to sit beside.")
+    else:
+        out.append("None.")
     return "\n".join(out).rstrip() + "\n"
 
 
-def _row(prod, by_id):
-    after = ", ".join(by_id[e["production"]]["name"] for e in prod.get("after", []) if e["production"] in by_id)
+def _row(prod, by_id, tree, branches, analysis):
+    techniques = {t["id"]: t for t in tree.get("technique", [])}
+    branch_names = {b["id"]: b["name"] for b in branches}
+    on = []
+    for technique in prod.get("introduces", []):
+        name = branch_names[techniques[technique]["branch"]]
+        if name not in on:
+            on.append(name)
+    follows = [by_id[e["production"]]["name"] for e in prod.get("after", [])]
+    for source, _ in analysis.derived.get(prod["id"], []):
+        name = f"{by_id[source]['name']} (derived)"
+        if name not in follows:
+            follows.append(name)
     introduces = ", ".join(_label(t) for t in prod.get("introduces", []))
-    if not introduces and prod.get("skills"):
-        introduces = "; ".join(prod["skills"])
-    return f"| {prod.get('rung', '')} | {prod['name']} | {prod['kind']} | {STATUS_LABEL[prod['status']]} | {after} | {introduces} |"
+    return f"| {prod['name']} | {prod['kind']} | {STATUS_LABEL[prod['status']]} | {', '.join(on)} | {', '.join(follows)} | {introduces} |"
 
 
-def _details(prod):
-    parts = []
-    if prod.get("genre"):
-        parts.append(f"genre: {prod['genre']}")
-    if prod.get("evidence"):
-        parts.append(f"evidence: {prod['evidence']}")
-    text = "; ".join(parts)
-    if prod.get("note"):
-        text = f"{text}. {prod['note']}" if text else prod["note"]
-    if prod.get("proposal"):
-        text += f" [Proposal]({prod['proposal']})."
-    return text
-
-
-def _diagram(live, by_id):
+def _diagram(live, by_id, analysis):
     ids = {p["id"] for p in live}
     lines = ["```mermaid", "flowchart TD"]
     for prod in live:
         shape = ("([", "])") if prod["kind"] in BESIDE_KINDS else ("[", "]")
         lines.append(f'  {_node(prod["id"])}{shape[0]}"{prod["name"]}"{shape[1]}')
+    edges = []
     for prod in live:
         for edge in prod.get("after", []):
-            source = edge["production"]
-            if source not in by_id:
-                continue
-            if source not in ids:
-                lines.append(f'  {_node(source)}["{by_id[source]["name"]}"]')
-                ids.add(source)
-            lines.append(f"  {_node(source)} --> {_node(prod['id'])}")
-    lines += ["```", ""]
-    return lines
+            edges.append((edge["production"], prod["id"], "-->"))
+        for source, _ in analysis.derived.get(prod["id"], []):
+            edges.append((source, prod["id"], "-.->"))
+    drawn = set()
+    for source, target, arrow in edges:
+        if (source, target) in drawn or source not in by_id:
+            continue
+        drawn.add((source, target))
+        if source not in ids:
+            lines.append(f'  {_node(source)}["{by_id[source]["name"]}"]')
+            ids.add(source)
+        lines.append(f"  {_node(source)} {arrow} {_node(target)}")
+    return lines + ["```", ""]
+
+
+def _topological(members):
+    ids = {t["id"] for t in members}
+    order, placed = [], set()
+    remaining = list(members)
+    while remaining:
+        progressed = False
+        for tech in list(remaining):
+            if all(p in placed or p not in ids for p in tech.get("after", [])):
+                order.append(tech)
+                placed.add(tech["id"])
+                remaining.remove(tech)
+                progressed = True
+        if not progressed:
+            order.extend(remaining)
+            break
+    return order
 
 
 def _node(pid):
     return re.sub(r"[^A-Za-z0-9]", "_", pid)
-
-
-ACRONYMS = {"z80": "Z80", "z80n": "Z80N", "ay": "AY", "dma": "DMA", "128k": "128K", "mmu": "MMU", "nex": "NEX", "nextbasic": "NextBASIC", "basic": "BASIC", "3d": "3D"}
 
 
 def _label(technique):
@@ -380,30 +534,15 @@ def _label(technique):
     return text[0].upper() + text[1:]
 
 
-def _technique_index(productions):
-    introduced, used = {}, {}
-    for prod in productions:
-        if prod["status"] == "retiring":
-            continue
-        for technique in prod.get("introduces", []):
-            introduced.setdefault(technique, []).append(prod["name"])
-        for technique in prod.get("uses", []):
-            used.setdefault(technique, []).append(prod["name"])
-    out = ["## Techniques", "", "Where each technique is introduced and which later productions use it.", "",
-           "| Technique | Introduced by | Used by |", "|---|---|---|"]
-    for technique in sorted(introduced):
-        out.append(f"| {_label(technique)} | {', '.join(introduced[technique])} | {', '.join(used.get(technique, []))} |")
-    return out + [""]
-
-
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--write", action="store_true", help="rewrite the curriculum map")
     parser.add_argument("--website", help="website checkout to compare with")
     args = parser.parse_args(argv)
 
-    tree = load()
-    problems = validate(tree)
+    tree, branches = load(), load_branches()
+    analysis = analyse(tree, branches)
+    problems = list(analysis.problems)
     if args.website:
         problems += compare_with_website(tree, read_website(args.website))
     if problems:
@@ -411,15 +550,15 @@ def main(argv=None):
             print(f"skill tree: {problem}", file=sys.stderr)
         return 1
 
-    rendered = render(tree)
+    rendered = render(tree, branches, analysis)
     if args.write:
         MAP.write_text(rendered, encoding="utf-8")
         print(f"wrote {MAP.relative_to(ROOT)}")
     elif not MAP.exists() or MAP.read_text(encoding="utf-8") != rendered:
         print(f"skill tree: {MAP.relative_to(ROOT)} is stale; run python scripts/skill_tree.py --write", file=sys.stderr)
         return 1
-    productions = tree["production"]
-    print(f"skill tree: {len(productions)} productions across {len(tree['track'])} tracks; valid")
+    open_slots = len({t["id"] for t in tree["technique"]} - {x for p in tree["production"] if p["status"] != "retiring" for x in p.get("introduces", [])})
+    print(f"skill tree: {len(tree['technique'])} techniques ({open_slots} open), {len(tree['production'])} productions; valid")
     return 0
 
 
