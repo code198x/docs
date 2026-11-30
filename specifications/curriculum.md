@@ -138,6 +138,26 @@ Multiple-choice questions can expose a specific misconception, but recognition a
 
 Keep feedback explanatory, available without penalty and useful to parents or teachers discussing the work. Readers can pause, retry or continue. Do not make progress depend on a score, add time pressure by default, or turn optional checks into a compulsory examination. See [Unit guidance](unit.md#questions-and-feedback) for authoring examples.
 
+## The machine/language split
+
+Each system may have a **machine briefing**: a short teaching module about what the machine is, what it could not do and why that shaped everything written for it. It lives in the system's `machine` track. Every language track on that system links to it, and none requires it. A language track still explains locally what it uses; the briefing gives the wider picture once, so that tracks do not each retell it.
+
+A briefing teaches machine facts without teaching a language. Where a language lesson needs the same fact, it recalls it briefly and links to the briefing. The Spectrum's five-unit briefing is the first; the [C64 proposal](../platforms/commodore-64/machine/proposal.md) follows its pattern.
+
+## Skill trees
+
+Each system's curriculum is recorded as one skill tree in `platforms/<system>/skill-tree.toml`, rendered as that system's curriculum map by `scripts/skill_tree.py`. The tree replaces separate lineup lists: catalogue slots, ladders and proposal tables are views of it or are retired.
+
+**Techniques form the tree.** A technique is one thing a reader learns to do, such as masked sprites or a two-word parser. It belongs to one track, sits on one [skill branch](skill-branches.toml) and names the techniques it builds on.
+
+**Skill branches are shared by every system.** They are named for what programs do, not for any machine's chips, so a reader's skills in, say, *Sound* or *Numbers* grow across games, tracks and systems. The website's threads name branches. Add a branch only when a technique on some system fits none of the existing ones, and record why in the pull request.
+
+**Productions introduce techniques.** A game, demo, tool, app or teaching module lists the techniques it introduces. What it needs, and which productions it follows, come from those techniques' prerequisites. Published and agreed productions must follow what they need through real links; the website's `suggests` edges are those links, and the tree must match them. A proposal's links are derived, and a prerequisite nothing teaches yet is reported as a gap.
+
+**Open slots are the work queue.** A technique no production introduces yet is an open slot. Design new productions to fill slots, good games first: start from a game worth playing that needs a group of open techniques. Demos, tools and apps sit beside a game whose technique they need.
+
+**Links help; they never lock.** Every track keeps independent entry. A production's links say what helps before it, not what a reader must have finished.
+
 ## Choosing system projects
 
 Use [the game brief](brief.md) to compare appeal, teaching value and suitability. Retain, reshape or replace existing ideas on those grounds. Assembly is independent of BASIC; it need not port every BASIC game.

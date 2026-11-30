@@ -47,7 +47,7 @@ Characters, pixels, sprites, masks, colour limits, scrolling, layers, projection
 | Attribute clash handling | Z80 assembly | Pixel sprites | *open slot* |
 | Masked sprites | Z80 assembly | Pixel sprites | *open slot* |
 | Tile maps | Z80 assembly | Screen bytes | *open slot* |
-| Location pictures | Z80 assembly | Screen bytes | *open slot* |
+| Location pictures (needs source) | Z80 assembly | Screen bytes | *open slot* |
 | Dirty rectangles | Z80 assembly | Masked sprites, Frame budget profiling | *open slot* |
 | Compiled sprites | Z80 assembly | Masked sprites, Frame budget profiling | *open slot* |
 | Stack blits | Z80 assembly | Compiled sprites | *open slot* |
@@ -55,13 +55,13 @@ Characters, pixels, sprites, masks, colour limits, scrolling, layers, projection
 | Software scrolling | Z80 assembly | Back buffer, Tile maps | *open slot* |
 | Isometric projection | Z80 assembly | Masked sprites, World data | *open slot* |
 | Depth sorting | Z80 assembly | Isometric projection | *open slot* |
-| Shadow screen double buffering | Z80 assembly | 128K paging, Back buffer | *open slot* |
-| Sprite scaling tables | Z80 assembly | Compiled sprites | *open slot* |
-| Pseudo 3D road | Z80 assembly | Sprite scaling tables, Shadow screen double buffering | *open slot* |
-| Clipping | Z80 assembly | Screen bytes | *open slot* |
-| Filled 3D | Z80 assembly | Fixed point trigonometry, Clipping, Shadow screen double buffering | *open slot* |
+| Shadow screen double buffering (paging yes; screen flipping needs source) | Z80 assembly | 128K paging, Back buffer | *open slot* |
+| Sprite scaling tables (needs source) | Z80 assembly | Compiled sprites | *open slot* |
+| Pseudo 3D road (needs source) | Z80 assembly | Sprite scaling tables, Shadow screen double buffering | *open slot* |
+| Clipping (needs source) | Z80 assembly | Screen bytes | *open slot* |
+| Filled 3D (needs source) | Z80 assembly | Fixed point trigonometry, Clipping, Shadow screen double buffering | *open slot* |
 | Border effects | Z80 assembly | Cycle exact timing | Eight by One |
-| Multicolour | Z80 assembly | Cycle exact timing, Attribute clash handling | Eight by One |
+| Multicolour (needs source) | Z80 assembly | Cycle exact timing, Attribute clash handling | Eight by One |
 | ULAplus palette | Z80 assembly | Attribute clash handling | *open slot* |
 | Hardware sprites BASIC | Spectrum Next: NextBASIC | NextBASIC editing | NextBASIC entry game |
 | Layer 2 BASIC | Spectrum Next: NextBASIC | NextBASIC editing | *open slot* |
@@ -113,7 +113,7 @@ Variables, arrays, records, pools, memory layout, encoding, compression and pagi
 | Object pools | Z80 assembly | Z80 registers memory | Meteor Storm |
 | Rotation tables | Z80 assembly | Z80 registers memory | *open slot* |
 | 128K paging | Z80 assembly | Z80 registers memory | *open slot* |
-| Compressed levels | Z80 assembly | Text compression, World data | *open slot* |
+| Compressed levels (needs source) | Z80 assembly | Text compression, World data | *open slot* |
 | NextBASIC editing | Spectrum Next: NextBASIC |  | NextBASIC entry game |
 | Memory banks BASIC | Spectrum Next: NextBASIC | NextBASIC editing | *open slot* |
 | Z80N instructions | Spectrum Next: Z80N assembly | Z80 registers memory | *open slot* |
@@ -160,7 +160,7 @@ Arithmetic on the machine: multi-byte and signed values, multiplying and dividin
 | Multiplying and dividing | Z80 assembly | Z80 registers memory | *open slot* |
 | Decimal scores | Z80 assembly | Z80 registers memory | *open slot* |
 | Fair random generator | Z80 assembly | Z80 registers memory | *open slot* |
-| Fixed point trigonometry | Z80 assembly | Fixed point angles, Multiplying and dividing | *open slot* |
+| Fixed point trigonometry (needs source) | Z80 assembly | Fixed point angles, Multiplying and dividing | *open slot* |
 
 ### Words and text
 
@@ -173,8 +173,8 @@ Strings, printing and wrapping text, parsing commands, dictionaries, dialogue, t
 | BASIC strings | Sinclair BASIC | BASIC variables and input | Bright Spark |
 | BASIC string slicing | Sinclair BASIC | BASIC strings | Cipher |
 | Printing text | Z80 assembly | Screen bytes | *open slot* |
-| Two word parser | Z80 assembly | Keyboard input | *open slot* |
-| Text compression | Z80 assembly | Z80 registers memory | *open slot* |
+| Two word parser (needs source) | Z80 assembly | Keyboard input | *open slot* |
+| Text compression (needs source) | Z80 assembly | Z80 registers memory | *open slot* |
 
 ### Minds
 
@@ -209,7 +209,7 @@ Effects, tunes, several voices, sound chips, samples and composing for them.
 | Beeper title tune | Z80 assembly | Beeper effects | Flooded complex |
 | Two channel beeper music | Z80 assembly | Beeper title tune, Frame budget profiling | *open slot* |
 | AY music on interrupts | Z80 assembly | Frame clock, Beeper effects | *open slot* |
-| Sampled sound | Z80 assembly | Cycle exact timing, AY music on interrupts | *open slot* |
+| Sampled sound (partly) | Z80 assembly | Cycle exact timing, AY music on interrupts | *open slot* |
 | Music editing | Z80 assembly | Two channel beeper music, On machine editor | Beeper music editor |
 | Enhanced sound arrangement | Z80 assembly | AY music on interrupts | Enhanced sound production |
 | Sampled playback | Spectrum Next: Z80N assembly | DMA | *open slot* |

@@ -30,7 +30,7 @@ PREFERENCE = {"published": 0, "agreed": 1, "proposal": 2}
 FIELDS = {
     "branch": {"id", "name", "aliases", "holds"},
     "track": {"id", "name", "owner", "note"},
-    "technique": {"id", "branch", "track", "after", "note"},
+    "technique": {"id", "branch", "track", "after", "evidence", "note"},
     "production": {"id", "name", "kind", "track", "status", "after", "introduces", "proposal", "note"},
     "after": {"production", "thread", "why"},
 }
@@ -422,7 +422,10 @@ def render(tree, branches, analysis):
         for tech in _topological(members):
             builds = ", ".join(_label(p) for p in tech.get("after", []))
             where = ", ".join(taught.get(tech["id"], [])) or "*open slot*"
-            out.append(f"| {_label(tech['id'])} | {track_names[tech['track']]} | {builds} | {where} |")
+            name = _label(tech["id"])
+            if tech.get("evidence"):
+                name += f" ({tech['evidence']})"
+            out.append(f"| {name} | {track_names[tech['track']]} | {builds} | {where} |")
         out.append("")
 
     out += ["## Tracks", ""]
