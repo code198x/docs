@@ -56,7 +56,7 @@ note = "Proposed: what the C64 is and why it shaped everything written for it, l
 [[track]]
 id = "basic"
 name = "Commodore BASIC V2"
-note = "Meet C64 BASIC and eight games are published. They are short (19 to 50 lines) and fall below even the old early-release bar, so the owner chose on 1 December 2026 to rewrite the course, as the Spectrum's BASIC course was rewritten, to the raised BASIC bar: the best BASIC games of the mid-to-late 1980s. The old lineup's twenty-five coming-soon titles are retiring; their techniques stay as open slots."
+note = "Meet C64 BASIC and eight games are published. They are short (19 to 50 lines) and fall below even the old early-release bar, so the owner chose on 1 December 2026 to rewrite the course, as the Spectrum's BASIC course was rewritten, to the raised BASIC bar: the best pure-BASIC games of the mid-to-late 1980s. The old lineup's twenty-five coming-soon titles are retiring; their techniques stay as open slots."
 
 [[track]]
 id = "assembly"
@@ -404,13 +404,6 @@ id = "basic-sid-synced-play"
 branch = "time"
 track = "basic"
 after = ["basic-full-sid", "basic-raster-reads"]
-
-[[technique]]
-id = "basic-sys-helpers"
-branch = "system"
-track = "basic"
-after = ["basic-programs-and-variables"]
-note = "Small machine-code routines called with SYS, as period BASIC games often used."
 
 # ---------------------------------------------------------------- techniques: 6510 assembly
 
