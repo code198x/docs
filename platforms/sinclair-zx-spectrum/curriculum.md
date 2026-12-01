@@ -12,7 +12,7 @@ This map is a view of the Spectrum [skill tree](skill-tree.toml). Techniques for
 
 Continuous movement, velocity, gravity, jumps, physics and steering.
 
-10 techniques, 6 open.
+10 techniques, 5 open.
 
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
@@ -20,7 +20,7 @@ Continuous movement, velocity, gravity, jumps, physics and steering.
 | BASIC rectangle contact | Sinclair BASIC | BASIC keyboard polling | Brick Bash |
 | BASIC heading and velocity | Sinclair BASIC | BASIC velocity and gravity | Drift |
 | Collision | Z80 assembly | Pixel sprites, Keyboard input | Meteor Storm, Jarful |
-| Fixed point motion | Z80 assembly | Collision, Fixed point numbers | *open slot* |
+| Fixed point motion | Z80 assembly | Collision, Fixed point numbers | Lamplight |
 | Formations | Z80 assembly | Object pools, Collision | *open slot* |
 | Projectiles | Z80 assembly | Object pools, Collision | *open slot* |
 | Circle collisions | Z80 assembly | Fixed point motion | *open slot* |
@@ -31,7 +31,7 @@ Continuous movement, velocity, gravity, jumps, physics and steering.
 
 Characters, pixels, sprites, masks, colour limits, scrolling, layers, projection and 3D.
 
-36 techniques, 17 open.
+36 techniques, 14 open.
 
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
@@ -45,13 +45,13 @@ Characters, pixels, sprites, masks, colour limits, scrolling, layers, projection
 | Screen bytes | Z80 assembly | Z80 registers memory | Meet Assembly |
 | Pixel sprites | Z80 assembly | Screen bytes | Meteor Storm, Jarful |
 | Attribute clash handling | Z80 assembly | Pixel sprites | Jarful |
-| Masked sprites | Z80 assembly | Pixel sprites | *open slot* |
+| Masked sprites | Z80 assembly | Pixel sprites | Lamplight |
 | Tile maps | Z80 assembly | Screen bytes | Allotment |
 | Location pictures (needs source) | Z80 assembly | Screen bytes | *open slot* |
-| Dirty rectangles | Z80 assembly | Masked sprites, Frame budget profiling | *open slot* |
+| Dirty rectangles | Z80 assembly | Masked sprites, Frame budget profiling | Lamplight |
 | Compiled sprites | Z80 assembly | Masked sprites, Frame budget profiling | *open slot* |
 | Stack blits | Z80 assembly | Compiled sprites | *open slot* |
-| Back buffer | Z80 assembly | Dirty rectangles | *open slot* |
+| Back buffer | Z80 assembly | Dirty rectangles | Lamplight |
 | Software scrolling | Z80 assembly | Back buffer, Tile maps | Meteor Storm, rebuilt |
 | Isometric projection | Z80 assembly | Masked sprites, World data | *open slot* |
 | Depth sorting | Z80 assembly | Isometric projection | *open slot* |
@@ -152,11 +152,11 @@ Reading the player: keyboards, joysticks, paddles, light guns, analogue sticks, 
 
 Arithmetic on the machine: multi-byte and signed values, multiplying and dividing without hardware help, decimal and BCD, fixed point, lookup tables, trigonometry and random numbers.
 
-5 techniques, 4 open.
+5 techniques, 3 open.
 
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
-| Fixed point numbers | Z80 assembly | Z80 registers memory | *open slot* |
+| Fixed point numbers | Z80 assembly | Z80 registers memory | Lamplight |
 | Multiplying and dividing | Z80 assembly | Z80 registers memory | *open slot* |
 | Decimal scores | Z80 assembly | Z80 registers memory | Jarful |
 | Fair random generator | Z80 assembly | Z80 registers memory | *open slot* |
@@ -219,7 +219,7 @@ Effects, tunes, several voices, sound chips, samples and composing for them.
 
 Frame clocks, interrupts, budgets, contention, beam timing, and processors that work in parallel.
 
-11 techniques, 5 open.
+11 techniques, 4 open.
 
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
@@ -228,7 +228,7 @@ Frame clocks, interrupts, budgets, contention, beam timing, and processors that 
 | Frame interrupts | Z80 assembly | Z80 registers memory | Meet Assembly |
 | Frame clock | Z80 assembly | Frame interrupts | Meteor Storm, Jarful |
 | Drawing budgets | Z80 assembly | Frame clock, Pixel sprites | Meteor Storm, Jarful |
-| Frame budget profiling | Z80 assembly | Drawing budgets | *open slot* |
+| Frame budget profiling | Z80 assembly | Drawing budgets | Lamplight |
 | Contended memory | Z80 assembly | Frame budget profiling | *open slot* |
 | Cycle exact timing | Z80 assembly | Contended memory | Eight by One |
 | Floating bus | Z80 assembly | Cycle exact timing | *open slot* |
@@ -386,6 +386,7 @@ flowchart TD
   assembly_meet_assembly["Meet Assembly"]
   assembly_meteor_storm["Meteor Storm"]
   assembly_jarful["Jarful"]
+  assembly_lamplight["Lamplight"]
   assembly_meteor_storm_rebuild["Meteor Storm, rebuilt"]
   assembly_allotment["Allotment"]
   assembly_flooded_complex["Flooded complex"]
@@ -395,6 +396,9 @@ flowchart TD
   assembly_eight_by_one(["Eight by One"])
   assembly_meet_assembly --> assembly_meteor_storm
   assembly_meet_assembly --> assembly_jarful
+  assembly_jarful --> assembly_lamplight
+  assembly_allotment --> assembly_lamplight
+  assembly_lamplight -.-> assembly_meteor_storm_rebuild
   assembly_meteor_storm -.-> assembly_meteor_storm_rebuild
   assembly_allotment -.-> assembly_meteor_storm_rebuild
   assembly_meet_assembly --> assembly_allotment
@@ -411,7 +415,8 @@ flowchart TD
 | Meet Assembly | teaching | Published | Where the data lives, Drawing the screen, Input, Time and coordination |  | Z80 registers memory, Screen bytes, Keyboard input, Frame interrupts, Debugging with evidence |
 | Meteor Storm | game | Published | Drawing the screen, Where the data lives, Moving in real time, Time and coordination, Sound, Beyond the machine | Meet Assembly | Pixel sprites, Object pools, Collision, Frame clock, Drawing budgets, Beeper effects, Loading screen |
 | Jarful | game | Agreed | Drawing the screen, Where the data lives, Moving in real time, Time and coordination, Sound, Beyond the machine, Numbers | Meet Assembly | Pixel sprites, Object pools, Collision, Frame clock, Drawing budgets, Beeper effects, Loading screen, Attribute clash handling, Decimal scores |
-| Meteor Storm, rebuilt | game | Proposal | Drawing the screen, Sound | Meteor Storm (derived), Allotment (derived) | Shadow screen double buffering, AY music on interrupts, Software scrolling |
+| Lamplight | game | Proposal | Drawing the screen, Time and coordination, Numbers, Moving in real time | Jarful, Allotment | Masked sprites, Frame budget profiling, Dirty rectangles, Back buffer, Fixed point numbers, Fixed point motion |
+| Meteor Storm, rebuilt | game | Proposal | Drawing the screen, Sound | Lamplight (derived), Meteor Storm (derived), Allotment (derived) | Shadow screen double buffering, AY music on interrupts, Software scrolling |
 | Allotment | game | Agreed | Drawing the screen, Minds, Input, Interfaces | Meet Assembly, Jarful | Tile maps, Grid pathfinding, Enemy state machines, Joystick interfaces, Menus and options |
 | Flooded complex | game | Proposal | Reading a world, Beyond the machine, Sound | Allotment (derived), Meteor Storm (derived) | World data, Persistent state, Tape save, Beeper title tune |
 | Beeper music editor | tool | Proposal | Sound |  | Music editing |
@@ -422,7 +427,8 @@ flowchart TD
 Notes:
 
 - **Meteor Storm**: Its extension, units 24 to 35, adds sound for every event, colour by place, an explosion, a voyage of harder storms, an attract screen and a loading screen. It stays the track's opening game until Jarful replaces it; the rebuild below then takes its address.
-- **Jarful**: Working title. Brief agreed on 1 December 2026 as the new opening game, replacing today's Meteor Storm: carry a jar through a dark meadow, catching fireflies whose glow draws moths, and bank the load at a lantern before the moon sets.
+- **Jarful**: Working title. Brief agreed on 1 December 2026 as the new opening game, replacing today's Meteor Storm: carry a jar through a dark meadow, catching fireflies whose glow draws moths, and bank the load at a lantern before the moon sets. [Proposal](games/jarful/brief.md).
+- **Lamplight**: Working title. Brief drafted on 1 December 2026: a lamplighter crosses detailed rooftops at dusk, lighting every lamp on each screen, through four streets of five screens. It teaches the drawing the rebuilt Meteor Storm needs. [Proposal](games/lamplight/brief.md).
 - **Meteor Storm, rebuilt**: Candidate: Meteor Storm with a late-era look on the 128K, placed mid-track on 1 December 2026 after the visual review, as a vertical scrolling voyage. It introduces double buffering with the shadow screen, AY music and effects on interrupts, and software scrolling. Earlier new games teach what else it uses: pixel sprites, object pools, collision and the frame clock; then masked sprites, dirty rectangles, the back buffer and profiling; and 128K paging.
 - **Allotment**: Working title. Pests path to a prize marrow through hedges the player plants, so the player builds the maze; a planting that seals the marrow off is refused. [Proposal](games/allotment/brief.md).
 - **Flooded complex**: Candidate: a workboat, changing water levels and route choices that carry between recoveries. [Proposal](https://github.com/code198x/docs/pull/324).
@@ -477,7 +483,7 @@ Notes:
 
 Techniques a proposal needs that no production introduces yet. Each is either taught by the proposal itself when it is designed, or waits for a production that fills the slot.
 
-- **Meteor Storm, rebuilt** needs 128K paging, Back buffer.
+- **Meteor Storm, rebuilt** needs 128K paging.
 - **Flooded complex** needs ROM routines.
 - **Beeper music editor** needs Two channel beeper music, On machine editor.
 - **Eight by One** needs Contended memory.

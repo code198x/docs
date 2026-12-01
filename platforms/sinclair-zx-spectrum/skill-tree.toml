@@ -1183,11 +1183,26 @@ name = "Jarful"
 kind = "game"
 track = "assembly"
 status = "agreed"
+proposal = "games/jarful/brief.md"
 introduces = ["pixel-sprites", "object-pools", "collision", "frame-clock", "drawing-budgets", "beeper-effects", "loading-screen", "attribute-clash-handling", "decimal-scores"]
 after = [
   { production = "assembly/meet-assembly", thread = "Where the data lives", why = "build on the registers, memory, calls and frame clock Meet Assembly taught" },
 ]
 note = "Working title. Brief agreed on 1 December 2026 as the new opening game, replacing today's Meteor Storm: carry a jar through a dark meadow, catching fireflies whose glow draws moths, and bank the load at a lantern before the moon sets."
+
+[[production]]
+id = "assembly/lamplight"
+name = "Lamplight"
+kind = "game"
+track = "assembly"
+status = "proposal"
+after = [
+  { production = "assembly/jarful", thread = "Drawing the screen", why = "mask the pixel sprites Jarful drew with XOR, and profile the drawing budget it measured" },
+  { production = "assembly/allotment", thread = "Reading a world", why = "build each rooftop screen from Allotment's tile maps, and drive its patrols with Allotment's state machines" },
+]
+proposal = "games/lamplight/brief.md"
+introduces = ["masked-sprites", "frame-budget-profiling", "dirty-rectangles", "back-buffer", "fixed-point-numbers", "fixed-point-motion"]
+note = "Working title. Brief drafted on 1 December 2026: a lamplighter crosses detailed rooftops at dusk, lighting every lamp on each screen, through four streets of five screens. It teaches the drawing the rebuilt Meteor Storm needs."
 
 [[production]]
 id = "assembly/meteor-storm-rebuild"
