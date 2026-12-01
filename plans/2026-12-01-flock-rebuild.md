@@ -43,7 +43,17 @@ These come from Flock's role as the first Amiga game and aren't reopened by the 
    - **The palette carries the collision rule:** every water colour shares one bit pattern, so `CLXCON` can match it (decision 4).
    - **The lessons supply the art,** as for Dash: PNG sources plus converted bitplane, sprite and palette data, so every learner reaches a game that looks finished. The lessons explain how the art was made and converted and how to swap in your own, and one early unit still writes a sprite's bytes by hand.
    - **Conversion uses Build198x `image`.** It already writes Amiga IFF/ILBM screens. Hardware sprites (two bitplanes in the control-word layout, per-pair palettes) need a new target, filed as a Build198x issue before any lesson depends on it.
-7. **Levels:** how many fields, and what each adds. Open.
+7. **Fields.** *Agreed 2026-12-01:* six single-screen fields, each adding one idea, then combining them:
+   1. an open field and the fold
+   2. dry-stone walls to steer the flock round
+   3. a narrow gate
+   4. the stream, with a ford or a bridge
+   5. the fox
+   6. everything together
+
+   Quotas and clocks tighten as the fields go on. The course closes with a **design-your-own-field** unit: learners draw a small PNG with one pixel per map cell and one colour per cell type (grass, wall, gate, water, fold). Build198x converts it to field data, and they herd sheep in the field they made.
+
+   This has a consequence for the art. A learner's field has no hand-painted picture, so the game must build each background from its map at the start of the field, copying cell graphics into the bitplanes with the CPU (no Blitter). The supplied fields are built the same way, which also saves memory: six full 16-colour screens would be about 240 KB. Step 3 must show that a cell-built field still looks like a place, not a grid, using cell variants and placed details.
 8. **Sound:** tones only, or samples. Open.
 9. **Region:** PAL only, or detect and adapt. Open.
 10. **Unit addresses:** where each of today's 18 units redirects. Open.
