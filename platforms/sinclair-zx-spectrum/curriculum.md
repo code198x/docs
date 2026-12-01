@@ -19,7 +19,7 @@ Continuous movement, velocity, gravity, jumps, physics and steering.
 | BASIC velocity and gravity | Sinclair BASIC | BASIC keyboard polling | Touchdown |
 | BASIC rectangle contact | Sinclair BASIC | BASIC keyboard polling | Brick Bash |
 | BASIC heading and velocity | Sinclair BASIC | BASIC velocity and gravity | Drift |
-| Collision | Z80 assembly | Pixel sprites, Keyboard input | Meteor Storm |
+| Collision | Z80 assembly | Pixel sprites, Keyboard input | Meteor Storm, Jarful |
 | Fixed point motion | Z80 assembly | Collision, Fixed point numbers | *open slot* |
 | Formations | Z80 assembly | Object pools, Collision | *open slot* |
 | Projectiles | Z80 assembly | Object pools, Collision | *open slot* |
@@ -31,7 +31,7 @@ Continuous movement, velocity, gravity, jumps, physics and steering.
 
 Characters, pixels, sprites, masks, colour limits, scrolling, layers, projection and 3D.
 
-36 techniques, 18 open.
+36 techniques, 17 open.
 
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
@@ -43,8 +43,8 @@ Characters, pixels, sprites, masks, colour limits, scrolling, layers, projection
 | BASIC rotating vector art | Sinclair BASIC | BASIC pixel coordinates | Drift |
 | BASIC drawn titles | Sinclair BASIC | BASIC custom characters | Signwriter |
 | Screen bytes | Z80 assembly | Z80 registers memory | Meet Assembly |
-| Pixel sprites | Z80 assembly | Screen bytes | Meteor Storm |
-| Attribute clash handling | Z80 assembly | Pixel sprites | *open slot* |
+| Pixel sprites | Z80 assembly | Screen bytes | Meteor Storm, Jarful |
+| Attribute clash handling | Z80 assembly | Pixel sprites | Jarful |
 | Masked sprites | Z80 assembly | Pixel sprites | *open slot* |
 | Tile maps | Z80 assembly | Screen bytes | Allotment |
 | Location pictures (needs source) | Z80 assembly | Screen bytes | *open slot* |
@@ -110,7 +110,7 @@ Variables, arrays, records, pools, memory layout, encoding, compression and pagi
 | BASIC circular storage | Sinclair BASIC |  | Tail Chase |
 | Z80 registers memory | Z80 assembly, Spectrum Next: Z80N assembly |  | Meet Assembly, Meet the Next |
 | Debugging with evidence | Z80 assembly | Z80 registers memory | Meet Assembly |
-| Object pools | Z80 assembly | Z80 registers memory | Meteor Storm |
+| Object pools | Z80 assembly | Z80 registers memory | Meteor Storm, Jarful |
 | Rotation tables | Z80 assembly | Z80 registers memory | *open slot* |
 | 128K paging | Z80 assembly | Z80 registers memory | *open slot* |
 | Compressed levels (needs source) | Z80 assembly | Text compression, World data | *open slot* |
@@ -152,13 +152,13 @@ Reading the player: keyboards, joysticks, paddles, light guns, analogue sticks, 
 
 Arithmetic on the machine: multi-byte and signed values, multiplying and dividing without hardware help, decimal and BCD, fixed point, lookup tables, trigonometry and random numbers.
 
-5 techniques, 5 open.
+5 techniques, 4 open.
 
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
 | Fixed point numbers | Z80 assembly | Z80 registers memory | *open slot* |
 | Multiplying and dividing | Z80 assembly | Z80 registers memory | *open slot* |
-| Decimal scores | Z80 assembly | Z80 registers memory | *open slot* |
+| Decimal scores | Z80 assembly | Z80 registers memory | Jarful |
 | Fair random generator | Z80 assembly | Z80 registers memory | *open slot* |
 | Fixed point trigonometry (needs source) | Z80 assembly | Fixed point angles, Multiplying and dividing | *open slot* |
 
@@ -205,7 +205,7 @@ Effects, tunes, several voices, sound chips, samples and composing for them.
 | One bit sound | Machine briefing |  | Meet the Machine |
 | BASIC beep | Sinclair BASIC |  | Bright Spark |
 | BASIC sound in play | Sinclair BASIC | BASIC beep, BASIC game loop | *open slot* |
-| Beeper effects | Z80 assembly | Z80 registers memory | Meteor Storm |
+| Beeper effects | Z80 assembly | Z80 registers memory | Meteor Storm, Jarful |
 | Beeper title tune | Z80 assembly | Beeper effects | Flooded complex |
 | Two channel beeper music | Z80 assembly | Beeper title tune, Frame budget profiling | *open slot* |
 | AY music on interrupts | Z80 assembly | Frame clock, Beeper effects | Meteor Storm, rebuilt |
@@ -226,8 +226,8 @@ Frame clocks, interrupts, budgets, contention, beam timing, and processors that 
 | BASIC clocked movement | Sinclair BASIC | BASIC keyboard polling | Tail Chase |
 | BASIC independent countdowns | Sinclair BASIC | BASIC clocked movement | Quickstep |
 | Frame interrupts | Z80 assembly | Z80 registers memory | Meet Assembly |
-| Frame clock | Z80 assembly | Frame interrupts | Meteor Storm |
-| Drawing budgets | Z80 assembly | Frame clock, Pixel sprites | Meteor Storm |
+| Frame clock | Z80 assembly | Frame interrupts | Meteor Storm, Jarful |
+| Drawing budgets | Z80 assembly | Frame clock, Pixel sprites | Meteor Storm, Jarful |
 | Frame budget profiling | Z80 assembly | Drawing budgets | *open slot* |
 | Contended memory | Z80 assembly | Frame budget profiling | *open slot* |
 | Cycle exact timing | Z80 assembly | Contended memory | Eight by One |
@@ -274,7 +274,7 @@ Tape, disks, loaders, peripherals, networks and sharing work between machines.
 | BASIC saving a program | Sinclair BASIC |  | Meet BASIC |
 | BASIC saving data to tape | Sinclair BASIC | BASIC saving a program | Sonar |
 | SD storage esxDOS | Sinclair BASIC | BASIC saving a program | Signwriter |
-| Loading screen | Z80 assembly | Screen bytes | Meteor Storm |
+| Loading screen | Z80 assembly | Screen bytes | Meteor Storm, Jarful |
 | Tape save | Z80 assembly | Persistent state, ROM routines | Flooded complex |
 | Turbo loader | Z80 assembly | Loading screen, Contended memory | *open slot* |
 | Multiload | Z80 assembly | Turbo loader, Compressed levels | *open slot* |
@@ -385,6 +385,7 @@ Detail: [assembly/track.md](assembly/track.md)
 flowchart TD
   assembly_meet_assembly["Meet Assembly"]
   assembly_meteor_storm["Meteor Storm"]
+  assembly_jarful["Jarful"]
   assembly_meteor_storm_rebuild["Meteor Storm, rebuilt"]
   assembly_allotment["Allotment"]
   assembly_flooded_complex["Flooded complex"]
@@ -393,6 +394,7 @@ flowchart TD
   assembly_networked_card_game["Networked card game"]
   assembly_eight_by_one(["Eight by One"])
   assembly_meet_assembly --> assembly_meteor_storm
+  assembly_meet_assembly --> assembly_jarful
   assembly_meteor_storm -.-> assembly_meteor_storm_rebuild
   assembly_allotment -.-> assembly_meteor_storm_rebuild
   assembly_meet_assembly --> assembly_allotment
@@ -401,23 +403,26 @@ flowchart TD
   assembly_meteor_storm -.-> assembly_flooded_complex
   assembly_meteor_storm_rebuild -.-> assembly_enhanced_sound
   assembly_flooded_complex -.-> assembly_networked_card_game
+  assembly_jarful -.-> assembly_eight_by_one
 ```
 
 | Production | Kind | Status | Branches | Follows | Introduces |
 |---|---|---|---|---|---|
 | Meet Assembly | teaching | Published | Where the data lives, Drawing the screen, Input, Time and coordination |  | Z80 registers memory, Screen bytes, Keyboard input, Frame interrupts, Debugging with evidence |
 | Meteor Storm | game | Published | Drawing the screen, Where the data lives, Moving in real time, Time and coordination, Sound, Beyond the machine | Meet Assembly | Pixel sprites, Object pools, Collision, Frame clock, Drawing budgets, Beeper effects, Loading screen |
+| Jarful | game | Proposal | Drawing the screen, Where the data lives, Moving in real time, Time and coordination, Sound, Beyond the machine, Numbers | Meet Assembly | Pixel sprites, Object pools, Collision, Frame clock, Drawing budgets, Beeper effects, Loading screen, Attribute clash handling, Decimal scores |
 | Meteor Storm, rebuilt | game | Proposal | Drawing the screen, Sound | Meteor Storm (derived), Allotment (derived) | Shadow screen double buffering, AY music on interrupts, Software scrolling |
 | Allotment | game | Agreed | Drawing the screen, Minds, Input, Interfaces | Meet Assembly, Meteor Storm | Tile maps, Grid pathfinding, Enemy state machines, Joystick interfaces, Menus and options |
 | Flooded complex | game | Proposal | Reading a world, Beyond the machine, Sound | Allotment (derived), Meteor Storm (derived) | World data, Persistent state, Tape save, Beeper title tune |
 | Beeper music editor | tool | Proposal | Sound |  | Music editing |
 | Enhanced sound production | demo | Proposal | Sound | Meteor Storm, rebuilt (derived) | Enhanced sound arrangement |
 | Networked card game | game | Proposal | Beyond the machine | Flooded complex (derived) | Turn agreement, Resuming a match |
-| Eight by One | demo | Proposal | Time and coordination, Drawing the screen |  | Cycle exact timing, Border effects, Multicolour |
+| Eight by One | demo | Proposal | Time and coordination, Drawing the screen | Jarful (derived) | Cycle exact timing, Border effects, Multicolour |
 
 Notes:
 
-- **Meteor Storm**: Its extension, units 24 to 35, adds sound for every event, colour by place, an explosion, a voyage of harder storms, an attract screen and a loading screen. It stays the track's opening game until a new first game replaces it; the rebuild below then takes its address.
+- **Meteor Storm**: Its extension, units 24 to 35, adds sound for every event, colour by place, an explosion, a voyage of harder storms, an attract screen and a loading screen. It stays the track's opening game until Jarful replaces it; the rebuild below then takes its address.
+- **Jarful**: Working title. Brief drafted on 1 December 2026 as the new opening game, replacing today's Meteor Storm: carry a jar through a dark meadow, catching fireflies whose glow draws moths, and bank the load at a lantern before the moon sets.
 - **Meteor Storm, rebuilt**: Candidate: Meteor Storm with a late-era look on the 128K, placed mid-track on 1 December 2026 after the visual review, as a vertical scrolling voyage. It introduces double buffering with the shadow screen, AY music and effects on interrupts, and software scrolling. Earlier new games teach what else it uses: pixel sprites, object pools, collision and the frame clock; then masked sprites, dirty rectangles, the back buffer and profiling; and 128K paging.
 - **Allotment**: Working title. Pests path to a prize marrow through hedges the player plants, so the player builds the maze; a planting that seals the marrow off is refused. [Proposal](games/allotment/brief.md).
 - **Flooded complex**: Candidate: a workboat, changing water levels and route choices that carry between recoveries. [Proposal](https://github.com/code198x/docs/pull/324).
@@ -475,6 +480,5 @@ Techniques a proposal needs that no production introduces yet. Each is either ta
 - **Meteor Storm, rebuilt** needs 128K paging, Back buffer.
 - **Flooded complex** needs ROM routines.
 - **Beeper music editor** needs Two channel beeper music, On machine editor.
-- **Eight by One** needs Contended memory, Attribute clash handling.
+- **Eight by One** needs Contended memory.
 - **Beeper music editor** waits for a game to sit beside.
-- **Eight by One** waits for a game to sit beside.
