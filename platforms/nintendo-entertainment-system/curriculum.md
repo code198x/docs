@@ -2,7 +2,7 @@
 
 <!-- Generated from skill-tree.toml by scripts/skill_tree.py. Edit the tree, then run `python scripts/skill_tree.py --write`. -->
 
-**Status:** Draft. The shape of the curriculum below awaits the owner's agreement. Each production keeps its own status: a proposal still needs its brief agreed before it is built, and nothing unagreed appears on the site.
+**Status:** The shape of the curriculum below was agreed on 1 December 2026. Each production keeps its own status: a proposal still needs its brief agreed before it is built, and nothing unagreed appears on the site.
 
 This map is a view of the NES [skill tree](skill-tree.toml). Techniques form the tree: each sits on one of the family-wide [skill branches](../../specifications/skill-branches.toml) and builds on earlier techniques. Productions introduce techniques. A technique nothing introduces yet is an **open slot**, where a new game, demo, tool or app could go. *Follows* names the earlier productions that help; it never locks anything, because every track can be entered on its own.
 
@@ -248,7 +248,7 @@ Tape, disks, loaders, peripherals, networks and sharing work between machines.
 
 ### 6502 assembly
 
-Meet the Machine and Dash are published. Dash's rebuild, a scrolling race, sits mid-track, and simpler new games come before it. Every other technique is an open slot. New games are designed to fill slots, good games first, and each is agreed through a brief. The fourteen coming-soon slots on the website are retiring, but their techniques stay in this tree. The first game targets NROM; mappers arrive with later games that need them.
+Meet the Machine and Dash are published. Dash's rebuild, a scrolling race, sits mid-track. Before it come as many simpler new games as its techniques need, so each concept arrives gently. The owner set that direction on 1 December 2026. Every other technique is an open slot. New games are designed to fill slots, good games first, and each is agreed through a brief. The fourteen coming-soon slots on the website are retiring, but their techniques stay in this tree. The first game targets NROM; mappers arrive with later games that need them.
 
 ```mermaid
 flowchart TD

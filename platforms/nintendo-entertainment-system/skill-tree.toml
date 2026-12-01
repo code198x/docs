@@ -19,6 +19,7 @@
 [system]
 name = "NES"
 short = "NES"
+agreed = "1 December 2026"
 
 [system.acronyms]
 nes = "NES"
@@ -38,7 +39,7 @@ mmc3 = "MMC3"
 [[track]]
 id = "assembly"
 name = "6502 assembly"
-note = "Meet the Machine and Dash are published. Dash's rebuild, a scrolling race, sits mid-track, and simpler new games come before it. Every other technique is an open slot. New games are designed to fill slots, good games first, and each is agreed through a brief. The fourteen coming-soon slots on the website are retiring, but their techniques stay in this tree. The first game targets NROM; mappers arrive with later games that need them."
+note = "Meet the Machine and Dash are published. Dash's rebuild, a scrolling race, sits mid-track. Before it come as many simpler new games as its techniques need, so each concept arrives gently. The owner set that direction on 1 December 2026. Every other technique is an open slot. New games are designed to fill slots, good games first, and each is agreed through a brief. The fourteen coming-soon slots on the website are retiring, but their techniques stay in this tree. The first game targets NROM; mappers arrive with later games that need them."
 
 [[track]]
 id = "family-basic"
