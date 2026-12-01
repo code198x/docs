@@ -1,6 +1,6 @@
 # Rebuild Starfield: constellations, with a late-era C64 look
 
-Status: in discussion. Decisions 1 to 3 are agreed; the rest are open and are settled one at a time with the owner.
+Status: in discussion. Decisions 1 to 5 are agreed; the rest are open and are settled one at a time with the owner.
 
 ## Why
 
@@ -41,8 +41,11 @@ The July 2026 design review's two ways to play forever were fixed in unit 17: en
    - Stars peel off a few at a time to dive and home on the player's column, as today's hunters do. The rest hold, so the player chooses between picking off the pattern and dealing with the divers.
    - Later constellations add stars that shoot back.
    - A diving star or an enemy shot reaching the ship costs a life.
-4. **The ship and its weapon.** Open.
-5. **The sprite budget and multiplexing:** how many sprites on a line, and what happens when a line overflows. Open.
+4. **The ship and its weapon.** *Agreed 2026-12-01:* one shot, no power-ups. The ship slides left and right. Holding fire shoots, with one shot on screen at a time, so a miss costs time and aiming matters. Weapon systems stay an open slot for another game, which keeps Starfield's course on its own techniques.
+5. **The sprite budget.** *Agreed 2026-12-01:* hold in characters, dive as sprites. The C64 shows at most 8 sprites on any one line, even with multiplexing.
+   - A holding constellation is drawn in custom characters, so its pattern can have any number of stars on a line. It appears by fading in, star by star.
+   - A star that peels off becomes a multiplexed sprite.
+   - The ship, its shot, the divers, enemy shots and explosions share the 8 channels. If a line overflows, explosions drop a frame first; the ship and its shot never do.
 6. **Graphics:** the backdrop, the status panel, colour and the art pipeline. Open.
 7. **Waves and the sky chart:** how many constellations, and how they ramp. Open.
 8. **Sound:** music and effects. Open.
