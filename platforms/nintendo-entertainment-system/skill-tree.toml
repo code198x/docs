@@ -40,10 +40,24 @@ branch = "data"
 track = "assembly"
 
 [[technique]]
+id = "number-representation"
+branch = "numbers"
+track = "assembly"
+after = ["6502-registers-memory"]
+note = "Binary, hex and characters as one byte."
+
+[[technique]]
 id = "ppu-window-palettes"
 branch = "drawing"
 track = "assembly"
 after = ["6502-registers-memory"]
+
+[[technique]]
+id = "tile-bitplanes"
+branch = "drawing"
+track = "assembly"
+after = ["ppu-window-palettes"]
+note = "Sixteen bytes of CHR as a tile: two bitplanes give three colours plus the backdrop."
 
 [[technique]]
 id = "test-and-branch"
@@ -57,14 +71,57 @@ branch = "time"
 track = "assembly"
 after = ["6502-registers-memory"]
 
-# ---------------------------------------------------------------- techniques: Dash, as rebuilt
+[[technique]]
+id = "controller-input"
+branch = "input"
+track = "assembly"
+after = ["test-and-branch"]
+note = "Strobing the controller and shifting out the buttons."
 
 [[technique]]
-id = "tile-bitplanes"
-branch = "drawing"
+id = "indexed-loops"
+branch = "data"
 track = "assembly"
-after = ["ppu-window-palettes"]
-note = "Two bitplanes give each pixel two bits: three colours plus the backdrop."
+after = ["test-and-branch"]
+note = "Indexed addressing and counted loops."
+
+[[technique]]
+id = "subroutines-and-stack"
+branch = "data"
+track = "assembly"
+after = ["6502-registers-memory"]
+
+[[technique]]
+id = "add-subtract-carry"
+branch = "numbers"
+track = "assembly"
+after = ["number-representation"]
+
+[[technique]]
+id = "bit-operations"
+branch = "numbers"
+track = "assembly"
+after = ["number-representation"]
+
+[[technique]]
+id = "multi-byte-numbers"
+branch = "numbers"
+track = "assembly"
+after = ["add-subtract-carry"]
+
+[[technique]]
+id = "apu-pulse-tone"
+branch = "sound"
+track = "assembly"
+after = ["6502-registers-memory"]
+
+[[technique]]
+id = "debugging-by-observation"
+branch = "data"
+track = "assembly"
+after = ["6502-registers-memory"]
+
+# ---------------------------------------------------------------- techniques: Dash, as rebuilt
 
 [[technique]]
 id = "graphics-conversion"
@@ -87,23 +144,23 @@ track = "assembly"
 after = ["metasprites"]
 
 [[technique]]
-id = "controller-input"
+id = "button-edges"
 branch = "input"
 track = "assembly"
-after = ["6502-registers-memory"]
-note = "Reading the controller, and a new press as distinct from a held button."
+after = ["controller-input"]
+note = "A new press as distinct from a held button."
 
 [[technique]]
 id = "fixed-point-numbers"
 branch = "numbers"
 track = "assembly"
-after = ["6502-registers-memory"]
+after = ["multi-byte-numbers"]
 
 [[technique]]
 id = "run-movement"
 branch = "moving"
 track = "assembly"
-after = ["fixed-point-numbers", "controller-input"]
+after = ["fixed-point-numbers", "button-edges"]
 note = "Speed that builds up and runs down, a skid, and a sprint."
 
 [[technique]]
@@ -117,7 +174,7 @@ note = "Gravity, a higher jump for a longer press, grace after leaving an edge, 
 id = "nametables-and-attributes"
 branch = "drawing"
 track = "assembly"
-after = ["tile-bitplanes"]
+after = ["tile-bitplanes", "indexed-loops"]
 note = "The nametable, 16×16 blocks, and the attribute table's one palette per 16×16 area."
 
 [[technique]]
@@ -125,6 +182,13 @@ id = "tile-collision"
 branch = "moving"
 track = "assembly"
 after = ["nametables-and-attributes", "run-movement"]
+
+[[technique]]
+id = "box-collision"
+branch = "moving"
+track = "assembly"
+after = ["metasprites"]
+note = "Overlap tests between the runner, hazards and tokens."
 
 [[technique]]
 id = "scrolling-column-feed"
@@ -150,8 +214,15 @@ after = ["scrolling-column-feed", "metasprites"]
 id = "decimal-counters"
 branch = "numbers"
 track = "assembly"
-after = ["6502-registers-memory"]
+after = ["add-subtract-carry"]
 note = "A score and a countdown clock in decimal digits."
+
+[[technique]]
+id = "tile-text"
+branch = "words"
+track = "assembly"
+after = ["nametables-and-attributes"]
+note = "Printing words and numbers from font tiles."
 
 [[technique]]
 id = "ntsc-pal-timing"
@@ -177,21 +248,21 @@ note = "Rewriting a list of screen cells within the vertical-blank budget."
 id = "game-states"
 branch = "rules"
 track = "assembly"
-after = ["test-and-branch", "controller-input"]
+after = ["test-and-branch", "button-edges"]
 note = "Title, play, pause, game over and continue."
 
 [[technique]]
-id = "apu-sound"
+id = "apu-sound-effects"
 branch = "sound"
 track = "assembly"
-after = ["6502-registers-memory"]
+after = ["apu-pulse-tone"]
 note = "Pulse-channel effects and a simple tune sequencer."
 
 [[technique]]
 id = "debugging-with-symbols"
 branch = "data"
 track = "assembly"
-after = ["6502-registers-memory"]
+after = ["debugging-by-observation"]
 note = "Breakpoints, watching variables and stepping, with Debug198x symbols in Emu198x."
 
 # ---------------------------------------------------------------- techniques: open slots
@@ -201,55 +272,79 @@ id = "ball-tile-collision"
 branch = "moving"
 track = "assembly"
 after = ["tile-collision"]
+note = "Bouncing off tiles by reflecting one axis."
 
 [[technique]]
 id = "tile-grid-movement"
 branch = "moving"
 track = "assembly"
 after = ["nametables-and-attributes", "controller-input"]
+note = "Four-way movement locked to the tile grid."
 
 [[technique]]
-id = "chase-ai"
-branch = "minds"
+id = "aimed-shots"
+branch = "moving"
 track = "assembly"
-after = ["tile-grid-movement"]
+after = ["fixed-point-numbers", "box-collision"]
 
 [[technique]]
-id = "power-up-state"
-branch = "rules"
+id = "ladders"
+branch = "moving"
 track = "assembly"
-after = ["game-states"]
+after = ["tile-collision"]
 
 [[technique]]
-id = "ring-buffer"
-branch = "data"
+id = "one-way-platforms"
+branch = "moving"
 track = "assembly"
-after = ["6502-registers-memory"]
+after = ["tile-collision"]
 
 [[technique]]
-id = "apu-music-engine"
-branch = "sound"
+id = "moving-platforms"
+branch = "moving"
 track = "assembly"
-after = ["apu-sound"]
-note = "Pulse, triangle and noise as parts of one frame-driven engine."
+after = ["tile-collision", "box-collision"]
+note = "Platforms that carry and push."
 
 [[technique]]
-id = "effects-over-music"
-branch = "sound"
+id = "slopes"
+branch = "moving"
 track = "assembly"
-after = ["apu-music-engine"]
+after = ["tile-collision"]
 
 [[technique]]
-id = "enemy-formations"
-branch = "minds"
+id = "surface-response"
+branch = "moving"
+track = "assembly"
+after = ["run-movement", "tile-collision"]
+note = "Ice, mud and springs changing how the runner moves."
+
+[[technique]]
+id = "swept-collision"
+branch = "moving"
+track = "assembly"
+after = ["box-collision"]
+note = "Fast objects that must not pass through thin walls."
+
+[[technique]]
+id = "sprite-flipping"
+branch = "drawing"
 track = "assembly"
 after = ["metasprites"]
 
 [[technique]]
-id = "bosses"
-branch = "minds"
+id = "sprite-priority"
+branch = "drawing"
 track = "assembly"
-after = ["enemy-formations", "game-states"]
+after = ["metasprites", "nametables-and-attributes"]
+note = "Sprites passing behind the background."
+
+[[technique]]
+id = "large-sprites"
+branch = "drawing"
+track = "assembly"
+after = ["metasprites"]
+note = "8×16 sprite mode."
 
 [[technique]]
 id = "sprite-multiplexing"
@@ -265,10 +360,30 @@ track = "assembly"
 after = ["sprite-multiplexing"]
 
 [[technique]]
-id = "mid-frame-ppu-updates"
-branch = "time"
+id = "palette-fades"
+branch = "drawing"
 track = "assembly"
-after = ["sprite-zero-split"]
+after = ["palette-swaps"]
+
+[[technique]]
+id = "screen-shake"
+branch = "drawing"
+track = "assembly"
+after = ["scrolling-column-feed"]
+
+[[technique]]
+id = "vertical-scrolling"
+branch = "drawing"
+track = "assembly"
+after = ["scrolling-column-feed"]
+note = "Scrolling up and down, and choosing nametable mirroring."
+
+[[technique]]
+id = "colour-emphasis"
+branch = "drawing"
+track = "assembly"
+after = ["ppu-window-palettes"]
+note = "The PPU's emphasis and greyscale bits."
 
 [[technique]]
 id = "raster-road-effects"
@@ -278,17 +393,23 @@ after = ["mid-frame-ppu-updates"]
 note = "A road and horizon from scroll changes down the screen. The retiring Tarmac Terror slot paired this with MMC1, which has no scanline interrupt; on NROM or MMC1 it needs sprite 0 and timed code, and MMC3's interrupt makes it easier."
 
 [[technique]]
+id = "line-of-sight"
+branch = "world"
+track = "assembly"
+after = ["tile-grid-movement"]
+
+[[technique]]
+id = "push-blocks"
+branch = "world"
+track = "assembly"
+after = ["tile-grid-movement"]
+
+[[technique]]
 id = "rooms-and-flip-screens"
 branch = "world"
 track = "assembly"
 after = ["stage-data"]
 note = "Flip-screen rooms that remember their state."
-
-[[technique]]
-id = "keys-and-doors"
-branch = "rules"
-track = "assembly"
-after = ["rooms-and-flip-screens"]
 
 [[technique]]
 id = "connected-world"
@@ -298,10 +419,116 @@ after = ["rooms-and-flip-screens", "mmc3-banking"]
 note = "A world joined up across banks, with abilities that open new areas."
 
 [[technique]]
+id = "object-pools"
+branch = "data"
+track = "assembly"
+after = ["indexed-loops"]
+note = "Slots for many objects, allocated and freed."
+
+[[technique]]
+id = "ring-buffer"
+branch = "data"
+track = "assembly"
+after = ["indexed-loops"]
+
+[[technique]]
+id = "compression"
+branch = "data"
+track = "assembly"
+after = ["bit-operations", "indexed-loops"]
+note = "Run-length and bit-packed data, decoded as needed."
+
+[[technique]]
 id = "piece-rotation-tables"
 branch = "data"
 track = "assembly"
-after = ["6502-registers-memory"]
+after = ["indexed-loops"]
+
+[[technique]]
+id = "multiply-divide"
+branch = "numbers"
+track = "assembly"
+after = ["multi-byte-numbers", "bit-operations"]
+note = "Shift-and-add multiplying, dividing and square roots."
+
+[[technique]]
+id = "random-numbers"
+branch = "numbers"
+track = "assembly"
+after = ["bit-operations"]
+note = "Seeded generators, shuffle bags and weighted choices."
+
+[[technique]]
+id = "signed-numbers"
+branch = "numbers"
+track = "assembly"
+after = ["add-subtract-carry"]
+
+[[technique]]
+id = "distances"
+branch = "numbers"
+track = "assembly"
+after = ["signed-numbers"]
+note = "Manhattan distance and interpolation."
+
+[[technique]]
+id = "text-boxes"
+branch = "words"
+track = "assembly"
+after = ["tile-text"]
+note = "Wrapped text and a typewriter reveal."
+
+[[technique]]
+id = "dialogue-and-flags"
+branch = "words"
+track = "assembly"
+after = ["text-boxes", "game-states"]
+note = "Dialogue gated by quest flags."
+
+[[technique]]
+id = "power-up-state"
+branch = "rules"
+track = "assembly"
+after = ["game-states"]
+
+[[technique]]
+id = "timed-effects"
+branch = "rules"
+track = "assembly"
+after = ["game-states", "nmi-frame-heartbeat"]
+note = "Cooldowns, hit windows and timed status."
+
+[[technique]]
+id = "combo-state-machines"
+branch = "rules"
+track = "assembly"
+after = ["timed-effects", "button-edges"]
+
+[[technique]]
+id = "damage-rules"
+branch = "rules"
+track = "assembly"
+after = ["box-collision"]
+
+[[technique]]
+id = "inventory-and-economy"
+branch = "rules"
+track = "assembly"
+after = ["indexed-loops"]
+note = "Inventories, wallets and crafting."
+
+[[technique]]
+id = "turns"
+branch = "rules"
+track = "assembly"
+after = ["game-states"]
+note = "Turn order, buffers and deadlines."
+
+[[technique]]
+id = "undo"
+branch = "rules"
+track = "assembly"
+after = ["ring-buffer"]
 
 [[technique]]
 id = "lock-and-clear-timing"
@@ -310,16 +537,176 @@ track = "assembly"
 after = ["piece-rotation-tables", "nmi-frame-heartbeat"]
 
 [[technique]]
-id = "combo-state-machines"
+id = "keys-and-doors"
 branch = "rules"
 track = "assembly"
-after = ["game-states", "controller-input"]
+after = ["rooms-and-flip-screens"]
+
+[[technique]]
+id = "high-score-table"
+branch = "rules"
+track = "assembly"
+after = ["decimal-counters", "indexed-loops"]
 
 [[technique]]
 id = "two-player-input"
 branch = "input"
 track = "assembly"
 after = ["controller-input"]
+
+[[technique]]
+id = "button-combos"
+branch = "input"
+track = "assembly"
+after = ["button-edges"]
+note = "Chords, sequences and auto-repeat."
+
+[[technique]]
+id = "zapper"
+branch = "input"
+track = "assembly"
+after = ["controller-input", "nmi-frame-heartbeat"]
+note = "The light gun: reading light at the frame's timing."
+
+[[technique]]
+id = "four-score"
+branch = "input"
+track = "assembly"
+after = ["two-player-input"]
+note = "Four players on one console."
+
+[[technique]]
+id = "analogue-controllers"
+branch = "input"
+track = "assembly"
+after = ["controller-input"]
+note = "Paddle-style controllers, with a dead zone."
+
+[[technique]]
+id = "patrols-and-waypoints"
+branch = "minds"
+track = "assembly"
+after = ["box-collision"]
+
+[[technique]]
+id = "chase-ai"
+branch = "minds"
+track = "assembly"
+after = ["tile-grid-movement"]
+
+[[technique]]
+id = "grid-pathfinding"
+branch = "minds"
+track = "assembly"
+after = ["chase-ai", "ring-buffer"]
+note = "Flood fill and shortest paths on a grid."
+
+[[technique]]
+id = "enemy-formations"
+branch = "minds"
+track = "assembly"
+after = ["metasprites"]
+
+[[technique]]
+id = "spawn-timelines"
+branch = "minds"
+track = "assembly"
+after = ["stage-data"]
+note = "Enemies and events released on a schedule."
+
+[[technique]]
+id = "bosses"
+branch = "minds"
+track = "assembly"
+after = ["enemy-formations", "game-states"]
+
+[[technique]]
+id = "volume-envelopes"
+branch = "sound"
+track = "assembly"
+after = ["apu-sound-effects"]
+
+[[technique]]
+id = "apu-music-engine"
+branch = "sound"
+track = "assembly"
+after = ["volume-envelopes"]
+note = "Pulse, triangle and noise as parts of one frame-driven engine."
+
+[[technique]]
+id = "effects-over-music"
+branch = "sound"
+track = "assembly"
+after = ["apu-music-engine"]
+
+[[technique]]
+id = "dmc-samples"
+branch = "sound"
+track = "assembly"
+after = ["apu-music-engine"]
+note = "The delta-modulation channel's samples."
+
+[[technique]]
+id = "expansion-audio"
+branch = "sound"
+track = "assembly"
+after = ["apu-music-engine"]
+note = "Extra sound chips on Famicom cartridges; NES cartridges can't carry their sound."
+
+[[technique]]
+id = "frame-budgets"
+branch = "time"
+track = "assembly"
+after = ["nmi-frame-heartbeat"]
+note = "Measuring how much of each frame the game uses."
+
+[[technique]]
+id = "vblank-update-buffer"
+branch = "time"
+track = "assembly"
+after = ["background-tile-animation"]
+note = "Queuing screen updates from the game loop for the next vertical blank."
+
+[[technique]]
+id = "event-queues"
+branch = "time"
+track = "assembly"
+after = ["ring-buffer"]
+note = "Queued events, priorities and round-robin service."
+
+[[technique]]
+id = "mid-frame-ppu-updates"
+branch = "time"
+track = "assembly"
+after = ["sprite-zero-split"]
+
+[[technique]]
+id = "mmc3-scanline-irq"
+branch = "time"
+track = "assembly"
+after = ["mmc3-banking", "mid-frame-ppu-updates"]
+note = "An interrupt partway down the screen: status bars, splits and parallax."
+
+[[technique]]
+id = "menus"
+branch = "interfaces"
+track = "assembly"
+after = ["game-states", "tile-text"]
+note = "Menus, pages and focus."
+
+[[technique]]
+id = "text-entry"
+branch = "interfaces"
+track = "assembly"
+after = ["menus", "button-combos"]
+note = "Entering names and words with a controller."
+
+[[technique]]
+id = "reset-sequence"
+branch = "system"
+track = "assembly"
+after = ["nmi-frame-heartbeat"]
+note = "Warming up the PPU and clearing memory reliably."
 
 [[technique]]
 id = "cnrom-chr-switching"
@@ -339,7 +726,7 @@ note = "UxROM's writable tile memory: unpacking and animating tiles at run time.
 id = "mmc1-bank-switching"
 branch = "system"
 track = "assembly"
-after = ["6502-registers-memory"]
+after = ["subroutines-and-stack"]
 
 [[technique]]
 id = "mmc3-banking"
@@ -349,17 +736,18 @@ after = ["mmc1-bank-switching"]
 note = "Fine program and tile banks."
 
 [[technique]]
-id = "mmc3-scanline-irq"
-branch = "time"
-track = "assembly"
-after = ["mmc3-banking", "mid-frame-ppu-updates"]
-note = "An interrupt partway down the screen: status bars, splits and parallax."
-
-[[technique]]
 id = "battery-save"
 branch = "beyond"
 track = "assembly"
 after = ["mmc1-bank-switching"]
+note = "Battery-backed saves, validated with a checksum."
+
+[[technique]]
+id = "famicom-disk-system"
+branch = "beyond"
+track = "assembly"
+after = ["chr-ram-tile-streaming"]
+note = "Loading from the Famicom's disk drive."
 
 # ---------------------------------------------------------------- productions: published
 
@@ -369,7 +757,11 @@ name = "Meet the Machine"
 kind = "teaching"
 track = "assembly"
 status = "published"
-introduces = ["6502-registers-memory", "ppu-window-palettes", "test-and-branch", "nmi-frame-heartbeat"]
+introduces = [
+    "6502-registers-memory", "number-representation", "ppu-window-palettes", "tile-bitplanes", "test-and-branch",
+    "nmi-frame-heartbeat", "controller-input", "indexed-loops", "subroutines-and-stack", "add-subtract-carry",
+    "bit-operations", "multi-byte-numbers", "apu-pulse-tone", "debugging-by-observation",
+]
 
 [[production]]
 id = "assembly/dash"
@@ -378,16 +770,16 @@ kind = "game"
 track = "assembly"
 status = "published"
 introduces = [
-    "tile-bitplanes", "graphics-conversion", "metasprites", "sprite-animation", "controller-input",
-    "fixed-point-numbers", "run-movement", "jumps-that-feel-right", "nametables-and-attributes",
-    "tile-collision", "scrolling-column-feed", "stage-data", "sprite-zero-split", "decimal-counters",
-    "ntsc-pal-timing", "palette-swaps", "background-tile-animation", "game-states", "apu-sound",
+    "graphics-conversion", "metasprites", "sprite-animation", "button-edges", "fixed-point-numbers",
+    "run-movement", "jumps-that-feel-right", "nametables-and-attributes", "tile-collision", "box-collision",
+    "scrolling-column-feed", "stage-data", "sprite-zero-split", "decimal-counters", "tile-text",
+    "ntsc-pal-timing", "palette-swaps", "background-tile-animation", "game-states", "apu-sound-effects",
     "debugging-with-symbols",
 ]
 after = [
     { production = "assembly/meet-the-machine", thread = "Where the data lives", why = "use the registers, memory, PPU writes and frame heartbeat from Meet the Machine" },
 ]
-note = "Listed as rebuilt: a scrolling cross-country race, agreed 1 December 2026 ([plan](../../plans/2026-12-01-dash-rebuild.md)). The published seventeen units teach a subset until the rebuild lands. It's a deep first game: the NES needs more machinery than the Spectrum before a scrolling game is playable."
+note = "Listed as rebuilt: a scrolling cross-country race, agreed 1 December 2026 ([plan](../../plans/2026-12-01-dash-rebuild.md)). The published seventeen units teach a subset until the rebuild lands. It's a deep first game: the NES needs more machinery than the Spectrum before a scrolling game is playable. It also re-teaches tiles and the controller for readers who start here."
 
 # ---------------------------------------------------------------- productions: retiring coming-soon slots
 #
