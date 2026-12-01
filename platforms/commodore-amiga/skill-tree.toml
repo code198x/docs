@@ -23,6 +23,26 @@ name = "Commodore Amiga"
 short = "Amiga"
 agreed = "1 December 2026"
 
+[system.acronyms]
+amos = "AMOS"
+amal = "AMAL"
+sam = "SAM"
+mod = "MOD"
+ilbm = "ILBM"
+ehb = "EHB"
+cia = "CIA"
+ham = "HAM"
+iff = "IFF"
+aga = "AGA"
+ecs = "ECS"
+cd32 = "CD32"
+cd = "CD"
+rtg = "RTG"
+ahi = "AHI"
+saga = "SAGA"
+ammx = "AMMX"
+pistorm = "PiStorm"
+
 # ---------------------------------------------------------------- tracks
 
 [[track]]

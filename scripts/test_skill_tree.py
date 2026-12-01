@@ -221,6 +221,19 @@ class SystemTests(unittest.TestCase):
     def test_an_unagreed_tree_renders_as_a_draft(self):
         self.assertIn("**Status:** Draft.", self.render({"name": "Test"}))
 
+    def test_a_tree_labels_its_own_words(self):
+        text = self.render({"name": "Test", "acronyms": {"sprites": "SPRITES"}})
+        self.assertIn("| SPRITES |", text)
+
+    def test_a_tree_label_wins_over_the_family_list(self):
+        tree = tree_with(lambda t: t.update(system={"name": "Test", "acronyms": {"dma": "Dma!"}}))
+        self.assertEqual(st._label("dma-transfer", st.acronyms_for(tree)), "Dma! transfer")
+        self.assertEqual(st._label("dma-transfer"), "DMA transfer")
+
+    def test_acronyms_must_map_words_to_labels(self):
+        tree = tree_with(lambda t: t.update(system={"name": "Test", "acronyms": {"dma": 3}}))
+        self.assertIn("system: acronyms must map each word to a label", st.analyse(tree, BRANCHES).problems)
+
     def test_an_agreed_tree_states_its_date(self):
         text = self.render({"name": "Test", "agreed": "1 December 2026"})
         self.assertIn("was agreed on 1 December 2026.", text)

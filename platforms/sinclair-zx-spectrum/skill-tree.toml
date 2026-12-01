@@ -21,6 +21,18 @@ name = "ZX Spectrum"
 short = "Spectrum"
 agreed = "30 November 2026"
 
+[system.acronyms]
+z80 = "Z80"
+z80n = "Z80N"
+ay = "AY"
+128k = "128K"
+mmu = "MMU"
+nex = "NEX"
+nextbasic = "NextBASIC"
+nextzxos = "NextZXOS"
+ulaplus = "ULAplus"
+esxdos = "esxDOS"
+
 # ---------------------------------------------------------------- tracks
 
 [[track]]

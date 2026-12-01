@@ -20,6 +20,19 @@
 name = "NES"
 short = "NES"
 
+[system.acronyms]
+nes = "NES"
+ppu = "PPU"
+apu = "APU"
+oam = "OAM"
+chr = "CHR"
+prg = "PRG"
+nrom = "NROM"
+cnrom = "CNROM"
+uxrom = "UxROM"
+mmc1 = "MMC1"
+mmc3 = "MMC3"
+
 # ---------------------------------------------------------------- tracks
 
 [[track]]
