@@ -40,7 +40,7 @@ note = "A full track in its own right, never a stepping stone to assembly, and h
 id = "blitz"
 name = "Blitz Basic"
 owner = "blitz/course-brief.md"
-note = "A full track in its own right, held to the assembly bar. Meet Blitz is published; the course brief proposes a switch puzzle as the opening game. The old lineup's seven coming-soon titles are retiring."
+note = "A full track in its own right, held to the assembly bar. Meet Blitz is published; the course brief proposes a switch puzzle as the opening game. The old lineup's seven coming-soon titles are retiring. The library's only Blitz source is a 2017 book; the period Blitz Basic 2 manual is missing, so several Blitz techniques need a source before a brief relies on them."
 
 # ---------------------------------------------------------------- techniques: 68000 assembly
 
@@ -340,7 +340,7 @@ after = ["object-tables"]
 id = "combat-state-machines"
 branch = "minds"
 track = "assembly"
-after = ["object-tables"]
+after = ["enemy-state-machines"]
 
 [[technique]]
 id = "destructible-terrain"
@@ -439,13 +439,13 @@ note = "Post-period: Emu198x breakpoints and watches from Debug198x symbols."
 id = "os-return"
 branch = "system"
 track = "assembly"
-after = ["68000-registers-and-memory"]
+after = ["os-friendly-startup"]
 
 [[technique]]
 id = "dos-file-loading"
 branch = "beyond"
 track = "assembly"
-after = ["68000-registers-and-memory"]
+after = ["system-libraries"]
 
 [[technique]]
 id = "custom-disk-loading"
@@ -464,6 +464,334 @@ id = "save-games"
 branch = "beyond"
 track = "assembly"
 after = ["persistent-state", "dos-file-loading"]
+
+# Hardware the manual covers, machine-neutral game techniques and system programming, added 1 December 2026.
+
+[[technique]]
+id = "ham-pictures"
+branch = "drawing"
+track = "assembly"
+after = ["ilbm-pictures"]
+note = "Hold-and-modify: 4,096 colours on screen at once, for still pictures."
+
+[[technique]]
+id = "hires-and-interlace"
+branch = "drawing"
+track = "assembly"
+after = ["bitplane-screen"]
+
+[[technique]]
+id = "overscan-display"
+branch = "drawing"
+track = "assembly"
+after = ["bitplane-screen"]
+
+[[technique]]
+id = "interleaved-bitplanes"
+branch = "data"
+track = "assembly"
+after = ["blitter-copy"]
+note = "Storing a shape's planes line by line so one blit draws every plane."
+
+[[technique]]
+id = "copper-interrupts"
+branch = "time"
+track = "assembly"
+after = ["copper-display-lists", "vertical-blank-interrupts"]
+
+[[technique]]
+id = "copper-sprite-reuse"
+branch = "drawing"
+track = "assembly"
+after = ["sprite-reuse", "copper-display-lists"]
+
+[[technique]]
+id = "copper-chunky-effects"
+branch = "drawing"
+track = "assembly"
+after = ["copper-display-lists"]
+note = "Colour changes every few pixels as a coarse full-colour screen, for plasmas and similar effects."
+
+[[technique]]
+id = "split-screen-two-player"
+branch = "drawing"
+track = "assembly"
+after = ["copper-display-lists", "two-player-input"]
+
+[[technique]]
+id = "blitter-minterms"
+branch = "drawing"
+track = "assembly"
+after = ["blitter-copy"]
+
+[[technique]]
+id = "blitter-area-fill"
+branch = "drawing"
+track = "assembly"
+after = ["blitter-line-drawing"]
+
+[[technique]]
+id = "blitter-interrupts"
+branch = "time"
+track = "assembly"
+after = ["blitter-copy", "vertical-blank-interrupts"]
+
+[[technique]]
+id = "paula-streaming"
+branch = "sound"
+track = "assembly"
+after = ["paula-samples", "vertical-blank-interrupts"]
+note = "Audio interrupts that queue the next block, for samples longer than one buffer."
+
+[[technique]]
+id = "paula-modulation"
+branch = "sound"
+track = "assembly"
+after = ["paula-samples"]
+
+[[technique]]
+id = "audio-low-pass-filter"
+branch = "sound"
+track = "assembly"
+after = ["paula-samples"]
+
+[[technique]]
+id = "software-channel-mixing"
+branch = "sound"
+track = "assembly"
+after = ["paula-streaming"]
+evidence = "needs source"
+note = "More voices than Paula's four, mixed by the CPU."
+
+[[technique]]
+id = "cia-timers"
+branch = "time"
+track = "assembly"
+after = ["vertical-blank-interrupts"]
+
+[[technique]]
+id = "keyboard-input"
+branch = "input"
+track = "assembly"
+after = ["68000-registers-and-memory"]
+
+[[technique]]
+id = "two-player-input"
+branch = "input"
+track = "assembly"
+after = ["joystick-input"]
+
+[[technique]]
+id = "proportional-controllers"
+branch = "input"
+track = "assembly"
+after = ["joystick-input"]
+note = "Paddles and other analogue controllers on the pot counters."
+
+[[technique]]
+id = "chip-and-fast-memory"
+branch = "data"
+track = "assembly"
+after = ["68000-registers-and-memory"]
+
+[[technique]]
+id = "serial-link-play"
+branch = "beyond"
+track = "assembly"
+after = ["68000-registers-and-memory"]
+note = "Two Amigas joined by a null-modem cable."
+
+[[technique]]
+id = "multiplying-and-dividing"
+branch = "numbers"
+track = "assembly"
+after = ["68000-registers-and-memory"]
+
+[[technique]]
+id = "fixed-point-trigonometry"
+branch = "numbers"
+track = "assembly"
+after = ["fixed-point-motion", "multiplying-and-dividing"]
+
+[[technique]]
+id = "friction"
+branch = "moving"
+track = "assembly"
+after = ["fixed-point-motion"]
+
+[[technique]]
+id = "circle-collisions"
+branch = "moving"
+track = "assembly"
+after = ["fixed-point-motion"]
+
+[[technique]]
+id = "formations"
+branch = "moving"
+track = "assembly"
+after = ["fixed-point-motion", "object-tables"]
+
+[[technique]]
+id = "clipping"
+branch = "drawing"
+track = "assembly"
+after = ["blitter-line-drawing"]
+
+[[technique]]
+id = "wireframe-3d"
+branch = "drawing"
+track = "assembly"
+after = ["fixed-point-trigonometry", "clipping"]
+
+[[technique]]
+id = "filled-3d"
+branch = "drawing"
+track = "assembly"
+after = ["wireframe-3d", "blitter-area-fill", "double-buffering"]
+
+[[technique]]
+id = "grid-pathfinding"
+branch = "minds"
+track = "assembly"
+after = ["tile-maps"]
+
+[[technique]]
+id = "enemy-state-machines"
+branch = "minds"
+track = "assembly"
+after = ["object-tables"]
+
+[[technique]]
+id = "influence-maps"
+branch = "minds"
+track = "assembly"
+after = ["grid-pathfinding"]
+
+[[technique]]
+id = "move-generation"
+branch = "minds"
+track = "assembly"
+after = ["object-tables"]
+
+[[technique]]
+id = "minimax"
+branch = "minds"
+track = "assembly"
+after = ["move-generation"]
+
+[[technique]]
+id = "alpha-beta-pruning"
+branch = "minds"
+track = "assembly"
+after = ["minimax"]
+
+[[technique]]
+id = "two-word-parser"
+branch = "words"
+track = "assembly"
+after = ["bitmap-text", "keyboard-input"]
+evidence = "needs source"
+
+[[technique]]
+id = "text-compression"
+branch = "words"
+track = "assembly"
+after = ["68000-registers-and-memory"]
+evidence = "needs source"
+
+[[technique]]
+id = "data-compression"
+branch = "data"
+track = "assembly"
+after = ["68000-registers-and-memory"]
+
+[[technique]]
+id = "procedural-worlds"
+branch = "world"
+track = "assembly"
+after = ["pseudo-random-numbers", "room-data"]
+
+[[technique]]
+id = "fog-of-war"
+branch = "world"
+track = "assembly"
+after = ["tile-maps"]
+
+[[technique]]
+id = "line-clears"
+branch = "rules"
+track = "assembly"
+after = ["tile-maps"]
+
+[[technique]]
+id = "recorded-input-demos"
+branch = "rules"
+track = "assembly"
+after = ["joystick-input", "pseudo-random-numbers"]
+note = "Attract-mode demos played back from recorded input."
+
+[[technique]]
+id = "high-score-entry"
+branch = "interfaces"
+track = "assembly"
+after = ["bitmap-text", "joystick-input"]
+
+[[technique]]
+id = "level-editor"
+branch = "interfaces"
+track = "assembly"
+after = ["menus-and-options", "tile-maps", "mouse-input"]
+
+[[technique]]
+id = "music-editor"
+branch = "sound"
+track = "assembly"
+after = ["tracker-music-replay", "menus-and-options"]
+
+[[technique]]
+id = "turn-agreement"
+branch = "beyond"
+track = "assembly"
+after = ["serial-link-play"]
+
+[[technique]]
+id = "resuming-a-match"
+branch = "beyond"
+track = "assembly"
+after = ["turn-agreement", "persistent-state"]
+
+[[technique]]
+id = "os-friendly-startup"
+branch = "system"
+track = "assembly"
+after = ["68000-registers-and-memory"]
+
+[[technique]]
+id = "system-libraries"
+branch = "system"
+track = "assembly"
+after = ["os-friendly-startup"]
+note = "Opening exec, graphics and dos libraries and calling them."
+
+[[technique]]
+id = "intuition-windows-and-menus"
+branch = "interfaces"
+track = "assembly"
+after = ["system-libraries"]
+
+[[technique]]
+id = "intuition-gadgets"
+branch = "interfaces"
+track = "assembly"
+after = ["intuition-windows-and-menus"]
+
+[[technique]]
+id = "narrator-speech"
+branch = "sound"
+track = "assembly"
+after = ["system-libraries"]
+note = "Speech from the narrator device."
+
 
 # ---------------------------------------------------------------- techniques: AMOS
 
@@ -646,6 +974,86 @@ branch = "time"
 track = "amos"
 after = ["amos-frame-loop"]
 
+[[technique]]
+id = "amos-mouse-zones"
+branch = "input"
+track = "amos"
+after = ["amos-screens-and-palette"]
+
+[[technique]]
+id = "amos-menus"
+branch = "interfaces"
+track = "amos"
+after = ["amos-mouse-zones"]
+
+[[technique]]
+id = "amos-rainbows"
+branch = "drawing"
+track = "amos"
+after = ["amos-screens-and-palette"]
+
+[[technique]]
+id = "amos-iff-pictures"
+branch = "drawing"
+track = "amos"
+after = ["amos-screens-and-palette"]
+
+[[technique]]
+id = "amos-text-and-fonts"
+branch = "words"
+track = "amos"
+after = ["amos-screens-and-palette"]
+
+[[technique]]
+id = "amos-compiler"
+branch = "time"
+track = "amos"
+after = ["amos-measuring-speed"]
+
+[[technique]]
+id = "amos-3d"
+branch = "drawing"
+track = "amos"
+after = ["amos-object-arrays"]
+
+[[technique]]
+id = "amos-projectiles"
+branch = "moving"
+track = "amos"
+after = ["amos-object-arrays"]
+
+[[technique]]
+id = "amos-state-machines"
+branch = "minds"
+track = "amos"
+after = ["amos-object-arrays"]
+
+[[technique]]
+id = "amos-grid-pathfinding"
+branch = "minds"
+track = "amos"
+after = ["amos-level-data"]
+
+[[technique]]
+id = "amos-two-player"
+branch = "input"
+track = "amos"
+after = ["amos-joystick"]
+
+[[technique]]
+id = "amos-high-score-table"
+branch = "data"
+track = "amos"
+after = ["amos-save-and-load"]
+
+[[technique]]
+id = "amos-parser"
+branch = "words"
+track = "amos"
+after = ["amos-text-and-fonts"]
+evidence = "needs source"
+
+
 # ---------------------------------------------------------------- techniques: Blitz Basic
 
 [[technique]]
@@ -742,7 +1150,7 @@ after = ["blitz-board-arrays"]
 id = "blitz-copper-splits"
 branch = "drawing"
 track = "blitz"
-after = ["blitz-slices"]
+after = ["blitz-copper-lists"]
 
 [[technique]]
 id = "blitz-dual-playfield"
@@ -773,6 +1181,83 @@ id = "blitz-track-data"
 branch = "world"
 track = "blitz"
 after = ["blitz-smooth-scrolling"]
+
+[[technique]]
+id = "blitz-statements-and-functions"
+branch = "data"
+track = "blitz"
+after = ["blitz-types"]
+
+[[technique]]
+id = "blitz-velocity-and-gravity"
+branch = "moving"
+track = "blitz"
+after = ["blitz-frame-loop"]
+
+[[technique]]
+id = "blitz-tile-maps"
+branch = "drawing"
+track = "blitz"
+after = ["blitz-shapes-and-blitting"]
+
+[[technique]]
+id = "blitz-copper-lists"
+branch = "drawing"
+track = "blitz"
+after = ["blitz-slices"]
+evidence = "needs source"
+
+[[technique]]
+id = "blitz-sound-and-samples"
+branch = "sound"
+track = "blitz"
+after = ["blitz-compile-and-run"]
+
+[[technique]]
+id = "blitz-mod-replay"
+branch = "sound"
+track = "blitz"
+after = ["blitz-sound-and-samples"]
+
+[[technique]]
+id = "blitz-gui-tools"
+branch = "interfaces"
+track = "blitz"
+after = ["blitz-modes"]
+evidence = "needs source"
+note = "Intuition windows, menus and gadgets from Blitz, for tools such as editors."
+
+[[technique]]
+id = "blitz-inline-assembly"
+branch = "system"
+track = "blitz"
+after = ["blitz-hardware-access"]
+evidence = "partly"
+
+[[technique]]
+id = "blitz-file-io-and-saving"
+branch = "beyond"
+track = "blitz"
+after = ["blitz-types"]
+
+[[technique]]
+id = "blitz-state-machines"
+branch = "minds"
+track = "blitz"
+after = ["blitz-newtype-lists"]
+
+[[technique]]
+id = "blitz-grid-pathfinding"
+branch = "minds"
+track = "blitz"
+after = ["blitz-board-arrays"]
+
+[[technique]]
+id = "blitz-level-editor"
+branch = "interfaces"
+track = "blitz"
+after = ["blitz-gui-tools", "blitz-tile-maps"]
+
 
 # ---------------------------------------------------------------- productions: 68000 assembly
 

@@ -12,7 +12,7 @@ This map is a view of the Amiga [skill tree](skill-tree.toml). Techniques form t
 
 Continuous movement, velocity, gravity, jumps, physics and steering.
 
-13 techniques, 8 open.
+18 techniques, 13 open.
 
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
@@ -24,17 +24,22 @@ Continuous movement, velocity, gravity, jumps, physics and steering.
 | Jump physics | 68000 assembly | Fixed point motion | *open slot* |
 | Bullet patterns | 68000 assembly | Fixed point motion, Object tables | *open slot* |
 | Camera dead zones | 68000 assembly | Hardware scrolling | *open slot* |
+| Friction | 68000 assembly | Fixed point motion | *open slot* |
+| Circle collisions | 68000 assembly | Fixed point motion | *open slot* |
+| Formations | 68000 assembly | Fixed point motion, Object tables | *open slot* |
 | AMAL movement | AMOS | AMOS bobs | Meet AMOS |
 | AMOS collision | AMOS | AMOS bobs | Meet AMOS |
 | AMOS gravity | AMOS | AMAL movement | *open slot* |
+| AMOS projectiles | AMOS | AMOS object arrays | *open slot* |
 | Blitz collision | Blitz Basic | Blitz shapes and blitting | Meet Blitz |
 | Blitz projectile arcs | Blitz Basic | Blitz newtype lists | *open slot* |
+| Blitz velocity and gravity | Blitz Basic | Blitz frame loop | *open slot* |
 
 ### Drawing the screen
 
 Characters, pixels, sprites, masks, colour limits, scrolling, layers, projection and 3D.
 
-37 techniques, 19 open.
+53 techniques, 35 open.
 
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
@@ -62,25 +67,41 @@ Characters, pixels, sprites, masks, colour limits, scrolling, layers, projection
 | Large blitter objects | 68000 assembly | Double buffering | *open slot* |
 | Y depth sorting | 68000 assembly | Blitter masked objects, Object tables | *open slot* |
 | Isometric projection | 68000 assembly | Tile maps, Y depth sorting | *open slot* |
+| Ham pictures | 68000 assembly | ILBM pictures | *open slot* |
+| Hires and interlace | 68000 assembly | Bitplane screen | *open slot* |
+| Overscan display | 68000 assembly | Bitplane screen | *open slot* |
+| Copper sprite reuse | 68000 assembly | Sprite reuse, Copper display lists | *open slot* |
+| Copper chunky effects | 68000 assembly | Copper display lists | *open slot* |
+| Split screen two player | 68000 assembly | Copper display lists, Two player input | *open slot* |
+| Blitter minterms | 68000 assembly | Blitter copy | *open slot* |
+| Blitter area fill | 68000 assembly | Blitter line drawing | *open slot* |
+| Clipping | 68000 assembly | Blitter line drawing | *open slot* |
+| Wireframe 3D | 68000 assembly | Fixed point trigonometry, Clipping | *open slot* |
+| Filled 3D | 68000 assembly | Wireframe 3D, Blitter area fill, Double buffering | *open slot* |
 | AMOS screens and palette | AMOS | AMOS programs and variables | Meet AMOS |
 | AMOS drawing | AMOS | AMOS screens and palette | Meet AMOS |
 | AMOS bobs | AMOS | AMOS drawing | Meet AMOS |
 | AMOS hardware sprites | AMOS | AMOS bobs | *open slot* |
 | AMOS screen swap | AMOS | AMOS bobs | *open slot* |
 | AMOS screen offset scrolling | AMOS | AMOS screen swap | *open slot* |
+| AMOS rainbows | AMOS | AMOS screens and palette | *open slot* |
+| AMOS iff pictures | AMOS | AMOS screens and palette | *open slot* |
+| AMOS 3D | AMOS | AMOS object arrays | *open slot* |
 | Blitz slices | Blitz Basic | Blitz modes | Meet Blitz |
 | Blitz shapes and blitting | Blitz Basic | Blitz slices | Meet Blitz |
 | Blitz shape animation | Blitz Basic | Blitz shapes and blitting | Meet Blitz |
 | Blitz smooth scrolling | Blitz Basic | Blitz slices | Meet Blitz |
 | Blitz hardware sprites | Blitz Basic | Blitz slices | Meet Blitz |
-| Blitz copper splits | Blitz Basic | Blitz slices | *open slot* |
 | Blitz dual playfield | Blitz Basic | Blitz smooth scrolling | *open slot* |
+| Blitz tile maps | Blitz Basic | Blitz shapes and blitting | *open slot* |
+| Blitz copper lists (needs source) | Blitz Basic | Blitz slices | *open slot* |
+| Blitz copper splits | Blitz Basic | Blitz copper lists | *open slot* |
 
 ### Reading a world
 
 Boards, maps, rooms, hidden information, and what the player can and cannot see.
 
-9 techniques, 7 open.
+11 techniques, 9 open.
 
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
@@ -88,6 +109,8 @@ Boards, maps, rooms, hidden information, and what the player can and cannot see.
 | Room data | 68000 assembly | Tile maps | *open slot* |
 | Persistent state | 68000 assembly | Room data | *open slot* |
 | Connected world | 68000 assembly | Room data, Hardware scrolling | *open slot* |
+| Procedural worlds | 68000 assembly | Pseudo random numbers, Room data | *open slot* |
+| Fog of war | 68000 assembly | Tile maps | *open slot* |
 | AMOS level data | AMOS | AMOS procedures | *open slot* |
 | AMOS room data | AMOS | AMOS level data | *open slot* |
 | Blitz board arrays | Blitz Basic | Blitz types | Switch puzzle |
@@ -98,7 +121,7 @@ Boards, maps, rooms, hidden information, and what the player can and cannot see.
 
 Variables, arrays, records, pools, memory layout, encoding, compression and paging.
 
-12 techniques, 4 open.
+17 techniques, 9 open.
 
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
@@ -107,23 +130,30 @@ Variables, arrays, records, pools, memory layout, encoding, compression and pagi
 | Level tables | 68000 assembly | 68000 registers and memory | Flock |
 | Object tables | 68000 assembly | 68000 registers and memory | *open slot* |
 | Debugging with symbols | 68000 assembly | Debugging by observation | *open slot* |
+| Interleaved bitplanes | 68000 assembly | Blitter copy | *open slot* |
+| Chip and fast memory | 68000 assembly | 68000 registers and memory | *open slot* |
+| Data compression | 68000 assembly | 68000 registers and memory | *open slot* |
 | AMOS programs and variables | AMOS |  | Meet AMOS |
 | AMOS procedures | AMOS | AMOS decisions and loops | Meet AMOS |
 | AMOS personal best | AMOS | AMOS programs and variables | Bank or Risk |
 | AMOS object arrays | AMOS | AMOS procedures | *open slot* |
 | AMOS banks | AMOS | AMOS bobs | *open slot* |
+| AMOS high score table | AMOS | AMOS save and load | *open slot* |
 | Blitz types | Blitz Basic | Blitz compile and run | Meet Blitz |
 | Blitz newtype lists | Blitz Basic | Blitz types | Meet Blitz |
+| Blitz statements and functions | Blitz Basic | Blitz types | *open slot* |
 
 ### Rules and their order
 
 Game loops, turns, update order, game rules, scoring, economies and fairness.
 
-5 techniques, 2 open.
+7 techniques, 4 open.
 
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
 | Ability gating | 68000 assembly | Connected world | *open slot* |
+| Line clears | 68000 assembly | Tile maps | *open slot* |
+| Recorded input demos | 68000 assembly | Joystick input, Pseudo random numbers | *open slot* |
 | AMOS decisions and loops | AMOS | AMOS programs and variables | Meet AMOS |
 | AMOS turn rules | AMOS | AMOS decisions and loops | Bank or Risk |
 | AMOS piece rotation | AMOS | AMOS object arrays | *open slot* |
@@ -133,42 +163,53 @@ Game loops, turns, update order, game rules, scoring, economies and fairness.
 
 Reading the player: keyboards, joysticks, paddles, light guns, analogue sticks, mice and touch; debouncing, chords, repeats and deadzones.
 
-4 techniques, 1 open.
+9 techniques, 6 open.
 
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
 | Joystick input | 68000 assembly | 68000 registers and memory | Meet the Machine |
 | Mouse input | 68000 assembly | 68000 registers and memory | *open slot* |
+| Keyboard input | 68000 assembly | 68000 registers and memory | *open slot* |
+| Two player input | 68000 assembly | Joystick input | *open slot* |
+| Proportional controllers | 68000 assembly | Joystick input | *open slot* |
 | AMOS joystick | AMOS | AMOS programs and variables | Meet AMOS |
+| AMOS mouse zones | AMOS | AMOS screens and palette | *open slot* |
+| AMOS two player | AMOS | AMOS joystick | *open slot* |
 | Blitz joystick | Blitz Basic | Blitz frame loop | Meet Blitz |
 
 ### Numbers
 
 Arithmetic on the machine: multi-byte and signed values, multiplying and dividing without hardware help, decimal and BCD, fixed point, lookup tables, trigonometry and random numbers.
 
-3 techniques, 1 open.
+5 techniques, 3 open.
 
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
 | Decimal score | 68000 assembly | 68000 registers and memory | Flock |
 | Pseudo random numbers | 68000 assembly | 68000 registers and memory | *open slot* |
+| Multiplying and dividing | 68000 assembly | 68000 registers and memory | *open slot* |
+| Fixed point trigonometry | 68000 assembly | Fixed point motion, Multiplying and dividing | *open slot* |
 | AMOS random numbers | AMOS | AMOS programs and variables | Bank or Risk |
 
 ### Words and text
 
 Strings, printing and wrapping text, parsing commands, dictionaries, dialogue, text compression and character sets.
 
-1 techniques, 0 open.
+5 techniques, 4 open.
 
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
 | Bitmap text | 68000 assembly | Bitplane screen | Copperplate |
+| Two word parser (needs source) | 68000 assembly | Bitmap text, Keyboard input | *open slot* |
+| Text compression (needs source) | 68000 assembly | 68000 registers and memory | *open slot* |
+| AMOS text and fonts | AMOS | AMOS screens and palette | *open slot* |
+| AMOS parser (needs source) | AMOS | AMOS text and fonts | *open slot* |
 
 ### Minds
 
 Opponents and enemies: fixed rules, patrols, state machines, pathfinding, search and influence.
 
-6 techniques, 4 open.
+16 techniques, 14 open.
 
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
@@ -176,14 +217,24 @@ Opponents and enemies: fixed rules, patrols, state machines, pathfinding, search
 | Autonomous walkers | 68000 assembly | Object tables | Exodus (candidate brief) |
 | Enemy personalities | 68000 assembly | Tile maps, Object tables | *open slot* |
 | Boss patterns | 68000 assembly | Object tables | *open slot* |
-| Combat state machines | 68000 assembly | Object tables | *open slot* |
+| Grid pathfinding | 68000 assembly | Tile maps | *open slot* |
+| Enemy state machines | 68000 assembly | Object tables | *open slot* |
+| Influence maps | 68000 assembly | Grid pathfinding | *open slot* |
+| Move generation | 68000 assembly | Object tables | *open slot* |
+| Minimax | 68000 assembly | Move generation | *open slot* |
+| Alpha beta pruning | 68000 assembly | Minimax | *open slot* |
 | AMOS chase ai | AMOS | AMOS object arrays | *open slot* |
+| AMOS state machines | AMOS | AMOS object arrays | *open slot* |
+| AMOS grid pathfinding | AMOS | AMOS level data | *open slot* |
+| Blitz state machines | Blitz Basic | Blitz newtype lists | *open slot* |
+| Blitz grid pathfinding | Blitz Basic | Blitz board arrays | *open slot* |
+| Combat state machines | 68000 assembly | Enemy state machines | *open slot* |
 
 ### Sound
 
 Effects, tunes, several voices, sound chips, samples and composing for them.
 
-8 techniques, 5 open.
+16 techniques, 13 open.
 
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
@@ -192,15 +243,23 @@ Effects, tunes, several voices, sound chips, samples and composing for them.
 | Paula samples | 68000 assembly | Paula tones | *open slot* |
 | Tracker music replay (needs source) | 68000 assembly | Paula samples, Vertical blank timing | *open slot* |
 | Music and effects sharing | 68000 assembly | Tracker music replay, Sound effects on events | *open slot* |
+| Paula streaming | 68000 assembly | Paula samples, Vertical blank interrupts | *open slot* |
+| Paula modulation | 68000 assembly | Paula samples | *open slot* |
+| Audio low pass filter | 68000 assembly | Paula samples | *open slot* |
+| Software channel mixing (needs source) | 68000 assembly | Paula streaming | *open slot* |
+| Music editor | 68000 assembly | Tracker music replay, Menus and options | *open slot* |
+| Narrator speech | 68000 assembly | System libraries | *open slot* |
 | AMOS sound | AMOS | AMOS programs and variables | Meet AMOS |
 | AMOS music | AMOS | AMOS sound | *open slot* |
 | AMOS SAM samples | AMOS | AMOS sound | *open slot* |
+| Blitz sound and samples | Blitz Basic | Blitz compile and run | *open slot* |
+| Blitz MOD replay | Blitz Basic | Blitz sound and samples | *open slot* |
 
 ### Time and coordination
 
 Frame clocks, interrupts, budgets, contention, beam timing, and processors that work in parallel.
 
-10 techniques, 6 open.
+14 techniques, 10 open.
 
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
@@ -210,8 +269,12 @@ Frame clocks, interrupts, budgets, contention, beam timing, and processors that 
 | Frame budget measuring | 68000 assembly | Vertical blank timing | *open slot* |
 | Blitter scheduling | 68000 assembly | Blitter masked objects, Frame budget measuring | *open slot* |
 | PAL NTSC detection | 68000 assembly | Vertical blank timing | *open slot* |
+| Copper interrupts | 68000 assembly | Copper display lists, Vertical blank interrupts | *open slot* |
+| Blitter interrupts | 68000 assembly | Blitter copy, Vertical blank interrupts | *open slot* |
+| Cia timers | 68000 assembly | Vertical blank interrupts | *open slot* |
 | AMOS frame loop | AMOS | AMOS decisions and loops | Meet AMOS |
 | AMOS measuring speed | AMOS | AMOS frame loop | *open slot* |
+| AMOS compiler | AMOS | AMOS measuring speed | *open slot* |
 | Blitz frame loop | Blitz Basic | Blitz types | Meet Blitz |
 | Blitz many objects at speed | Blitz Basic | Blitz newtype lists, Blitz frame loop | *open slot* |
 
@@ -219,40 +282,54 @@ Frame clocks, interrupts, budgets, contention, beam timing, and processors that 
 
 Dealing with people: menus, editing, text entry, mice, windows and on-machine editors.
 
-2 techniques, 1 open.
+9 techniques, 8 open.
 
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
 | Menus and options | 68000 assembly | Joystick input, Bitmap text | *open slot* |
+| High score entry | 68000 assembly | Bitmap text, Joystick input | *open slot* |
+| Level editor | 68000 assembly | Menus and options, Tile maps, Mouse input | *open slot* |
+| Intuition windows and menus | 68000 assembly | System libraries | *open slot* |
+| Intuition gadgets | 68000 assembly | Intuition windows and menus | *open slot* |
 | AMOS scorecard | AMOS | AMOS drawing | Bank or Risk |
+| AMOS menus | AMOS | AMOS mouse zones | *open slot* |
+| Blitz gui tools (needs source) | Blitz Basic | Blitz modes | *open slot* |
+| Blitz level editor | Blitz Basic | Blitz gui tools, Blitz tile maps | *open slot* |
 
 ### The system underneath
 
 What the machine provides: ROM routines, operating system calls, libraries, files and multitasking.
 
-4 techniques, 0 open.
+7 techniques, 3 open.
 
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
-| OS return | 68000 assembly | 68000 registers and memory | Copperplate |
+| OS friendly startup | 68000 assembly | 68000 registers and memory | *open slot* |
+| System libraries | 68000 assembly | OS friendly startup | *open slot* |
 | Blitz compile and run | Blitz Basic |  | Meet Blitz |
 | Blitz modes | Blitz Basic | Blitz compile and run | Meet Blitz |
 | Blitz hardware access | Blitz Basic | Blitz modes | Meet Blitz |
+| Blitz inline assembly (partly) | Blitz Basic | Blitz hardware access | *open slot* |
+| OS return | 68000 assembly | OS friendly startup | Copperplate |
 
 ### Beyond the machine
 
 Tape, disks, loaders, peripherals, networks and sharing work between machines.
 
-6 techniques, 5 open.
+10 techniques, 9 open.
 
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
-| DOS file loading | 68000 assembly | 68000 registers and memory | *open slot* |
+| DOS file loading | 68000 assembly | System libraries | *open slot* |
 | Custom disk loading | 68000 assembly | DOS file loading | *open slot* |
 | Multi disk games | 68000 assembly | Custom disk loading | *open slot* |
 | Save games | 68000 assembly | Persistent state, DOS file loading | *open slot* |
+| Serial link play | 68000 assembly | 68000 registers and memory | *open slot* |
+| Turn agreement | 68000 assembly | Serial link play | *open slot* |
+| Resuming a match | 68000 assembly | Turn agreement, Persistent state | *open slot* |
 | AMOS saving programs | AMOS | AMOS programs and variables | Meet AMOS |
 | AMOS save and load | AMOS | AMOS room data, AMOS saving programs | *open slot* |
+| Blitz file io and saving | Blitz Basic | Blitz types | *open slot* |
 
 ## Tracks
 
@@ -317,7 +394,7 @@ Retiring: Star Catcher, Crate Stack, Space Swarm, Bounce Back, Warren, Dungeon D
 
 ### Blitz Basic
 
-A full track in its own right, held to the assembly bar. Meet Blitz is published; the course brief proposes a switch puzzle as the opening game. The old lineup's seven coming-soon titles are retiring.
+A full track in its own right, held to the assembly bar. Meet Blitz is published; the course brief proposes a switch puzzle as the opening game. The old lineup's seven coming-soon titles are retiring. The library's only Blitz source is a 2017 book; the period Blitz Basic 2 manual is missing, so several Blitz techniques need a source before a brief relies on them.
 
 Detail: [blitz/course-brief.md](blitz/course-brief.md)
 
@@ -345,4 +422,5 @@ Techniques a proposal needs that no production introduces yet. Each is either ta
 
 - **Flock, rebuilt** needs Fixed point motion, Object tables.
 - **Exodus (candidate brief)** needs Object tables.
+- **Copperplate** needs OS friendly startup.
 - **Copperplate** waits for a game to sit beside.
