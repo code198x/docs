@@ -1,0 +1,26 @@
+# Rebuild Meteor Storm: a scrolling voyage on the 128K
+
+Status: in discussion. Decision 1 is agreed; the rest are open and are settled one at a time with the owner.
+
+## Why
+
+Meteor Storm is today's first Spectrum assembly game: a timed, boosted dodge through a meteor field, accepted after native play, with 36 published lessons. A visual review on 1 December 2026 found it closest of the first games to the bar. It still had an empty black playfield, an unframed status area, a plain font and one small meteor shape. The owner chose a late-era look, as for Dash, Flock and Starfield.
+
+The [Spectrum skill tree](../platforms/sinclair-zx-spectrum/curriculum.md) places the rebuild mid-track as a 128K showcase. It introduces masked sprites over a detailed backdrop, double buffering with the shadow screen, and AY music on interrupts. Earlier new games teach object pools, collision, the frame clock, dirty rectangles and profiling, and 128K paging. Today's course stays published as the assembly opener until a new first game replaces it, and the rebuild then takes its address.
+
+## Decisions
+
+1. **The design, reopened.** *Agreed 2026-12-01:* the owner chose to rethink the game rather than keep the accepted play exactly. The new core is a **scrolling voyage**.
+   - Dodge-and-collect stays, but the game becomes a journey: the storm scrolls as the ship travels a hand-built route through distinct places, such as a belt, a ring planet's shadow and a nebula.
+   - The route has forks where the player chooses a safer or a richer path.
+   - Boost, lives and checkpoints replace the timed, one-life run.
+   - It stays distinct from its neighbours: Starfield (C64) is now the shooter, and the Spectrum BASIC games already have a lander (Touchdown) and a docking game (Drift). It does not add shooting.
+2. **Where scrolling is taught.** Open.
+3. **Colour and attribute clash.** Open.
+4. **The ship: movement, boost and inertia.** Open.
+5. **Hazards and places.** Open.
+6. **Lives, checkpoints and scoring.** Open.
+7. **Graphics: sprites, backdrop and the art pipeline.** Open.
+8. **Sound.** Open.
+9. **Machines: 128K models, and the 48K.** Open.
+10. **Unit addresses:** where each of today's 36 units redirects. Open.
