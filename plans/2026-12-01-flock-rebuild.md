@@ -55,10 +55,119 @@ These come from Flock's role as the first Amiga game and aren't reopened by the 
 
    This has a consequence for the art. A learner's field has no hand-painted picture, so the game must build each background from its map at the start of the field, copying cell graphics into the bitplanes with the CPU (no Blitter). The supplied fields are built the same way, which also saves memory: six full 16-colour screens would be about 240 KB. Step 3 must show that a cell-built field still looks like a place, not a grid, using cell variants and placed details.
 8. **Sound.** *Agreed 2026-12-01:* sampled effects, with music as tones. Short samples give the bark, the baa, the fox and the splash: the Amiga's signature sound, and simple to play, since Paula only needs the data's address, its length and a period. The title and fold-filled jingles stay as synthesised tones. Sampled music instruments remain a later game's subject. Every sample is our own recording or clearly licensed, with its provenance kept beside the source.
-9. **Region.** *Agreed 2026-12-01:* detect and adapt. At start-up the game counts the lines in a frame (312 on PAL, 262 on NTSC) and picks speed, clock and sound-period tables to match, so both play the same. Play fits in 200 lines so it works on NTSC; the extra PAL lines hold the status bar and border. A faster check through `VPOSR`'s chip-ID bits counts only if a primary source confirms it on every OCS Agnus. Earlier listings target PAL, the A500's usual configuration in Emu198x, and the unit after the clock teaches detection, as in Dash.
-10. **Unit addresses:** where each of today's 18 units redirects. Open.
+9. **Region.** *Agreed 2026-12-01:* detect and adapt. At start-up the game counts the lines in a frame (312 on PAL, 262 on NTSC) and picks speed, clock and sound-period tables to match, so both play the same. Play fits in 200 lines so it works on NTSC; the extra PAL lines hold the status bar and border. A faster check through `VPOSR`'s chip-ID bits counts only if a primary source confirms it on every OCS Agnus. Earlier listings target PAL, and the unit after the clock teaches detection, as in Dash.
+10. **Unit addresses.** *Proposed:* each old address redirects to the new unit that covers the same idea, as the table shows. If the teaching order changes during the build, update this mapping with it.
+
+    | Old unit | Redirects to new unit |
+    |---|---|
+    | 1 The Farmyard | 1 The field on screen |
+    | 2 The Sheep | 2 A sprite by hand |
+    | 3 Steering | 3 Steering the dog |
+    | 4 The Amble | 5 Running animation |
+    | 5 The Tractor | 20 The fox |
+    | 6 Squashed | 21 Caught |
+    | 7 The Flock in Hand | 15 Quota, clock and tries |
+    | 8 Busy Lanes | 8 Six sheep |
+    | 9 The Fold | 13 The gate and the fold |
+    | 10 Keeping Score | 14 The status bar |
+    | 11 A Soft Baa | 17 Bark and baa |
+    | 12 The Stream | 18 The stream |
+    | 13 The Duck | 19 Which sheep? |
+    | 14 The Cow | 12 Walls |
+    | 15 The Black Sheep | 24 The black sheep |
+    | 16 The Nervous Sheep | 6 A sheep that flees |
+    | 17 The Title | 25 Title screen |
+    | 18 The Whole Flock Home | 27 Game over and the ending |
 
 ## Carried over from the July design review
 
-- **F-river, a mechanic you can skip.** The rebuild must make every hazard's route part of play. A level design stress test runs before lessons are written.
-- **No loss script.** Flock shipped without capture scripts for its loss path. The rebuild ships scripted runs for winning and for each way of losing.
+The [July 2026 design review](../platforms/commodore-amiga/games/flock/design-stress-2026-07-05.md) found problems the rebuild must not reproduce:
+
+- **A mechanic you can skip.** The river could be bypassed by crossing on the footbridge and walking along the hedge row. Every hazard in the new fields must lie on the flock's route, and a fresh design stress test runs on all six fields before units are derived.
+- **No loss script.** Flock shipped with scripts that reach its win state only. The rebuild ships scripted runs for winning and for each way of losing: the fox, the stream and the clock.
+
+## Limits every step must keep
+
+- **Sprites:** 8, with no reuse, and each pair sharing three colours.
+- **Colours:** 16 for the background (`COLOR00`–`15`), with water colours sharing one bit pattern, and 3 for each sprite pair.
+- **Chip memory:** 512 KB on an A500, shared by the program, one 4-plane screen (40 KB), the cell graphics, the sprite data and the samples. Measure the total at each step.
+- **Frame time:** flocking for six sheep, map checks, collision and sound must fit in one frame at both 50 Hz and 60 Hz. Measure the worst case in Emu198x.
+- **Screen height:** play fits in 200 lines, so NTSC shows all of it.
+- **Taught code only:** every listing contains only code that unit or an earlier unit has taught. Reorder the teaching; never ship code marked "taught later".
+
+## Also in scope
+
+- **Pause,** and an **assist option** on the title screen: a longer clock and an extra try, for families and younger players.
+- **Accessibility:**
+  - The sheep, the dog and the fox must stand out from the grass by brightness, not by colour alone.
+  - Water must read as water by its texture as well as its colour.
+  - The field's state must be clear without sound.
+- **Debugging with the family's tools:** one early unit uses Emu198x with Debug198x symbols to set breakpoints, watch a sheep's position and step through its flee rule. Later units use them where bugs are likely: flocking, map checks and the collision pairs.
+- **Motion in the lessons:** herding can't be seen in a still. The units on steering, fleeing, flocking and the fox use short capture-scripted Emu198x clips beside their stills.
+- **Pattern Library and Vault:**
+  - Write up these techniques as Amiga patterns: sprite pairs and their shared colours, `CLXCON` bitplane matching, a field built from map cells, and PAL or NTSC detection.
+  - Write up flee and flock as a cross-platform Game AI pattern.
+  - Add *One Man and His Droid* to the Vault candidates.
+- **Proof beyond one emulator:** confirm sprite collision and frame timing in a second accurate Amiga emulator, and on real hardware if one is available.
+
+## Proposed teaching order
+
+One concept per unit. The count follows from that and isn't fixed. Each unit's program builds and runs.
+
+1. **The field on screen:** the Copper, four bitplanes and the palette.
+2. **A sprite by hand:** sprite data, control words and sprite DMA, written byte by byte for the dog.
+3. **Steering the dog:** reading the joystick.
+4. **Running and stopping:** fixed-point speed that builds up and runs down.
+5. **Running animation:** a frame timer and a run cycle, from supplied, converted art.
+6. **A sheep that flees:** distance to the dog and a flee radius.
+7. **Watching it work:** Emu198x with Debug198x symbols: breakpoints, watching variables and stepping through the flee rule.
+8. **Six sheep:** a table of sheep records, sprite pairs and their shared colours.
+9. **Flocking:** drifting towards the flock's centre, and keeping a little apart.
+10. **Grazing:** a deterministic drift when nothing disturbs the flock.
+11. **A field from a map:** map cells, and building the background from them with the CPU.
+12. **Walls:** checking the map before moving.
+13. **The gate and the fold:** penning sheep and counting them.
+14. **The status bar:** score, penned against quota, and the clock.
+15. **Quota, clock and tries:** winning a field, losing a try, and game over.
+16. **Same speed everywhere:** detecting PAL or NTSC, and tables for speeds, the clock and sound.
+17. **Bark and baa:** playing samples with Paula.
+18. **The stream:** `CLXCON` bitplane matching, the water bit pattern, and losing a sheep.
+19. **Which sheep?** Collision reports a pair, and a software check names the sheep.
+20. **The fox:** a second actor that hunts the flock.
+21. **Caught:** sprite-to-sprite collision between the fox and a pair.
+22. **Seeing off the fox:** the fox retreats from the dog.
+23. **Six fields:** a field table, with quotas and clocks that tighten.
+24. **The black sheep:** a bonus sheep, coloured by a Copper change on its lines.
+25. **Title screen.**
+26. **Jingles:** tone music for the title and a full fold.
+27. **Game over and the ending.**
+28. **Polish:** pause, the assist option and the remaining details.
+29. **Design your own field:** drawing a field as a PNG, converting it with Build198x, and herding in it.
+
+## Work, in order
+
+Each step lands as its own pull request, and each says how it was verified.
+
+1. **Record the agreed plan** in a rewritten Flock `brief.md` and `per-unit-plan.md`, replacing the crossing design. Add the `work.md` entry.
+2. **Graphics tooling:** file and build a Build198x `image` target for Amiga hardware sprites, and a converter from a field PNG to map data. *Verify:* each converts the art board's sources to byte-identical data.
+3. **Art board:** a standalone Amiga program showing the target look: a cell-built field in 16 colours, the dog, the fox and six sheep with their pair palettes, and the title screen. Its generator refuses to build anything that breaks a limit. Review it for originality. *Verify:* captures on PAL and NTSC show every field type within the sprite, colour and memory budgets, and the hazards stay readable.
+4. **Herding prototype:** field 1 with the dog, six sheep, flee and flock, the fold and the clock, and nothing else. *Verify:* scripted runs pen the quota and miss it on time.
+5. **Playtest the herding with real people:** a beginner, a child and a teacher. Record how herding feels, where it frustrates, and how long a first field takes. Tune the flock rules from the notes. *Verify:* notes in the Flock folder in `docs`, with the changes they caused.
+6. **Finish the whole game** in code-samples: the final unit, playable from title to ending. *Verify:*
+   - It builds with Asm198x and masters to a bootable ADF with Build198x.
+   - Scripted Emu198x runs on PAL and NTSC clear every field, lose sheep to the fox and the stream, run out of time, use every try and reach game over.
+   - Frame time and chip memory are measured against the limits.
+   - A second emulator, and real hardware where available, shows the same collision and timing.
+7. **Stress-test the six fields** with a fresh design stress pass. *Verify:* no BREAKS. Fix any BLEEDS or record why it stays.
+8. **Derive the units backwards** from the finished game, each a working subset with its snippets, capture scripts and proof manifest. *Verify:* CI builds and proves every unit, and each capture script reaches its stated result.
+9. **Write the lessons** to the [unit specification](../specifications/unit.md), recapture every image and clip from the scripts, and add the redirects. *Verify:* `npm run check:release` passes in the website, and every old Flock address resolves.
+10. **Patterns, Vault and pages:** add the patterns and the Vault candidate, and update the Flock landing page, the Amiga system page and the homepage strip with new captures.
+
+Order of landing: code-samples before the website, because the site builds its listings from code-samples on `main`.
+
+## Risks
+
+- **Herding can frustrate.** Flocking that's too loose scatters; too tight, and it's a single blob. Step 5 playtests the feel before anything else is built on it.
+- **Cell-built fields can look like a grid.** Step 3 has to show a field that reads as a place, using cell variants and placed details.
+- **Shared sprite colours.** The dog and the fox share three colours, as does each pair of sheep. Step 3 proves the cast reads within them.
+- **Scope.** The course grows from 18 units to about 29. Keep each unit to one concept, and resist adding features after the playtests.
