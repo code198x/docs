@@ -6,7 +6,7 @@ Status: plan agreed 2026-12-01, all ten decisions settled. Next: step 1 rewrites
 
 Meteor Storm is today's first Spectrum assembly game: a timed, boosted dodge through a meteor field, accepted after native play, with 36 published lessons. A visual review on 1 December 2026 found it closest of the first games to the bar. It still had an empty black playfield, an unframed status area, a plain font and one small meteor shape. The owner chose a late-era look, as for Dash, Flock and Starfield.
 
-The [Spectrum skill tree](../platforms/sinclair-zx-spectrum/curriculum.md) places the rebuild mid-track as a 128K showcase. It introduces masked sprites over a detailed backdrop, double buffering with the shadow screen, AY music on interrupts, and software scrolling (added with decision 2). Earlier new games teach object pools, collision, the frame clock, dirty rectangles and profiling, and 128K paging. Today's course stays published as the assembly opener until a new first game replaces it, and the rebuild then takes its address.
+The [Spectrum skill tree](../platforms/sinclair-zx-spectrum/curriculum.md) places the rebuild mid-track as a 128K showcase. It introduces double buffering with the shadow screen, AY music on interrupts, and software scrolling (added with decision 2). Earlier new games teach what else it uses: pixel sprites, object pools, collision and the frame clock; then masked sprites, dirty rectangles, the back buffer and profiling; and 128K paging. (Corrected 1 December 2026: masked sprites come from the earlier back-buffer game, because dirty rectangles and the back buffer build on them.) Today's course stays published as the assembly opener until a new first game replaces it, and the rebuild then takes its address.
 
 ## Decisions
 
@@ -125,7 +125,7 @@ One concept per unit. The count follows from that and isn't fixed. Units build o
 3. **A backdrop from tiles:** one place's tile map.
 4. **Scrolling the backdrop.**
 5. **The side panel:** the play area and the full-colour panel.
-6. **The ship:** a masked sprite.
+6. **The ship:** a masked sprite, as the earlier back-buffer game taught.
 7. **Light inertia:** sideways speed in fixed point.
 8. **Boost:** doubling the scroll.
 9. **Meteors in sizes:** masked sprites of several sizes from an object pool.
