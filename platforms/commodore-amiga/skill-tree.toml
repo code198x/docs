@@ -1,0 +1,1090 @@
+# Commodore Amiga skill tree: the single record of the Amiga curriculum.
+#
+# Techniques form the tree. Each sits on one of the family-wide skill branches
+# (specifications/skill-branches.toml), belongs to a track and names the
+# techniques it builds on. Productions (games, demos, tools, apps and teaching
+# modules) say only which techniques they introduce. What a production needs,
+# and which productions it follows, is derived from those prerequisites. A
+# technique no production introduces yet is an open slot.
+#
+# scripts/skill_tree.py validates this file and renders curriculum.md beside
+# it; edit this file, then run `python scripts/skill_tree.py --write`.
+#
+# Published productions mirror the website catalogues: same slug, and `after`
+# equal to the catalogue's `suggests`, with the same thread and reason. Run the
+# script with --website to check they still agree.
+#
+# This is a draft for the owner's review. The old coming-soon lineup's
+# titles and genres are retiring; every technique those slots named is kept
+# below, mostly as an open slot. See plans/2026-12-01-amiga-skill-tree.md.
+
+[system]
+name = "Commodore Amiga"
+short = "Amiga"
+
+# ---------------------------------------------------------------- tracks
+
+[[track]]
+id = "assembly"
+name = "68000 assembly"
+note = "Meet the Machine and Flock are published. The old lineup's sixteen coming-soon titles are retiring; their techniques stay as open slots. New games are designed to fill slots, good games first, and each is agreed through a brief. Flock is to be rebuilt as a herding game and moved to where the techniques it needs are already taught, so it can be the best version of itself; until a new first game replaces it, today's Flock stays the track's opening game."
+
+[[track]]
+id = "amos"
+name = "AMOS"
+owner = "amos/course-brief.md"
+note = "A full track in its own right, never a stepping stone to assembly, and held to the assembly bar. Meet AMOS is published; Bank or Risk is the agreed opening game. The old lineup's ten coming-soon titles are retiring."
+
+[[track]]
+id = "blitz"
+name = "Blitz Basic"
+owner = "blitz/course-brief.md"
+note = "A full track in its own right, held to the assembly bar. Meet Blitz is published; the course brief proposes a switch puzzle as the opening game. The old lineup's seven coming-soon titles are retiring."
+
+# ---------------------------------------------------------------- techniques: 68000 assembly
+
+[[technique]]
+id = "68000-registers-and-memory"
+branch = "data"
+track = "assembly"
+
+[[technique]]
+id = "bitplane-screen"
+branch = "drawing"
+track = "assembly"
+after = ["68000-registers-and-memory"]
+
+[[technique]]
+id = "copper-colour"
+branch = "drawing"
+track = "assembly"
+after = ["bitplane-screen"]
+
+[[technique]]
+id = "vertical-blank-timing"
+branch = "time"
+track = "assembly"
+after = ["68000-registers-and-memory"]
+
+[[technique]]
+id = "joystick-input"
+branch = "input"
+track = "assembly"
+after = ["68000-registers-and-memory"]
+
+[[technique]]
+id = "blitter-copy"
+branch = "drawing"
+track = "assembly"
+after = ["bitplane-screen"]
+
+[[technique]]
+id = "hardware-sprites"
+branch = "drawing"
+track = "assembly"
+after = ["bitplane-screen"]
+
+[[technique]]
+id = "paula-tones"
+branch = "sound"
+track = "assembly"
+after = ["68000-registers-and-memory"]
+
+[[technique]]
+id = "debugging-by-observation"
+branch = "data"
+track = "assembly"
+after = ["68000-registers-and-memory"]
+
+[[technique]]
+id = "sprite-animation"
+branch = "drawing"
+track = "assembly"
+after = ["hardware-sprites"]
+
+[[technique]]
+id = "hardware-collision"
+branch = "moving"
+track = "assembly"
+after = ["hardware-sprites"]
+note = "CLXCON and CLXDAT: sprite pairs against each other and against a bitplane pattern."
+
+[[technique]]
+id = "timed-hazard-patterns"
+branch = "moving"
+track = "assembly"
+after = ["hardware-sprites"]
+
+[[technique]]
+id = "decimal-score"
+branch = "numbers"
+track = "assembly"
+after = ["68000-registers-and-memory"]
+
+[[technique]]
+id = "level-tables"
+branch = "data"
+track = "assembly"
+after = ["68000-registers-and-memory"]
+
+[[technique]]
+id = "sound-effects-on-events"
+branch = "sound"
+track = "assembly"
+after = ["paula-tones"]
+
+[[technique]]
+id = "object-tables"
+branch = "data"
+track = "assembly"
+after = ["68000-registers-and-memory"]
+
+[[technique]]
+id = "fixed-point-motion"
+branch = "moving"
+track = "assembly"
+after = ["68000-registers-and-memory"]
+
+[[technique]]
+id = "pseudo-random-numbers"
+branch = "numbers"
+track = "assembly"
+after = ["68000-registers-and-memory"]
+
+[[technique]]
+id = "box-collision"
+branch = "moving"
+track = "assembly"
+after = ["object-tables"]
+
+[[technique]]
+id = "blitter-masked-objects"
+branch = "drawing"
+track = "assembly"
+after = ["blitter-copy"]
+note = "Cookie-cut blits: drawing a shape through its mask and restoring what was behind it."
+
+[[technique]]
+id = "double-buffering"
+branch = "drawing"
+track = "assembly"
+after = ["blitter-masked-objects"]
+
+[[technique]]
+id = "blitter-line-drawing"
+branch = "drawing"
+track = "assembly"
+after = ["blitter-copy"]
+
+[[technique]]
+id = "copper-display-lists"
+branch = "time"
+track = "assembly"
+after = ["copper-colour", "vertical-blank-timing"]
+note = "WAIT and MOVE: changing hardware registers at chosen screen positions."
+
+[[technique]]
+id = "copper-gradients-and-splits"
+branch = "drawing"
+track = "assembly"
+after = ["copper-display-lists"]
+
+[[technique]]
+id = "copper-transitions"
+branch = "drawing"
+track = "assembly"
+after = ["copper-gradients-and-splits"]
+
+[[technique]]
+id = "colour-cycling"
+branch = "drawing"
+track = "assembly"
+after = ["copper-colour", "vertical-blank-timing"]
+
+[[technique]]
+id = "playfield-sprite-priority"
+branch = "drawing"
+track = "assembly"
+after = ["hardware-sprites"]
+
+[[technique]]
+id = "sprite-reuse"
+branch = "drawing"
+track = "assembly"
+after = ["hardware-sprites", "object-tables"]
+note = "Showing a sprite channel again lower down the frame, one blank line after its last use."
+
+[[technique]]
+id = "attached-sprites"
+branch = "drawing"
+track = "assembly"
+after = ["hardware-sprites"]
+
+[[technique]]
+id = "ilbm-pictures"
+branch = "drawing"
+track = "assembly"
+after = ["bitplane-screen"]
+note = "Full-colour title and loading pictures, including Extra Half-Brite."
+
+[[technique]]
+id = "bitmap-text"
+branch = "words"
+track = "assembly"
+after = ["bitplane-screen"]
+
+[[technique]]
+id = "tile-maps"
+branch = "drawing"
+track = "assembly"
+after = ["blitter-copy"]
+
+[[technique]]
+id = "hardware-scrolling"
+branch = "drawing"
+track = "assembly"
+after = ["tile-maps", "copper-display-lists"]
+
+[[technique]]
+id = "dual-playfield"
+branch = "drawing"
+track = "assembly"
+after = ["hardware-scrolling"]
+
+[[technique]]
+id = "parallax-layers"
+branch = "drawing"
+track = "assembly"
+after = ["dual-playfield"]
+
+[[technique]]
+id = "sprite-scaling"
+branch = "drawing"
+track = "assembly"
+after = ["blitter-masked-objects"]
+
+[[technique]]
+id = "copper-road"
+branch = "drawing"
+track = "assembly"
+after = ["copper-gradients-and-splits", "sprite-scaling"]
+
+[[technique]]
+id = "large-blitter-objects"
+branch = "drawing"
+track = "assembly"
+after = ["double-buffering"]
+
+[[technique]]
+id = "y-depth-sorting"
+branch = "drawing"
+track = "assembly"
+after = ["blitter-masked-objects", "object-tables"]
+
+[[technique]]
+id = "isometric-projection"
+branch = "drawing"
+track = "assembly"
+after = ["tile-maps", "y-depth-sorting"]
+
+[[technique]]
+id = "ball-physics"
+branch = "moving"
+track = "assembly"
+after = ["fixed-point-motion"]
+
+[[technique]]
+id = "jump-physics"
+branch = "moving"
+track = "assembly"
+after = ["fixed-point-motion"]
+
+[[technique]]
+id = "bullet-patterns"
+branch = "moving"
+track = "assembly"
+after = ["fixed-point-motion", "object-tables"]
+
+[[technique]]
+id = "camera-dead-zones"
+branch = "moving"
+track = "assembly"
+after = ["hardware-scrolling"]
+
+[[technique]]
+id = "flee-and-flock"
+branch = "minds"
+track = "assembly"
+after = ["fixed-point-motion", "object-tables"]
+
+[[technique]]
+id = "autonomous-walkers"
+branch = "minds"
+track = "assembly"
+after = ["object-tables"]
+
+[[technique]]
+id = "enemy-personalities"
+branch = "minds"
+track = "assembly"
+after = ["tile-maps", "object-tables"]
+
+[[technique]]
+id = "boss-patterns"
+branch = "minds"
+track = "assembly"
+after = ["object-tables"]
+
+[[technique]]
+id = "combat-state-machines"
+branch = "minds"
+track = "assembly"
+after = ["object-tables"]
+
+[[technique]]
+id = "destructible-terrain"
+branch = "world"
+track = "assembly"
+after = ["blitter-masked-objects"]
+
+[[technique]]
+id = "room-data"
+branch = "world"
+track = "assembly"
+after = ["tile-maps"]
+
+[[technique]]
+id = "persistent-state"
+branch = "world"
+track = "assembly"
+after = ["room-data"]
+
+[[technique]]
+id = "connected-world"
+branch = "world"
+track = "assembly"
+after = ["room-data", "hardware-scrolling"]
+
+[[technique]]
+id = "ability-gating"
+branch = "rules"
+track = "assembly"
+after = ["connected-world"]
+
+[[technique]]
+id = "menus-and-options"
+branch = "interfaces"
+track = "assembly"
+after = ["joystick-input", "bitmap-text"]
+
+[[technique]]
+id = "mouse-input"
+branch = "input"
+track = "assembly"
+after = ["68000-registers-and-memory"]
+
+[[technique]]
+id = "paula-samples"
+branch = "sound"
+track = "assembly"
+after = ["paula-tones"]
+
+[[technique]]
+id = "tracker-music-replay"
+branch = "sound"
+track = "assembly"
+after = ["paula-samples", "vertical-blank-timing"]
+evidence = "needs source"
+note = "MOD replay. The library holds the hardware sources but no primary description of the module format."
+
+[[technique]]
+id = "music-and-effects-sharing"
+branch = "sound"
+track = "assembly"
+after = ["tracker-music-replay", "sound-effects-on-events"]
+
+[[technique]]
+id = "vertical-blank-interrupts"
+branch = "time"
+track = "assembly"
+after = ["vertical-blank-timing"]
+
+[[technique]]
+id = "frame-budget-measuring"
+branch = "time"
+track = "assembly"
+after = ["vertical-blank-timing"]
+
+[[technique]]
+id = "blitter-scheduling"
+branch = "time"
+track = "assembly"
+after = ["blitter-masked-objects", "frame-budget-measuring"]
+
+[[technique]]
+id = "pal-ntsc-detection"
+branch = "time"
+track = "assembly"
+after = ["vertical-blank-timing"]
+
+[[technique]]
+id = "debugging-with-symbols"
+branch = "data"
+track = "assembly"
+after = ["debugging-by-observation"]
+note = "Post-period: Emu198x breakpoints and watches from Debug198x symbols."
+
+[[technique]]
+id = "returning-to-workbench"
+branch = "system"
+track = "assembly"
+after = ["68000-registers-and-memory"]
+
+[[technique]]
+id = "dos-file-loading"
+branch = "beyond"
+track = "assembly"
+after = ["68000-registers-and-memory"]
+
+[[technique]]
+id = "custom-disk-loading"
+branch = "beyond"
+track = "assembly"
+after = ["dos-file-loading"]
+
+[[technique]]
+id = "multi-disk-games"
+branch = "beyond"
+track = "assembly"
+after = ["custom-disk-loading"]
+
+[[technique]]
+id = "save-games"
+branch = "beyond"
+track = "assembly"
+after = ["persistent-state", "dos-file-loading"]
+
+# ---------------------------------------------------------------- techniques: AMOS
+
+[[technique]]
+id = "amos-programs-and-variables"
+branch = "data"
+track = "amos"
+
+[[technique]]
+id = "amos-decisions-and-loops"
+branch = "rules"
+track = "amos"
+after = ["amos-programs-and-variables"]
+
+[[technique]]
+id = "amos-procedures"
+branch = "data"
+track = "amos"
+after = ["amos-decisions-and-loops"]
+
+[[technique]]
+id = "amos-screens-and-palette"
+branch = "drawing"
+track = "amos"
+after = ["amos-programs-and-variables"]
+
+[[technique]]
+id = "amos-drawing"
+branch = "drawing"
+track = "amos"
+after = ["amos-screens-and-palette"]
+
+[[technique]]
+id = "amos-bobs"
+branch = "drawing"
+track = "amos"
+after = ["amos-drawing"]
+
+[[technique]]
+id = "amos-frame-loop"
+branch = "time"
+track = "amos"
+after = ["amos-decisions-and-loops"]
+
+[[technique]]
+id = "amos-joystick"
+branch = "input"
+track = "amos"
+after = ["amos-programs-and-variables"]
+
+[[technique]]
+id = "amal-movement"
+branch = "moving"
+track = "amos"
+after = ["amos-bobs"]
+
+[[technique]]
+id = "amos-collision"
+branch = "moving"
+track = "amos"
+after = ["amos-bobs"]
+
+[[technique]]
+id = "amos-sound"
+branch = "sound"
+track = "amos"
+after = ["amos-programs-and-variables"]
+
+[[technique]]
+id = "amos-saving-programs"
+branch = "beyond"
+track = "amos"
+after = ["amos-programs-and-variables"]
+
+[[technique]]
+id = "amos-random-numbers"
+branch = "numbers"
+track = "amos"
+after = ["amos-programs-and-variables"]
+
+[[technique]]
+id = "amos-turn-rules"
+branch = "rules"
+track = "amos"
+after = ["amos-decisions-and-loops"]
+
+[[technique]]
+id = "amos-personal-best"
+branch = "data"
+track = "amos"
+after = ["amos-programs-and-variables"]
+
+[[technique]]
+id = "amos-scorecard"
+branch = "interfaces"
+track = "amos"
+after = ["amos-drawing"]
+
+[[technique]]
+id = "amos-hardware-sprites"
+branch = "drawing"
+track = "amos"
+after = ["amos-bobs"]
+
+[[technique]]
+id = "amos-gravity"
+branch = "moving"
+track = "amos"
+after = ["amal-movement"]
+
+[[technique]]
+id = "amos-level-data"
+branch = "world"
+track = "amos"
+after = ["amos-procedures"]
+
+[[technique]]
+id = "amos-object-arrays"
+branch = "data"
+track = "amos"
+after = ["amos-procedures"]
+
+[[technique]]
+id = "amos-screen-swap"
+branch = "drawing"
+track = "amos"
+after = ["amos-bobs"]
+
+[[technique]]
+id = "amos-music"
+branch = "sound"
+track = "amos"
+after = ["amos-sound"]
+
+[[technique]]
+id = "amos-sam-samples"
+branch = "sound"
+track = "amos"
+after = ["amos-sound"]
+
+[[technique]]
+id = "amos-banks"
+branch = "data"
+track = "amos"
+after = ["amos-bobs"]
+
+[[technique]]
+id = "amos-chase-ai"
+branch = "minds"
+track = "amos"
+after = ["amos-object-arrays"]
+
+[[technique]]
+id = "amos-room-data"
+branch = "world"
+track = "amos"
+after = ["amos-level-data"]
+
+[[technique]]
+id = "amos-save-and-load"
+branch = "beyond"
+track = "amos"
+after = ["amos-room-data", "amos-saving-programs"]
+
+[[technique]]
+id = "amos-screen-offset-scrolling"
+branch = "drawing"
+track = "amos"
+after = ["amos-screen-swap"]
+
+[[technique]]
+id = "amos-piece-rotation"
+branch = "rules"
+track = "amos"
+after = ["amos-object-arrays"]
+
+[[technique]]
+id = "amos-measuring-speed"
+branch = "time"
+track = "amos"
+after = ["amos-frame-loop"]
+
+# ---------------------------------------------------------------- techniques: Blitz Basic
+
+[[technique]]
+id = "blitz-compile-and-run"
+branch = "system"
+track = "blitz"
+
+[[technique]]
+id = "blitz-modes"
+branch = "system"
+track = "blitz"
+after = ["blitz-compile-and-run"]
+note = "Amiga mode, which keeps the operating system, and Blitz mode, which takes over the machine."
+
+[[technique]]
+id = "blitz-types"
+branch = "data"
+track = "blitz"
+after = ["blitz-compile-and-run"]
+
+[[technique]]
+id = "blitz-frame-loop"
+branch = "time"
+track = "blitz"
+after = ["blitz-types"]
+
+[[technique]]
+id = "blitz-newtype-lists"
+branch = "data"
+track = "blitz"
+after = ["blitz-types"]
+
+[[technique]]
+id = "blitz-slices"
+branch = "drawing"
+track = "blitz"
+after = ["blitz-modes"]
+
+[[technique]]
+id = "blitz-shapes-and-blitting"
+branch = "drawing"
+track = "blitz"
+after = ["blitz-slices"]
+
+[[technique]]
+id = "blitz-joystick"
+branch = "input"
+track = "blitz"
+after = ["blitz-frame-loop"]
+
+[[technique]]
+id = "blitz-shape-animation"
+branch = "drawing"
+track = "blitz"
+after = ["blitz-shapes-and-blitting"]
+
+[[technique]]
+id = "blitz-collision"
+branch = "moving"
+track = "blitz"
+after = ["blitz-shapes-and-blitting"]
+
+[[technique]]
+id = "blitz-smooth-scrolling"
+branch = "drawing"
+track = "blitz"
+after = ["blitz-slices"]
+
+[[technique]]
+id = "blitz-hardware-access"
+branch = "system"
+track = "blitz"
+after = ["blitz-modes"]
+
+[[technique]]
+id = "blitz-hardware-sprites"
+branch = "drawing"
+track = "blitz"
+after = ["blitz-slices"]
+
+[[technique]]
+id = "blitz-board-arrays"
+branch = "world"
+track = "blitz"
+after = ["blitz-types"]
+
+[[technique]]
+id = "blitz-neighbour-rules"
+branch = "rules"
+track = "blitz"
+after = ["blitz-board-arrays"]
+
+[[technique]]
+id = "blitz-copper-splits"
+branch = "drawing"
+track = "blitz"
+after = ["blitz-slices"]
+
+[[technique]]
+id = "blitz-dual-playfield"
+branch = "drawing"
+track = "blitz"
+after = ["blitz-smooth-scrolling"]
+
+[[technique]]
+id = "blitz-destructible-terrain"
+branch = "world"
+track = "blitz"
+after = ["blitz-shapes-and-blitting"]
+
+[[technique]]
+id = "blitz-projectile-arcs"
+branch = "moving"
+track = "blitz"
+after = ["blitz-newtype-lists"]
+
+[[technique]]
+id = "blitz-many-objects-at-speed"
+branch = "time"
+track = "blitz"
+after = ["blitz-newtype-lists", "blitz-frame-loop"]
+
+[[technique]]
+id = "blitz-track-data"
+branch = "world"
+track = "blitz"
+after = ["blitz-smooth-scrolling"]
+
+# ---------------------------------------------------------------- productions: 68000 assembly
+
+[[production]]
+id = "assembly/meet-the-machine"
+name = "Meet the Machine"
+kind = "teaching"
+track = "assembly"
+status = "published"
+introduces = ["68000-registers-and-memory", "bitplane-screen", "copper-colour", "vertical-blank-timing", "joystick-input", "blitter-copy", "hardware-sprites", "paula-tones", "debugging-by-observation"]
+note = "Nineteen units: the 68000, the bitmap screen, the Copper, the Blitter, a sprite, Paula and debugging by observation."
+
+[[production]]
+id = "assembly/flock"
+name = "Flock"
+kind = "game"
+track = "assembly"
+status = "published"
+introduces = ["sprite-animation", "hardware-collision", "timed-hazard-patterns", "decimal-score", "level-tables", "sound-effects-on-events"]
+after = [{ production = "assembly/meet-the-machine", thread = "Drawing the screen", why = "set up the screen, the Copper and a first sprite in Meet the Machine" }]
+note = "Today's lane-crossing game. It stays the track's opening game until a new first game replaces it; the rebuild below then takes its address."
+
+[[production]]
+id = "assembly/flock-rebuild"
+name = "Flock, rebuilt"
+kind = "game"
+track = "assembly"
+status = "proposal"
+introduces = ["flee-and-flock", "sprite-reuse", "colour-cycling"]
+proposal = "https://github.com/code198x/docs/pull/334"
+note = "Candidate: the herding game, moved to where the techniques it uses are already taught. Its draft plan also uses tile maps, Paula samples, attached sprites, PAL and NTSC detection and tracker music; which of those earlier games teach, and which Flock teaches itself, is the placement decision after this tree."
+
+[[production]]
+id = "assembly/exodus-candidate"
+name = "Exodus (candidate brief)"
+kind = "game"
+track = "assembly"
+status = "proposal"
+introduces = ["blitter-masked-objects", "destructible-terrain", "autonomous-walkers"]
+proposal = "games/exodus/brief.md"
+note = "Candidate: walkers led through terrain a hand carves and raises. Its brief needs the Stage-1 revision before agreement, and a check that it reads as its own game rather than its 'Lemmings tradition' framing."
+
+[[production]]
+id = "assembly/copperplate"
+name = "Copperplate"
+kind = "demo"
+track = "assembly"
+status = "proposal"
+introduces = ["copper-display-lists", "copper-gradients-and-splits", "bitmap-text", "returning-to-workbench"]
+proposal = "games/copperplate/brief.md"
+note = "Candidate 40K intro in place of the How the Copper Works interval module."
+
+[[production]]
+id = "assembly/exodus"
+name = "Exodus"
+kind = "game"
+track = "assembly"
+status = "retiring"
+
+[[production]]
+id = "assembly/shatter-point"
+name = "Shatter Point"
+kind = "game"
+track = "assembly"
+status = "retiring"
+
+[[production]]
+id = "assembly/copper-dma"
+name = "How the Copper Works"
+kind = "teaching"
+track = "assembly"
+status = "retiring"
+
+[[production]]
+id = "assembly/signal"
+name = "Signal"
+kind = "game"
+track = "assembly"
+status = "retiring"
+
+[[production]]
+id = "assembly/ascent"
+name = "Ascent"
+kind = "game"
+track = "assembly"
+status = "retiring"
+
+[[production]]
+id = "assembly/crypt"
+name = "Crypt"
+kind = "game"
+track = "assembly"
+status = "retiring"
+
+[[production]]
+id = "assembly/gobble"
+name = "Gobble"
+kind = "game"
+track = "assembly"
+status = "retiring"
+
+[[production]]
+id = "assembly/wanderer"
+name = "Wanderer"
+kind = "game"
+track = "assembly"
+status = "retiring"
+
+[[production]]
+id = "assembly/onslaught"
+name = "Onslaught"
+kind = "game"
+track = "assembly"
+status = "retiring"
+
+[[production]]
+id = "assembly/highway"
+name = "Highway"
+kind = "game"
+track = "assembly"
+status = "retiring"
+
+[[production]]
+id = "assembly/parallax"
+name = "Parallax"
+kind = "game"
+track = "assembly"
+status = "retiring"
+
+[[production]]
+id = "assembly/brawler"
+name = "Brawler"
+kind = "game"
+track = "assembly"
+status = "retiring"
+
+[[production]]
+id = "assembly/fortress"
+name = "Fortress"
+kind = "game"
+track = "assembly"
+status = "retiring"
+
+[[production]]
+id = "assembly/echoes-of-the-ancients"
+name = "Echoes of the Ancients"
+kind = "game"
+track = "assembly"
+status = "retiring"
+
+[[production]]
+id = "assembly/ascension-the-guru-meditation"
+name = "Ascension: The Guru Meditation"
+kind = "game"
+track = "assembly"
+status = "retiring"
+
+# ---------------------------------------------------------------- productions: AMOS
+
+[[production]]
+id = "amos/meet-amos"
+name = "Meet AMOS"
+kind = "teaching"
+track = "amos"
+status = "published"
+introduces = ["amos-programs-and-variables", "amos-decisions-and-loops", "amos-procedures", "amos-screens-and-palette", "amos-drawing", "amos-bobs", "amos-frame-loop", "amos-joystick", "amal-movement", "amos-collision", "amos-sound", "amos-saving-programs"]
+
+[[production]]
+id = "amos/bank-or-risk"
+name = "Bank or Risk"
+kind = "game"
+track = "amos"
+status = "agreed"
+introduces = ["amos-random-numbers", "amos-turn-rules", "amos-personal-best", "amos-scorecard"]
+after = [{ production = "amos/meet-amos", thread = "Rules and their order", why = "explore variables, decisions and loops in smaller programs first if useful" }]
+proposal = "games/bank-or-risk/brief.md"
+note = "The agreed opening game: bank a dice total or risk another roll."
+
+[[production]]
+id = "amos/star-catcher"
+name = "Star Catcher"
+kind = "game"
+track = "amos"
+status = "retiring"
+
+[[production]]
+id = "amos/crate-stack"
+name = "Crate Stack"
+kind = "game"
+track = "amos"
+status = "retiring"
+
+[[production]]
+id = "amos/space-swarm"
+name = "Space Swarm"
+kind = "game"
+track = "amos"
+status = "retiring"
+
+[[production]]
+id = "amos/bounce-back"
+name = "Bounce Back"
+kind = "game"
+track = "amos"
+status = "retiring"
+
+[[production]]
+id = "amos/warren"
+name = "Warren"
+kind = "game"
+track = "amos"
+status = "retiring"
+
+[[production]]
+id = "amos/dungeon-doors"
+name = "Dungeon Doors"
+kind = "game"
+track = "amos"
+status = "retiring"
+
+[[production]]
+id = "amos/knight-watch"
+name = "Knight Watch"
+kind = "game"
+track = "amos"
+status = "retiring"
+
+[[production]]
+id = "amos/scroll-quest"
+name = "Scroll Quest"
+kind = "game"
+track = "amos"
+status = "retiring"
+
+[[production]]
+id = "amos/nomad"
+name = "Nomad"
+kind = "game"
+track = "amos"
+status = "retiring"
+
+[[production]]
+id = "amos/block-drop"
+name = "Block Drop"
+kind = "game"
+track = "amos"
+status = "retiring"
+
+# ---------------------------------------------------------------- productions: Blitz Basic
+
+[[production]]
+id = "blitz/meet-blitz"
+name = "Meet Blitz"
+kind = "teaching"
+track = "blitz"
+status = "published"
+introduces = ["blitz-compile-and-run", "blitz-modes", "blitz-types", "blitz-frame-loop", "blitz-newtype-lists", "blitz-slices", "blitz-shapes-and-blitting", "blitz-joystick", "blitz-shape-animation", "blitz-collision", "blitz-smooth-scrolling", "blitz-hardware-access", "blitz-hardware-sprites"]
+
+[[production]]
+id = "blitz/switch-puzzle"
+name = "Switch puzzle"
+kind = "game"
+track = "blitz"
+status = "proposal"
+introduces = ["blitz-board-arrays", "blitz-neighbour-rules"]
+proposal = "blitz/course-brief.md"
+note = "Candidate opening game: switching a cell also switches its neighbours, and the goal is all lights off. Compare it with the retiring Gridlock slot before agreement."
+
+[[production]]
+id = "blitz/flashpoint"
+name = "Flashpoint"
+kind = "game"
+track = "blitz"
+status = "retiring"
+
+[[production]]
+id = "blitz/gridlock"
+name = "Gridlock"
+kind = "game"
+track = "blitz"
+status = "retiring"
+
+[[production]]
+id = "blitz/tarmac"
+name = "Tarmac"
+kind = "game"
+track = "blitz"
+status = "retiring"
+
+[[production]]
+id = "blitz/star-drift"
+name = "Star Drift"
+kind = "game"
+track = "blitz"
+status = "retiring"
+
+[[production]]
+id = "blitz/ballistic"
+name = "Ballistic"
+kind = "game"
+track = "blitz"
+status = "retiring"
+
+[[production]]
+id = "blitz/skyfire"
+name = "Skyfire"
+kind = "game"
+track = "blitz"
+status = "retiring"
+
+[[production]]
+id = "blitz/slipstream"
+name = "Slipstream"
+kind = "game"
+track = "blitz"
+status = "retiring"
