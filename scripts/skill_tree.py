@@ -30,7 +30,7 @@ PREFERENCE = {"published": 0, "agreed": 1, "proposal": 2}
 FIELDS = {
     "branch": {"id", "name", "aliases", "holds"},
     "track": {"id", "name", "owner", "note"},
-    "technique": {"id", "branch", "track", "after", "evidence", "note"},
+    "technique": {"id", "branch", "track", "shared_with", "after", "evidence", "note"},
     "production": {"id", "name", "kind", "track", "status", "after", "introduces", "proposal", "note"},
     "after": {"production", "thread", "why"},
 }
@@ -92,6 +92,11 @@ def analyse(tree, branches):
             problems.append(f"technique {tid}: unknown branch {tech.get('branch')!r}")
         if tech.get("track") not in track_ids:
             problems.append(f"technique {tid}: unknown track {tech.get('track')!r}")
+        for shared in tech.get("shared_with", []):
+            if shared not in track_ids:
+                problems.append(f"technique {tid}: shared with unknown track {shared!r}")
+            elif shared == tech.get("track"):
+                problems.append(f"technique {tid}: shared with its own track {shared!r}")
     for tid, tech in techniques.items():
         for prerequisite in tech.get("after", []):
             if prerequisite not in techniques:
@@ -121,8 +126,8 @@ def analyse(tree, branches):
         for technique in prod.get("introduces", []):
             if technique not in techniques:
                 problems.append(f"{pid}: introduces unknown technique {technique!r}")
-            elif techniques[technique].get("track") != prod.get("track"):
-                problems.append(f"{pid}: introduces {technique}, which belongs to the {techniques[technique].get('track')} track")
+            elif prod.get("track") not in _tracks_of(techniques[technique]):
+                problems.append(f"{pid}: introduces {technique}, which belongs to the {', '.join(_tracks_of(techniques[technique]))} track")
         for edge in prod.get("after", []):
             _fields(edge, "after", problems, f"{pid} after")
             thread = edge.get("thread")
@@ -194,6 +199,11 @@ def analyse(tree, branches):
             else:
                 result.waiting.append(pid)
     return result
+
+
+def _tracks_of(tech):
+    """A technique's own track, then any track that shares it as a foundation."""
+    return [tech.get("track")] + list(tech.get("shared_with", []))
 
 
 def validate(tree, branches=None):
@@ -425,7 +435,7 @@ def render(tree, branches, analysis):
             name = _label(tech["id"])
             if tech.get("evidence"):
                 name += f" ({tech['evidence']})"
-            out.append(f"| {name} | {track_names[tech['track']]} | {builds} | {where} |")
+            out.append(f"| {name} | {', '.join(track_names[t] for t in _tracks_of(tech))} | {builds} | {where} |")
         out.append("")
 
     out += ["## Tracks", ""]

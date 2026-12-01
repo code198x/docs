@@ -148,7 +148,7 @@ A briefing teaches machine facts without teaching a language. Where a language l
 
 Each system's curriculum is recorded as one skill tree in `platforms/<system>/skill-tree.toml`, rendered as that system's curriculum map by `scripts/skill_tree.py`. The tree replaces separate lineup lists: catalogue slots, ladders and proposal tables are views of it or are retired.
 
-**Techniques form the tree.** A technique is one thing a reader learns to do, such as masked sprites or a two-word parser. It belongs to one track, sits on one [skill branch](skill-branches.toml) and names the techniques it builds on.
+**Techniques form the tree.** A technique is one thing a reader learns to do, such as masked sprites or a two-word parser. It belongs to one track, sits on one [skill branch](skill-branches.toml) and names the techniques it builds on. A foundation that two tracks both teach, such as Z80 registers and memory in Spectrum assembly and Z80N, is shared with the other track (`shared_with`); either track's entry can introduce it, and a reader who learned it from either is ready for what builds on it.
 
 **Skill branches are shared by every system.** They are named for what programs do, not for any machine's chips, so a reader's skills in, say, *Sound* or *Numbers* grow across games, tracks and systems. The website's threads name branches. Add a branch only when a technique on some system fits none of the existing ones, and record why in the pull request.
 
