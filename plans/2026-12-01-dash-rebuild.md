@@ -1,6 +1,8 @@
 # Rebuild Dash: late-era art, a larger runner and scrolling levels
 
-Status: plan agreed 2026-12-01, all ten decisions settled. Step 1 is done: the [brief](../platforms/nintendo-entertainment-system/games/dash/brief.md) records it. Next is step 2, the Build198x NES target.
+Status: moved mid-track on 2026-12-01, so this plan needs reworking. The [NES skill tree](../platforms/nintendo-entertainment-system/curriculum.md) showed the rebuild introducing 21 techniques, three times the Spectrum's Meteor Storm. The owner then moved it mid-track as the movement and scrolling showcase, as with the Amiga's Flock. Simpler new games come first, and today's Dash stays the opening game until they replace it. The rebuild keeps its race, art, decisions and tooling. Its units shrink to its eight showcase techniques (run movement, jumps that feel right, scrolling, stage data, the sprite-0 split, NTSC and PAL timing, palette swaps and background animation), and it starts from what earlier games teach. The teaching order below predates that move.
+
+Plan agreed 2026-12-01, all ten decisions settled. Step 1 is done: the [brief](../platforms/nintendo-entertainment-system/games/dash/brief.md) records it. Next is step 2, the Build198x NES target.
 
 ## Why
 

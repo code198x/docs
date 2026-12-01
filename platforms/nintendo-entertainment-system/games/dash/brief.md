@@ -4,7 +4,7 @@ Format: [Game brief](../../../../specifications/brief.md)
 
 | | |
 |---|---|
-| **Status** | Agreed specification, 1 December 2026. It replaces the current 17-unit Dash, which stays published until the rebuild lands. |
+| **Status** | Agreed specification, 1 December 2026, then moved mid-track the same day; needs reworking. The [skill tree](../../curriculum.md) places the rebuild after simpler new games, as the movement and scrolling showcase. Its sequence below still assumes it's the first game. Today's 17-unit Dash stays published as the opening game until the new games replace it. |
 | **System / track** | Nintendo Entertainment System / 6502 assembly (ca65 syntax) |
 | **Position** | The NES course's first game |
 | **Target** | NES or Famicom, NTSC or PAL (detected at start-up); one standard controller; NROM cartridge (32 KB program, 8 KB tile data, vertical mirroring) |
