@@ -363,7 +363,7 @@ Tape, disks, loaders, peripherals, networks and sharing work between machines.
 
 ### 68000 assembly
 
-Meet the Machine and Flock are published. The old lineup's sixteen coming-soon titles are retiring; their techniques stay as open slots. New games are designed to fill slots, good games first, and each is agreed through a brief. Flock is to be rebuilt as a herding game and moved to where the techniques it needs are already taught, so it can be the best version of itself; until a new first game replaces it, today's Flock stays the track's opening game. Later chipsets and CPUs (ECS, AGA, the CD32, the 68020 to 68060, RTG and AHI) and post-period accelerators such as PiStorm sit in this track as techniques that build on the classic ones.
+Meet the Machine and Flock are published. The old lineup's sixteen coming-soon titles retired on 1 December 2026; their techniques stay as open slots. New games are designed to fill slots, good games first, and each is agreed through a brief. Flock is to be rebuilt as a herding game and moved to where the techniques it needs are already taught, so it can be the best version of itself; until a new first game replaces it, today's Flock stays the track's opening game. Later chipsets and CPUs (ECS, AGA, the CD32, the 68020 to 68060, RTG and AHI) and post-period accelerators such as PiStorm sit in this track as techniques that build on the classic ones.
 
 ```mermaid
 flowchart TD
@@ -394,11 +394,9 @@ Notes:
 - **Exodus (candidate brief)**: Candidate: walkers led through terrain a hand carves and raises. Its brief needs the Stage-1 revision before agreement, and a check that it reads as its own game rather than its 'Lemmings tradition' framing. [Proposal](games/exodus/brief.md).
 - **Copperplate**: Candidate 40K intro in place of the How the Copper Works interval module. [Proposal](games/copperplate/brief.md).
 
-Retiring: Exodus, Shatter Point, How the Copper Works, Signal, Ascent, Crypt, Gobble, Wanderer, Onslaught, Highway, Parallax, Brawler, Fortress, Echoes of the Ancients, Ascension: The Guru Meditation.
-
 ### AMOS
 
-A full track in its own right, never a stepping stone to assembly, and held to the assembly bar. Meet AMOS is published; Bank or Risk is the agreed opening game. The old lineup's ten coming-soon titles are retiring.
+A full track in its own right, never a stepping stone to assembly, and held to the assembly bar. Meet AMOS is published; Bank or Risk is the agreed opening game. The old lineup's ten coming-soon titles retired on 1 December 2026.
 
 Detail: [amos/course-brief.md](amos/course-brief.md)
 
@@ -418,11 +416,9 @@ Notes:
 
 - **Bank or Risk**: The agreed opening game: bank a dice total or risk another roll. [Proposal](games/bank-or-risk/brief.md).
 
-Retiring: Star Catcher, Crate Stack, Space Swarm, Bounce Back, Warren, Dungeon Doors, Knight Watch, Scroll Quest, Nomad, Block Drop.
-
 ### Blitz Basic
 
-A full track in its own right, held to the assembly bar. Meet Blitz is published; the course brief proposes a switch puzzle as the opening game. The old lineup's seven coming-soon titles are retiring. The library's only Blitz source is a 2017 book; the period Blitz Basic 2 manual is missing, so several Blitz techniques need a source before a brief relies on them.
+A full track in its own right, held to the assembly bar. Meet Blitz is published; the course brief proposes a switch puzzle as the opening game. The old lineup's seven coming-soon titles retired on 1 December 2026. The library's only Blitz source is a 2017 book; the period Blitz Basic 2 manual is missing, so several Blitz techniques need a source before a brief relies on them.
 
 Detail: [blitz/course-brief.md](blitz/course-brief.md)
 
@@ -440,9 +436,7 @@ flowchart TD
 
 Notes:
 
-- **Switch puzzle**: Candidate opening game: switching a cell also switches its neighbours, and the goal is all lights off. Compare it with the retiring Gridlock slot before agreement. [Proposal](blitz/course-brief.md).
-
-Retiring: Flashpoint, Gridlock, Tarmac, Star Drift, Ballistic, Skyfire, Slipstream.
+- **Switch puzzle**: Candidate opening game: switching a cell also switches its neighbours, and the goal is all lights off. Compare it with the retired Gridlock slot's puzzle before agreement. [Proposal](blitz/course-brief.md).
 
 ### Apollo Vampire: 68080 and SAGA
 

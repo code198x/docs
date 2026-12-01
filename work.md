@@ -42,7 +42,6 @@ The owner agreed the [C64 skill tree](plans/2026-12-01-c64-skill-tree.md) on 1 D
 
 - [ ] **Rebuild Starfield** to its [agreed plan](plans/2026-12-01-starfield-rebuild.md): constellations that hunt the player's column and fill a sky chart. Steps 1 to 5 (brief, Build198x C64 sprite and character-set target, art board, prototype, playtest) can run now; the full game waits for the earlier games it builds on.
 - [ ] **Rewrite the C64 BASIC course** to its [agreed plan](plans/2026-12-01-c64-basic-rewrite.md): a rewritten Meet C64 BASIC and eight games (Darts, Penalty shoot-out, Artillery duel, Fishing, Pipeline, Trader, Lift operator, Rhythm). Start with Rhythm's feasibility prototype; Reflex and Quizmaster retire.
-- [ ] **Retire the old C64 titles** from the website catalogues.
 - [ ] **A Commodore 128 skill tree,** as its own system, agreed in principle on 1 December 2026.
 
 ## Rebuild Meteor Storm for the 128K
