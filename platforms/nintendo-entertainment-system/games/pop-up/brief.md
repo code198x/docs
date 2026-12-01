@@ -4,7 +4,7 @@ Format: [Game brief](../../../../specifications/brief.md)
 
 | | |
 |---|---|
-| **Status** | Proposal, 1 December 2026. The owner chose the concept the same day and asked for it to be pushed further: critter types, a score and high score, a chain multiplier, tune rounds, a finale critter and overtime. The brief awaits review. |
+| **Status** | Proposal, 1 December 2026. The owner chose the concept the same day and asked for it to be pushed further: critter types, a score and high score, a chain multiplier, tune rounds, a finale critter and overtime. The [design stress pass](design-stress-2026-12-01.md) followed, and this brief answers every finding it marked as blocking the prototype. The rest wait for the playtest. The brief awaits review. |
 | **System / track** | Nintendo Entertainment System / 6502 assembly (ca65 syntax) |
 | **Position** | The first of four new games before [Dash, rebuilt](../dash/brief.md), following Meet the Machine. The [skill tree](../../curriculum.md) sets the order. |
 | **Target** | NES or Famicom, NTSC (PAL runs, slower; see exclusions); one standard controller; NROM cartridge (32 KB program, 8 KB tile data) |
@@ -43,8 +43,25 @@ Across a game, the chain multiplier pulls them towards riskier, faster play. The
   - A tune round can't be lost, and misses don't count against the player.
   - Every bonk scores, and a perfect tune earns a large bonus.
   - The three tunes are original and use only the six hole notes.
-- **Finale.** Round 8 ends with a big critter that burrows from hole to hole and sends plain and friendly decoys up while it moves. It takes three bonks, and each bonk speeds it up.
-- **Overtime.** After the finale, play continues with no round limit. The round tables repeat at top speed, mirrored left to right on each pass, until the fifth miss.
+- **Finale.**
+  - Round 8 ends with a big critter that burrows from hole to hole and sends plain and friendly decoys up while it moves.
+  - It takes three bonks, and each bonk speeds it up.
+  - Like any critter, a hop that ducks untouched is a miss, so the finale always ends.
+  - Its shortest time up is never shorter than round 8's plain critters', which the playtest proves reachable between the two farthest holes.
+  - It's drawn at the hole positions from the same table as the other critters, with a larger fixed shape. The third game makes characters built from many sprites general.
+  - Whether it stays depends on how it looks on the art board.
+- **Overtime.**
+  - After the finale, play continues with no round limit, until the fifth miss.
+  - The round tables repeat, mirrored left to right, and each pass is faster than the last, so overtime always ends.
+  - The score stops at 999,999 rather than wrapping.
+- **Rules for awkward moments:**
+  - **Several new presses in one frame:** if any of them whiffs, none of that frame's bonks count, and the whiff pause starts. Pressing everything at once never pays.
+  - **A peeking critter:** it can't be bonked yet, so a press on it is a whiff. Its type already shows in the peek.
+  - **A dizzy critter:** presses on it are ignored.
+  - **Round tables loop** until the round ends, so a round can't run out of critters.
+  - **When a round, a tune round or the finale ends,** critters still up duck without counting as misses. If the tenth bonk and a fifth miss land in the same frame, the bonk counts first.
+  - **Starting:** after the console is switched on, and after Start, nothing pops until the count-in on the hole notes has finished.
+  - **Before round 7,** a short message warns that friendly critters must be left alone.
 - **Feedback:**
   - A critter peeks before it pops up fully.
   - A bonk shows a star, a dizzy critter and the points scored.
@@ -59,18 +76,25 @@ Across a game, the chain multiplier pulls them towards riskier, faster play. The
   - a run to the finale should take about six minutes; overtime is open-ended
 - **Finished-game promise:** all eight rounds with every critter type, the three tune rounds, the finale, overtime, score, chain and high score, game over, and sound for every event. Stage 23 of the sequence fulfils it.
 - **Deliberate exclusions:**
-  - **A title screen and pause.** The next game teaches game states. Pop-up has only "playing" and "finished", held in one flag, and starts the instant it's switched on.
+  - **A title screen and pause.** The next game teaches game states. Pop-up has only "playing" and "finished", held in one flag, and begins with a count-in instead.
   - **Random pops.** The next game teaches random numbers, where moving objects need them. Pop-up's fixed patterns are a design choice in themselves: rounds you can learn and master.
   - **Animation cycles.** A critter changes look between peeking, up and dizzy, but nothing loops. The third game teaches animation.
   - **Equal speed on PAL.** Timings are counted in frames and tuned on NTSC. On a PAL console the game, tunes included, runs about a sixth slower. It's still playable, and still in time with itself. Dash, rebuilt, teaches detecting the region and adapting.
   - **Two players, and drawing your own art.** Graphics conversion arrives in the third game. Until then the lessons supply converted art.
 - **Design risks:**
-  - **Mashing.** Pressing every button would bonk anything that appears. The whiff pause, the chain reset and the friendly critter each punish it. The playtest checks that mashing scores far less than watching.
+  - **Mashing.** Pressing every button would bonk anything that appears. Several things punish it:
+    - a chord of every button in one frame bonks nothing
+    - the whiff pause
+    - the chain reset
+    - the friendly critter
+
+    The playtest checks that mashing scores far less than watching.
   - **Sprite limits.**
     - The middle row holds four holes. At most three critters are up at once, so a row needs at most eight sprites, the bonk star included.
     - The finale critter is four sprites wide. While it's up, at most one decoy shares its row.
   - **Fairness.** Two critters on opposite sides at speed may be unreachable. The playtest sets each round's table, and the tables can widen the gap between pops.
-  - **Overtime that is memorised.** Fixed tables, mirrored, may become rote for the best players. That's acceptable for a first game; random overtime is a natural exercise once the next game teaches random numbers.
+  - **Overtime that is memorised.** Fixed tables, mirrored, may become rote for the best players. Rising speed ends every run, so the high score still measures skill. Random overtime is a natural exercise once the next game teaches random numbers.
+  - **A finale that teaches early.** The big critter is drawn the way game 3 teaches in general. If the art board shows it needs free movement, it waits for game 3, and round 8 ends on a hard mixed round instead.
   - **Tune rounds that feel unfair.** A tune's rhythm may be faster than its pops can be reached. The tunes are written for the hole layout and playtested.
 
 ### Nearest authored games
@@ -138,7 +162,7 @@ Pop-up belongs to the whack-a-mole genre. Its critters, garden, hole layout, tun
 - a Vault entry on the whack-a-mole genre, once its history is sourced
 - patterns for a chain multiplier, and for pops driven by a tune
 
-**Neighbouring games:** Meet the Machine comes before. The second new game follows, adding moving objects that collide, random numbers and a title screen. Pop-up gives it a reason for each. Its overtime repeats, and it starts the instant it's switched on. Its critters also never leave their holes.
+**Neighbouring games:** Meet the Machine comes before. The second new game follows, adding moving objects that collide, random numbers and a title screen. Pop-up gives it a reason for each. Its overtime repeats, and it has nowhere to choose how to play. Its critters also never leave their holes.
 
 ## Target and tools
 
@@ -187,20 +211,20 @@ Every stage builds and runs. One concept per unit; the count follows from that a
 | 7 | Holding Up no longer bonks every critter that appears | A new press versus a held button | Previous-frame byte, edge mask | Scripted hold bonks once only |
 | 8 | Critters come and go on their own | Per-hole timers in frames: peek, up, duck | Hole timers | Unbonked critters duck after the set time |
 | 9 | All six buttons bonk their own holes | Indexing by button bit; up to three critters at once | Button-to-hole table | Scripted presses on each button bonk each hole |
-| 10 | Pressing on an empty hole costs a moment | A cooldown timer | Whiff timer | Mashing scripted input bonks fewer than aimed input |
+| 10 | Pressing on an empty or peeking hole costs a moment | A cooldown timer; a whiff cancels the whole frame | Whiff timer | A scripted chord of every button bonks nothing; mashing bonks fewer than aimed input |
 | 11 | Every event has a sound | APU pulse-channel effects, one note per hole | Sound tables | Audio capture holds each sound |
 | 12 | Bonks and misses fill rows of pips | Changing background tiles during vertical blank | Pip routine, update queue | Captures show the pips matching scripted events |
 | 13 | A score appears on the field | Printing a number with font tiles | Font tiles, digit routine | Capture shows the digits in place |
 | 14 | The score counts correctly past 9, 99 and 999 | Decimal digits, one per byte, with a carry between them | Score routine | Scripted bonks reach 1,000 and the digits match |
-| 15 | Eight rounds, each faster | Each round's pops from its own table | Round tables | Scripted rounds show shorter up-times |
+| 15 | Eight rounds, each faster | Each round's pops from its own looping table; clearing the holes between rounds | Round tables | Scripted rounds show shorter up-times; a slow scripted round loops its table; nothing left up counts as a miss |
 | 16 | Gold, helmeted and friendly critters | Critter types from a table of rules | Type table, new tiles | Scripted runs check each type's rule |
 | 17 | Bonks in a row raise a chain up to ×4 | A multiplier by repeated adding; resetting it | Chain counter | Scripted chains score ×1 to ×4; a whiff resets it |
 | 18 | The best score is kept between games | Comparing decimal numbers digit by digit | High score | A lower score leaves it; a higher one replaces it |
-| 19 | Five misses ends the game; Start plays again | A flag for playing and finished | Finished flag | Scripted misses end play; Start resets all but the high score |
+| 19 | Five misses ends the game; Start plays again after a count-in | A flag for playing and finished | Finished flag, count-in | Scripted misses end play; Start resets all but the high score; nothing pops during the count-in |
 | 20 | Tune rounds after rounds 2, 4 and 6 | One table drives both the pops and the notes | Tune tables | A scripted perfect tune scores the bonus; audio capture plays the tune |
-| 21 | The finale critter ends round 8 | A critter with its own rules, built from more sprites | Finale tiles and table | Three scripted bonks end it; busiest capture shows no missing sprites |
+| 21 | The finale critter ends round 8 | A critter with its own rules, built from more sprites at the hole positions | Finale tiles and table | Three scripted bonks end it; untouched hops count as misses; its fastest hop stays reachable; busiest capture shows no missing sprites |
 | 22 | The win: a tune and a garden of dizzy critters | Ending a run | Win sequence | Scripted run to the finale reaches the win |
-| 23 | Overtime runs until the fifth miss | Repeating tables, mirrored by a lookup | Mirror table | Scripted overtime mirrors each pass and ends on the fifth miss. **Fulfils the finished-game promise.** |
+| 23 | Overtime runs until the fifth miss | Repeating tables, mirrored by a lookup and faster each pass; a score that stops at its top | Mirror table, overtime speed | Scripted overtime mirrors each pass, speeds up, and ends on the fifth miss; a score near 999,999 stops there. **Fulfils the finished-game promise.** |
 
 ## Verification and finishing
 
@@ -210,9 +234,13 @@ Every stage builds and runs. One concept per unit; the count follows from that a
   - a whiff
   - a miss
   - a held button across a pop-up
-  - two buttons pressed in the same frame
+  - a press on a peeking critter and on a dizzy one
+  - two buttons pressed in the same frame, with and without a whiff among them
   - three critters up at once
-- **Score:** chains at every step score the expected totals, and the digits roll over 9, 99, 999 and 9,999 correctly. The high score survives Start.
+  - a round slow enough to loop its table
+  - critters still up when a round, a tune round and the finale end
+  - the tenth bonk and a fifth miss in the same frame
+- **Score:** chains at every step score the expected totals, and the digits roll over 9, 99, 999 and 9,999 correctly. The score stops at 999,999. The high score survives Start. Reset clears it, and the lessons say so.
 - **Boundaries:**
   - The fifth miss ends the game.
   - The tenth bonk ends a round.
