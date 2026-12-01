@@ -423,6 +423,8 @@ ACRONYMS = {
     # Amiga
     "amos": "AMOS", "amal": "AMAL", "sam": "SAM", "mod": "MOD", "os": "OS", "ilbm": "ILBM", "ehb": "EHB",
     "dos": "DOS", "cia": "CIA", "ham": "HAM", "iff": "IFF", "gui": "GUI",
+    "aga": "AGA", "ecs": "ECS", "cd32": "CD32", "cd": "CD", "cpu": "CPU", "fpu": "FPU", "rtg": "RTG",
+    "ahi": "AHI", "saga": "SAGA", "ammx": "AMMX", "pistorm": "PiStorm",
     # NES
     "nes": "NES", "ppu": "PPU", "apu": "APU", "oam": "OAM", "chr": "CHR", "prg": "PRG", "nmi": "NMI",
     "irq": "IRQ", "nrom": "NROM", "cnrom": "CNROM", "uxrom": "UxROM", "mmc1": "MMC1", "mmc3": "MMC3",
