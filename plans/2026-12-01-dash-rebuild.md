@@ -100,14 +100,14 @@ One concept per unit. The count follows from that and isn't fixed. Each unit's p
 23. **Hazard blocks:** blocks that hurt.
 24. **Three lives:** losing a life to a hazard or the clock, and an extra life for tokens.
 25. **The finish line** ★: ending a stage, and animating background tiles such as the banner.
-26. **Five levels** ★: level tables, a palette per level, faster hazards.
+26. **Five stages** ★: stage tables, a palette per stage, faster hazards.
 27. **Pause** ★.
 28. **Title screen:** the logo and PRESS START.
 29. **Game over and continue.**
 30. **Polish:** dust and the extra scenery.
 31. **The last yard:** music and the ending, carrying over today's unit 17 tune sequencer.
 
-Today's units 1–17 map onto these, and their audio material carries over where the code still fits. Today's unit 1 splits into the first three. Units 2, 3, 5, 6, 7, 9, 10, 15, 16, 17, 18, 19, 25, 26 and 27 are new. Units 13 and 14 replace the old collision units.
+Today's units 1–17 map onto these, and their audio material carries over where the code still fits. Today's unit 1 splits into the first three. Units 5, 6, 7, 9, 10, 15, 16, 17, 18, 19, 25, 26 and 27 are new. Units 13 and 14 replace the old collision units.
 
 ## Work, in order
 
