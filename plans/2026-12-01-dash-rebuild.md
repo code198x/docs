@@ -34,7 +34,7 @@ Dash is the NES course's first game. Its art is one-colour 8×8 tiles on a black
 
    Each animation frame also costs background tiles, so whatever lies past the vertical-blank time measured in step 4, or past the 256-tile budget measured in step 3, is dropped from the bottom of the list. The finish-line unit teaches the system; the polish unit adds the rest.
 7. **How learners make the graphics.** *Agreed 2026-12-01:* learners draw in any pixel editor and convert with a new NES target for Build198x `image`. The target covers 2bpp tiles, palettes per 16×16 area, and the tile budget, with a report. Unit 2 still hand-writes one tile, so the bytes stay explained. This follows the [graphics specification](../specifications/graphics-and-audio.md), which makes asset creation part of the teaching. Step 2 files the Build198x issue and lands the target before any lesson depends on it.
-8. **Target region.** At 50 Hz, PAL machines run movement and music about 17% slower than NTSC, unless the program adjusts. *Recommend:* build for NTSC, which is what the emulator defaults to. Make running on a PAL machine an explicit experiment, as the [graphics and audio specification](../specifications/graphics-and-audio.md) asks for explicit regional comparisons.
+8. **Target region.** *Agreed 2026-12-01:* detect and adapt. The game measures the frame rate at start-up and uses speed, clock and music tables for NTSC or PAL, so both play the same. Earlier listings are tuned for NTSC, the emulator's default. The unit after the stage clock teaches detection, because a clock second is 60 frames on NTSC and 50 on PAL. Every later listing carries the tables.
 9. **How the runner moves.** A late-era look with early-era movement feels stiff. *Recommend:* teach speed that builds up and runs down, a jump that goes higher the longer A is held, a few frames' grace to jump after leaving an edge, and an early press still counting on landing. Link these to the Craft section's Game Feel material.
 10. **Unit addresses.** Units will be renumbered. *Recommend:* redirect every old address to its nearest new unit, as the Spectrum retirement did. Retire none silently.
 
@@ -91,20 +91,21 @@ One concept per unit. The count follows from that and isn't fixed. Each unit's p
 14. **A long level** ★: drawing new columns off-screen, and level data.
 15. **The status bar** ★: the sprite-0 split, and a decimal score and lives drawn in it.
 16. **The stage clock** ★: a decimal countdown, the time bonus, and losing a life when time runs out.
-17. **Tokens:** objects placed from level data, collection, the sparkle and the "+1".
-18. **Collect sound.**
-19. **A rolling hazard:** an animated obstacle, damage and the hurt flash.
-20. **Hazard blocks:** blocks that hurt.
-21. **Three lives:** losing a life to a hazard or the clock, and an extra life for tokens.
-22. **The finish line** ★: ending a stage, and animating background tiles such as the banner.
-23. **Five levels** ★: level tables, a palette per level, faster hazards.
-24. **Pause** ★.
-25. **Title screen:** the logo and PRESS START.
-26. **Game over and continue.**
-27. **Polish:** dust and the extra scenery.
-28. **The last yard:** music and the ending, carrying over today's unit 17 tune sequencer.
+17. **Same speed everywhere** ★: detecting NTSC or PAL at start-up, and tables for speeds, the clock and music.
+18. **Tokens:** objects placed from level data, collection, the sparkle and the "+1".
+19. **Collect sound.**
+20. **A rolling hazard:** an animated obstacle, damage and the hurt flash.
+21. **Hazard blocks:** blocks that hurt.
+22. **Three lives:** losing a life to a hazard or the clock, and an extra life for tokens.
+23. **The finish line** ★: ending a stage, and animating background tiles such as the banner.
+24. **Five levels** ★: level tables, a palette per level, faster hazards.
+25. **Pause** ★.
+26. **Title screen:** the logo and PRESS START.
+27. **Game over and continue.**
+28. **Polish:** dust and the extra scenery.
+29. **The last yard:** music and the ending, carrying over today's unit 17 tune sequencer.
 
-Today's units 1–17 map onto these, and their audio material carries over where the code still fits. Today's unit 1 splits into the first three. Units 5, 6, 8, 13, 14, 15, 16, 22, 23 and 24 are new. Units 11 and 12 replace the old collision units. An optional experiment after the last unit compares the game on NTSC and PAL timing.
+Today's units 1–17 map onto these, and their audio material carries over where the code still fits. Today's unit 1 splits into the first three. Units 5, 6, 8, 13, 14, 15, 16, 17, 23, 24 and 25 are new. Units 11 and 12 replace the old collision units.
 
 ## Work, in order
 
@@ -118,7 +119,8 @@ Each step lands as its own pull request, and each says how it was verified.
    - Hazards stay readable in every palette.
 4. **Finish the whole game first** in code-samples: the final unit, playable from title to ending, with sprite-per-line and vertical-blank timing measured in Emu198x. *Verify:*
    - It builds with Asm198x.
-   - Scripted Emu198x runs reach the goal on every level, lose a life on each hazard, score past 99, pause, and continue after game over.
+   - Scripted Emu198x runs, on both NTSC and PAL timing, reach the finish on every stage, lose a life on each hazard and to the clock, score past 99, pause, and continue after game over.
+   - Stage times match between NTSC and PAL within a frame per second.
    - A second emulator, and real hardware where available, shows the same split and timing.
 5. **Stress-test the level design** with a fresh design-stress pass on all five levels, before units are derived. *Verify:* no BREAKS. Fix any BLEEDS or record why it stays.
 6. **Derive the units backwards** from the finished game, each a working subset with its snippets, capture scripts and proof manifest. *Verify:* `build-verification` and `executable-proof` pass in CI for every unit, and each capture script reaches its stated result.
@@ -134,4 +136,4 @@ Order of landing: code-samples before the website, because the site builds its l
 
 - **The tile budget.** Scrolling, a new theme, more scenery and the game-over screen all compete for 256 tiles. Step 3 gives the real count before any lesson depends on it.
 - **The sprite-0 split** is timing-sensitive. Step 4 proves it in two emulators, and on hardware where possible.
-- **Scope.** The course grows from 17 units to about 28. Keep each unit to one concept, and resist adding features after step 4.
+- **Scope.** The course grows from 17 units to about 29. Keep each unit to one concept, and resist adding features after step 4.
