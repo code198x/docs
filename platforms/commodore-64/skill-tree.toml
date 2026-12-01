@@ -14,13 +14,14 @@
 # equal to the catalogue's `suggests`, with the same thread and reason. Run the
 # script with --website to check they still agree.
 #
-# This is a draft for the owner's review. The old coming-soon lineup's titles
-# are retiring; every technique those slots named is kept below, mostly as an
+# The owner agreed this shape on 1 December 2026. The old coming-soon lineup's
+# titles are retiring; every technique those slots named is kept below, mostly as an
 # open slot. See plans/2026-12-01-c64-skill-tree.md.
 
 [system]
 name = "Commodore 64"
 short = "C64"
+agreed = "1 December 2026"
 
 [system.acronyms]
 c64 = "C64"
@@ -55,7 +56,7 @@ note = "Proposed: what the C64 is and why it shaped everything written for it, l
 [[track]]
 id = "basic"
 name = "Commodore BASIC V2"
-note = "Meet C64 BASIC and eight games are published. They are short (19 to 50 lines) and fall below the 1982 to 1983 polish bar; whether to rewrite them, as the Spectrum's BASIC course was, is an open decision. The old lineup's twenty-five coming-soon titles are retiring; their techniques stay as open slots."
+note = "Meet C64 BASIC and eight games are published. They are short (19 to 50 lines) and fall below the 1982 to 1983 polish bar, so the owner chose on 1 December 2026 to rewrite the course, as the Spectrum's BASIC course was rewritten. The old lineup's twenty-five coming-soon titles are retiring; their techniques stay as open slots."
 
 [[track]]
 id = "assembly"

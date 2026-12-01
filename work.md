@@ -36,6 +36,15 @@ The owner agreed the [plan](plans/2026-12-01-flock-rebuild.md) and its ten decis
 - [ ] **Steps 3–5:** the art board, the herding prototype and its playtest stand alone, so they can run now.
 - [ ] **Steps 6–10:** wait for the earlier games Flock builds on. The queued item R4e's Flock half folds into the rebuild.
 
+## Rebuild the C64 curriculum on its skill tree
+
+The owner agreed the [C64 skill tree](plans/2026-12-01-c64-skill-tree.md) on 1 December 2026. Starfield gets a late-era look and moves to where its techniques are taught, as Flock did. The C64 BASIC course is rewritten, as the Spectrum's was, because its eight published games are 19 to 50 lines long and fall below the 1982 to 1983 bar. The old coming-soon titles retire.
+
+- [ ] **Place Starfield** and write its rebuild plan.
+- [ ] **Plan the C64 BASIC rewrite:** the games, the redirects for today's units, and Reflex's name.
+- [ ] **Retire the old C64 titles** from the website catalogues.
+- [ ] **A Commodore 128 skill tree,** as its own system, agreed in principle on 1 December 2026.
+
 ## Proposal for an Atari 2600 assembly course
 
 The owner agreed the direction in principle: Meet the Atari 2600 followed by eight games, with advanced display and cartridge techniques taught inside the games. The [course proposal](platforms/atari-2600/assembly/course-proposal.md) sets out the checkpoint sequence, target configurations and tool verification. The first bounded delivery proposed there is the gate game and the introductory build-and-run path. Review the introduction and game brief before commissioning that delivery.
@@ -46,7 +55,7 @@ The owner agreed the direction in principle: Meet the Atari 2600 followed by eig
 2. **The Vault.** The [September 2026 content audit](audit/2026-09-content-audit/REPORT.md) found no Vault entry reviewed and a sample of checked claims wrong one time in six (H1). The owner chose the review process in [the Vault specification](specifications/vault.md#reviewing-existing-entries): batches of about fifty since 8 October 2026 (about ten before), one pull request each, owner approval as sign-off, and unreviewed entries kept out of search engines. The review backlog is cleared: on 30 November 2026, 1,623 of the 1,626 entries on website `main` are reviewed. Three await review: the new `culture/hidden-figures` draft and the Spacewar entries `games/space-war-apple-ii` and `games/star-control`. Work has moved to writing entries from the candidates list, under the Vault line of the [content factory plan](plans/2026-11-06-content-factory.md); new entries arrive unreviewed and go through the same batch sign-off. The owner signs off a batch by approving it in conversation, since GitHub does not let the owner approve their own PRs; stacked batches merge together with `gh stack merge <top-pr> --rebase`. Each PR lists the entries it queues for the next batch, and each batch adds its reviewers' candidates to the candidates list. [Candidates](vault-candidates.md) lists missing entries. See [Vault editorial work](#vault-editorial-work).
 3. **Release acceptance after styling.** Use [website release readiness](launch-readiness.md) as the single checklist for browser/player checks, Spectrum delivery evidence, editorial review and deployment. Confirm the configured ROM and deployed artefacts; earlier dependency and tooling notes here are superseded by the actual build checks. The player inspector remains separate future work.
 4. **Content audit follow-ups.** H4, M4, M5 and L3–L8 are fixed (website #519–#523), and every Spectrum lesson now builds with `asm198x --dialect pasmo --cpu z80 --tapbas` (#524). The Vault findings stay with item 2.
-5. **Decisions the audit left with the owner.** Whether to publish the eleven What's New drafts for released work (publishing posts to Discord), and whether C64 BASIC keeps its "reflex" and "quizmaster" games, whose names were retired from Spectrum BASIC. The 71 Vault entries and 10 timeline events from 2005 onwards are decided: a post-2005 subject stays when it bears directly on the covered period, and each is judged against the [Vault specification](specifications/vault.md#writing-and-evidence) as it comes up for review.
+5. **Decisions the audit left with the owner.** Whether to publish the eleven What's New drafts for released work (publishing posts to Discord), and whether C64 BASIC keeps its "reflex" and "quizmaster" games, whose names were retired from Spectrum BASIC. Partly settled on 1 December 2026: Quizmaster retires with the old C64 lineup, and the [C64 BASIC rewrite](plans/2026-12-01-c64-skill-tree.md) decides Reflex. The 71 Vault entries and 10 timeline events from 2005 onwards are decided: a post-2005 subject stays when it bears directly on the covered period, and each is judged against the [Vault specification](specifications/vault.md#writing-and-evidence) as it comes up for review.
 
 ## Curriculum implementation queue
 
