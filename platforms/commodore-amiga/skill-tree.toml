@@ -15,7 +15,7 @@
 # script with --website to check they still agree.
 #
 # The owner agreed this shape on 1 December 2026. The old coming-soon lineup's
-# titles and genres are retiring; every technique those slots named is kept
+# titles and genres retired on 1 December 2026; every technique those slots named is kept
 # below, mostly as an open slot. See plans/2026-12-01-amiga-skill-tree.md.
 
 [system]
@@ -48,19 +48,19 @@ pistorm = "PiStorm"
 [[track]]
 id = "assembly"
 name = "68000 assembly"
-note = "Meet the Machine and Flock are published. The old lineup's sixteen coming-soon titles are retiring; their techniques stay as open slots. New games are designed to fill slots, good games first, and each is agreed through a brief. Flock is to be rebuilt as a herding game and moved to where the techniques it needs are already taught, so it can be the best version of itself; until a new first game replaces it, today's Flock stays the track's opening game. Later chipsets and CPUs (ECS, AGA, the CD32, the 68020 to 68060, RTG and AHI) and post-period accelerators such as PiStorm sit in this track as techniques that build on the classic ones."
+note = "Meet the Machine and Flock are published. The old lineup's sixteen coming-soon titles retired on 1 December 2026; their techniques stay as open slots. New games are designed to fill slots, good games first, and each is agreed through a brief. Flock is to be rebuilt as a herding game and moved to where the techniques it needs are already taught, so it can be the best version of itself; until a new first game replaces it, today's Flock stays the track's opening game. Later chipsets and CPUs (ECS, AGA, the CD32, the 68020 to 68060, RTG and AHI) and post-period accelerators such as PiStorm sit in this track as techniques that build on the classic ones."
 
 [[track]]
 id = "amos"
 name = "AMOS"
 owner = "amos/course-brief.md"
-note = "A full track in its own right, never a stepping stone to assembly, and held to the assembly bar. Meet AMOS is published; Bank or Risk is the agreed opening game. The old lineup's ten coming-soon titles are retiring."
+note = "A full track in its own right, never a stepping stone to assembly, and held to the assembly bar. Meet AMOS is published; Bank or Risk is the agreed opening game. The old lineup's ten coming-soon titles retired on 1 December 2026."
 
 [[track]]
 id = "blitz"
 name = "Blitz Basic"
 owner = "blitz/course-brief.md"
-note = "A full track in its own right, held to the assembly bar. Meet Blitz is published; the course brief proposes a switch puzzle as the opening game. The old lineup's seven coming-soon titles are retiring. The library's only Blitz source is a 2017 book; the period Blitz Basic 2 manual is missing, so several Blitz techniques need a source before a brief relies on them."
+note = "A full track in its own right, held to the assembly bar. Meet Blitz is published; the course brief proposes a switch puzzle as the opening game. The old lineup's seven coming-soon titles retired on 1 December 2026. The library's only Blitz source is a 2017 book; the period Blitz Basic 2 manual is missing, so several Blitz techniques need a source before a brief relies on them."
 
 [[track]]
 id = "vampire"
@@ -1544,113 +1544,6 @@ proposal = "games/copperplate/brief.md"
 note = "Candidate 40K intro in place of the How the Copper Works interval module."
 
 [[production]]
-id = "assembly/exodus"
-name = "Exodus"
-kind = "game"
-track = "assembly"
-status = "retiring"
-
-[[production]]
-id = "assembly/shatter-point"
-name = "Shatter Point"
-kind = "game"
-track = "assembly"
-status = "retiring"
-
-[[production]]
-id = "assembly/copper-dma"
-name = "How the Copper Works"
-kind = "teaching"
-track = "assembly"
-status = "retiring"
-
-[[production]]
-id = "assembly/signal"
-name = "Signal"
-kind = "game"
-track = "assembly"
-status = "retiring"
-
-[[production]]
-id = "assembly/ascent"
-name = "Ascent"
-kind = "game"
-track = "assembly"
-status = "retiring"
-
-[[production]]
-id = "assembly/crypt"
-name = "Crypt"
-kind = "game"
-track = "assembly"
-status = "retiring"
-
-[[production]]
-id = "assembly/gobble"
-name = "Gobble"
-kind = "game"
-track = "assembly"
-status = "retiring"
-
-[[production]]
-id = "assembly/wanderer"
-name = "Wanderer"
-kind = "game"
-track = "assembly"
-status = "retiring"
-
-[[production]]
-id = "assembly/onslaught"
-name = "Onslaught"
-kind = "game"
-track = "assembly"
-status = "retiring"
-
-[[production]]
-id = "assembly/highway"
-name = "Highway"
-kind = "game"
-track = "assembly"
-status = "retiring"
-
-[[production]]
-id = "assembly/parallax"
-name = "Parallax"
-kind = "game"
-track = "assembly"
-status = "retiring"
-
-[[production]]
-id = "assembly/brawler"
-name = "Brawler"
-kind = "game"
-track = "assembly"
-status = "retiring"
-
-[[production]]
-id = "assembly/fortress"
-name = "Fortress"
-kind = "game"
-track = "assembly"
-status = "retiring"
-
-[[production]]
-id = "assembly/echoes-of-the-ancients"
-name = "Echoes of the Ancients"
-kind = "game"
-track = "assembly"
-status = "retiring"
-
-[[production]]
-id = "assembly/ascension-the-guru-meditation"
-name = "Ascension: The Guru Meditation"
-kind = "game"
-track = "assembly"
-status = "retiring"
-
-# ---------------------------------------------------------------- productions: AMOS
-
-[[production]]
 id = "amos/meet-amos"
 name = "Meet AMOS"
 kind = "teaching"
@@ -1670,78 +1563,6 @@ proposal = "games/bank-or-risk/brief.md"
 note = "The agreed opening game: bank a dice total or risk another roll."
 
 [[production]]
-id = "amos/star-catcher"
-name = "Star Catcher"
-kind = "game"
-track = "amos"
-status = "retiring"
-
-[[production]]
-id = "amos/crate-stack"
-name = "Crate Stack"
-kind = "game"
-track = "amos"
-status = "retiring"
-
-[[production]]
-id = "amos/space-swarm"
-name = "Space Swarm"
-kind = "game"
-track = "amos"
-status = "retiring"
-
-[[production]]
-id = "amos/bounce-back"
-name = "Bounce Back"
-kind = "game"
-track = "amos"
-status = "retiring"
-
-[[production]]
-id = "amos/warren"
-name = "Warren"
-kind = "game"
-track = "amos"
-status = "retiring"
-
-[[production]]
-id = "amos/dungeon-doors"
-name = "Dungeon Doors"
-kind = "game"
-track = "amos"
-status = "retiring"
-
-[[production]]
-id = "amos/knight-watch"
-name = "Knight Watch"
-kind = "game"
-track = "amos"
-status = "retiring"
-
-[[production]]
-id = "amos/scroll-quest"
-name = "Scroll Quest"
-kind = "game"
-track = "amos"
-status = "retiring"
-
-[[production]]
-id = "amos/nomad"
-name = "Nomad"
-kind = "game"
-track = "amos"
-status = "retiring"
-
-[[production]]
-id = "amos/block-drop"
-name = "Block Drop"
-kind = "game"
-track = "amos"
-status = "retiring"
-
-# ---------------------------------------------------------------- productions: Blitz Basic
-
-[[production]]
 id = "blitz/meet-blitz"
 name = "Meet Blitz"
 kind = "teaching"
@@ -1757,53 +1578,5 @@ track = "blitz"
 status = "proposal"
 introduces = ["blitz-board-arrays", "blitz-neighbour-rules"]
 proposal = "blitz/course-brief.md"
-note = "Candidate opening game: switching a cell also switches its neighbours, and the goal is all lights off. Compare it with the retiring Gridlock slot before agreement."
+note = "Candidate opening game: switching a cell also switches its neighbours, and the goal is all lights off. Compare it with the retired Gridlock slot's puzzle before agreement."
 
-[[production]]
-id = "blitz/flashpoint"
-name = "Flashpoint"
-kind = "game"
-track = "blitz"
-status = "retiring"
-
-[[production]]
-id = "blitz/gridlock"
-name = "Gridlock"
-kind = "game"
-track = "blitz"
-status = "retiring"
-
-[[production]]
-id = "blitz/tarmac"
-name = "Tarmac"
-kind = "game"
-track = "blitz"
-status = "retiring"
-
-[[production]]
-id = "blitz/star-drift"
-name = "Star Drift"
-kind = "game"
-track = "blitz"
-status = "retiring"
-
-[[production]]
-id = "blitz/ballistic"
-name = "Ballistic"
-kind = "game"
-track = "blitz"
-status = "retiring"
-
-[[production]]
-id = "blitz/skyfire"
-name = "Skyfire"
-kind = "game"
-track = "blitz"
-status = "retiring"
-
-[[production]]
-id = "blitz/slipstream"
-name = "Slipstream"
-kind = "game"
-track = "blitz"
-status = "retiring"

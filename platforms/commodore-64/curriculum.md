@@ -315,7 +315,7 @@ Notes:
 
 ### Commodore BASIC V2
 
-Meet C64 BASIC and eight games are published. They are short (19 to 50 lines) and fall below even the old early-release bar, so the owner chose on 1 December 2026 to rewrite the course, as the Spectrum's BASIC course was rewritten, to the raised BASIC bar: the best pure-BASIC games of the mid-to-late 1980s. The old lineup's twenty-five coming-soon titles are retiring; their techniques stay as open slots.
+Meet C64 BASIC and eight games are published. They are short (19 to 50 lines) and fall below even the old early-release bar, so the owner chose on 1 December 2026 to rewrite the course, as the Spectrum's BASIC course was rewritten, to the raised BASIC bar: the best pure-BASIC games of the mid-to-late 1980s. The old lineup's twenty-five coming-soon titles retired on 1 December 2026; their techniques stay as open slots.
 
 ```mermaid
 flowchart TD
@@ -350,11 +350,9 @@ flowchart TD
 | Rover | game | Published | Time and coordination, Moving in real time | Meet C64 BASIC | BASIC continuous game loop, BASIC look ahead collision |
 | Dropzone | game | Published | Moving in real time, Rules and their order | Meet C64 BASIC | BASIC velocity and gravity, BASIC fuel and outcomes |
 
-Retiring: Gridlock, Codebreaker, Meet the VIC-II, Glyph, Sidestep, Nibbler, Bouncer, Treasure Map, Quizmaster, Vectors, Cascade, Soundsmith, Raster, Salvage Run, Dungeon, Trackside, Showtime, Glide, part 1, Glide, part 2, Strongroom, part 1, Strongroom, part 2, Clash, Conductor, Homestead, Masterwork.
-
 ### 6510 assembly
 
-Meet the Machine and Starfield are published. The old lineup's fifteen coming-soon titles are retiring; their techniques stay as open slots. New games are designed to fill slots, good games first, and each is agreed through a brief. Starfield is to be rebuilt with a late-era look and moved to where the techniques it needs are already taught; until a new first game replaces it, today's Starfield stays the track's opening game. Period upgrades (the RAM Expansion Unit, the SuperCPU, the 8580 SID) and post-period hardware such as the Ultimate 64 sit in this track as techniques that build on the classic ones.
+Meet the Machine and Starfield are published. The old lineup's fifteen coming-soon titles retired on 1 December 2026; their techniques stay as open slots. New games are designed to fill slots, good games first, and each is agreed through a brief. Starfield is to be rebuilt with a late-era look and moved to where the techniques it needs are already taught; until a new first game replaces it, today's Starfield stays the track's opening game. Period upgrades (the RAM Expansion Unit, the SuperCPU, the 8580 SID) and post-period hardware such as the Ultimate 64 sit in this track as techniques that build on the classic ones.
 
 ```mermaid
 flowchart TD
@@ -376,8 +374,6 @@ Notes:
 - **Meet the Machine**: Sixteen units: registers and memory, the screen and colour maps, branching, the keyboard, loops, the stack, arithmetic, bits and debugging by observation.
 - **Starfield**: Today's slide-and-fire shooter. It stays the track's opening game until a new first game replaces it; the rebuild then takes its address.
 - **Starfield, rebuilt**: Candidate: Starfield with a late-era look. Placed mid-track on 1 December 2026 as a single-screen shooter: it introduces sprite multiplexing, multicolour sprites with animation states, formations, and sharing SID voices between music and effects, and earlier new games teach what else it uses: custom charsets, raster splits and a status panel, fixed-point motion and object tables, and a SID music player.
-
-Retiring: Platform Panic, Maze Raider, Brick Basher, Night Raid, Velocity, Hornet, SID Symphony, Catacombs, Raster Rider, Maelstrom, Deephold, Tumbledown, Mega Blaster, Knuckle, Strata.
 
 ### MEGA65
 

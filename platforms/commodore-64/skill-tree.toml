@@ -15,7 +15,7 @@
 # script with --website to check they still agree.
 #
 # The owner agreed this shape on 1 December 2026. The old coming-soon lineup's
-# titles are retiring; every technique those slots named is kept below, mostly as an
+# titles retired on 1 December 2026; every technique those slots named is kept below, mostly as an
 # open slot. See plans/2026-12-01-c64-skill-tree.md.
 
 [system]
@@ -56,12 +56,12 @@ note = "Proposed: what the C64 is and why it shaped everything written for it, l
 [[track]]
 id = "basic"
 name = "Commodore BASIC V2"
-note = "Meet C64 BASIC and eight games are published. They are short (19 to 50 lines) and fall below even the old early-release bar, so the owner chose on 1 December 2026 to rewrite the course, as the Spectrum's BASIC course was rewritten, to the raised BASIC bar: the best pure-BASIC games of the mid-to-late 1980s. The old lineup's twenty-five coming-soon titles are retiring; their techniques stay as open slots."
+note = "Meet C64 BASIC and eight games are published. They are short (19 to 50 lines) and fall below even the old early-release bar, so the owner chose on 1 December 2026 to rewrite the course, as the Spectrum's BASIC course was rewritten, to the raised BASIC bar: the best pure-BASIC games of the mid-to-late 1980s. The old lineup's twenty-five coming-soon titles retired on 1 December 2026; their techniques stay as open slots."
 
 [[track]]
 id = "assembly"
 name = "6510 assembly"
-note = "Meet the Machine and Starfield are published. The old lineup's fifteen coming-soon titles are retiring; their techniques stay as open slots. New games are designed to fill slots, good games first, and each is agreed through a brief. Starfield is to be rebuilt with a late-era look and moved to where the techniques it needs are already taught; until a new first game replaces it, today's Starfield stays the track's opening game. Period upgrades (the RAM Expansion Unit, the SuperCPU, the 8580 SID) and post-period hardware such as the Ultimate 64 sit in this track as techniques that build on the classic ones."
+note = "Meet the Machine and Starfield are published. The old lineup's fifteen coming-soon titles retired on 1 December 2026; their techniques stay as open slots. New games are designed to fill slots, good games first, and each is agreed through a brief. Starfield is to be rebuilt with a late-era look and moved to where the techniques it needs are already taught; until a new first game replaces it, today's Starfield stays the track's opening game. Period upgrades (the RAM Expansion Unit, the SuperCPU, the 8580 SID) and post-period hardware such as the Ultimate 64 sit in this track as techniques that build on the classic ones."
 
 [[track]]
 id = "mega65"
@@ -1150,183 +1150,6 @@ introduces = ["basic-velocity-and-gravity", "basic-fuel-and-outcomes"]
 after = [{ production = "basic/meet-c64-basic", thread = "Moving in real time", why = "explore PRINT, variables, loops and the screen in Meet C64 BASIC first if useful" }]
 
 [[production]]
-id = "basic/gridlock"
-name = "Gridlock"
-kind = "game"
-track = "basic"
-status = "retiring"
-
-[[production]]
-id = "basic/codebreaker"
-name = "Codebreaker"
-kind = "game"
-track = "basic"
-status = "retiring"
-
-[[production]]
-id = "basic/meet-the-vic-ii"
-name = "Meet the VIC-II"
-kind = "teaching"
-track = "basic"
-status = "retiring"
-
-[[production]]
-id = "basic/glyph"
-name = "Glyph"
-kind = "game"
-track = "basic"
-status = "retiring"
-
-[[production]]
-id = "basic/sidestep"
-name = "Sidestep"
-kind = "game"
-track = "basic"
-status = "retiring"
-
-[[production]]
-id = "basic/nibbler"
-name = "Nibbler"
-kind = "game"
-track = "basic"
-status = "retiring"
-
-[[production]]
-id = "basic/bouncer"
-name = "Bouncer"
-kind = "game"
-track = "basic"
-status = "retiring"
-
-[[production]]
-id = "basic/treasure-map"
-name = "Treasure Map"
-kind = "game"
-track = "basic"
-status = "retiring"
-
-[[production]]
-id = "basic/quizmaster"
-name = "Quizmaster"
-kind = "game"
-track = "basic"
-status = "retiring"
-
-[[production]]
-id = "basic/vectors"
-name = "Vectors"
-kind = "game"
-track = "basic"
-status = "retiring"
-
-[[production]]
-id = "basic/cascade"
-name = "Cascade"
-kind = "game"
-track = "basic"
-status = "retiring"
-
-[[production]]
-id = "basic/soundsmith"
-name = "Soundsmith"
-kind = "game"
-track = "basic"
-status = "retiring"
-
-[[production]]
-id = "basic/raster"
-name = "Raster"
-kind = "game"
-track = "basic"
-status = "retiring"
-
-[[production]]
-id = "basic/salvage-run"
-name = "Salvage Run"
-kind = "game"
-track = "basic"
-status = "retiring"
-
-[[production]]
-id = "basic/dungeon"
-name = "Dungeon"
-kind = "game"
-track = "basic"
-status = "retiring"
-
-[[production]]
-id = "basic/trackside"
-name = "Trackside"
-kind = "game"
-track = "basic"
-status = "retiring"
-
-[[production]]
-id = "basic/showtime"
-name = "Showtime"
-kind = "game"
-track = "basic"
-status = "retiring"
-
-[[production]]
-id = "basic/glide-pt1"
-name = "Glide, part 1"
-kind = "game"
-track = "basic"
-status = "retiring"
-
-[[production]]
-id = "basic/glide-pt2"
-name = "Glide, part 2"
-kind = "game"
-track = "basic"
-status = "retiring"
-
-[[production]]
-id = "basic/strongroom-pt1"
-name = "Strongroom, part 1"
-kind = "game"
-track = "basic"
-status = "retiring"
-
-[[production]]
-id = "basic/strongroom-pt2"
-name = "Strongroom, part 2"
-kind = "game"
-track = "basic"
-status = "retiring"
-
-[[production]]
-id = "basic/clash"
-name = "Clash"
-kind = "game"
-track = "basic"
-status = "retiring"
-
-[[production]]
-id = "basic/conductor"
-name = "Conductor"
-kind = "game"
-track = "basic"
-status = "retiring"
-
-[[production]]
-id = "basic/homestead"
-name = "Homestead"
-kind = "game"
-track = "basic"
-status = "retiring"
-
-[[production]]
-id = "basic/masterwork"
-name = "Masterwork"
-kind = "game"
-track = "basic"
-status = "retiring"
-
-# ---------------------------------------------------------------- productions: 6510 assembly
-
-[[production]]
 id = "assembly/meet-the-machine"
 name = "Meet the Machine"
 kind = "teaching"
@@ -1354,107 +1177,3 @@ status = "proposal"
 introduces = ["sprite-multiplexing", "multicolour-sprites", "sprite-animation-states", "formations", "music-and-effects-sharing"]
 note = "Candidate: Starfield with a late-era look. Placed mid-track on 1 December 2026 as a single-screen shooter: it introduces sprite multiplexing, multicolour sprites with animation states, formations, and sharing SID voices between music and effects, and earlier new games teach what else it uses: custom charsets, raster splits and a status panel, fixed-point motion and object tables, and a SID music player."
 
-[[production]]
-id = "assembly/platform-panic"
-name = "Platform Panic"
-kind = "game"
-track = "assembly"
-status = "retiring"
-
-[[production]]
-id = "assembly/maze-raider"
-name = "Maze Raider"
-kind = "game"
-track = "assembly"
-status = "retiring"
-
-[[production]]
-id = "assembly/brick-basher"
-name = "Brick Basher"
-kind = "game"
-track = "assembly"
-status = "retiring"
-
-[[production]]
-id = "assembly/night-raid"
-name = "Night Raid"
-kind = "game"
-track = "assembly"
-status = "retiring"
-
-[[production]]
-id = "assembly/velocity"
-name = "Velocity"
-kind = "game"
-track = "assembly"
-status = "retiring"
-
-[[production]]
-id = "assembly/hornet"
-name = "Hornet"
-kind = "game"
-track = "assembly"
-status = "retiring"
-
-[[production]]
-id = "assembly/sid-symphony"
-name = "SID Symphony"
-kind = "game"
-track = "assembly"
-status = "retiring"
-
-[[production]]
-id = "assembly/catacombs"
-name = "Catacombs"
-kind = "game"
-track = "assembly"
-status = "retiring"
-
-[[production]]
-id = "assembly/raster-rider"
-name = "Raster Rider"
-kind = "game"
-track = "assembly"
-status = "retiring"
-
-[[production]]
-id = "assembly/maelstrom"
-name = "Maelstrom"
-kind = "game"
-track = "assembly"
-status = "retiring"
-
-[[production]]
-id = "assembly/deephold"
-name = "Deephold"
-kind = "game"
-track = "assembly"
-status = "retiring"
-
-[[production]]
-id = "assembly/tumbledown"
-name = "Tumbledown"
-kind = "game"
-track = "assembly"
-status = "retiring"
-
-[[production]]
-id = "assembly/mega-blaster"
-name = "Mega Blaster"
-kind = "game"
-track = "assembly"
-status = "retiring"
-
-[[production]]
-id = "assembly/knuckle"
-name = "Knuckle"
-kind = "game"
-track = "assembly"
-status = "retiring"
-
-[[production]]
-id = "assembly/strata"
-name = "Strata"
-kind = "game"
-track = "assembly"
-status = "retiring"
