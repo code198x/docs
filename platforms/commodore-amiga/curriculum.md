@@ -67,7 +67,7 @@ Characters, pixels, sprites, masks, colour limits, scrolling, layers, projection
 | Large blitter objects | 68000 assembly | Double buffering | *open slot* |
 | Y depth sorting | 68000 assembly | Blitter masked objects, Object tables | *open slot* |
 | Isometric projection | 68000 assembly | Tile maps, Y depth sorting | *open slot* |
-| Ham pictures | 68000 assembly | ILBM pictures | *open slot* |
+| HAM pictures | 68000 assembly | ILBM pictures | *open slot* |
 | Hires and interlace | 68000 assembly | Bitplane screen | *open slot* |
 | Overscan display | 68000 assembly | Bitplane screen | *open slot* |
 | Copper sprite reuse | 68000 assembly | Sprite reuse, Copper display lists | *open slot* |
@@ -85,7 +85,7 @@ Characters, pixels, sprites, masks, colour limits, scrolling, layers, projection
 | AMOS screen swap | AMOS | AMOS bobs | *open slot* |
 | AMOS screen offset scrolling | AMOS | AMOS screen swap | *open slot* |
 | AMOS rainbows | AMOS | AMOS screens and palette | *open slot* |
-| AMOS iff pictures | AMOS | AMOS screens and palette | *open slot* |
+| AMOS IFF pictures | AMOS | AMOS screens and palette | *open slot* |
 | AMOS 3D | AMOS | AMOS object arrays | *open slot* |
 | Blitz slices | Blitz Basic | Blitz modes | Meet Blitz |
 | Blitz shapes and blitting | Blitz Basic | Blitz slices | Meet Blitz |
@@ -271,7 +271,7 @@ Frame clocks, interrupts, budgets, contention, beam timing, and processors that 
 | PAL NTSC detection | 68000 assembly | Vertical blank timing | *open slot* |
 | Copper interrupts | 68000 assembly | Copper display lists, Vertical blank interrupts | *open slot* |
 | Blitter interrupts | 68000 assembly | Blitter copy, Vertical blank interrupts | *open slot* |
-| Cia timers | 68000 assembly | Vertical blank interrupts | *open slot* |
+| CIA timers | 68000 assembly | Vertical blank interrupts | *open slot* |
 | AMOS frame loop | AMOS | AMOS decisions and loops | Meet AMOS |
 | AMOS measuring speed | AMOS | AMOS frame loop | *open slot* |
 | AMOS compiler | AMOS | AMOS measuring speed | *open slot* |
@@ -293,8 +293,8 @@ Dealing with people: menus, editing, text entry, mice, windows and on-machine ed
 | Intuition gadgets | 68000 assembly | Intuition windows and menus | *open slot* |
 | AMOS scorecard | AMOS | AMOS drawing | Bank or Risk |
 | AMOS menus | AMOS | AMOS mouse zones | *open slot* |
-| Blitz gui tools (needs source) | Blitz Basic | Blitz modes | *open slot* |
-| Blitz level editor | Blitz Basic | Blitz gui tools, Blitz tile maps | *open slot* |
+| Blitz GUI tools (needs source) | Blitz Basic | Blitz modes | *open slot* |
+| Blitz level editor | Blitz Basic | Blitz GUI tools, Blitz tile maps | *open slot* |
 
 ### The system underneath
 
