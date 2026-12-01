@@ -114,3 +114,41 @@ These go to the prototype's discovery log:
 - the finale's pedagogy collision with metasprites
 
 **Can wait for the playtest:** L2 (overtime curve and cap), L4 (miss recovery), L5 (start delay), M1–M4, and the open questions.
+
+## Second pass, against the fixed brief
+
+The brief was revised to answer B1–B3, L1, L2, L3, L5, M1 and M3. This pass attacks the new rules themselves, and the gaps the first pass left.
+
+### BLEEDS
+
+**S1. The peek punishes the fastest players.**
+- **Scenario:** a press on a peeking critter is a whiff. The peek is the warning, so the quickest player reacts to it and presses. They get the dull sound, a broken chain and the pause, for reacting well. Nothing on screen says the peek can't be struck. The punishment lands before the lesson.
+- **Current answer:** "its type already shows in the peek".
+- **Direction:** let a peeking critter be bonked. The peek stays a warning, because it starts the window rather than standing before it. Since types show in the peek, friendly critters stay readable.
+
+**S2. The chain is undefined in tune rounds.**
+- **Scenario:** misses don't count against the player in a tune round. If the chain counts tune-round bonks but ignores tune-round misses, a tune round becomes a free route to ×4. If misses there do reset it, a free bonus round costs the chain the player built.
+- **Current answer:** none.
+- **Direction:** freeze the chain during tune rounds. Bonks there score at the chain as it stood.
+
+**S3. A helmet knocked off and left.**
+- **Scenario:** a helmeted critter loses its helmet and then ducks before the second bonk. Is that a miss? Does the knock count towards the chain or the ten bonks?
+- **Current answer:** "the first bonk knocks the helmet off; the second counts". It doesn't say what happens if there is no second bonk.
+- **Direction:** the knock scores nothing and counts for nothing. A helmeted critter that ducks is a miss, helmet or not.
+
+**S4. A legal press cancelled by a duck in the same frame.**
+- **Scenario:** two critters are up. The player presses both holes in one frame, just as one critter ducks. That press is now a whiff, and under B1's rule it cancels the other, earned bonk.
+- **Current answer:** none.
+- **Direction:** read presses before ducking critters each frame, so a press in the critter's last frame still lands.
+
+### Carried from the first pass
+
+- **L4 (early misses doom a run):** still open, and it now matters more. The finale's untouched hops are misses, so a player reaching round 8 with one miss left has almost no chance.
+- **M2 (the whiff pause is invisible):** still open. Rule B1 makes whiffs more frequent and more costly, so the player must be able to see the pause.
+- **M4 (the era bar):** stays a deliberate exclusion. It is handed on to the second game's title screen.
+
+### Gates, second pass
+
+**Answer before Stage 2:** S1–S4, L4 and M2. Each changes a rule the prototype would otherwise build wrongly.
+
+**Can wait:** M4, which is the second game's to take up.

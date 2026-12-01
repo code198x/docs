@@ -4,7 +4,7 @@ Format: [Game brief](../../../../specifications/brief.md)
 
 | | |
 |---|---|
-| **Status** | Proposal, 1 December 2026. The owner chose the concept the same day and asked for it to be pushed further: critter types, a score and high score, a chain multiplier, tune rounds, a finale critter and overtime. The [design stress pass](design-stress-2026-12-01.md) followed, and this brief answers every finding it marked as blocking the prototype. The rest wait for the playtest. The brief awaits review. |
+| **Status** | Proposal, 1 December 2026. The owner chose the concept the same day and asked for it to be pushed further: critter types, a score and high score, a chain multiplier, tune rounds, a finale critter and overtime. Two [design stress passes](design-stress-2026-12-01.md) followed, and this brief answers every finding they marked as blocking the prototype. The rest wait for the playtest. The brief awaits review. |
 | **System / track** | Nintendo Entertainment System / 6502 assembly (ca65 syntax) |
 | **Position** | The first of four new games before [Dash, rebuilt](../dash/brief.md), following Meet the Machine. The [skill tree](../../curriculum.md) sets the order. |
 | **Target** | NES or Famicom, NTSC (PAL runs, slower; see exclusions); one standard controller; NROM cartridge (32 KB program, 8 KB tile data) |
@@ -56,8 +56,13 @@ Across a game, the chain multiplier pulls them towards riskier, faster play. The
   - The score stops at 999,999 rather than wrapping.
 - **Rules for awkward moments:**
   - **Several new presses in one frame:** if any of them whiffs, none of that frame's bonks count, and the whiff pause starts. Pressing everything at once never pays.
-  - **A peeking critter:** it can't be bonked yet, so a press on it is a whiff. Its type already shows in the peek.
+  - **A peeking critter:** it can be bonked. The peek starts the window rather than standing before it, and the critter's type already shows.
   - **A dizzy critter:** presses on it are ignored.
+  - **A helmeted critter:** knocking the helmet off scores nothing and counts towards nothing. If it ducks before the second bonk, that's a miss.
+  - **Order within a frame:** presses are read before critters duck, so a press in a critter's last frame still lands.
+  - **Tune rounds:** the chain is frozen. Bonks score at the chain as it stood, and nothing there raises or resets it.
+  - **A perfect tune round** gives back one miss, up to the full five.
+  - **The whiff pause shows:** the six button labels dim until the mallet can swing again.
   - **Round tables loop** until the round ends, so a round can't run out of critters.
   - **When a round, a tune round or the finale ends,** critters still up duck without counting as misses. If the tenth bonk and a fifth miss land in the same frame, the bonk counts first.
   - **Starting:** after the console is switched on, and after Start, nothing pops until the count-in on the hole notes has finished.
@@ -65,7 +70,7 @@ Across a game, the chain multiplier pulls them towards riskier, faster play. The
 - **Feedback:**
   - A critter peeks before it pops up fully.
   - A bonk shows a star, a dizzy critter and the points scored.
-  - A whiff makes a dull sound, and the mallet needs a moment before it can swing again.
+  - A whiff makes a dull sound, and the button labels dim while the mallet recovers.
   - A miss has its own sound, and the chain counter drops back visibly.
 - **Progress:** pips on the field show the bonks in this round and the misses left.
 - **Failure and retry:**
@@ -162,7 +167,7 @@ Pop-up belongs to the whack-a-mole genre. Its critters, garden, hole layout, tun
 - a Vault entry on the whack-a-mole genre, once its history is sourced
 - patterns for a chain multiplier, and for pops driven by a tune
 
-**Neighbouring games:** Meet the Machine comes before. The second new game follows, adding moving objects that collide, random numbers and a title screen. Pop-up gives it a reason for each. Its overtime repeats, and it has nowhere to choose how to play. Its critters also never leave their holes.
+**Neighbouring games:** Meet the Machine comes before. The second new game follows, adding moving objects that collide, random numbers and a title screen. Pop-up gives it a reason for each. Its overtime repeats, and it has nowhere to choose how to play. Its critters also never leave their holes. The second game's title screen should also offer what early Famicom arcade-style games commonly did, and Pop-up doesn't: a two-player alternating mode and a choice of game.
 
 ## Target and tools
 
@@ -211,9 +216,9 @@ Every stage builds and runs. One concept per unit; the count follows from that a
 | 7 | Holding Up no longer bonks every critter that appears | A new press versus a held button | Previous-frame byte, edge mask | Scripted hold bonks once only |
 | 8 | Critters come and go on their own | Per-hole timers in frames: peek, up, duck | Hole timers | Unbonked critters duck after the set time |
 | 9 | All six buttons bonk their own holes | Indexing by button bit; up to three critters at once | Button-to-hole table | Scripted presses on each button bonk each hole |
-| 10 | Pressing on an empty or peeking hole costs a moment | A cooldown timer; a whiff cancels the whole frame | Whiff timer | A scripted chord of every button bonks nothing; mashing bonks fewer than aimed input |
+| 10 | Pressing on an empty hole costs a moment | A cooldown timer; a whiff cancels the whole frame; presses read before critters duck | Whiff timer | A scripted chord of every button bonks nothing; a press in a critter's last frame lands; mashing bonks fewer than aimed input |
 | 11 | Every event has a sound | APU pulse-channel effects, one note per hole | Sound tables | Audio capture holds each sound |
-| 12 | Bonks and misses fill rows of pips | Changing background tiles during vertical blank | Pip routine, update queue | Captures show the pips matching scripted events |
+| 12 | Bonks and misses fill rows of pips; the labels dim during the whiff pause | Changing background tiles during vertical blank | Pip routine, update queue, dim label tiles | Captures show the pips matching scripted events, and the labels dimmed for exactly the pause |
 | 13 | A score appears on the field | Printing a number with font tiles | Font tiles, digit routine | Capture shows the digits in place |
 | 14 | The score counts correctly past 9, 99 and 999 | Decimal digits, one per byte, with a carry between them | Score routine | Scripted bonks reach 1,000 and the digits match |
 | 15 | Eight rounds, each faster | Each round's pops from its own looping table; clearing the holes between rounds | Round tables | Scripted rounds show shorter up-times; a slow scripted round loops its table; nothing left up counts as a miss |
@@ -221,7 +226,7 @@ Every stage builds and runs. One concept per unit; the count follows from that a
 | 17 | Bonks in a row raise a chain up to ×4 | A multiplier by repeated adding; resetting it | Chain counter | Scripted chains score ×1 to ×4; a whiff resets it |
 | 18 | The best score is kept between games | Comparing decimal numbers digit by digit | High score | A lower score leaves it; a higher one replaces it |
 | 19 | Five misses ends the game; Start plays again after a count-in | A flag for playing and finished | Finished flag, count-in | Scripted misses end play; Start resets all but the high score; nothing pops during the count-in |
-| 20 | Tune rounds after rounds 2, 4 and 6 | One table drives both the pops and the notes | Tune tables | A scripted perfect tune scores the bonus; audio capture plays the tune |
+| 20 | Tune rounds after rounds 2, 4 and 6 | One table drives both the pops and the notes | Tune tables | A scripted perfect tune scores the bonus and gives back a miss; the chain is unchanged after it; audio capture plays the tune |
 | 21 | The finale critter ends round 8 | A critter with its own rules, built from more sprites at the hole positions | Finale tiles and table | Three scripted bonks end it; untouched hops count as misses; its fastest hop stays reachable; busiest capture shows no missing sprites |
 | 22 | The win: a tune and a garden of dizzy critters | Ending a run | Win sequence | Scripted run to the finale reaches the win |
 | 23 | Overtime runs until the fifth miss | Repeating tables, mirrored by a lookup and faster each pass; a score that stops at its top | Mirror table, overtime speed | Scripted overtime mirrors each pass, speeds up, and ends on the fifth miss; a score near 999,999 stops there. **Fulfils the finished-game promise.** |
@@ -235,6 +240,8 @@ Every stage builds and runs. One concept per unit; the count follows from that a
   - a miss
   - a held button across a pop-up
   - a press on a peeking critter and on a dizzy one
+  - a helmet knocked off and the critter left to duck
+  - a press in a critter's last frame
   - two buttons pressed in the same frame, with and without a whiff among them
   - three critters up at once
   - a round slow enough to loop its table
