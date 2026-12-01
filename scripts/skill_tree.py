@@ -422,7 +422,7 @@ ACRONYMS = {
     "ulaplus": "ULAplus", "esxdos": "esxDOS", "sd": "SD",
     # Amiga
     "amos": "AMOS", "amal": "AMAL", "sam": "SAM", "mod": "MOD", "os": "OS", "ilbm": "ILBM", "ehb": "EHB",
-    "dos": "DOS",
+    "dos": "DOS", "cia": "CIA", "ham": "HAM", "iff": "IFF", "gui": "GUI",
     # NES
     "nes": "NES", "ppu": "PPU", "apu": "APU", "oam": "OAM", "chr": "CHR", "prg": "PRG", "nmi": "NMI",
     "irq": "IRQ", "nrom": "NROM", "cnrom": "CNROM", "uxrom": "UxROM", "mmc1": "MMC1", "mmc3": "MMC3",
