@@ -1,6 +1,6 @@
 # Rebuild Starfield: constellations, with a late-era C64 look
 
-Status: in discussion. Decisions 1 to 6 are agreed; the rest are open and are settled one at a time with the owner.
+Status: in discussion. Decisions 1 to 7 are agreed; the rest are open and are settled one at a time with the owner.
 
 ## Why
 
@@ -31,7 +31,6 @@ The July 2026 design review's two ways to play forever were fixed in unit 17: en
    - Clearing every star of one completes it on a sky chart that fills across the game.
    - The name, the formations and the multiplexing all serve one idea.
    - The silhouette is star shapes, not *Galaga*'s rows. With formations and big waves, the rebuild risked reading as *Galaga*, as Dash risked reading as *Super Mario Bros.* and Flock as *Frogger*.
-   - Still open, under decision 7: whether the constellations are the real sky's or invented.
 2. **How a game is won and lost.** *Agreed 2026-12-01:* complete the whole sky chart to win; lose every life and the game ends.
    - Three lives, with an extra one at score milestones.
    - A star that gets past the ship rejoins its constellation for another pass, faster each time. Every constellation can still be completed, so the chart can't be spoiled by one early miss, and the pressure builds instead.
@@ -54,7 +53,10 @@ The July 2026 design review's two ways to play forever were fixed in unit 17: en
    - **Title:** a bitmap screen with a logo.
    - **The lessons supply the art,** as for Dash and Flock: PNG sources plus converted data, so every learner reaches a game that looks finished. The lessons explain how the art was made and how to swap in your own.
    - **Conversion uses Build198x `image`.** It already writes C64 Koala and Art Studio bitmaps, which covers the title. Multicolour sprites and character sets need a new target, filed as a Build198x issue before any lesson depends on it.
-7. **Waves and the sky chart:** how many constellations, and how they ramp. Open.
+7. **Waves and the sky chart.** *Agreed 2026-12-01:* one real sky, about eight constellations.
+   - Real constellations from one season's sky, for example a northern winter sky with Orion, Taurus, Gemini and Auriga, simplified to the character grid. The art step chooses the eight.
+   - They read instantly, and the finished chart is a real sky.
+   - Each constellation adds pressure: faster dives, more stars peeling off at once, and stars that shoot back from about the third.
 8. **Sound:** music and effects. Open.
 9. **Region:** PAL only, or detect and adapt. Open.
 10. **Unit addresses:** where each of today's 17 units redirects. Open.
