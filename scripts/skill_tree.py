@@ -420,6 +420,15 @@ ACRONYMS = {
     "z80": "Z80", "z80n": "Z80N", "ay": "AY", "dma": "DMA", "128k": "128K", "mmu": "MMU", "nex": "NEX",
     "nextbasic": "NextBASIC", "nextzxos": "NextZXOS", "basic": "BASIC", "3d": "3D", "rom": "ROM",
     "ulaplus": "ULAplus", "esxdos": "esxDOS", "sd": "SD",
+    # Amiga
+    "amos": "AMOS", "amal": "AMAL", "sam": "SAM", "mod": "MOD", "os": "OS", "ilbm": "ILBM", "ehb": "EHB",
+    "dos": "DOS",
+    # NES
+    "nes": "NES", "ppu": "PPU", "apu": "APU", "oam": "OAM", "chr": "CHR", "prg": "PRG", "nmi": "NMI",
+    "irq": "IRQ", "nrom": "NROM", "cnrom": "CNROM", "uxrom": "UxROM", "mmc1": "MMC1", "mmc3": "MMC3",
+    "bcd": "BCD",
+    # Shared
+    "pal": "PAL", "ntsc": "NTSC",
 }
 
 
