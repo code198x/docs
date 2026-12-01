@@ -22,7 +22,7 @@ Dash is the NES course's first game. Its art is one-colour 8×8 tiles on a black
 ## Decisions needed before building
 
 1. **World theme and goal: originality.** *Agreed 2026-12-01:* Dash is a **cross-country race**. Each level is a stage through a different place, for example a meadow, a forest, a village, a coast, and a night run. Each stage ends at a **finish banner with tape**, with bunting and spectators near the end. The reason: a right-scrolling platformer ending at a flagpole, with brick blocks, coins, rounded hills, bushes and white clouds, reads as *Super Mario Bros.*, even though every pixel is original. Coins, bricks, the mine and the spikes are rethemed to fit the race, for example medals or tokens, hay bales or crates, rolling barrels, and hurdles or thorn hedges. Step 3 settles them, with an originality review against well-known games before the art is frozen.
-2. **How a level is won.** Today you collect three coins on a single screen. *Recommend:* reach the goal at the end; coins add to the score, and five coins give a life.
+2. **How a level is won.** *Agreed 2026-12-01:* reach the finish tape before the stage clock runs out. Tokens add to the score, and five give a life. Time left at the finish becomes a bonus. Running out of time costs a life. The clock removes July's safe camping (F1).
 3. **Scroll direction.** *Recommend:* right only, with the camera never moving back. It's simpler to teach and true to the period. Two-way scrolling can be an optional experiment.
 4. **Level length.** *Recommend:* about four screens (1,024 px) per level, five levels.
 5. **The fixed status bar.** *Recommend:* a split at the bottom of the bar using sprite 0, the standard NROM technique. The bar becomes 32 px tall so the playfield sits on the 16×16 grid that palettes use. The alternative, drawing the bar with sprites, uses sprites the runner and hazards need on the same lines.
@@ -76,7 +76,7 @@ One concept per unit. The count follows from that and isn't fixed. Each unit's p
 1. **The cartridge and a palette:** the NROM header, the reset routine and loading colours.
 2. **A tile with three colours** ★: the two bitplanes, and why the second plane exists.
 3. **A character from six sprites** ★: the 16×24 runner, the OAM buffer and DMA.
-4. **Controller input:** moving the runner, on a new press rather than a held button.
+4. **Controller input:** moving the runner, and reacting to a new press rather than a held button.
 5. **Speeding up and slowing down** ★: speed that builds up and runs down.
 6. **Running animation** ★: a frame timer and a six-frame cycle.
 7. **Jumping:** velocity and gravity.
@@ -88,20 +88,21 @@ One concept per unit. The count follows from that and isn't fixed. Each unit's p
 13. **Scrolling** ★: the scroll register, a camera that follows the runner, two nametables.
 14. **A long level** ★: drawing new columns off-screen, and level data.
 15. **The status bar** ★: the sprite-0 split, and a decimal score and lives drawn in it.
-16. **Coins:** objects placed from level data, collection, the sparkle and the "+1".
-17. **Collect sound.**
-18. **The rolling mine:** an animated hazard, damage and the hurt flash.
-19. **Spikes:** blocks that hurt.
-20. **Three lives,** and an extra life for coins.
-21. **Reaching the goal** ★: ending a level, and animating background tiles.
-22. **Five levels** ★: level tables, a palette per level, faster hazards.
-23. **Pause** ★.
-24. **Title screen:** the logo and PRESS START.
-25. **Game over and continue.**
-26. **Polish:** dust and the extra scenery.
-27. **The last yard:** music and the ending, carrying over today's unit 17 tune sequencer.
+16. **The stage clock** ★: a decimal countdown, the time bonus, and losing a life when time runs out.
+17. **Tokens:** objects placed from level data, collection, the sparkle and the "+1".
+18. **Collect sound.**
+19. **A rolling hazard:** an animated obstacle, damage and the hurt flash.
+20. **Hazard blocks:** blocks that hurt.
+21. **Three lives:** losing a life to a hazard or the clock, and an extra life for tokens.
+22. **The finish line** ★: ending a stage, and animating background tiles such as the banner.
+23. **Five levels** ★: level tables, a palette per level, faster hazards.
+24. **Pause** ★.
+25. **Title screen:** the logo and PRESS START.
+26. **Game over and continue.**
+27. **Polish:** dust and the extra scenery.
+28. **The last yard:** music and the ending, carrying over today's unit 17 tune sequencer.
 
-Today's units 1–17 map onto these, and their audio material carries over where the code still fits. Today's unit 1 splits into the first three. Units 5, 6, 8, 13, 14, 15, 21, 22 and 23 are new. Units 11 and 12 replace the old collision units. An optional experiment after unit 27 compares the game on NTSC and PAL timing.
+Today's units 1–17 map onto these, and their audio material carries over where the code still fits. Today's unit 1 splits into the first three. Units 5, 6, 8, 13, 14, 15, 16, 22, 23 and 24 are new. Units 11 and 12 replace the old collision units. An optional experiment after the last unit compares the game on NTSC and PAL timing.
 
 ## Work, in order
 
@@ -131,4 +132,4 @@ Order of landing: code-samples before the website, because the site builds its l
 
 - **The tile budget.** Scrolling, a new theme, more scenery and the game-over screen all compete for 256 tiles. Step 3 gives the real count before any lesson depends on it.
 - **The sprite-0 split** is timing-sensitive. Step 4 proves it in two emulators, and on hardware where possible.
-- **Scope.** The course grows from 17 units to about 27. Keep each unit to one concept, and resist adding features after step 4.
+- **Scope.** The course grows from 17 units to about 28. Keep each unit to one concept, and resist adding features after step 4.
