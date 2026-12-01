@@ -14,6 +14,8 @@ The Amiga lineup was the old rung ladder: sixteen coming-soon assembly titles af
 - **Keep the techniques, retire the titles.** Every technique the old coming-soon slots named becomes a node in the tree, mostly as an open slot. The slot titles and genres retire, so each new game is original and agreed through its own brief. Exodus keeps its brief as a candidate for the Blitter techniques, because it holds real design work.
 - **Flock moves.** The herding rebuild sits where the techniques it uses are already taught. Today's Flock stays published, as the assembly track's opening game, until a new first game replaces it.
 
+- **More techniques.** *Agreed 1 December 2026:* the tree adds the hardware the *Amiga Hardware Reference Manual* covers that no node had, the machine-neutral techniques the Spectrum tree holds, Amiga system programming (OS-friendly start-up, system libraries, Intuition), and AMOS's and Blitz's own game and language techniques. A few more Amiga-defining period techniques join them: interleaved bitplanes, Copper chunky effects, split-screen two-player, narrator speech and recorded-input attract demos. Each is an open slot, flagged where the library has no primary source. Further additions are welcome as they come up.
+
 ## Tasks
 
 1. **Tree data.** Write `platforms/commodore-amiga/skill-tree.toml` on the any-system tooling ([docs#335](https://github.com/code198x/docs/pull/335)): three tracks, techniques from the three published introductory modules and Flock, every old slot's skills as techniques, the old titles as `retiring`, and the candidates. *Check:* `python scripts/skill_tree.py --system commodore-amiga` validates it and the committed map matches a fresh render. *Done in this PR.*
