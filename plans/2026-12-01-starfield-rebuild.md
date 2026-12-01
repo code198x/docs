@@ -1,6 +1,6 @@
 # Rebuild Starfield: constellations, with a late-era C64 look
 
-Status: in discussion. Decisions 1 to 5 are agreed; the rest are open and are settled one at a time with the owner.
+Status: in discussion. Decisions 1 to 6 are agreed; the rest are open and are settled one at a time with the owner.
 
 ## Why
 
@@ -46,7 +46,14 @@ The July 2026 design review's two ways to play forever were fixed in unit 17: en
    - A holding constellation is drawn in custom characters, so its pattern can have any number of stars on a line. It appears by fading in, star by star.
    - A star that peels off becomes a multiplexed sprite.
    - The ship, its shot, the divers, enemy shots and explosions share the 8 channels. If a line overflows, explosions drop a frame first; the ship and its shot never do.
-6. **Graphics:** the backdrop, the status panel, colour and the art pipeline. Open.
+6. **Graphics.** *Agreed 2026-12-01:* a moving starfield in characters.
+   - **Backdrop:** star layers in custom characters, animated pixel by pixel within their cells so the field streams past at two or three speeds. That gives parallax without scrolling. Stars twinkle by colour.
+   - **Status panel:** a raster split gives it its own font and colours.
+   - **Colour:** a colour theme per constellation.
+   - **Sprites:** multicolour sprites with animation states for the ship, the divers and explosions.
+   - **Title:** a bitmap screen with a logo.
+   - **The lessons supply the art,** as for Dash and Flock: PNG sources plus converted data, so every learner reaches a game that looks finished. The lessons explain how the art was made and how to swap in your own.
+   - **Conversion uses Build198x `image`.** It already writes C64 Koala and Art Studio bitmaps, which covers the title. Multicolour sprites and character sets need a new target, filed as a Build198x issue before any lesson depends on it.
 7. **Waves and the sky chart:** how many constellations, and how they ramp. Open.
 8. **Sound:** music and effects. Open.
 9. **Region:** PAL only, or detect and adapt. Open.
