@@ -6,7 +6,7 @@ Status: plan agreed 2026-12-01, all ten decisions settled. Next: step 1 rewrites
 
 Meteor Storm is today's first Spectrum assembly game: a timed, boosted dodge through a meteor field, accepted after native play, with 36 published lessons. A visual review on 1 December 2026 found it closest of the first games to the bar. It still had an empty black playfield, an unframed status area, a plain font and one small meteor shape. The owner chose a late-era look, as for Dash, Flock and Starfield.
 
-The [Spectrum skill tree](../platforms/sinclair-zx-spectrum/curriculum.md) places the rebuild mid-track as a 128K showcase. It introduces double buffering with the shadow screen, AY music on interrupts, and software scrolling (added with decision 2). Earlier new games teach what else it uses: pixel sprites, object pools, collision and the frame clock; then masked sprites, dirty rectangles, the back buffer and profiling, which [Lamplight](../platforms/sinclair-zx-spectrum/games/lamplight/brief.md) teaches; and 128K paging. (Corrected 1 December 2026: masked sprites come from the earlier back-buffer game, because dirty rectangles and the back buffer build on them.) Today's course stays published as the assembly opener until a new first game, [Jarful](../platforms/sinclair-zx-spectrum/games/jarful/brief.md), replaces it, and the rebuild then takes its address.
+The [Spectrum skill tree](../platforms/sinclair-zx-spectrum/curriculum.md) places the rebuild mid-track as a 128K showcase. It introduces double buffering with the shadow screen and software scrolling (added with decision 2). (Changed 1 December 2026: AY music and effects on interrupts moved to [Splash!](../platforms/sinclair-zx-spectrum/games/splash/brief.md), the 128K paging game, and the rebuild reuses them.) Earlier new games teach what else it uses: pixel sprites, object pools, collision and the frame clock; then masked sprites, dirty rectangles, the back buffer and profiling, which [Lamplight](../platforms/sinclair-zx-spectrum/games/lamplight/brief.md) teaches; and 128K paging and AY sound, which Splash! teaches. (Corrected 1 December 2026: masked sprites come from the earlier back-buffer game, because dirty rectangles and the back buffer build on them.) Today's course stays published as the assembly opener until a new first game, [Jarful](../platforms/sinclair-zx-spectrum/games/jarful/brief.md), replaces it, and the rebuild then takes its address.
 
 ## Decisions
 
@@ -140,7 +140,7 @@ One concept per unit. The count follows from that and isn't fixed. Units build o
 18. **The ring planet's shadow:** a sweeping light.
 19. **The nebula:** drag and drift.
 20. **The storm's heart:** and clear space.
-21. **AY music on interrupts.**
+21. **AY music on interrupts:** recapped from Splash!, with a player for the rebuild's own themes.
 22. **A theme per place.**
 23. **Effects on the third channel.**
 24. **The voyage map** in the panel.
