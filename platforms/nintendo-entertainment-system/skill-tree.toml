@@ -808,6 +808,17 @@ after = [
 ]
 note = "Today's seventeen-unit single-screen game. It stays the track's opening game until simpler new games replace it; the rebuild below then takes its address."
 
+# ---------------------------------------------------------------- productions: proposals
+
+[[production]]
+id = "assembly/pop-up"
+name = "Pop-up"
+kind = "game"
+track = "assembly"
+status = "proposal"
+introduces = ["oam-sprites", "nametables-and-attributes", "button-edges", "apu-sound-effects", "random-numbers"]
+note = "Bonk critters in six holes laid out like the controller. The first of four new games before Dash, rebuilt; the owner chose the concept on 1 December 2026 ([brief](games/pop-up/brief.md))."
+
 [[production]]
 id = "assembly/dash-rebuild"
 name = "Dash, rebuilt"
