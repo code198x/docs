@@ -21,11 +21,7 @@ Dash is the NES course's first game. Its art is one-colour 8×8 tiles on a black
 
 ## Decisions needed before building
 
-1. **World theme and goal: originality.** A right-scrolling platformer ending at a flagpole, with brick blocks, spinning coins, rounded hills, bushes and white clouds, adds up to the look of *Super Mario Bros.*, even though every pixel is original. Sharing a genre and its mechanics is fine; sharing a specific game's look is not. *Recommend:*
-   - Give Dash a theme of its own, perhaps five places for five levels: a forest, rooftops, a coastline and so on, each with its palette.
-   - Replace the flagpole with a goal that fits the theme, such as a finish banner, a gate or a station.
-   - Make the wall a crate or stone block rather than bevelled brick.
-   - Review the final art against well-known games before it's frozen.
+1. **World theme and goal: originality.** *Agreed 2026-12-01:* Dash is a **cross-country race**. Each level is a stage through a different place, for example a meadow, a forest, a village, a coast, and a night run. Each stage ends at a **finish banner with tape**, with bunting and spectators near the end. The reason: a right-scrolling platformer ending at a flagpole, with brick blocks, coins, rounded hills, bushes and white clouds, reads as *Super Mario Bros.*, even though every pixel is original. Coins, bricks, the mine and the spikes are rethemed to fit the race, for example medals or tokens, hay bales or crates, rolling barrels, and hurdles or thorn hedges. Step 3 settles them, with an originality review against well-known games before the art is frozen.
 2. **How a level is won.** Today you collect three coins on a single screen. *Recommend:* reach the goal at the end; coins add to the score, and five coins give a life.
 3. **Scroll direction.** *Recommend:* right only, with the camera never moving back. It's simpler to teach and true to the period. Two-way scrolling can be an optional experiment.
 4. **Level length.** *Recommend:* about four screens (1,024 px) per level, five levels.
