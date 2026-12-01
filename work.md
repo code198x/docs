@@ -49,7 +49,7 @@ The owner agreed the [C64 skill tree](plans/2026-12-01-c64-skill-tree.md) on 1 D
 
 After the 1 December 2026 visual review, the owner chose a late-era look for Meteor Storm, as for Dash, Flock and Starfield. In the [Spectrum skill tree](platforms/sinclair-zx-spectrum/curriculum.md) the rebuilt game sits mid-track as a 128K showcase: masked sprites over a detailed backdrop, double buffering with the shadow screen, and AY music and effects on interrupts. Earlier new games teach object pools, collision, the frame clock, dirty rectangles and profiling, and 128K paging. Today's 36-lesson course stays published as the assembly opener until a new first game replaces it.
 
-- [ ] **Write the rebuild plan,** as Flock's was written, starting from the accepted prototype's play: the timed course, boost and star scoring.
+- [ ] **Rebuild Meteor Storm** to its [agreed plan](plans/2026-12-01-meteor-storm-rebuild.md): a vertical scrolling voyage through five places, with forks, lives and checkpoints. Steps 1 to 5 (brief, Build198x Spectrum tile and masked-sprite target, art board, prototype, playtest) can run now; the full game waits for the earlier games it builds on.
 - [ ] **Source the shadow screen.** The tree marks 128K screen switching as needing a primary source.
 - [ ] **Fold C05 into the rebuild,** or close it with a note: its profiling companion targets today's unit 20.
 
