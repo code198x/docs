@@ -398,7 +398,7 @@ flowchart TD
   assembly_meteor_storm -.-> assembly_meteor_storm_rebuild
   assembly_allotment -.-> assembly_meteor_storm_rebuild
   assembly_meet_assembly --> assembly_allotment
-  assembly_meteor_storm --> assembly_allotment
+  assembly_jarful --> assembly_allotment
   assembly_allotment -.-> assembly_flooded_complex
   assembly_meteor_storm -.-> assembly_flooded_complex
   assembly_meteor_storm_rebuild -.-> assembly_enhanced_sound
@@ -410,9 +410,9 @@ flowchart TD
 |---|---|---|---|---|---|
 | Meet Assembly | teaching | Published | Where the data lives, Drawing the screen, Input, Time and coordination |  | Z80 registers memory, Screen bytes, Keyboard input, Frame interrupts, Debugging with evidence |
 | Meteor Storm | game | Published | Drawing the screen, Where the data lives, Moving in real time, Time and coordination, Sound, Beyond the machine | Meet Assembly | Pixel sprites, Object pools, Collision, Frame clock, Drawing budgets, Beeper effects, Loading screen |
-| Jarful | game | Proposal | Drawing the screen, Where the data lives, Moving in real time, Time and coordination, Sound, Beyond the machine, Numbers | Meet Assembly | Pixel sprites, Object pools, Collision, Frame clock, Drawing budgets, Beeper effects, Loading screen, Attribute clash handling, Decimal scores |
+| Jarful | game | Agreed | Drawing the screen, Where the data lives, Moving in real time, Time and coordination, Sound, Beyond the machine, Numbers | Meet Assembly | Pixel sprites, Object pools, Collision, Frame clock, Drawing budgets, Beeper effects, Loading screen, Attribute clash handling, Decimal scores |
 | Meteor Storm, rebuilt | game | Proposal | Drawing the screen, Sound | Meteor Storm (derived), Allotment (derived) | Shadow screen double buffering, AY music on interrupts, Software scrolling |
-| Allotment | game | Agreed | Drawing the screen, Minds, Input, Interfaces | Meet Assembly, Meteor Storm | Tile maps, Grid pathfinding, Enemy state machines, Joystick interfaces, Menus and options |
+| Allotment | game | Agreed | Drawing the screen, Minds, Input, Interfaces | Meet Assembly, Jarful | Tile maps, Grid pathfinding, Enemy state machines, Joystick interfaces, Menus and options |
 | Flooded complex | game | Proposal | Reading a world, Beyond the machine, Sound | Allotment (derived), Meteor Storm (derived) | World data, Persistent state, Tape save, Beeper title tune |
 | Beeper music editor | tool | Proposal | Sound |  | Music editing |
 | Enhanced sound production | demo | Proposal | Sound | Meteor Storm, rebuilt (derived) | Enhanced sound arrangement |
@@ -422,7 +422,7 @@ flowchart TD
 Notes:
 
 - **Meteor Storm**: Its extension, units 24 to 35, adds sound for every event, colour by place, an explosion, a voyage of harder storms, an attract screen and a loading screen. It stays the track's opening game until Jarful replaces it; the rebuild below then takes its address.
-- **Jarful**: Working title. Brief drafted on 1 December 2026 as the new opening game, replacing today's Meteor Storm: carry a jar through a dark meadow, catching fireflies whose glow draws moths, and bank the load at a lantern before the moon sets.
+- **Jarful**: Working title. Brief agreed on 1 December 2026 as the new opening game, replacing today's Meteor Storm: carry a jar through a dark meadow, catching fireflies whose glow draws moths, and bank the load at a lantern before the moon sets.
 - **Meteor Storm, rebuilt**: Candidate: Meteor Storm with a late-era look on the 128K, placed mid-track on 1 December 2026 after the visual review, as a vertical scrolling voyage. It introduces double buffering with the shadow screen, AY music and effects on interrupts, and software scrolling. Earlier new games teach what else it uses: pixel sprites, object pools, collision and the frame clock; then masked sprites, dirty rectangles, the back buffer and profiling; and 128K paging.
 - **Allotment**: Working title. Pests path to a prize marrow through hedges the player plants, so the player builds the maze; a planting that seals the marrow off is refused. [Proposal](games/allotment/brief.md).
 - **Flooded complex**: Candidate: a workboat, changing water levels and route choices that carry between recoveries. [Proposal](https://github.com/code198x/docs/pull/324).
