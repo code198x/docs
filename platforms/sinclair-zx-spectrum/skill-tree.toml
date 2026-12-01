@@ -43,7 +43,7 @@ note = "What the Spectrum is and why it shaped everything written for it. Every 
 [[track]]
 id = "basic"
 name = "Sinclair BASIC"
-note = "Closed at Meet BASIC and fifteen games. Remaining work: the [polish pass](../../audit/2026-09-basic-polish/REPORT.md) to the 1982 to 1983 bar, tracked in [work.md](../../work.md), and Signwriter."
+note = "Closed at Meet BASIC and fifteen games. Remaining work: the [polish pass](../../audit/2026-09-basic-polish/REPORT.md) to the raised BASIC bar, tracked in [work.md](../../work.md), and Signwriter."
 
 [[track]]
 id = "assembly"

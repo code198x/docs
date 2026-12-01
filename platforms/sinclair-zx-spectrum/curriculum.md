@@ -303,7 +303,7 @@ Notes:
 
 ### Sinclair BASIC
 
-Closed at Meet BASIC and fifteen games. Remaining work: the [polish pass](../../audit/2026-09-basic-polish/REPORT.md) to the 1982 to 1983 bar, tracked in [work.md](../../work.md), and Signwriter.
+Closed at Meet BASIC and fifteen games. Remaining work: the [polish pass](../../audit/2026-09-basic-polish/REPORT.md) to the raised BASIC bar, tracked in [work.md](../../work.md), and Signwriter.
 
 ```mermaid
 flowchart TD
