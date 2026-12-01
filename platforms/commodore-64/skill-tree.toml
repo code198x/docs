@@ -1351,7 +1351,8 @@ name = "Starfield, rebuilt"
 kind = "game"
 track = "assembly"
 status = "proposal"
-note = "Candidate: Starfield with a late-era look, moved to where the techniques it uses are already taught, as Flock was on the Amiga. Its place and what it introduces are decided after this tree."
+introduces = ["sprite-multiplexing", "multicolour-sprites", "sprite-animation-states", "formations"]
+note = "Candidate: Starfield with a late-era look. Placed mid-track on 1 December 2026 as a single-screen shooter: it introduces sprite multiplexing, multicolour sprites with animation states, and formations, and earlier new games teach what else it uses: custom charsets, raster splits and a status panel, fixed-point motion and object tables, and a SID music player."
 
 [[production]]
 id = "assembly/platform-panic"

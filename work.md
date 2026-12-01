@@ -40,7 +40,7 @@ The owner agreed the [plan](plans/2026-12-01-flock-rebuild.md) and its ten decis
 
 The owner agreed the [C64 skill tree](plans/2026-12-01-c64-skill-tree.md) on 1 December 2026. Starfield gets a late-era look and moves to where its techniques are taught, as Flock did. The C64 BASIC course is rewritten, as the Spectrum's was, because its eight published games are 19 to 50 lines long and fall below the 1982 to 1983 bar. The old coming-soon titles retire.
 
-- [ ] **Place Starfield** and write its rebuild plan.
+- [ ] **Write Starfield's rebuild plan.** Its place is agreed: mid-track, a single-screen shooter introducing sprite multiplexing, multicolour animated sprites and formations.
 - [ ] **Plan the C64 BASIC rewrite:** the games, the redirects for today's units, and Reflex's name.
 - [ ] **Retire the old C64 titles** from the website catalogues.
 - [ ] **A Commodore 128 skill tree,** as its own system, agreed in principle on 1 December 2026.
