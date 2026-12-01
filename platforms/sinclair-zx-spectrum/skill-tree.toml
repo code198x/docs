@@ -1182,12 +1182,12 @@ id = "assembly/jarful"
 name = "Jarful"
 kind = "game"
 track = "assembly"
-status = "proposal"
+status = "agreed"
 introduces = ["pixel-sprites", "object-pools", "collision", "frame-clock", "drawing-budgets", "beeper-effects", "loading-screen", "attribute-clash-handling", "decimal-scores"]
 after = [
   { production = "assembly/meet-assembly", thread = "Where the data lives", why = "build on the registers, memory, calls and frame clock Meet Assembly taught" },
 ]
-note = "Working title. Brief drafted on 1 December 2026 as the new opening game, replacing today's Meteor Storm: carry a jar through a dark meadow, catching fireflies whose glow draws moths, and bank the load at a lantern before the moon sets."
+note = "Working title. Brief agreed on 1 December 2026 as the new opening game, replacing today's Meteor Storm: carry a jar through a dark meadow, catching fireflies whose glow draws moths, and bank the load at a lantern before the moon sets."
 
 [[production]]
 id = "assembly/meteor-storm-rebuild"
@@ -1206,7 +1206,7 @@ track = "assembly"
 status = "agreed"
 after = [
   { production = "assembly/meet-assembly", thread = "Drawing the screen", why = "draw the plot's tiles from the screen bytes and read the keys Meet Assembly taught" },
-  { production = "assembly/meteor-storm", thread = "Where the data lives", why = "drive every pest from Meteor Storm's object pool" },
+  { production = "assembly/jarful", thread = "Where the data lives", why = "drive every pest from Jarful's object pool" },
 ]
 proposal = "games/allotment/brief.md"
 introduces = ["tile-maps", "grid-pathfinding", "enemy-state-machines", "joystick-interfaces", "menus-and-options"]

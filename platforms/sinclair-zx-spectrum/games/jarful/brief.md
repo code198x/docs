@@ -4,7 +4,7 @@ Format: [Game brief](../../../../specifications/brief.md)
 
 | | |
 |---|---|
-| **Status** | Draft for the owner's agreement, 1 December 2026. The owner chose the concept and its main rules one decision at a time: night catch, a glowing jar banked at a lantern, a target and moon clock, moths that spill and bats that kill, colour per type with the jar winning, eight nights then endless, and the working title. A [design stress pass](design-stress-2026-12-01.md) followed, and the brief answers every finding. The owner chose two of the answers: the lantern moves each night and nights 5 and 7 bring new behaviours, and a night's points are lost if the moon sets. |
+| **Status** | Agreed specification, 1 December 2026. The owner chose the concept and its main rules one decision at a time: night catch, a glowing jar banked at a lantern, a target and moon clock, moths that spill and bats that kill, colour per type with the jar winning, eight nights then endless, and the working title. A [design stress pass](design-stress-2026-12-01.md) followed, and the brief answers every finding. The owner chose two of the answers: the lantern moves each night and nights 5 and 7 bring new behaviours, and a night's points are lost if the moon sets. The owner then agreed the brief. Moth pairs and wisps haven't been stressed yet, so the prototype's stress pass attacks them first. |
 | **System / track** | ZX Spectrum / Z80 assembly (PasmoNext syntax) |
 | **Position** | The first game after Meet Assembly. It replaces today's Meteor Storm as the opener, and teaches the same techniques. [Allotment](../allotment/brief.md) follows. The rebuilt [Meteor Storm](../../../../plans/2026-12-01-meteor-storm-rebuild.md) comes mid-track. The [skill tree](../../curriculum.md) sets the order. |
 | **Target** | 48K Spectrum and every later model: 128K, +2, +2A, +3 and the Pentagon. Keyboard. Loads from tape. |
@@ -200,7 +200,7 @@ Jarful is a collect-and-return arcade game. The genre's best-known Spectrum exam
 - a pattern for updating half a pool each frame
 - a Vault entry on the collect-and-return genre, once its history is sourced
 
-**Neighbouring games:** Meet Assembly comes before. Allotment follows. Its pests come from Jarful's object pool, and its brief's link to Meteor Storm moves to Jarful once this brief is agreed. Allotment adds what Jarful leaves out: joysticks, menus and options, and enemies that think in states. The new game after Allotment teaches masked sprites over a detailed backdrop, which Jarful's black field avoids.
+**Neighbouring games:** Meet Assembly comes before. Allotment follows. Its pests come from Jarful's object pool. Allotment adds what Jarful leaves out: joysticks, menus and options, and enemies that think in states. The new game after Allotment teaches masked sprites over a detailed backdrop, which Jarful's black field avoids.
 
 ## Target and tools
 

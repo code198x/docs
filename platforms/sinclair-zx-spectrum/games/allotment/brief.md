@@ -6,7 +6,7 @@ yet; the next step is a native prototype of the central planting decision.
 "Allotment" is a working title.
 **Target:** Stock 48K ZX Spectrum, PAL, Z80 assembly. Keyboard, or a Kempston
 or Sinclair joystick. Tape loading.
-**Role:** An assembly game after Meteor Storm that introduces tile maps, grid
+**Role:** An assembly game after Jarful that introduces tile maps, grid
 pathfinding, enemy state machines, joystick interfaces and menus.
 
 Apply [the charter](../../../../PROJECT.md) and
@@ -108,12 +108,12 @@ stops. The marrow's size on screen and a weight readout show damage and growth.
   letting the player choose.
 - **Menus and options.** A title menu and the planting choice.
 
-**Reinforces** from Meet Assembly and Meteor Storm: registers and memory,
+**Reinforces** from Meet Assembly and Jarful: registers and memory,
 keyboard input, screen bytes, pixel sprites, object pools (the pests), the frame
 clock, drawing budgets (many pests at once) and beeper effects.
 
-A reader arriving without Meteor Storm needs Meet Assembly's registers, memory
-addresses, calls and branches, and Meteor Storm's sprites and object pool. The
+A reader arriving without Jarful needs Meet Assembly's registers, memory
+addresses, calls and branches, and Jarful's sprites and object pool. The
 opening lessons recall each briefly.
 
 **Upgrade from a naive version.** First, a rabbit steps towards the marrow in a
