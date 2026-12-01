@@ -1,0 +1,40 @@
+# Rebuild Flock: a herding game with an Amiga-class look
+
+Status: in discussion. Decision 1 is agreed; the rest are open and are settled one at a time with the owner.
+
+## Why
+
+Flock is the Amiga assembly course's first game. A visual review on 1 December 2026 found two problems:
+
+- **The look is far below the machine.** The playfield is 2 bitplanes (4 colours, `flock.asm:1582`) in flat horizontal bands, with small sprites. It reads as an early console game, not an Amiga game. The assembly bar is to go as far as the machine reasonably allows.
+- **It reads as *Frogger*.** Five pens along the top, a stream, a road and a safe verge give *Frogger*'s layout, and the brief names *Frogger* as its ancestor. The core action, timing gaps to cross horizontal lanes, produces that layout however the scene is redrawn. It also repeats Quickstep's action on the Spectrum, against the charter's preference for distinct games.
+
+The [July 2026 design review](../platforms/commodore-amiga/games/flock/design-stress-2026-07-05.md) also found that the river, Arc 2's main mechanic, can be skipped entirely by crossing on the footbridge and walking along the hedge row.
+
+The owner has chosen to move away from the *Frogger* layout and to change the core action. Every lesson will be rewritten.
+
+## Fixed by Flock's place in the course
+
+These come from Flock's role as the first Amiga game and aren't reopened by the rebuild:
+
+- **Teaching role:** hardware sprites (define, position, steer, animate) and hardware collision, before the Blitter, which is the next game's subject.
+- **A static background** set up once: no Blitter and no scrolling.
+- **OCS on an A500**, joystick control.
+
+## Decisions
+
+1. **Core action.** *Agreed 2026-12-01:* Flock becomes a **herding game**. The player is the sheepdog. Sheep move away from the dog, and the player drives the flock through gates into the fold, around dry-stone walls, past a stream and away from a fox. The view is top-down over an irregular field, not horizontal bands. This changes the action, not only the art, so the game no longer reads as *Frogger* and no longer duplicates Quickstep. Herding has period precedent without one dominant look, for example *One Man and His Droid* (Mastertronic, 1985).
+2. **How a level is won and lost.** Open.
+3. **How the sheep behave.** Open.
+4. **What hardware collision does,** and what a map of the field does instead. Open.
+5. **The cast and the sprite budget.** Open.
+6. **Graphics:** background depth, sprite colours, and how the art is made and converted. Open.
+7. **Levels:** how many fields, and what each adds. Open.
+8. **Sound:** tones only, or samples. Open.
+9. **Region:** PAL only, or detect and adapt. Open.
+10. **Unit addresses:** where each of today's 18 units redirects. Open.
+
+## Carried over from the July design review
+
+- **F-river, a mechanic you can skip.** The rebuild must make every hazard's route part of play. A level design stress test runs before lessons are written.
+- **No loss script.** Flock shipped without capture scripts for its loss path. The rebuild ships scripted runs for winning and for each way of losing.
