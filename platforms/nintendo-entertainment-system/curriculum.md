@@ -20,7 +20,7 @@ Continuous movement, velocity, gravity, jumps, physics and steering.
 | Run movement | 6502 assembly | Fixed point numbers, Button edges | Dash, rebuilt |
 | Jumps that feel right | 6502 assembly | Run movement, Simple jumps | Dash, rebuilt |
 | Tile collision | 6502 assembly | Nametables and attributes, Controller input | Dash |
-| Box collision | 6502 assembly | OAM sprites | Dash |
+| Box collision | 6502 assembly | OAM sprites | Dash, Orchard |
 | Ball tile collision | 6502 assembly | Tile collision | *open slot* |
 | Tile grid movement | 6502 assembly | Nametables and attributes, Controller input | *open slot* |
 | Aimed shots | 6502 assembly | Fixed point numbers, Box collision | *open slot* |
@@ -76,7 +76,7 @@ Boards, maps, rooms, hidden information, and what the player can and cannot see.
 
 Variables, arrays, records, pools, memory layout, encoding, compression and paging.
 
-10 techniques, 6 open.
+10 techniques, 5 open.
 
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
@@ -86,7 +86,7 @@ Variables, arrays, records, pools, memory layout, encoding, compression and pagi
 | Debugging by observation | 6502 assembly | 6502 registers memory | Meet the Machine |
 | Graphics conversion | 6502 assembly | Tile bitplanes | *open slot* |
 | Debugging with symbols | 6502 assembly | Debugging by observation | *open slot* |
-| Object pools | 6502 assembly | Indexed loops | *open slot* |
+| Object pools | 6502 assembly | Indexed loops | Orchard |
 | Ring buffer | 6502 assembly | Indexed loops | *open slot* |
 | Compression | 6502 assembly | Bit operations, Indexed loops | *open slot* |
 | Piece rotation tables | 6502 assembly | Indexed loops | *open slot* |
@@ -100,7 +100,7 @@ Game loops, turns, update order, game rules, scoring, economies and fairness.
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
 | Test and branch | 6502 assembly | 6502 registers memory | Meet the Machine |
-| Game states | 6502 assembly | Test and branch, Controller input | Dash |
+| Game states | 6502 assembly | Test and branch, Controller input | Dash, Orchard |
 | Power up state | 6502 assembly | Game states | *open slot* |
 | Timed effects | 6502 assembly | Game states, NMI frame heartbeat | *open slot* |
 | Combo state machines | 6502 assembly | Timed effects, Button edges | *open slot* |
@@ -116,13 +116,13 @@ Game loops, turns, update order, game rules, scoring, economies and fairness.
 
 Reading the player: keyboards, joysticks, paddles, light guns, analogue sticks, mice and touch; debouncing, chords, repeats and deadzones.
 
-7 techniques, 5 open.
+7 techniques, 4 open.
 
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
 | Controller input | 6502 assembly | Test and branch | Meet the Machine |
 | Button edges | 6502 assembly | Controller input | Pop-up |
-| Two player input | 6502 assembly | Controller input | *open slot* |
+| Two player input | 6502 assembly | Controller input | Orchard |
 | Button combos | 6502 assembly | Button edges | *open slot* |
 | Zapper | 6502 assembly | Controller input, NMI frame heartbeat | *open slot* |
 | Four score | 6502 assembly | Two player input | *open slot* |
@@ -132,7 +132,7 @@ Reading the player: keyboards, joysticks, paddles, light guns, analogue sticks, 
 
 Arithmetic on the machine: multi-byte and signed values, multiplying and dividing without hardware help, decimal and BCD, fixed point, lookup tables, trigonometry and random numbers.
 
-10 techniques, 5 open.
+10 techniques, 4 open.
 
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
@@ -143,7 +143,7 @@ Arithmetic on the machine: multi-byte and signed values, multiplying and dividin
 | Fixed point numbers | 6502 assembly | Multi byte numbers | *open slot* |
 | Decimal counters | 6502 assembly | Add subtract carry | Dash, Pop-up |
 | Multiply divide | 6502 assembly | Multi byte numbers, Bit operations | *open slot* |
-| Random numbers | 6502 assembly | Bit operations | *open slot* |
+| Random numbers | 6502 assembly | Bit operations | Orchard |
 | Signed numbers | 6502 assembly | Add subtract carry | *open slot* |
 | Distances | 6502 assembly | Signed numbers | *open slot* |
 
@@ -255,9 +255,11 @@ flowchart TD
   assembly_meet_the_machine["Meet the Machine"]
   assembly_dash["Dash"]
   assembly_pop_up["Pop-up"]
+  assembly_orchard["Orchard"]
   assembly_dash_rebuild["Dash, rebuilt"]
   assembly_meet_the_machine --> assembly_dash
   assembly_meet_the_machine --> assembly_pop_up
+  assembly_pop_up --> assembly_orchard
   assembly_pop_up -.-> assembly_dash_rebuild
   assembly_dash -.-> assembly_dash_rebuild
   assembly_meet_the_machine -.-> assembly_dash_rebuild
@@ -268,12 +270,14 @@ flowchart TD
 | Meet the Machine | teaching | Published | Where the data lives, Numbers, Drawing the screen, Rules and their order, Time and coordination, Input, Sound |  | 6502 registers memory, Number representation, PPU window palettes, Tile bitplanes, Test and branch, NMI frame heartbeat, Controller input, Indexed loops, Subroutines and stack, Add subtract carry, Bit operations, Multi byte numbers, APU pulse tone, Debugging by observation |
 | Dash | game | Published | Drawing the screen, Moving in real time, Numbers, Words and text, Rules and their order, Sound | Meet the Machine | OAM sprites, Sprite animation, Simple jumps, Nametables and attributes, Tile collision, Box collision, Decimal counters, Tile text, Game states, APU sound effects |
 | Pop-up | game | Agreed | Drawing the screen, Input, Sound, Words and text, Numbers | Meet the Machine | OAM sprites, Nametables and attributes, Button edges, APU sound effects, Tile text, Decimal counters |
+| Orchard | game | Proposal | Moving in real time, Where the data lives, Numbers, Rules and their order, Input | Pop-up | Box collision, Object pools, Random numbers, Game states, Two player input |
 | Dash, rebuilt | game | Proposal | Moving in real time, Drawing the screen, Reading a world, Time and coordination | Pop-up (derived), Dash (derived), Meet the Machine (derived) | Run movement, Jumps that feel right, Scrolling column feed, Stage data, Sprite zero split, NTSC PAL timing, Palette swaps, Background tile animation |
 
 Notes:
 
 - **Dash**: Today's seventeen-unit single-screen game. It stays the track's opening game until simpler new games replace it; the rebuild below then takes its address.
 - **Pop-up**: Bonk critters in six holes laid out like the controller, for score, through tune rounds to a finale and overtime. The first of four new games before Dash, rebuilt; its brief was agreed on 1 December 2026 ([brief](games/pop-up/brief.md)).
+- **Orchard**: Catch fruit in a basket and bank it at the cart before a rotten apple spoils it; game B adds wasps. The second of four new games before Dash, rebuilt; the owner chose the concept on 1 December 2026 ([brief](games/orchard/brief.md)).
 - **Dash, rebuilt**: The scrolling cross-country race. Its plan was agreed on 1 December 2026 as the first game ([plan](../../plans/2026-12-01-dash-rebuild.md), [brief](games/dash/brief.md)). The same day it moved mid-track as the movement and scrolling showcase, and its plan and brief are being reworked to match. Earlier new games, designed to fill the open slots, teach what else it uses: metasprites, button edges, fixed point, graphics conversion and debugging with symbols.
 
 Retiring: Crate Escape, Fracture Point, Pellet Panic, Fangs for the Memory, Thunder Run, Pixel Plains, Ion Trail, Crypt Crawler, Gridlock, Iron Assault, Pavement Justice, Tarmac Terror, Echoes of Eponium, Requiem for a Mapper.
