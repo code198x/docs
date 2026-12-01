@@ -265,11 +265,10 @@ Dealing with people: menus, editing, text entry, mice, windows and on-machine ed
 
 What the machine provides: ROM routines, operating system calls, libraries, files and multitasking.
 
-2 techniques, 2 open.
+1 techniques, 1 open.
 
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
-| BASIC SYS helpers | Commodore BASIC V2 | BASIC programs and variables | *open slot* |
 | KERNAL routines | 6510 assembly | 6510 registers and memory | *open slot* |
 
 ### Beyond the machine
@@ -315,7 +314,7 @@ Notes:
 
 ### Commodore BASIC V2
 
-Meet C64 BASIC and eight games are published. They are short (19 to 50 lines) and fall below even the old early-release bar, so the owner chose on 1 December 2026 to rewrite the course, as the Spectrum's BASIC course was rewritten, to the raised BASIC bar: the best BASIC games of the mid-to-late 1980s. The old lineup's twenty-five coming-soon titles are retiring; their techniques stay as open slots.
+Meet C64 BASIC and eight games are published. They are short (19 to 50 lines) and fall below even the old early-release bar, so the owner chose on 1 December 2026 to rewrite the course, as the Spectrum's BASIC course was rewritten, to the raised BASIC bar: the best pure-BASIC games of the mid-to-late 1980s. The old lineup's twenty-five coming-soon titles are retiring; their techniques stay as open slots.
 
 ```mermaid
 flowchart TD
