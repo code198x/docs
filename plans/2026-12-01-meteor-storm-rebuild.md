@@ -1,6 +1,6 @@
 # Rebuild Meteor Storm: a scrolling voyage on the 128K
 
-Status: in discussion. Decisions 1 to 6 are agreed; the rest are open and are settled one at a time with the owner.
+Status: in discussion. Decisions 1 to 7 are agreed; the rest are open and are settled one at a time with the owner.
 
 ## Why
 
@@ -35,7 +35,12 @@ The [Spectrum skill tree](../platforms/sinclair-zx-spectrum/curriculum.md) place
    - Three lives, with an extra one at score milestones. Losing a life restarts the ship at the start of the current place.
    - Score comes from stars, doubled while boosting, and a bonus for taking each place's richer fork. A best score is kept for the session, as today.
    - Game over returns to the title, where an assist option continues from the last place reached.
-7. **Graphics: sprites, backdrop and the art pipeline.** Open.
+7. **Layout and graphics.** *Agreed 2026-12-01:* a side panel.
+   - The play area is about 24 characters wide, with an 8-character full-colour panel beside it: score, lives, the current place and a voyage map showing the forks taken.
+   - Less to redraw each frame than a full-width play area. The target is smooth scrolling at 25 frames a second or better, to be measured by the art board and prototype, not assumed.
+   - Masked sprites over a detailed tile backdrop drawn for each place, with meteors in several sizes.
+   - **The lessons supply the art,** as for the other rebuilds, and explain how to swap in your own.
+   - **Conversion uses Build198x `image`.** It already writes Spectrum `.scr` screens for the title and loading screen. Tiles and masked sprites need a new target, filed before any lesson depends on it.
 8. **Sound.** Open.
 9. **Machines: 128K models, and the 48K.** Open.
 10. **Unit addresses:** where each of today's 36 units redirects. Open.
