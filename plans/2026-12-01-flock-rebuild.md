@@ -26,8 +26,16 @@ These come from Flock's role as the first Amiga game and aren't reopened by the 
 1. **Core action.** *Agreed 2026-12-01:* Flock becomes a **herding game**. The player is the sheepdog. Sheep move away from the dog, and the player drives the flock through gates into the fold, around dry-stone walls, past a stream and away from a fox. The view is top-down over an irregular field, not horizontal bands. This changes the action, not only the art, so the game no longer reads as *Frogger* and no longer duplicates Quickstep. Herding has period precedent without one dominant look, for example *One Man and His Droid* (Mastertronic, 1985).
 2. **How a level is won and lost.** *Agreed 2026-12-01:* pen at least a set number of the flock, the field's quota, before the clock runs out. A sheep lost to the fox or the stream is gone for that field. Missing the quota or the clock costs one of three tries, and the game ends when they run out. Each sheep penned beyond the quota, and the time left, add to the score. Both kinds of loss can be forced, so scripted runs can prove them.
 3. **How the sheep behave.** *Agreed 2026-12-01:* flee and flock. Each sheep moves away from the dog when it's within a radius, faster the closer the dog is. Sheep also drift towards the flock's centre and keep a little apart, so the flock moves as a group, and a careless dog can split it. When nothing disturbs them, sheep graze with a deterministic drift, so scripted runs repeat exactly. The rules arrive a unit at a time, with links to the Craft's Game AI and Maths for Games modules.
-4. **What hardware collision does,** and what a map of the field does instead. *Agreed 2026-12-01:* the map moves things and hardware collision reports events. The reason is in the hardware: `CLXDAT` reports collisions per sprite pair (0+1, 2+3, 4+5, 6+7), can't say which sprite in a pair hit, and reports an overlap only after it has happened (*Amiga Hardware Reference Manual*, Appendix A, `CLXCON` and `CLXDAT`). A sheep must stop *before* it walks into a wall, so movement checks a map of the field: cells for wall, gate, stream and fold. Hardware collision catches the events: the fox reaching a pair of sheep, and a pair touching water through `CLXCON`'s bitplane match. A short software check then names which sheep in the pair it was. The water match makes the palette a lesson: every water colour must share a bit pattern. The course teaches both methods and why each fits its job.
-5. **The cast and the sprite budget.** *Agreed 2026-12-01:* a fox, the dog and six sheep, using all 8 hardware sprites at 3 colours each, with no sprite reuse. Six sheep are enough to flock, to split, and to lose a few against a quota.
+4. **What hardware collision does,** and what a map of the field does instead. *Agreed 2026-12-01:* the map moves things and hardware collision reports events. The reason is in the hardware: `CLXDAT` reports collisions per sprite pair (0+1, 2+3, 4+5, 6+7), can't say which sprite in a pair hit, and reports an overlap only after it has happened (*Amiga Hardware Reference Manual*, Appendix A, `CLXCON` and `CLXDAT`). A sheep must stop *before* it walks into a wall, so movement checks a map of the field: cells for wall, gate, stream and fold. Hardware collision catches the events: the fox reaching a pair of sheep, and a pair touching water through `CLXCON`'s bitplane match. A short software check then names which sheep in the pair it was. The water match makes the palette a lesson: every water colour must share a bit pattern.
+
+   *Revised 2026-12-01, with decision 5:* hardware collision is **taught, then outgrown**. It works while each sheep has its own sprite. Once sprites are reused down the screen, a collision report can only say that something on a pair of channels touched something, so a software check would do the real work anyway. From that unit on, collision is software: box tests between the fox and each sheep, and map lookups for water, which the sheep already make for walls. The flocking rules already compute every sheep-to-sheep distance, so the extra cost is small. Learners see what the hardware gives for free and where it stops.
+5. **The cast and the sprite budget.** *Agreed 2026-12-01, revised the same day for a bigger flock:* a fox, the dog and **about twelve sheep**, settled by measurement in step 4. All 8 hardware sprites have 3 colours each.
+   - **Early units use one sprite per actor:** the fox, the dog and six sheep, laid out as the table shows, so hardware collision is unambiguous.
+   - **A later unit reuses sprites down the screen.** A channel shows several sheep at different heights by placing another position word after one sheep's data in its list, with no Copper needed. The hardware needs one blank line between uses of a channel (*Amiga Hardware Reference Manual*, sprite chapter). The limit becomes 8 sprites on any one line, not 8 on screen.
+   - **When a tight flock puts too many sheep across the same lines,** the game drops one of them for a frame, rotating which one: flicker, the period answer. Step 4 measures how often that happens with the agreed flocking rules, and the flock size is set so it stays rare.
+   - **Penned sheep become background.** Once in the fold, a sheep is drawn into the bitplanes and gives up its sprite, so the load falls as the fold fills.
+
+   The layout for the early units:
 
    | Sprite | Actor | Collision |
    |---|---|---|
@@ -37,7 +45,7 @@ These come from Flock's role as the first Amiga game and aren't reopened by the 
    | 4, 5 | Sheep 3 and 4 | one pair (`ENSP5` set) |
    | 6, 7 | Sheep 5 and 6 | one pair (`ENSP7` set) |
 
-   Each pair shares three colour registers (`COLOR17`–`19` for sprites 0 and 1, and so on), so the dog and the fox share a palette, as does each pair of sheep. The art must work inside that. A black sheep comes as a pair, or from a Copper colour change on the lines it occupies.
+   Each pair shares three colour registers (`COLOR17`–`19` for sprites 0 and 1, and so on), so the dog and the fox share a palette, as does each pair of sheep. The art must work inside that. A black sheep comes from a Copper colour change on the lines it occupies. Once sprites are reused, the scheduler must keep other sheep off that pair's channels on those lines, or they turn black too.
 6. **Graphics.** *Agreed 2026-12-01:*
    - **A 16-colour background:** 4 low-res bitplanes, a static picture set up once. It keeps `COLOR00`–`15` to itself, and the sprites keep `COLOR16`–`31`. With 5 planes the background's upper 16 colours would be the sprite palettes, a trade too hard for a first Amiga game. Copper colour changes can stretch the palette further.
    - **The palette carries the collision rule:** every water colour shares one bit pattern, so `CLXCON` can match it (decision 4).
@@ -74,10 +82,10 @@ These come from Flock's role as the first Amiga game and aren't reopened by the 
     | 12 The Stream | 18 The stream |
     | 13 The Duck | 19 Which sheep? |
     | 14 The Cow | 12 Walls |
-    | 15 The Black Sheep | 24 The black sheep |
+    | 15 The Black Sheep | 28 The black sheep |
     | 16 The Nervous Sheep | 6 A sheep that flees |
-    | 17 The Title | 25 Title screen |
-    | 18 The Whole Flock Home | 27 Game over and the ending |
+    | 17 The Title | 29 Title screen |
+    | 18 The Whole Flock Home | 31 Game over and the ending |
 
 ## Carried over from the July design review
 
@@ -88,10 +96,10 @@ The [July 2026 design review](../platforms/commodore-amiga/games/flock/design-st
 
 ## Limits every step must keep
 
-- **Sprites:** 8, with no reuse, and each pair sharing three colours.
+- **Sprites:** 8 channels, so at most 8 actors across any one line, with one blank line between uses of a channel. Each pair of channels shares three colours.
 - **Colours:** 16 for the background (`COLOR00`–`15`), with water colours sharing one bit pattern, and 3 for each sprite pair.
 - **Chip memory:** 512 KB on an A500, shared by the program, one 4-plane screen (40 KB), the cell graphics, the sprite data and the samples. Measure the total at each step.
-- **Frame time:** flocking for six sheep, map checks, collision and sound must fit in one frame at both 50 Hz and 60 Hz. Measure the worst case in Emu198x.
+- **Frame time:** flocking for the whole flock, sorting sheep onto sprite channels, map checks, collision and sound must fit in one frame at both 50 Hz and 60 Hz. Measure the worst case in Emu198x.
 - **Screen height:** play fits in 200 lines, so NTSC shows all of it.
 - **Taught code only:** every listing contains only code that unit or an earlier unit has taught. Reorder the teaching; never ship code marked "taught later".
 
@@ -105,7 +113,7 @@ The [July 2026 design review](../platforms/commodore-amiga/games/flock/design-st
 - **Debugging with the family's tools:** one early unit uses Emu198x with Debug198x symbols to set breakpoints, watch a sheep's position and step through its flee rule. Later units use them where bugs are likely: flocking, map checks and the collision pairs.
 - **Motion in the lessons:** herding can't be seen in a still. The units on steering, fleeing, flocking and the fox use short capture-scripted Emu198x clips beside their stills.
 - **Pattern Library and Vault:**
-  - Write up these techniques as Amiga patterns: sprite pairs and their shared colours, `CLXCON` bitplane matching, a field built from map cells, and PAL or NTSC detection.
+  - Write up these techniques as Amiga patterns: sprite pairs and their shared colours, `CLXCON` bitplane matching, reusing sprites down the screen, a field built from map cells, and PAL or NTSC detection.
   - Write up flee and flock as a cross-platform Game AI pattern.
   - Add *One Man and His Droid* to the Vault candidates.
 - **Proof beyond one emulator:** confirm sprite collision and frame timing in a second accurate Amiga emulator, and on real hardware if one is available.
@@ -135,14 +143,18 @@ One concept per unit. The count follows from that and isn't fixed. Each unit's p
 19. **Which sheep?** Collision reports a pair, and a software check names the sheep.
 20. **The fox:** a second actor that hunts the flock.
 21. **Caught:** sprite-to-sprite collision between the fox and a pair.
-22. **Seeing off the fox:** the fox retreats from the dog.
-23. **Six fields:** a field table, with quotas and clocks that tighten.
-24. **The black sheep:** a bonus sheep, coloured by a Copper change on its lines.
-25. **Title screen.**
-26. **Jingles:** tone music for the title and a full fold.
-27. **Game over and the ending.**
-28. **Polish:** pause, the assist option and the remaining details.
-29. **Design your own field:** drawing a field as a PNG, converting it with Build198x, and herding in it.
+22. **A bigger flock:** reusing sprites down the screen, for about twelve sheep.
+23. **Collision in software:** why hardware collision can no longer name the sheep, and box tests and map lookups that replace it.
+24. **Too many on one line:** sorting sheep by height, sharing out channels, and dropping one for a frame when a line overflows.
+25. **Sheep in the fold:** drawing penned sheep into the background to free their sprites.
+26. **Seeing off the fox:** the fox retreats from the dog.
+27. **Six fields:** a field table, with quotas and clocks that tighten.
+28. **The black sheep:** a bonus sheep, coloured by a Copper change on its lines.
+29. **Title screen.**
+30. **Jingles:** tone music for the title and a full fold.
+31. **Game over and the ending.**
+32. **Polish:** pause, the assist option and the remaining details.
+33. **Design your own field:** drawing a field as a PNG, converting it with Build198x, and herding in it.
 
 ## Work, in order
 
@@ -150,8 +162,8 @@ Each step lands as its own pull request, and each says how it was verified.
 
 1. **Record the agreed plan** in a rewritten Flock `brief.md` and `per-unit-plan.md`, replacing the crossing design. Add the `work.md` entry.
 2. **Graphics tooling:** file and build a Build198x `image` target for Amiga hardware sprites, and a converter from a field PNG to map data. *Verify:* each converts the art board's sources to byte-identical data.
-3. **Art board:** a standalone Amiga program showing the target look: a cell-built field in 16 colours, the dog, the fox and six sheep with their pair palettes, and the title screen. Its generator refuses to build anything that breaks a limit. Review it for originality. *Verify:* captures on PAL and NTSC show every field type within the sprite, colour and memory budgets, and the hazards stay readable.
-4. **Herding prototype:** field 1 with the dog, six sheep, flee and flock, the fold and the clock, and nothing else. *Verify:* scripted runs pen the quota and miss it on time.
+3. **Art board:** a standalone Amiga program showing the target look: a cell-built field in 16 colours, the dog, the fox and a full flock on reused sprites with their pair palettes, and the title screen. Its generator refuses to build anything that breaks a limit. Review it for originality. *Verify:* captures on PAL and NTSC show every field type within the sprite, colour and memory budgets, and the hazards stay readable.
+4. **Herding prototype:** field 1 with the dog, the full flock on reused sprites, flee and flock, the fold and the clock, and nothing else. Count how often a line overflows, and set the flock size so flicker stays rare. *Verify:* scripted runs pen the quota and miss it on time, and the overflow count is recorded for each candidate flock size.
 5. **Playtest the herding with real people:** a beginner, a child and a teacher. Record how herding feels, where it frustrates, and how long a first field takes. Tune the flock rules from the notes. *Verify:* notes in the Flock folder in `docs`, with the changes they caused.
 6. **Finish the whole game** in code-samples: the final unit, playable from title to ending. *Verify:*
    - It builds with Asm198x and masters to a bootable ADF with Build198x.
@@ -170,4 +182,5 @@ Order of landing: code-samples before the website, because the site builds its l
 - **Herding can frustrate.** Flocking that's too loose scatters; too tight, and it's a single blob. Step 5 playtests the feel before anything else is built on it.
 - **Cell-built fields can look like a grid.** Step 3 has to show a field that reads as a place, using cell variants and placed details.
 - **Shared sprite colours.** The dog and the fox share three colours, as does each pair of sheep. Step 3 proves the cast reads within them.
-- **Scope.** The course grows from 18 units to about 29. Keep each unit to one concept, and resist adding features after the playtests.
+- **Flicker.** A tight flock can need more channels on a line than exist. The flocking rules, the flock size and penned sheep leaving the sprites all reduce it. Step 4 measures it, and if it's still visible in play, the flock shrinks.
+- **Scope.** The course grows from 18 units to about 33. Keep each unit to one concept, and resist adding features after the playtests.
