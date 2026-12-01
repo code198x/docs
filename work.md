@@ -20,7 +20,7 @@ For later expansion, the owner chose to deepen the existing systems before addin
 
 ## Proposal: rebuild Dash with late-era art and scrolling levels
 
-The owner chose a full rebuild of the NES course's first game. It covers a late-era look, a 16×24 runner, five level palettes, a title screen, more animation and scenery, animated background tiles and scrolling levels, all on NROM. Every lesson will be rewritten. The [plan](plans/2026-12-01-dash-rebuild.md) lists seven decisions to agree before any build starts. The [art board](platforms/nintendo-entertainment-system/games/dash/art-board/README.md) shows the target look running within the cartridge's limits.
+The owner chose a full rebuild of the NES course's first game. It covers a late-era look, a 16×24 runner, five level palettes, a title screen, more animation and scenery, animated background tiles and scrolling levels, all on NROM. Every lesson will be rewritten. The [plan](plans/2026-12-01-dash-rebuild.md) lists ten decisions to agree before any build starts, including an original world theme and goal so that the look doesn't echo *Super Mario Bros.* It also carries over the July design review's open findings. The [art board](platforms/nintendo-entertainment-system/games/dash/art-board/README.md) shows the target look running within the cartridge's limits.
 
 ## Proposal for an Atari 2600 assembly course
 

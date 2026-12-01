@@ -4,38 +4,53 @@ Status: proposal for owner review. Nothing in code-samples or the website change
 
 ## Why
 
-Dash is the NES course's first game. Its art is one-colour 8×8 tiles on a black screen: the runner is an 8×8 stick figure, the ground a striped band and the sky empty. The homepage now shows lesson captures at their stored size, which makes the gap with the commercial-polish bar obvious. The owner has chosen a full rebuild rather than a recolour: a late-era NES look, a larger runner, more animation, and scrolling levels. Every lesson will be rewritten.
+Dash is the NES course's first game. Its art is one-colour 8×8 tiles on a black screen: the runner is an 8×8 stick figure, the ground a striped band and the sky empty. The homepage now shows lesson captures at their stored size, which makes the gap with the commercial-polish bar obvious. The owner has chosen a full rebuild rather than a recolour: a late-era NES look, a larger runner, more animation and scrolling levels. Every lesson will be rewritten.
 
 ## Agreed
 
-- **Art direction:** the [art board](../platforms/nintendo-entertainment-system/games/dash/art-board/README.md), built and checked on the NES. It has bold outlines, flat colour with small repeating patterns, and repetition you can see. It includes:
-  - clouds, hills, bushes, a tree, a fence, a flagpole and daisies
-  - one grass band over earth with lit stones
-  - steel spikes on a riveted base, a spiked rolling mine, and spinning coins
-  - a 16×24 runner
+- **Art direction:** the [art board](../platforms/nintendo-entertainment-system/games/dash/art-board/README.md), built and checked on the NES. It has bold outlines, flat colour with small repeating patterns, and repetition you can see. The way it's drawn is agreed. Its subject matter is still open: decision 1 may change the goal, the wall and the scenery.
 - **Cartridge:** NROM only. It has one 8 KB CHR: 256 background tiles and 256 sprite tiles, and no bank switching. A larger mapper belongs to a later game.
 - **Runner size:** 16×24, built from six 8×8 sprites, two per scanline.
 - **Five additions, all in:**
-  - a palette for each level (midday, afternoon, sunset, dusk, night), with a moon at night
+  - a palette for each level, with a night-only sprite such as a moon
   - a title screen with a logo
   - sprite animation: a six-frame run, the rolling mine, spinning coins, a coin sparkle, a floating "+1", dust and a hurt flash
   - more scenery
-  - animated background tiles: the flag flutters and the daisies sway
+  - animated background tiles
 - **Scrolling levels,** taught as part of the course.
 
 ## Decisions needed before building
 
-1. **The goal of a level.** Today you collect three coins on a single screen. Scrolling suits running to the flagpole at the end, with coins adding to the score. *Recommend:* reach the flag; coins score, and five coins give a life.
-2. **Scroll direction.** *Recommend:* right only, with the camera never moving back. It's simpler to teach and true to the period. Two-way scrolling can be an optional experiment.
-3. **Level length.** *Recommend:* about four screens (1,024 px) per level, five levels.
-4. **The fixed status bar.** *Recommend:* a split at the bottom of the bar using sprite 0, the standard NROM technique. The bar becomes 32 px tall so the playfield sits on the 16×16 grid that palettes use. The alternative, drawing the status bar with sprites, uses sprites the runner and hazards need on the same lines.
-5. **Background animation while scrolling.** The flag animates only near the goal; it costs one check per frame. *Recommend:* keep the daisies only if the vertical-blank budget still allows it once column streaming is in.
-6. **How learners make the graphics.** Build198x's `image` command has no NES target. The options:
+1. **World theme and goal: originality.** A right-scrolling platformer ending at a flagpole, with brick blocks, spinning coins, rounded hills, bushes and white clouds, adds up to the look of *Super Mario Bros.*, even though every pixel is original. Sharing a genre and its mechanics is fine; sharing a specific game's look is not. *Recommend:*
+   - Give Dash a theme of its own, perhaps five places for five levels: a forest, rooftops, a coastline and so on, each with its palette.
+   - Replace the flagpole with a goal that fits the theme, such as a finish banner, a gate or a station.
+   - Make the wall a crate or stone block rather than bevelled brick.
+   - Review the final art against well-known games before it's frozen.
+2. **How a level is won.** Today you collect three coins on a single screen. *Recommend:* reach the goal at the end; coins add to the score, and five coins give a life.
+3. **Scroll direction.** *Recommend:* right only, with the camera never moving back. It's simpler to teach and true to the period. Two-way scrolling can be an optional experiment.
+4. **Level length.** *Recommend:* about four screens (1,024 px) per level, five levels.
+5. **The fixed status bar.** *Recommend:* a split at the bottom of the bar using sprite 0, the standard NROM technique. The bar becomes 32 px tall so the playfield sits on the 16×16 grid that palettes use. The alternative, drawing the bar with sprites, uses sprites the runner and hazards need on the same lines.
+6. **Background animation while scrolling.** *Recommend:* animate the goal only when it's near the camera. Keep other animated scenery only if the vertical-blank budget still allows it once column drawing is in.
+7. **How learners make the graphics.** Build198x's `image` command has no NES target. The options:
    - (a) Hand-write the tile bytes in the listings, as now. That's direct, but laborious at this scale.
    - (b) Add an NES tile-and-palette target to Build198x, then teach drawing in a PNG and converting it.
 
    *Recommend:* (b), with one unit that hand-writes a single tile first, so the bytes stay explained. The [graphics specification](../specifications/graphics-and-audio.md) makes making assets part of the curriculum. Option (b) needs an issue on build198x and that work done first.
-7. **Unit addresses.** Units will be renumbered. *Recommend:* redirect every old address to its nearest new unit, as the Spectrum retirement did. Retire none silently.
+8. **Target region.** At 50 Hz, PAL machines run movement and music about 17% slower than NTSC, unless the program adjusts. *Recommend:* build for NTSC, which is what the emulator defaults to. Make running on a PAL machine an explicit experiment, as the [graphics and audio specification](../specifications/graphics-and-audio.md) asks for explicit regional comparisons.
+9. **How the runner moves.** A late-era look with early-era movement feels stiff. *Recommend:* teach speed that builds up and runs down, a jump that goes higher the longer A is held, a few frames' grace to jump after leaving an edge, and an early press still counting on landing. Link these to the Craft section's Game Feel material.
+10. **Unit addresses.** Units will be renumbered. *Recommend:* redirect every old address to its nearest new unit, as the Spectrum retirement did. Retire none silently.
+
+## Carried over from the July design review
+
+The [July 2026 design review](../platforms/nintendo-entertainment-system/games/dash/design-stress-2026-07-05.md) found problems the rebuild must fix rather than reproduce:
+
+- **F1, hazards you can sit out.** The player can wait on the ledge until the mine has passed, at no risk. Holding A keeps jumping, because the jump checks whether the button is down rather than whether it has just been pressed. Scrolling towards a goal removes most camping. Also:
+  - Trigger the jump on a new press only.
+  - Make sure no safe perch covers the whole level, using hazards at ledge height or a gentle time pressure.
+- **F2, the score breaks after nine.** The score is a single digit, and from 10 it shows the wrong characters. The new status bar counts in decimal digits, with a test that scores past 99.
+- **F4, a coin hidden behind the wall.** Each level's design must make every coin's route readable.
+
+Before the lessons are written, run a fresh design stress test on the five levels. Three queued `work.md` items refer to today's unit 17: R4e (the tune sequencer contracts), C09c (the complete-request companion) and C09e (feedback on collection). Fold each into the matching new unit, or close it with a note, when its unit is rebuilt.
 
 ## Limits every step must keep
 
@@ -45,6 +60,19 @@ Dash is the NES course's first game. Its art is one-colour 8×8 tiles on a black
 - **Vertical blank:** each frame's screen updates must fit in it: a new column (about 30 tiles plus attribute bytes), the background animation and the palette changes.
 - **Taught code only:** every listing contains only code that unit or an earlier unit has taught. Reorder the teaching; never ship code marked "taught later".
 
+## Also in scope
+
+- **Sound for the new events:** landing, hurt, spikes, reaching the goal, an extra life, pause, and a short phrase at the start of each level. This builds on today's sound effects and the unit 17 tune sequencer.
+- **Pause and continue:** Start pauses the game. Game over offers to continue from the level reached, with the score reset.
+- **Accessibility:**
+  - Hazards must read clearly in every level palette, not by colour alone. The dusk and night palettes are the risk.
+  - Keep the hurt flash within photosensitivity guidance. It's a small area, but today's 7.5 flashes per second deserves a check.
+  - The browser player's keyboard and touch controls must suit a long scrolling game.
+- **Pattern Library and Vault:**
+  - Write up these techniques as NES patterns: the six-sprite character, column drawing for scrolling, the sprite-0 split, 16×16 blocks with attributes, palette swaps per level, and background-tile animation.
+  - Add or extend Vault entries for NROM and for the sprite-0 hit.
+- **Proof beyond one emulator:** confirm the sprite-0 split and frame timing in a second accurate emulator, and on real hardware via a flash cartridge if one is available.
+
 ## Proposed teaching order
 
 One concept per unit. The count follows from that and isn't fixed. Each unit's program builds and runs. ★ marks new material; the rest reworks existing units.
@@ -52,46 +80,59 @@ One concept per unit. The count follows from that and isn't fixed. Each unit's p
 1. **The cartridge and a palette:** the NROM header, the reset routine and loading colours.
 2. **A tile with three colours** ★: the two bitplanes, and why the second plane exists.
 3. **A character from six sprites** ★: the 16×24 runner, the OAM buffer and DMA.
-4. **Controller input:** moving the runner.
-5. **Running animation** ★: a frame timer and a six-frame cycle.
-6. **Jumping:** velocity and gravity.
-7. **Jump sound.**
-8. **Background tiles:** the nametable, 16×16 blocks and the attribute table, used to draw one screen.
-9. **Standing on the ground:** solid blocks, named size constants, and two-point checks at both feet.
-10. **Walls:** blocking sideways movement against solid blocks.
-11. **Scrolling** ★: the scroll register, a camera that follows the runner, two nametables.
-12. **A long level** ★: drawing new columns off-screen, and level data.
-13. **The status bar** ★: the sprite-0 split, with the score and lives drawn in it.
-14. **Coins:** objects placed from level data, collection, the sparkle and the "+1".
-15. **Collect sound.**
-16. **The rolling mine:** an animated hazard, damage and the hurt flash.
-17. **Spikes:** blocks that hurt.
-18. **Three lives.**
-19. **Reaching the flag** ★: ending a level, and animating background tiles.
-20. **Five levels** ★: level tables, a palette per level, faster mines.
-21. **Title screen:** the logo and PRESS START.
-22. **Game over.**
-23. **Polish:** dust, daisies and the moon.
-24. **The last yard:** music and the ending, carrying over today's unit 17 tune sequencer.
+4. **Controller input:** moving the runner, on a new press rather than a held button.
+5. **Speeding up and slowing down** ★: speed that builds up and runs down.
+6. **Running animation** ★: a frame timer and a six-frame cycle.
+7. **Jumping:** velocity and gravity.
+8. **A jump that feels right** ★: a higher jump for a longer press, grace after leaving an edge, and early presses counted.
+9. **Jump and land sounds.**
+10. **Background tiles:** the nametable, 16×16 blocks and the attribute table, used to draw one screen.
+11. **Standing on the ground:** solid blocks, named size constants, and two-point checks at both feet.
+12. **Walls:** blocking sideways movement against solid blocks.
+13. **Scrolling** ★: the scroll register, a camera that follows the runner, two nametables.
+14. **A long level** ★: drawing new columns off-screen, and level data.
+15. **The status bar** ★: the sprite-0 split, and a decimal score and lives drawn in it.
+16. **Coins:** objects placed from level data, collection, the sparkle and the "+1".
+17. **Collect sound.**
+18. **The rolling mine:** an animated hazard, damage and the hurt flash.
+19. **Spikes:** blocks that hurt.
+20. **Three lives,** and an extra life for coins.
+21. **Reaching the goal** ★: ending a level, and animating background tiles.
+22. **Five levels** ★: level tables, a palette per level, faster hazards.
+23. **Pause** ★.
+24. **Title screen:** the logo and PRESS START.
+25. **Game over and continue.**
+26. **Polish:** dust and the extra scenery.
+27. **The last yard:** music and the ending, carrying over today's unit 17 tune sequencer.
 
-Today's units 1–17 map onto these, and their audio material carries over unchanged where the code still fits. Today's unit 1 splits into the first three. Units 5, 11, 12, 13, 19 and 20 are new. Units 9 and 10 replace the old collision units.
+Today's units 1–17 map onto these, and their audio material carries over where the code still fits. Today's unit 1 splits into the first three. Units 5, 6, 8, 13, 14, 15, 21, 22 and 23 are new. Units 11 and 12 replace the old collision units. An optional experiment after unit 27 compares the game on NTSC and PAL timing.
 
 ## Work, in order
 
 Each step lands as its own pull request, and each says how it was verified.
 
-1. **Agree this plan** and decisions 1–7. Record the result in a Dash `brief.md` covering the graphics approach, NROM, the goal, scrolling and the limits. Add a `work.md` entry.
-2. **Graphics tooling,** if decision 6 is (b): add an NES target to Build198x `image`, covering 2bpp tiles, per-area palettes and the tile budget, with a report. *Verify:* it converts the art board's PNGs back to byte-identical tile data.
-3. **Rebuild the art as 16×16 blocks** for scrolling, extending the art board's generator. *Verify:* the build fails on any broken limit. Captures show each level, the title screen and the game-over screen, against the tile, sprite and palette budgets.
-4. **Finish the whole game first** in code-samples: the final unit, playable from title to ending, with sprite-per-line and vertical-blank timing measured in Emu198x. *Verify:* it builds with Asm198x, and scripted Emu198x runs reach the flag on every level, lose a life on each hazard and show game over.
-5. **Derive the units backwards** from the finished game, each a working subset with its snippets, capture scripts and proof manifest. *Verify:* `build-verification` and `executable-proof` pass in CI for every unit, and each capture script reaches its stated result.
-6. **Write the lessons** to the [unit specification](../specifications/unit.md), with predict, trace and change questions where they help. Recapture every image from the scripts. Add redirects. *Verify:* `npm run check:release` passes in the website, and every old Dash address resolves.
-7. **Update the homepage and catalogues** with new Dash captures, including the homepage strip. Update the Dash landing page and the NES system page.
+1. **Agree this plan** and decisions 1–10. Record the result in a Dash `brief.md` covering the theme, goal, graphics approach, NROM, scrolling, movement, region and limits. Update the `work.md` entry.
+2. **Graphics tooling,** if decision 7 is (b): add an NES target to Build198x `image`, covering 2bpp tiles, per-area palettes and the tile budget, with a report. *Verify:* it converts the art board's PNGs back to byte-identical tile data.
+3. **Rebuild the art as 16×16 blocks** for scrolling and for the agreed theme, extending the art board's generator. Review it for originality. *Verify:*
+   - The build fails on any broken limit.
+   - Captures show each level, the title screen and the game-over screen within the tile, sprite and palette budgets.
+   - Hazards stay readable in every palette.
+4. **Finish the whole game first** in code-samples: the final unit, playable from title to ending, with sprite-per-line and vertical-blank timing measured in Emu198x. *Verify:*
+   - It builds with Asm198x.
+   - Scripted Emu198x runs reach the goal on every level, lose a life on each hazard, score past 99, pause, and continue after game over.
+   - A second emulator, and real hardware where available, shows the same split and timing.
+5. **Stress-test the level design** with a fresh design-stress pass on all five levels, before units are derived. *Verify:* no BREAKS. Fix any BLEEDS or record why it stays.
+6. **Derive the units backwards** from the finished game, each a working subset with its snippets, capture scripts and proof manifest. *Verify:* `build-verification` and `executable-proof` pass in CI for every unit, and each capture script reaches its stated result.
+7. **Write the lessons** to the [unit specification](../specifications/unit.md), with predict, trace and change questions where they help. Link the movement units to Game Feel. Recapture every image from the scripts. Add redirects. *Verify:* `npm run check:release` passes in the website, and every old Dash address resolves.
+8. **Patterns, Vault and pages:**
+   - Add the NES patterns and Vault entries listed above.
+   - Update the homepage strip, the Dash landing page and the NES system page with new captures.
+   - Check the browser player's controls for the new game.
 
 Order of landing: code-samples before the website, because the site builds its listings from code-samples on `main`.
 
 ## Risks
 
-- **The tile budget.** Scrolling, more scenery and the game-over screen all compete for 256 tiles. Step 3 gives the real count before any lesson depends on it.
-- **The sprite-0 split** is timing-sensitive. Prove it in step 4 under Emu198x on NTSC and PAL timing, and on real hardware if available.
-- **Scope.** The course roughly grows from 17 units to 24. Keep each unit to one concept, and resist adding features after step 4.
+- **The tile budget.** Scrolling, a new theme, more scenery and the game-over screen all compete for 256 tiles. Step 3 gives the real count before any lesson depends on it.
+- **The sprite-0 split** is timing-sensitive. Step 4 proves it in two emulators, and on hardware where possible.
+- **Scope.** The course grows from 17 units to about 27. Keep each unit to one concept, and resist adding features after step 4.
