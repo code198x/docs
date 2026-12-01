@@ -1,6 +1,6 @@
 # Rewrite the C64 BASIC course: eight full, distinct games
 
-Status: in discussion. Decisions 1 to 4 are agreed; the grouping, order and redirects are proposed for the owner's approval.
+Status: plan agreed 2026-12-01. Next: step 1, Rhythm's feasibility prototype, then a brief for each game.
 
 ## Why
 
@@ -23,7 +23,9 @@ On 1 December 2026 the owner raised the BASIC bar to the best pure-BASIC games o
    - **Rhythm:** notes stream down columns to a SID tune and you hit them in time. It's the one game with music during play, an exception its brief must agree. The C64's SID plays without stopping the program, but BASIC's timing is coarse, so a prototype must show the beat holds before anything else is built.
 4. **Reflex and Quizmaster.** *Settled 2026-12-01:* both names retire. Reflex goes with today's games, and Quizmaster went with the old coming-soon lineup.
 
-## Proposed grouping and order
+## Grouping and order
+
+*Agreed 2026-12-01.*
 
 | Group | Games, in order | Connection |
 |---|---|---|
@@ -34,7 +36,9 @@ On 1 December 2026 the owner raised the BASIC bar to the best pure-BASIC games o
 
 Every track can still be entered on its own; the order is a suggestion, not a gate.
 
-## Proposed redirects
+## Redirects
+
+*Agreed 2026-12-01.*
 
 Today's games redirect when the rewritten course is published. Unit-level targets are set when the new games' units exist; until then each old game points at the new game or module covering its ideas.
 
