@@ -54,8 +54,8 @@ These come from Flock's role as the first Amiga game and aren't reopened by the 
    Quotas and clocks tighten as the fields go on. The course closes with a **design-your-own-field** unit: learners draw a small PNG with one pixel per map cell and one colour per cell type (grass, wall, gate, water, fold). Build198x converts it to field data, and they herd sheep in the field they made.
 
    This has a consequence for the art. A learner's field has no hand-painted picture, so the game must build each background from its map at the start of the field, copying cell graphics into the bitplanes with the CPU (no Blitter). The supplied fields are built the same way, which also saves memory: six full 16-colour screens would be about 240 KB. Step 3 must show that a cell-built field still looks like a place, not a grid, using cell variants and placed details.
-8. **Sound:** tones only, or samples. Open.
-9. **Region:** PAL only, or detect and adapt. Open.
+8. **Sound.** *Agreed 2026-12-01:* sampled effects, with music as tones. Short samples give the bark, the baa, the fox and the splash: the Amiga's signature sound, and simple to play, since Paula only needs the data's address, its length and a period. The title and fold-filled jingles stay as synthesised tones. Sampled music instruments remain a later game's subject. Every sample is our own recording or clearly licensed, with its provenance kept beside the source.
+9. **Region.** *Agreed 2026-12-01:* detect and adapt. At start-up the game counts the lines in a frame (312 on PAL, 262 on NTSC) and picks speed, clock and sound-period tables to match, so both play the same. Play fits in 200 lines so it works on NTSC; the extra PAL lines hold the status bar and border. A faster check through `VPOSR`'s chip-ID bits counts only if a primary source confirms it on every OCS Agnus. Earlier listings target PAL, the A500's usual configuration in Emu198x, and the unit after the clock teaches detection, as in Dash.
 10. **Unit addresses:** where each of today's 18 units redirects. Open.
 
 ## Carried over from the July design review
