@@ -303,7 +303,7 @@ Notes:
 
 ### Sinclair BASIC
 
-Closed at Meet BASIC and fifteen games. Remaining work: the [polish pass](../../audit/2026-09-basic-polish/REPORT.md) to the raised BASIC bar, tracked in [work.md](../../work.md), and Signwriter.
+Meet BASIC and fifteen published games. A second rewrite to the raised BASIC bar was agreed on 1 December 2026; the current course stays published until it lands. The [polish audit](../../audit/2026-09-basic-polish/REPORT.md) and the 1 December visual review list what the rewrite fixes, tracked in [work.md](../../work.md), and Signwriter.
 
 ```mermaid
 flowchart TD
