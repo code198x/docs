@@ -26,7 +26,13 @@ Dash is the NES course's first game. Its art is one-colour 8×8 tiles on a black
 3. **Scroll direction.** *Agreed 2026-12-01:* right only. The camera follows the runner forwards and never moves back, like a race course, so new columns are only ever drawn on one side. Two-way scrolling can be an optional experiment.
 4. **Level length.** *Agreed 2026-12-01:* stages grow from three screens to six: 3, 4, 5, 6 and 6 screens of 256 px. A first-timer finishes stage 1 quickly, and length joins hazard speed and the clock in the difficulty curve. Level data costs about one byte per 16 px column.
 5. **The fixed status bar.** *Agreed 2026-12-01:* a split on sprite 0. The bar is background tiles at the top of the screen, showing the score, time, lives and stage. A sprite at its bottom edge triggers the PPU's sprite-0 hit, and the program then sets the playfield's scroll. The bar is 32 px tall, so the playfield sits on the 16×16 grid that palettes use.
-6. **Background animation while scrolling.** *Recommend:* animate the goal only when it's near the camera. Keep other animated scenery only if the vertical-blank budget still allows it once column drawing is in.
+6. **Background animation while scrolling.** *Agreed 2026-12-01:* animate everything the budgets allow, using one general system: a list of animated cells, rewritten during vertical blank beside column drawing. In priority order:
+   1. the finish banner
+   2. flowers and bunting
+   3. water on the coast stage
+   4. lamps at night
+
+   Each animation frame also costs background tiles, so whatever lies past the vertical-blank time measured in step 4, or past the 256-tile budget measured in step 3, is dropped from the bottom of the list. The finish-line unit teaches the system; the polish unit adds the rest.
 7. **How learners make the graphics.** Build198x's `image` command has no NES target. The options:
    - (a) Hand-write the tile bytes in the listings, as now. That's direct, but laborious at this scale.
    - (b) Add an NES tile-and-palette target to Build198x, then teach drawing in a PNG and converting it.
