@@ -18,9 +18,13 @@ For later expansion, the owner chose to deepen the existing systems before addin
 2. **Lineup overlap** ([review](audit/2026-11-lineup-overlap/REPORT.md)): agree or reject each recommended change to a coming-soon slot. The Spectrum's coming-soon slots are retired under the [Spectrum skill tree](platforms/sinclair-zx-spectrum/curriculum.md), so the review's Spectrum recommendations lapse. Golf appears in both the BBC ladder and the AMOS swap, so it needs one agreed home.
 3. **BBC Micro BASIC** ([ladder](platforms/bbc-micro/basic/ladder.md)): agree the sequence, then close the [support-surface gaps](platforms/bbc-micro/support-surface.md) before setting `devReady` or writing lessons.
 
-## Proposal: rebuild Dash with late-era art and scrolling levels
+## Rebuild Dash with late-era art and scrolling levels
 
-The owner chose a full rebuild of the NES course's first game. It covers a late-era look, a 16×24 runner, five level palettes, a title screen, more animation and scenery, animated background tiles and scrolling levels, all on NROM. Every lesson will be rewritten. The [plan](plans/2026-12-01-dash-rebuild.md) lists ten decisions to agree before any build starts, including an original world theme and goal so that the look doesn't echo *Super Mario Bros.* It also carries over the July design review's open findings. The [art board](platforms/nintendo-entertainment-system/games/dash/art-board/README.md) shows the target look running within the cartridge's limits.
+The owner agreed the [plan](plans/2026-12-01-dash-rebuild.md) and its ten decisions on 1 December 2026. Dash becomes a cross-country race on NROM: scrolling stages that grow from three screens to six, a finish banner against a stage clock, and a 16×24 runner with late-era movement. It adds a sprite-0 status bar, NTSC and PAL adaptation, five stage palettes, a title screen, and animation in both sprites and background. The course grows to about 31 units, and every lesson is rewritten. The [art board](platforms/nintendo-entertainment-system/games/dash/art-board/README.md) shows the target look running within the cartridge's limits.
+
+- [ ] **Step 1:** record the plan in a Dash `brief.md`.
+- [ ] **Step 2:** an NES target for Build198x `image`, the tool learners use to make the graphics.
+- [ ] **Steps 3–8:** as the plan sets out. The queued items R4e, C09c and C09e fold into the rebuild.
 
 ## Proposal for an Atari 2600 assembly course
 

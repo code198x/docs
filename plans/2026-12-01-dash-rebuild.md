@@ -1,6 +1,6 @@
 # Rebuild Dash: late-era art, a larger runner and scrolling levels
 
-Status: proposal for owner review. Nothing in code-samples or the website changes until the decisions below are agreed.
+Status: plan agreed 2026-12-01, all ten decisions settled. Next: step 1 records the brief, and step 2 starts the Build198x NES target.
 
 ## Why
 
@@ -19,7 +19,7 @@ Dash is the NES course's first game. Its art is one-colour 8×8 tiles on a black
   - animated background tiles
 - **Scrolling levels,** taught as part of the course.
 
-## Decisions needed before building
+## Decisions
 
 1. **World theme and goal: originality.** *Agreed 2026-12-01:* Dash is a **cross-country race**. Each level is a stage through a different place, for example a meadow, a forest, a village, a coast, and a night run. Each stage ends at a **finish banner with tape**, with bunting and spectators near the end. The reason: a right-scrolling platformer ending at a flagpole, with brick blocks, coins, rounded hills, bushes and white clouds, reads as *Super Mario Bros.*, even though every pixel is original. Coins, bricks, the mine and the spikes are rethemed to fit the race, for example medals or tokens, hay bales or crates, rolling barrels, and hurdles or thorn hedges. Step 3 settles them, with an originality review against well-known games before the art is frozen.
 2. **How a level is won.** *Agreed 2026-12-01:* reach the finish tape before the stage clock runs out. Tokens add to the score, and five give a life. Time left at the finish becomes a bonus. Running out of time costs a life. The clock removes July's safe camping (F1).
@@ -36,7 +36,27 @@ Dash is the NES course's first game. Its art is one-colour 8×8 tiles on a black
 7. **How learners make the graphics.** *Agreed 2026-12-01:* learners draw in any pixel editor and convert with a new NES target for Build198x `image`. The target covers 2bpp tiles, palettes per 16×16 area, and the tile budget, with a report. Unit 2 still hand-writes one tile, so the bytes stay explained. This follows the [graphics specification](../specifications/graphics-and-audio.md), which makes asset creation part of the teaching. Step 2 files the Build198x issue and lands the target before any lesson depends on it.
 8. **Target region.** *Agreed 2026-12-01:* detect and adapt. The game measures the frame rate at start-up and uses speed, clock and music tables for NTSC or PAL, so both play the same. Earlier listings are tuned for NTSC, the emulator's default. The unit after the stage clock teaches detection, because a clock second is 60 frames on NTSC and 50 on PAL. Every later listing carries the tables.
 9. **How the runner moves.** *Agreed 2026-12-01:* all four late-era movement features, a unit each. Speed builds up and runs down, with a skid. Holding B sprints, for a race's risk and reward. Holding A longer jumps higher. Jumps get a few frames' grace after leaving an edge, and an early press still counts on landing. Speeds use fixed-point sub-pixel values. The units link to the Craft section's Game Feel material.
-10. **Unit addresses.** Units will be renumbered. *Recommend:* redirect every old address to its nearest new unit, as the Spectrum retirement did. Retire none silently.
+10. **Unit addresses.** *Agreed 2026-12-01:* each old address redirects to the new unit that covers the same idea, as the Spectrum retirement did. If the teaching order changes during the build, update this mapping with it.
+
+    | Old unit | Redirects to new unit |
+    |---|---|
+    | 1 See Your Character | 1 The cartridge and a palette |
+    | 2 Controller Input | 4 Controller input |
+    | 3 Jump | 8 Jumping |
+    | 4 Obstacle | 22 A rolling hazard |
+    | 5 Jump Sound | 11 Jump and land sounds |
+    | 6 Background Tiles | 12 Background tiles |
+    | 7 Platform Collision | 13 Standing on the ground |
+    | 8 Wall Collision | 14 Walls |
+    | 9 Collectible Items | 20 Tokens |
+    | 10 Score Display | 17 The status bar |
+    | 11 Collect Sound | 21 Collect sound |
+    | 12 Hazard Tiles | 23 Hazard blocks |
+    | 13 Three Lives | 24 Three lives |
+    | 14 Game Over Screen | 29 Game over and continue |
+    | 15 Title Screen + Restart | 28 Title screen |
+    | 16 Integration + Polish | 30 Polish |
+    | 17 The Last Yard | 31 The last yard |
 
 ## Carried over from the July design review
 
@@ -113,7 +133,7 @@ Today's units 1–17 map onto these, and their audio material carries over where
 
 Each step lands as its own pull request, and each says how it was verified.
 
-1. **Agree this plan** and decisions 1–10. Record the result in a Dash `brief.md` covering the theme, goal, graphics approach, NROM, scrolling, movement, region and limits. Update the `work.md` entry.
+1. **Record the agreed plan** in a Dash `brief.md` covering the theme, goal, graphics approach, NROM, scrolling, movement, region and limits. Update the `work.md` entry.
 2. **Graphics tooling,** if decision 7 is (b): add an NES target to Build198x `image`, covering 2bpp tiles, per-area palettes and the tile budget, with a report. *Verify:* it converts the art board's PNGs back to byte-identical tile data.
 3. **Rebuild the art as 16×16 blocks** for scrolling and for the agreed theme, extending the art board's generator. Review it for originality. *Verify:*
    - The build fails on any broken limit.
