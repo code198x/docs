@@ -823,6 +823,18 @@ after = [
 note = "Bonk critters in six holes laid out like the controller, for score, through tune rounds to a finale and overtime. The first of four new games before Dash, rebuilt; its brief was agreed on 1 December 2026 ([brief](games/pop-up/brief.md))."
 
 [[production]]
+id = "assembly/orchard"
+name = "Orchard"
+kind = "game"
+track = "assembly"
+status = "proposal"
+introduces = ["box-collision", "object-pools", "random-numbers", "game-states", "two-player-input"]
+after = [
+    { production = "assembly/pop-up", thread = "Drawing the screen", why = "use the sprites, update queue, tile text and decimal score from Pop-up" },
+]
+note = "Catch fruit in a basket and bank it at the cart before a rotten apple spoils it; game B adds wasps. The second of four new games before Dash, rebuilt; the owner chose the concept on 1 December 2026 ([brief](games/orchard/brief.md))."
+
+[[production]]
 id = "assembly/dash-rebuild"
 name = "Dash, rebuilt"
 kind = "game"
