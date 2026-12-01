@@ -4,10 +4,10 @@ Format: [Game brief](../../../../specifications/brief.md)
 
 | | |
 |---|---|
-| **Status** | Agreed specification, 1 December 2026. The owner chose the concept from three. A [design stress pass](design-stress-2026-12-01.md) followed, and the brief answers every finding it raised. |
+| **Status** | Agreed specification, 1 December 2026. The owner chose the concept from three. A [design stress pass](design-stress-2026-12-01.md) followed, and the brief answers every finding it raised. The owner moved region adaptation earlier the same day: Pop-up detects the region, and Rink adds speed constants for each region. |
 | **System / track** | Nintendo Entertainment System / 6502 assembly (ca65 syntax) |
 | **Position** | The third of four new games before [Dash, rebuilt](../dash/brief.md), following [Orchard](../orchard/brief.md). The [skill tree](../../curriculum.md) sets the order. |
-| **Target** | NES or Famicom, NTSC (PAL runs, slower); one or two standard controllers; NROM cartridge (32 KB program, 8 KB tile data) |
+| **Target** | NES, Famicom or a Dendy-style clone, NTSC or 50 Hz (detected at start-up); one or two standard controllers; NROM cartridge (32 KB program, 8 KB tile data) |
 | **Implementation state** | Nothing built. Source will live in code-samples under `nintendo-entertainment-system/assembly/rink/`; lessons in the website under `src/content/curriculum/nintendo-entertainment-system/assembly/rink/`. |
 
 ## Experience and scope
@@ -50,7 +50,7 @@ Moment to moment, the player steers and judges when to brake. Across a course, t
   - The championship ends when its retries run out and shows the score.
 - **First course:** its opening message names B as the brake.
 - **Content scale:** ten courses. A clean championship run takes about ten minutes. Gold times are set for practised play.
-- **Finished-game promise:** the title screen, all three modes, ten courses, medals and best times, both hazards, animation for every action, and sound. Stage 22 of the sequence fulfils it.
+- **Finished-game promise:** the title screen, all three modes, ten courses, medals and best times, both hazards, animation for every action, and sound. Stage 23 of the sequence fulfils it.
 - **Extensions after the promise:**
   - drawing your own skater
   - drawing your own pond
@@ -59,7 +59,7 @@ Moment to moment, the player steers and judges when to brake. Across a course, t
   - **Tile collision.** The bank is the screen's rectangle, and gates are lines between two points. Game 4 teaches collision against the nametable.
   - **Jumping.** Game 4 teaches it.
   - **Snowballs aimed at the skater.** They fly straight across. Aiming at a moving target is a later technique.
-  - **Equal speed and medal times on PAL.** The game runs about a sixth slower on PAL, and medal times are set on NTSC, so PAL medals are harder. The medal lesson says so. Dash, rebuilt, teaches adapting.
+  - **Different medal times by region.** Speed constants for each region make the game play the same at 50 and 60 Hz, so one set of medal times holds everywhere.
 - **Design risks:**
   - **Momentum that feels like mud or soap.** Acceleration, friction and braking are tuned in the first playtest, before any course is designed.
   - **Gates missed at speed.** A fast skater could jump past a narrow gate between frames. Crossing is tested on the line, not by overlap, so speed can't skip it.
@@ -89,6 +89,7 @@ Rink belongs to the time-trial and skating genres. Its pond, gates, throwers and
   - signed numbers: velocities that run negative, and why two's complement makes adding them the same as adding positive ones
   - acceleration, friction and braking, and a top speed with a table for the diagonals
   - crossing a line: which side of the gate the skater was on last frame, and which side now
+  - speed constants for each region: why Pop-up's catch-up update judders smooth movement, and how scaling acceleration, friction and speeds for 50 Hz keeps it smooth
 - **Hardware:**
   - a character built from six sprites placed by an offset table, and moved as one
   - flipping sprites horizontally, so five drawn facings cover eight directions
@@ -141,14 +142,14 @@ Rink belongs to the time-trial and skating genres. Its pond, gates, throwers and
 - **Runtime hardware:** an NES or Famicom with one or two standard controllers. The cartridge is NROM-256: 32 KB of program ROM, 8 KB of tile ROM, no battery.
 - **Development host:** any machine that runs the family tools.
 - **Assembler:** Asm198x in its ca65 dialect, using the built-in NROM layout. It writes an `.nes` file.
-- **Graphics:** the Build198x NES tiles converter ([build198x/build198x#136](https://github.com/build198x/build198x/issues/136)), in sprite and screen modes. **The converter must be released before the conversion units are written.** Until then, Rink's lessons can be written up to stage 22 with supplied data.
+- **Graphics:** the Build198x NES tiles converter ([build198x/build198x#136](https://github.com/build198x/build198x/issues/136)), in sprite and screen modes. **The converter must be released before the conversion units are written.** Until then, Rink's lessons can be written up to stage 23 with supplied data.
 - **Emulator:** Emu198x-NES, with scripted input on both controllers and capture runs for evidence.
 - **On the website:** each unit's program runs in the browser player.
 - **Build time versus runtime:** graphics conversion and course data happen at build time. Physics, animation and hazards happen at runtime.
 
 ## Graphics, sound and content
 
-- **Supplied assets:** the lessons supply the pond, the skaters (one per player, in different palettes), the goose, the throwers, the snowball, the gates and the title screen, with their PNG sources. Stages 23 and 24 show how to replace the skater and the pond with the learner's own.
+- **Supplied assets:** the lessons supply the pond, the skaters (one per player, in different palettes), the goose, the throwers, the snowball, the gates and the title screen, with their PNG sources. Stages 24 and 25 show how to replace the skater and the pond with the learner's own.
 - **Look:** the Dash [art board](../dash/art-board/README.md) sets the drawing style. The skater is 16×24, six sprites, with five drawn facings: up, up-right, right, down-right and down. Flipping gives the other three.
 - **Animation:**
   - the skater: a stroke cycle while pushing, coasting and braking, in every facing; a tumble, getting up and a twirl for a gold medal, facing the viewer
@@ -186,26 +187,28 @@ Every stage builds and runs. One concept per unit; the count follows from that a
 | 8 | Skating left and up | Signed speeds and two's complement | Signed velocity | Equal pushes either way travel equal distances |
 | 9 | Eight directions and a top speed | Clamping; a table for diagonal speed | Direction table | Diagonal top speed matches straight top speed within a pixel a second |
 | 10 | Braking with B | Stronger friction; a skid | Brake rule | Braking stops sooner than coasting by the expected margin |
-| 11 | The skater strokes as it pushes | Animation frames from a table, timed by speed | Frame table | A clip shows the cycle quicken with speed |
-| 12 | Facing in eight directions | Five drawn facings, three flipped | Facing table | Captures match all eight |
-| 13 | The bank bounces or tumbles | Speed into the bank; a tumble animation | Bank rule, tumble frames | Slow contact bounces; fast contact tumbles; gliding along it never tumbles |
-| 14 | Gates in order | Crossing a straight line between two posts: a sign change on one axis, a range on the other; raising the next flags | Gate rule, flag tiles | A crossing at top speed counts; going round a post doesn't; out-of-order gates don't |
-| 15 | A course against the clock | A course table; the clock in digits | Course data, clock | Scripted runs finish in a known time; the clock ending fails the course |
-| 16 | Medals and best times | Recap: comparing decimal numbers | Medal table, best times | Medals match the thresholds; best times keep the fastest |
-| 17 | Snowball throwers | A telegraphed throw on a straight fixed-point path; a grace period after getting up | Thrower slots, grace timer | A hit tumbles; no hit lands during a tumble or the grace period |
-| 18 | The goose | A second character with its own animation; wandering at random, seeded by the course | Goose rules | It never enters a gate's zone; two attempts at one course give the same path; contact tumbles the skater |
-| 19 | Sounds for every event | Recap: sound effects; a swish whose rate follows speed | Sound tables | Audio captures hold each sound |
-| 20 | Practice and championship | Recap: game states; retries across a run | Modes, title | Scripted championship ends when retries run out |
-| 21 | Two skaters race | Recap: the second controller; skaters bouncing apart | Second skater, bump rule | Skaters never stay overlapped; the first through every gate wins; the clock ends a race with a winner or a draw |
-| 22 | Ten courses, tuned | Course design: lines, spacing and medal times | Courses 1–10 | Every course finishes within its gold time in a scripted reference run. **Fulfils the finished-game promise.** |
-| 23 | Your own skater | Drawing in PNG and converting with Build198x within sprite limits | Learner PNG | The converter accepts a valid sheet and refuses one that breaks a limit |
-| 24 | Your own pond and course | Converting a background within attribute limits; a course table | Learner PNG, course data | The learner's pond builds; a new course runs |
+| 11 | The same glide at 50 Hz | Why a catch-up update judders smooth motion; speed constants for each region | Region constant tables | A scripted push and coast cover the same distance in the same time in NTSC and PAL modes, with no doubled steps |
+| 12 | The skater strokes as it pushes | Animation frames from a table, timed by speed | Frame table | A clip shows the cycle quicken with speed |
+| 13 | Facing in eight directions | Five drawn facings, three flipped | Facing table | Captures match all eight |
+| 14 | The bank bounces or tumbles | Speed into the bank; a tumble animation | Bank rule, tumble frames | Slow contact bounces; fast contact tumbles; gliding along it never tumbles |
+| 15 | Gates in order | Crossing a straight line between two posts: a sign change on one axis, a range on the other; raising the next flags | Gate rule, flag tiles | A crossing at top speed counts; going round a post doesn't; out-of-order gates don't |
+| 16 | A course against the clock | A course table; the clock in digits | Course data, clock | Scripted runs finish in a known time; the clock ending fails the course |
+| 17 | Medals and best times | Recap: comparing decimal numbers | Medal table, best times | Medals match the thresholds; best times keep the fastest |
+| 18 | Snowball throwers | A telegraphed throw on a straight fixed-point path; a grace period after getting up | Thrower slots, grace timer | A hit tumbles; no hit lands during a tumble or the grace period |
+| 19 | The goose | A second character with its own animation; wandering at random, seeded by the course | Goose rules | It never enters a gate's zone; two attempts at one course give the same path; contact tumbles the skater |
+| 20 | Sounds for every event | Recap: sound effects; a swish whose rate follows speed | Sound tables | Audio captures hold each sound |
+| 21 | Practice and championship | Recap: game states; retries across a run | Modes, title | Scripted championship ends when retries run out |
+| 22 | Two skaters race | Recap: the second controller; skaters bouncing apart | Second skater, bump rule | Skaters never stay overlapped; the first through every gate wins; the clock ends a race with a winner or a draw |
+| 23 | Ten courses, tuned | Course design: lines, spacing and medal times | Courses 1–10 | Every course finishes within its gold time in a scripted reference run. **Fulfils the finished-game promise.** |
+| 24 | Your own skater | Drawing in PNG and converting with Build198x within sprite limits | Learner PNG | The converter accepts a valid sheet and refuses one that breaks a limit |
+| 25 | Your own pond and course | Converting a background within attribute limits; a course table | Learner PNG, course data | The learner's pond builds; a new course runs |
 
 ## Verification and finishing
 
 - **Physics:**
   - scripted pushes, releases and brakes trace the expected speed curves in all eight directions
   - top speed is equal in straight lines and diagonals within a pixel a second
+  - the same scripted runs in Emu198x's PAL mode cover the same distances in the same times, with no doubled steps
 - **Gates:**
   - a crossing at top speed counts
   - skimming a post doesn't count
