@@ -870,7 +870,7 @@ id = "assembly/dash-rebuild"
 name = "Dash, rebuilt"
 kind = "game"
 track = "assembly"
-status = "proposal"
+status = "agreed"
 introduces = [
     "run-movement", "jumps-that-feel-right", "scrolling-column-feed", "stage-data", "sprite-zero-split",
     "palette-swaps", "background-tile-animation",
@@ -878,7 +878,7 @@ introduces = [
 after = [
     { production = "assembly/fresh-coat", thread = "Moving in real time", why = "start from Fresh Coat's runner on solid ground, then change how it moves" },
 ]
-note = "The scrolling cross-country race, now with a rival runner on every stage. Its plan was agreed on 1 December 2026 as the first game ([plan](../../plans/2026-12-01-dash-rebuild.md), [brief](games/dash/brief.md)) and reworked the same day for its place fifth, after Pop-up, Orchard, Rink and Fresh Coat, as the movement and scrolling showcase. It introduces seven techniques and recaps the rest."
+note = "The scrolling cross-country race, now with a rival runner on every stage. Its plan was agreed on 1 December 2026 as the first game ([plan](../../plans/2026-12-01-dash-rebuild.md), [brief](games/dash/brief.md)) and reworked the same day for its place fifth, after Pop-up, Orchard, Rink and Fresh Coat, as the movement and scrolling showcase. It introduces seven techniques and recaps the rest. The owner agreed the rework on 1 December 2026."
 
 # ---------------------------------------------------------------- productions: retiring coming-soon slots
 #

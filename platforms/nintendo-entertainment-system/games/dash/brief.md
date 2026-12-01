@@ -4,7 +4,7 @@ Format: [Game brief](../../../../specifications/brief.md)
 
 | | |
 |---|---|
-| **Status** | Agreed specification, 1 December 2026, reworked the same day for its place mid-track. The [skill tree](../../curriculum.md) places it fifth, after Pop-up, Orchard, Rink and Fresh Coat, as the movement and scrolling showcase. It introduces seven techniques and recaps the rest. The owner added a rival runner with the room that freed. Today's 17-unit Dash stays published until the rebuild replaces it at the same address. |
+| **Status** | Agreed specification, 1 December 2026, reworked the same day for its place mid-track. The [skill tree](../../curriculum.md) places it fifth, after Pop-up, Orchard, Rink and Fresh Coat, as the movement and scrolling showcase. It introduces seven techniques and recaps the rest. The owner added a rival runner with the room that freed, and agreed the rework the same day. Today's 17-unit Dash stays published until the rebuild replaces it at the same address. |
 | **System / track** | Nintendo Entertainment System / 6502 assembly (ca65 syntax) |
 | **Position** | The fifth game of the NES assembly track, after [Fresh Coat](../fresh-coat/brief.md) |
 | **Target** | NES or Famicom, NTSC or PAL (detected at start-up); one standard controller; NROM cartridge (32 KB program, 8 KB tile data, vertical mirroring) |
