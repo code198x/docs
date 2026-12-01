@@ -39,7 +39,7 @@ mmc3 = "MMC3"
 [[track]]
 id = "assembly"
 name = "6502 assembly"
-note = "Meet the Machine and Dash are published. Dash's rebuild, a scrolling race, sits mid-track. Before it come as many simpler new games as its techniques need, so each concept arrives gently. The owner set that direction on 1 December 2026. Every other technique is an open slot. New games are designed to fill slots, good games first, and each is agreed through a brief. The fourteen coming-soon slots on the website are retiring, but their techniques stay in this tree. The first game targets NROM; mappers arrive with later games that need them."
+note = "Meet the Machine and Dash are published. Four new games come next, all agreed on 1 December 2026: Pop-up, Orchard, Rink and Fresh Coat. Dash, rebuilt follows them as the scrolling showcase. The owner's direction that day was as many simpler games before Dash as its techniques need, so each concept arrives gently. Every other technique is an open slot. New games are designed to fill slots, good games first, and each is agreed through a brief. The website's fourteen earlier coming-soon slots were retired on 1 December 2026, and its catalogue now lists the five agreed games. Their techniques stay in this tree. The first game targets NROM; mappers arrive with later games that need them."
 
 [[track]]
 id = "family-basic"
@@ -427,7 +427,7 @@ id = "raster-road-effects"
 branch = "drawing"
 track = "assembly"
 after = ["mid-frame-ppu-updates"]
-note = "A road and horizon from scroll changes down the screen. The retiring Tarmac Terror slot paired this with MMC1, which has no scanline interrupt; on NROM or MMC1 it needs sprite 0 and timed code, and MMC3's interrupt makes it easier."
+note = "A road and horizon from scroll changes down the screen. The retired Tarmac Terror slot paired this with MMC1, which has no scanline interrupt; on NROM or MMC1 it needs sprite 0 and timed code, and MMC3's interrupt makes it easier."
 
 [[technique]]
 id = "line-of-sight"
@@ -879,108 +879,3 @@ after = [
     { production = "assembly/fresh-coat", thread = "Moving in real time", why = "start from Fresh Coat's runner on solid ground, then change how it moves" },
 ]
 note = "The scrolling cross-country race, now with a rival runner on every stage. Its plan was agreed on 1 December 2026 as the first game ([plan](../../plans/2026-12-01-dash-rebuild.md), [brief](games/dash/brief.md)) and reworked the same day for its place fifth, after Pop-up, Orchard, Rink and Fresh Coat, as the movement and scrolling showcase. It introduces seven techniques and recaps the rest. The owner agreed the rework on 1 December 2026."
-
-# ---------------------------------------------------------------- productions: retiring coming-soon slots
-#
-# The website's coming-soon slots, retired on the Spectrum pattern: their genres
-# and order go, and their techniques stay above as open slots or in Dash.
-
-[[production]]
-id = "assembly/crate-escape"
-name = "Crate Escape"
-kind = "game"
-track = "assembly"
-status = "retiring"
-note = "Its metasprites, animation, jumps and tile collision are now in Dash."
-
-[[production]]
-id = "assembly/fracture-point"
-name = "Fracture Point"
-kind = "game"
-track = "assembly"
-status = "retiring"
-
-[[production]]
-id = "assembly/pellet-panic"
-name = "Pellet Panic"
-kind = "game"
-track = "assembly"
-status = "retiring"
-
-[[production]]
-id = "assembly/fangs-for-the-memory"
-name = "Fangs for the Memory"
-kind = "game"
-track = "assembly"
-status = "retiring"
-
-[[production]]
-id = "assembly/thunder-run"
-name = "Thunder Run"
-kind = "game"
-track = "assembly"
-status = "retiring"
-
-[[production]]
-id = "assembly/pixel-plains"
-name = "Pixel Plains"
-kind = "game"
-track = "assembly"
-status = "retiring"
-note = "Its scrolling is now in Dash."
-
-[[production]]
-id = "assembly/ion-trail"
-name = "Ion Trail"
-kind = "game"
-track = "assembly"
-status = "retiring"
-
-[[production]]
-id = "assembly/crypt-crawler"
-name = "Crypt Crawler"
-kind = "game"
-track = "assembly"
-status = "retiring"
-
-[[production]]
-id = "assembly/gridlock"
-name = "Gridlock"
-kind = "game"
-track = "assembly"
-status = "retiring"
-
-[[production]]
-id = "assembly/iron-assault"
-name = "Iron Assault"
-kind = "game"
-track = "assembly"
-status = "retiring"
-
-[[production]]
-id = "assembly/pavement-justice"
-name = "Pavement Justice"
-kind = "game"
-track = "assembly"
-status = "retiring"
-
-[[production]]
-id = "assembly/tarmac-terror"
-name = "Tarmac Terror"
-kind = "game"
-track = "assembly"
-status = "retiring"
-
-[[production]]
-id = "assembly/echoes-of-eponium"
-name = "Echoes of Eponium"
-kind = "game"
-track = "assembly"
-status = "retiring"
-
-[[production]]
-id = "assembly/requiem-for-a-mapper"
-name = "Requiem for a Mapper"
-kind = "game"
-track = "assembly"
-status = "retiring"
