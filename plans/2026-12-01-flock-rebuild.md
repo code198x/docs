@@ -24,7 +24,7 @@ These come from Flock's role as the first Amiga game and aren't reopened by the 
 ## Decisions
 
 1. **Core action.** *Agreed 2026-12-01:* Flock becomes a **herding game**. The player is the sheepdog. Sheep move away from the dog, and the player drives the flock through gates into the fold, around dry-stone walls, past a stream and away from a fox. The view is top-down over an irregular field, not horizontal bands. This changes the action, not only the art, so the game no longer reads as *Frogger* and no longer duplicates Quickstep. Herding has period precedent without one dominant look, for example *One Man and His Droid* (Mastertronic, 1985).
-2. **How a level is won and lost.** Open.
+2. **How a level is won and lost.** *Agreed 2026-12-01:* pen at least a set number of the flock, the field's quota, before the clock runs out. A sheep lost to the fox or the stream is gone for that field. Missing the quota or the clock costs one of three tries, and the game ends when they run out. Each sheep penned beyond the quota, and the time left, add to the score. Both kinds of loss can be forced, so scripted runs can prove them.
 3. **How the sheep behave.** Open.
 4. **What hardware collision does,** and what a map of the field does instead. Open.
 5. **The cast and the sprite budget.** Open.
