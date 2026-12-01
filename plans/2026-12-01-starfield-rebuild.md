@@ -1,6 +1,6 @@
 # Rebuild Starfield: constellations, with a late-era C64 look
 
-Status: in discussion. Decisions 1 and 2 are agreed; the rest are open and are settled one at a time with the owner.
+Status: in discussion. Decisions 1 to 3 are agreed; the rest are open and are settled one at a time with the owner.
 
 ## Why
 
@@ -35,8 +35,12 @@ The July 2026 design review's two ways to play forever were fixed in unit 17: en
 2. **How a game is won and lost.** *Agreed 2026-12-01:* complete the whole sky chart to win; lose every life and the game ends.
    - Three lives, with an extra one at score milestones.
    - A star that gets past the ship rejoins its constellation for another pass, faster each time. Every constellation can still be completed, so the chart can't be spoiled by one early miss, and the pressure builds instead.
-   - Jeopardy comes from lives: a star or a stray shot reaching the ship costs one. Scripted runs must prove both losing a life and losing the game.
-3. **How constellations behave:** holding shape, breaking apart, and the hunt. Open.
+   - Jeopardy comes from lives: anything that reaches the ship costs one (decision 3 says what can). Scripted runs must prove both losing a life and losing the game.
+3. **How constellations behave.** *Agreed 2026-12-01:* hold, then peel off.
+   - A constellation drifts in and holds its shape, twinkling, long enough to recognise.
+   - Stars peel off a few at a time to dive and home on the player's column, as today's hunters do. The rest hold, so the player chooses between picking off the pattern and dealing with the divers.
+   - Later constellations add stars that shoot back.
+   - A diving star or an enemy shot reaching the ship costs a life.
 4. **The ship and its weapon.** Open.
 5. **The sprite budget and multiplexing:** how many sprites on a line, and what happens when a line overflows. Open.
 6. **Graphics:** the backdrop, the status panel, colour and the art pipeline. Open.
