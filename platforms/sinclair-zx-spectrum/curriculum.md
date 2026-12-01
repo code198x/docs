@@ -299,7 +299,7 @@ flowchart TD
 
 Notes:
 
-- **Meet the Machine**: Five units. Live but not yet linked from the Spectrum pages; its catalogue still says in progress.
+- **Meet the Machine**: Five units, linked from the Spectrum system page and both track pages.
 
 ### Sinclair BASIC
 
@@ -419,8 +419,6 @@ Notes:
 - **Enhanced sound production**: Post-period: a small sound production around an original tune.
 - **Networked card game**: Rachel, Steve's own card game, is one candidate; the networking techniques can hold other productions too.
 - **Eight by One**: Multicolour party demo for the 48K, 128K, +2, +2A, +3 and Pentagon. It explains its own timing, so it can be built before the games it would otherwise follow. [Proposal](https://github.com/code198x/docs/pull/310).
-
-Retiring: Meet the Machine (assembly experiments).
 
 ### Spectrum Next: NextBASIC
 

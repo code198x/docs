@@ -954,7 +954,7 @@ kind = "briefing"
 track = "machine"
 status = "published"
 introduces = ["spectrum-history", "z80-overview", "attribute-colour", "one-bit-sound", "memory-map"]
-note = "Five units. Live but not yet linked from the Spectrum pages; its catalogue still says in progress."
+note = "Five units, linked from the Spectrum system page and both track pages."
 
 # ---------------------------------------------------------------- productions: BASIC
 
@@ -1030,7 +1030,7 @@ kind = "game"
 track = "basic"
 status = "published"
 introduces = ["basic-rule-based-opponent", "basic-ordered-rules"]
-after = [{ production = "basic/sonar", thread = "Reading a board", why = "a grid can store clues or the marks that a rule examines" }]
+after = [{ production = "basic/sonar", thread = "Reading a world", why = "a grid can store clues or the marks that a rule examines" }]
 
 [[production]]
 id = "basic/cipher"
@@ -1039,7 +1039,7 @@ kind = "game"
 track = "basic"
 status = "published"
 introduces = ["basic-string-slicing"]
-after = [{ production = "basic/locksmith", thread = "Reading hidden information", why = "compare numeric clues about a code with revealed letters in a word" }]
+after = [{ production = "basic/locksmith", thread = "Reading a world", why = "compare numeric clues about a code with revealed letters in a word" }]
 
 [[production]]
 id = "basic/tail-chase"
@@ -1157,14 +1157,6 @@ status = "published"
 introduces = ["pixel-sprites", "object-pools", "collision", "frame-clock", "drawing-budgets", "beeper-effects", "loading-screen"]
 after = [{ production = "assembly/meet-assembly", thread = "Where the data lives", why = "use the registers, memory addresses, calls and branches from Meet Assembly" }]
 note = "Its extension, units 24 to 35, adds sound for every event, colour by place, an explosion, a voyage of harder storms, an attract screen and a loading screen."
-
-[[production]]
-id = "assembly/meet-the-machine"
-name = "Meet the Machine (assembly experiments)"
-kind = "teaching"
-track = "assembly"
-status = "retiring"
-note = "The original 16-unit assembly on-ramp, superseded by Meet Assembly. Mine its experiments for later productions, then retire it with redirects."
 
 [[production]]
 id = "assembly/allotment"

@@ -90,12 +90,6 @@ Two productions are agreed, and the next step for each is a native prototype:
 
 The flooded-complex brief (docs#324) follows Allotment in the tree and still needs ROM routines, which its brief must teach.
 
-Ready to start, one website pull request each. After each one, update the skill tree in the same session so its website check stays green.
-
-1. Link the five-unit machine briefing from the Spectrum system page and both track pages, mark it complete, and give `/systems/sinclair-zx-spectrum/machine/` a page.
-2. Merge the "Reading a board" and "Reading hidden information" threads into "Reading a world".
-3. Mine the old assembly Meet the Machine units for experiments worth keeping, then retire the module with redirects.
-
 The Spectrum Next tracks stay as a map in the tree: NextBASIC, and Z80N assembly, which a reader enters from Meet Assembly or from its own entry, Meet the Next. No Next brief is written until Next programs can be run and checked (Emu198x has no Next machine) and primary sources for the hardware are in `reference/`.
 
 Later, render the tree on the site from published productions only.
