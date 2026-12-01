@@ -30,8 +30,10 @@ proposal itself or by an earlier production.
 
 Every step is a [finished game, not a tech demo](../../../PROJECT.md#entry-and-progression).
 Sound, loaders and timing tricks enter the track inside a production that
-needs them. The one exception is Meet Assembly, which is published as
-exercises. Every new game is original: the suggested rebuilds of published
+needs them. Meet Assembly is the one exception: a teaching module of guided
+exercises that leads into Meteor Storm, the track's first game, as the
+[charter](../../../PROJECT.md#entry-and-progression) allows for a track's
+opening. Every new game is original: the suggested rebuilds of published
 BASIC games were withdrawn. A rebuild needs its own agreed teaching purpose, as
 the charter requires for any revisit.
 
@@ -109,12 +111,18 @@ design and verify its target configuration before developing lessons.
   is and agree on the current game state. Rachel is one candidate; the
   networking direction can hold others.
   [Spectranet manual](https://www.bytedelight.com/wp-content/uploads/2023/03/Spectranet-Manual.pdf)
-- **Spectrum Next.** A full track of its own, alongside the classic routes:
-  NextBASIC games from an independent entry, then Z80N assembly through
-  hardware sprites, Layer 2, the tilemap, the copper, DMA and memory paging.
-  A scrolling route-planning game is one candidate. The skill tree holds the
-  first draft of both tracks' techniques. Explain the effect of hardware
-  sprites, scrolling and display layers on both design and code.
+- **Spectrum Next.** A full track of its own, alongside the classic routes,
+  with two entries: NextBASIC games, and Z80N assembly starting from
+  **Meet the Next**, which teaches Z80 basics on the Next itself for readers
+  who start there. Readers who finished Meet Assembly already have those
+  basics and can start Z80N without it; the tree shares the Z80 foundation
+  between the two tracks. Z80N assembly then covers hardware sprites, Layer 2, the
+  tilemap, the copper, DMA and memory paging. A scrolling route-planning game
+  is one candidate. The skill tree holds both tracks' techniques as the working
+  map. No Next brief is written until Next programs can be run and checked
+  (Emu198x has no Next machine today; Asm198x already assembles Z80N) and
+  primary sources for the hardware are in `reference/`. Explain the effect of
+  hardware sprites, scrolling and display layers on both design and code.
   [NextBASIC](https://wiki.specnext.dev/NextBASIC),
   [Sprites](https://wiki.specnext.dev/Sprites),
   [Layer 2](https://wiki.specnext.dev/Layer_2)
@@ -128,10 +136,5 @@ behaviour it teaches and review the instructions through a Codex walkthrough.
 
 ## Open questions
 
-- **Meet Assembly.** It is published as exercises. Decide whether it should
-  end in a small game of its own, so the whole track keeps the full-games rule.
-- **Z80N entry.** The Z80N techniques build on Meet Assembly's Z80 basics.
-  Decide whether the Next needs its own introduction for readers who start
-  there.
 - **Period references.** The historical comparisons implied by the genres are
   unchecked and must be sourced before any appears in public copy.

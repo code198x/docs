@@ -1,9 +1,10 @@
 # Signwriter — Spectrum BASIC screen and character designer
 
-**Status:** Proposal. Nothing here is agreed, prototyped or executed. It answers
-the owner's request to add finished tools to existing tracks. No Spectrum tool
-exists in any track today. If it is agreed, the next step is a native
-prototype, not lesson authoring.
+**Status:** Agreed by the owner on 1 December 2026, with the optional SD
+storage stage below. Nothing is prototyped or executed yet. The next step is a
+native prototype, not lesson authoring. It answers the owner's request to add
+finished tools to existing tracks; it is the last production of the Spectrum
+BASIC track.
 
 **Kind:** Tool ([finished-tool bar](../../../../PROJECT.md#what-makes-a-finished-tool)).
 **Track:** ZX Spectrum BASIC.
@@ -68,6 +69,16 @@ loads it, and how a loader avoids that, is still to verify natively.
 - No full undo history.
 - No compression, no 128K features and no microdrive support.
 
+**Optional SD storage.** A final, optional stage runs the same tool on a
+Spectrum with a DivMMC interface running esxDOS. The designer saves a sign to
+the SD card, reopens it, and exports the picture as a file another program can
+load. The stage explains the difference between launching a tape image from an
+SD card and a program that loads and saves its own files. Tape stays the main
+target: every earlier stage works without the interface. The esxDOS commands a
+BASIC program uses for this are to be confirmed from the
+[DivMMC manual](https://vym.cz/download/zx/divmmc-sindikat-manual-en.pdf) and
+the esxDOS documentation before the stage is written.
+
 **Design risks.**
 - *Cursor visibility without damaging the picture.* The proposed method
   remembers the attribute of the cell under the cursor and restores it with
@@ -127,7 +138,8 @@ No production in any track is a tool. The nearest existing work:
 - UDG memory and `USR "a"`;
 - saving and verifying binary files;
 - confirmation before destructive actions;
-- the idea that a tool's file format is a contract other programs rely on.
+- the idea that a tool's file format is a contract other programs rely on;
+- optionally, saving and reopening files on a DivMMC with esxDOS.
 
 **Reinforces:** cell-based colour (attribute clash), single-key menus and
 state machines (picture mode compared with character mode).
@@ -148,7 +160,7 @@ Record that as a candidate rather than linking it.
 ## Target and tools
 
 - **Runtime:** stock 48K PAL Spectrum with keyboard and tape. Nothing else is
-  needed.
+  needed. The optional last stage adds a DivMMC with esxDOS and an SD card.
 - **Development and checking:** Emu198x enters the maintained listing through
   ROM keyword keys, saves it, saves pictures and UDG files, then loads them in
   a fresh process. This follows the
@@ -170,7 +182,8 @@ Record that as a candidate rather than linking it.
 | 8 | Save and reload the UDG set | `SAVE … CODE USR "a",168` | Byte-identical round trip |
 | 9 | Confirmations and instructions screen | Protecting work | Each destructive key needs confirmation; Break and error recovery are documented |
 | 10 | **Finished tool** | Instructions and a worked example picture | A tester makes a screen from the instructions alone |
-| 11+ | Adoption units in Volley, Brick Bash and Sonar | Loaders and replay | Each game's existing checks still pass |
+| 11 | Optional: save to SD | esxDOS file commands from BASIC; tape image compared with a program's own files | Save, reopen and export round trip byte-identical on Emu198x's DivMMC with a host SD image; firmware provisioning to verify |
+| 12+ | Adoption units in Volley, Brick Bash and Sonar | Loaders and replay | Each game's existing checks still pass |
 
 Counts are indicative. Lesson boundaries come after an accepted prototype.
 
