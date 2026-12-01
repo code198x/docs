@@ -25,6 +25,14 @@ The owner agreed the [plan](plans/2026-12-01-dash-rebuild.md) and its ten decisi
 - [ ] **Step 2:** an NES target for Build198x `image`, the tool learners use to make the graphics.
 - [ ] **Steps 3–8:** as the plan sets out. The queued items R4e, C09c and C09e fold into the rebuild.
 
+## Rebuild Flock as a herding game
+
+The owner agreed the [plan](plans/2026-12-01-flock-rebuild.md) and its ten decisions on 1 December 2026, after a visual review found Flock far below the Amiga's bar and reading as *Frogger*. Flock becomes a herding game: the player is the sheepdog, driving six flocking sheep through gates into the fold, past dry-stone walls, a stream and a fox. Each of six single-screen fields has a quota to pen before the clock runs out, with three tries. It stays the Amiga's sprites-and-collision opener: eight hardware sprites with no reuse, a 16-colour background built from a map of cells, a map for movement and hardware collision for events. It adds sampled effects, PAL and NTSC adaptation, a debugging unit, an assist option and a closing unit where learners design their own field. The course grows from 18 units to about 29, and every lesson is rewritten. A herding prototype of field 1, playtested with real people, comes before the rest of the game.
+
+- [ ] **Step 1:** rewrite the Flock `brief.md` and `per-unit-plan.md` for the herding game.
+- [ ] **Step 2:** a Build198x `image` target for Amiga hardware sprites, and a converter from a field PNG to map data.
+- [ ] **Steps 3–10:** as the plan sets out. The queued item R4e's Flock half folds into the rebuild.
+
 ## Proposal for an Atari 2600 assembly course
 
 The owner agreed the direction in principle: Meet the Atari 2600 followed by eight games, with advanced display and cartridge techniques taught inside the games. The [course proposal](platforms/atari-2600/assembly/course-proposal.md) sets out the checkpoint sequence, target configurations and tool verification. The first bounded delivery proposed there is the gate game and the introductory build-and-run path. Review the introduction and game brief before commissioning that delivery.
