@@ -1,0 +1,1458 @@
+# Commodore 64 skill tree: the single record of the C64 curriculum.
+#
+# Techniques form the tree. Each sits on one of the family-wide skill branches
+# (specifications/skill-branches.toml), belongs to a track and names the
+# techniques it builds on. Productions (games, demos, tools, apps and teaching
+# modules) say only which techniques they introduce. What a production needs,
+# and which productions it follows, is derived from those prerequisites. A
+# technique no production introduces yet is an open slot.
+#
+# scripts/skill_tree.py validates this file and renders curriculum.md beside
+# it; edit this file, then run `python scripts/skill_tree.py --write`.
+#
+# Published productions mirror the website catalogues: same slug, and `after`
+# equal to the catalogue's `suggests`, with the same thread and reason. Run the
+# script with --website to check they still agree.
+#
+# This is a draft for the owner's review. The old coming-soon lineup's titles
+# are retiring; every technique those slots named is kept below, mostly as an
+# open slot. See plans/2026-12-01-c64-skill-tree.md.
+
+[system]
+name = "Commodore 64"
+short = "C64"
+
+[system.acronyms]
+c64 = "C64"
+vic = "VIC"
+sid = "SID"
+cia = "CIA"
+reu = "REU"
+fli = "FLI"
+vsp = "VSP"
+geos = "GEOS"
+kernal = "KERNAL"
+adsr = "ADSR"
+lfsr = "LFSR"
+rs232 = "RS-232"
+sys = "SYS"
+poke = "POKE"
+peek = "PEEK"
+mega65 = "MEGA65"
+45gs02 = "45GS02"
+ultimate64 = "Ultimate 64"
+vicii = "VIC-II"
+io = "I/O"
+supercpu = "SuperCPU"
+
+# ---------------------------------------------------------------- tracks
+
+[[track]]
+id = "machine"
+name = "Machine briefing"
+note = "Proposed: what the C64 is and why it shaped everything written for it, linked from every C64 track and required by none. Nothing is agreed or authored."
+
+[[track]]
+id = "basic"
+name = "Commodore BASIC V2"
+note = "Meet C64 BASIC and eight games are published. They are short (19 to 50 lines) and fall below the 1982 to 1983 polish bar; whether to rewrite them, as the Spectrum's BASIC course was, is an open decision. The old lineup's twenty-five coming-soon titles are retiring; their techniques stay as open slots."
+
+[[track]]
+id = "assembly"
+name = "6510 assembly"
+note = "Meet the Machine and Starfield are published. The old lineup's fifteen coming-soon titles are retiring; their techniques stay as open slots. New games are designed to fill slots, good games first, and each is agreed through a brief. Starfield is to be rebuilt with a late-era look and moved to where the techniques it needs are already taught; until a new first game replaces it, today's Starfield stays the track's opening game. Period upgrades (the RAM Expansion Unit, the SuperCPU, the 8580 SID) and post-period hardware such as the Ultimate 64 sit in this track as techniques that build on the classic ones."
+
+[[track]]
+id = "mega65"
+name = "MEGA65"
+note = "Post-period. The MEGA65, a new machine in the line of Commodore's unreleased C65, gets its own track, as the Spectrum Next does. The library holds no MEGA65 sources yet. No brief until MEGA65 programs can be run and checked."
+
+# ---------------------------------------------------------------- techniques: machine briefing
+
+[[technique]]
+id = "c64-history"
+branch = "beyond"
+track = "machine"
+
+[[technique]]
+id = "vicii-overview"
+branch = "drawing"
+track = "machine"
+
+[[technique]]
+id = "sid-overview"
+branch = "sound"
+track = "machine"
+
+[[technique]]
+id = "c64-memory-map"
+branch = "data"
+track = "machine"
+
+# ---------------------------------------------------------------- techniques: Commodore BASIC V2
+
+[[technique]]
+id = "basic-programs-and-variables"
+branch = "data"
+track = "basic"
+
+[[technique]]
+id = "basic-decisions-and-loops"
+branch = "rules"
+track = "basic"
+after = ["basic-programs-and-variables"]
+
+[[technique]]
+id = "basic-subroutines-and-game-loop"
+branch = "rules"
+track = "basic"
+after = ["basic-decisions-and-loops"]
+
+[[technique]]
+id = "basic-screen-memory"
+branch = "drawing"
+track = "basic"
+after = ["basic-programs-and-variables"]
+
+[[technique]]
+id = "basic-colour-ram"
+branch = "drawing"
+track = "basic"
+after = ["basic-screen-memory"]
+
+[[technique]]
+id = "basic-sid-poke"
+branch = "sound"
+track = "basic"
+after = ["basic-programs-and-variables"]
+
+[[technique]]
+id = "basic-joystick-peek"
+branch = "input"
+track = "basic"
+after = ["basic-programs-and-variables"]
+
+[[technique]]
+id = "basic-moving-shape"
+branch = "moving"
+track = "basic"
+after = ["basic-screen-memory", "basic-joystick-peek"]
+
+[[technique]]
+id = "basic-saving-a-program"
+branch = "beyond"
+track = "basic"
+after = ["basic-programs-and-variables"]
+
+[[technique]]
+id = "basic-fixing-errors"
+branch = "data"
+track = "basic"
+after = ["basic-programs-and-variables"]
+
+[[technique]]
+id = "basic-screen-codes"
+branch = "drawing"
+track = "basic"
+after = ["basic-screen-memory"]
+
+[[technique]]
+id = "basic-random-numbers"
+branch = "numbers"
+track = "basic"
+after = ["basic-programs-and-variables"]
+
+[[technique]]
+id = "basic-string-lists"
+branch = "words"
+track = "basic"
+after = ["basic-programs-and-variables"]
+
+[[technique]]
+id = "basic-jiffy-clock"
+branch = "time"
+track = "basic"
+after = ["basic-programs-and-variables"]
+
+[[technique]]
+id = "basic-get-keypress"
+branch = "input"
+track = "basic"
+after = ["basic-programs-and-variables"]
+
+[[technique]]
+id = "basic-arrays-as-counters"
+branch = "data"
+track = "basic"
+after = ["basic-decisions-and-loops"]
+
+[[technique]]
+id = "basic-bar-charts"
+branch = "drawing"
+track = "basic"
+after = ["basic-screen-memory"]
+
+[[technique]]
+id = "basic-sid-voice"
+branch = "sound"
+track = "basic"
+after = ["basic-sid-poke"]
+
+[[technique]]
+id = "basic-sequences-in-arrays"
+branch = "data"
+track = "basic"
+after = ["basic-decisions-and-loops"]
+
+[[technique]]
+id = "basic-higher-lower-deduction"
+branch = "rules"
+track = "basic"
+after = ["basic-decisions-and-loops"]
+
+[[technique]]
+id = "basic-colour-feedback"
+branch = "interfaces"
+track = "basic"
+after = ["basic-colour-ram"]
+
+[[technique]]
+id = "basic-continuous-game-loop"
+branch = "time"
+track = "basic"
+after = ["basic-subroutines-and-game-loop"]
+
+[[technique]]
+id = "basic-look-ahead-collision"
+branch = "moving"
+track = "basic"
+after = ["basic-moving-shape"]
+
+[[technique]]
+id = "basic-velocity-and-gravity"
+branch = "moving"
+track = "basic"
+after = ["basic-moving-shape"]
+
+[[technique]]
+id = "basic-fuel-and-outcomes"
+branch = "rules"
+track = "basic"
+after = ["basic-decisions-and-loops"]
+
+[[technique]]
+id = "basic-two-dimensional-arrays"
+branch = "data"
+track = "basic"
+after = ["basic-decisions-and-loops"]
+
+[[technique]]
+id = "basic-board-rules"
+branch = "rules"
+track = "basic"
+after = ["basic-two-dimensional-arrays"]
+
+[[technique]]
+id = "basic-string-handling"
+branch = "words"
+track = "basic"
+after = ["basic-string-lists"]
+
+[[technique]]
+id = "basic-vicii-memory-map"
+branch = "data"
+track = "basic"
+after = ["basic-screen-memory"]
+
+[[technique]]
+id = "basic-custom-characters"
+branch = "drawing"
+track = "basic"
+after = ["basic-vicii-memory-map"]
+
+[[technique]]
+id = "basic-sprites"
+branch = "drawing"
+track = "basic"
+after = ["basic-vicii-memory-map"]
+
+[[technique]]
+id = "basic-sprite-animation"
+branch = "drawing"
+track = "basic"
+after = ["basic-sprites"]
+
+[[technique]]
+id = "basic-many-sprites"
+branch = "drawing"
+track = "basic"
+after = ["basic-sprites"]
+
+[[technique]]
+id = "basic-chase-and-flee"
+branch = "minds"
+track = "basic"
+after = ["basic-two-dimensional-arrays"]
+
+[[technique]]
+id = "basic-sprite-collision-registers"
+branch = "moving"
+track = "basic"
+after = ["basic-sprites"]
+
+[[technique]]
+id = "basic-ball-physics"
+branch = "moving"
+track = "basic"
+after = ["basic-velocity-and-gravity"]
+
+[[technique]]
+id = "basic-read-data"
+branch = "data"
+track = "basic"
+after = ["basic-programs-and-variables"]
+
+[[technique]]
+id = "basic-rooms-and-items"
+branch = "world"
+track = "basic"
+after = ["basic-read-data"]
+
+[[technique]]
+id = "basic-inventory"
+branch = "world"
+track = "basic"
+after = ["basic-rooms-and-items"]
+
+[[technique]]
+id = "basic-menus"
+branch = "interfaces"
+track = "basic"
+after = ["basic-get-keypress"]
+
+[[technique]]
+id = "basic-sin-cos-motion"
+branch = "numbers"
+track = "basic"
+after = ["basic-moving-shape"]
+
+[[technique]]
+id = "basic-gravity-over-a-grid"
+branch = "rules"
+track = "basic"
+after = ["basic-two-dimensional-arrays"]
+
+[[technique]]
+id = "basic-full-sid"
+branch = "sound"
+track = "basic"
+after = ["basic-sid-voice"]
+note = "Three voices, ADSR envelopes and the filter."
+
+[[technique]]
+id = "basic-music-from-data"
+branch = "sound"
+track = "basic"
+after = ["basic-full-sid", "basic-read-data"]
+
+[[technique]]
+id = "basic-raster-reads"
+branch = "time"
+track = "basic"
+after = ["basic-vicii-memory-map"]
+
+[[technique]]
+id = "basic-procedural-data"
+branch = "world"
+track = "basic"
+after = ["basic-random-numbers", "basic-read-data"]
+
+[[technique]]
+id = "basic-character-pseudo-3d"
+branch = "drawing"
+track = "basic"
+after = ["basic-custom-characters"]
+
+[[technique]]
+id = "basic-smooth-scrolling"
+branch = "drawing"
+track = "basic"
+after = ["basic-custom-characters", "basic-raster-reads"]
+
+[[technique]]
+id = "basic-map-data"
+branch = "world"
+track = "basic"
+after = ["basic-read-data"]
+
+[[technique]]
+id = "basic-file-persistence"
+branch = "beyond"
+track = "basic"
+after = ["basic-saving-a-program"]
+note = "OPEN, PRINT# and INPUT# to tape or disk."
+
+[[technique]]
+id = "basic-state-machines"
+branch = "rules"
+track = "basic"
+after = ["basic-subroutines-and-game-loop"]
+
+[[technique]]
+id = "basic-sid-synced-play"
+branch = "time"
+track = "basic"
+after = ["basic-full-sid", "basic-raster-reads"]
+
+[[technique]]
+id = "basic-sys-helpers"
+branch = "system"
+track = "basic"
+after = ["basic-programs-and-variables"]
+note = "Small machine-code routines called with SYS, as period BASIC games often used."
+
+# ---------------------------------------------------------------- techniques: 6510 assembly
+
+[[technique]]
+id = "6510-registers-and-memory"
+branch = "data"
+track = "assembly"
+
+[[technique]]
+id = "screen-and-colour-memory"
+branch = "drawing"
+track = "assembly"
+after = ["6510-registers-and-memory"]
+
+[[technique]]
+id = "keyboard-input"
+branch = "input"
+track = "assembly"
+after = ["6510-registers-and-memory"]
+
+[[technique]]
+id = "sixteen-bit-arithmetic"
+branch = "numbers"
+track = "assembly"
+after = ["6510-registers-and-memory"]
+
+[[technique]]
+id = "first-sid-sound"
+branch = "sound"
+track = "assembly"
+after = ["6510-registers-and-memory"]
+
+[[technique]]
+id = "debugging-by-observation"
+branch = "data"
+track = "assembly"
+after = ["6510-registers-and-memory"]
+
+[[technique]]
+id = "hardware-sprites"
+branch = "drawing"
+track = "assembly"
+after = ["screen-and-colour-memory"]
+
+[[technique]]
+id = "joystick-input"
+branch = "input"
+track = "assembly"
+after = ["6510-registers-and-memory"]
+
+[[technique]]
+id = "sid-sound-effects"
+branch = "sound"
+track = "assembly"
+after = ["first-sid-sound"]
+
+[[technique]]
+id = "raster-interrupts"
+branch = "time"
+track = "assembly"
+after = ["6510-registers-and-memory"]
+
+[[technique]]
+id = "sprite-collision"
+branch = "moving"
+track = "assembly"
+after = ["hardware-sprites"]
+
+[[technique]]
+id = "projectiles"
+branch = "moving"
+track = "assembly"
+after = ["hardware-sprites"]
+
+[[technique]]
+id = "lfsr-random-numbers"
+branch = "numbers"
+track = "assembly"
+after = ["6510-registers-and-memory"]
+
+[[technique]]
+id = "decimal-score"
+branch = "numbers"
+track = "assembly"
+after = ["sixteen-bit-arithmetic"]
+
+[[technique]]
+id = "object-tables"
+branch = "data"
+track = "assembly"
+after = ["6510-registers-and-memory"]
+
+[[technique]]
+id = "fixed-point-motion"
+branch = "moving"
+track = "assembly"
+after = ["sixteen-bit-arithmetic"]
+
+[[technique]]
+id = "multicolour-sprites"
+branch = "drawing"
+track = "assembly"
+after = ["hardware-sprites"]
+
+[[technique]]
+id = "sprite-animation-states"
+branch = "drawing"
+track = "assembly"
+after = ["hardware-sprites"]
+
+[[technique]]
+id = "custom-charsets"
+branch = "drawing"
+track = "assembly"
+after = ["screen-and-colour-memory"]
+
+[[technique]]
+id = "tile-maps"
+branch = "drawing"
+track = "assembly"
+after = ["custom-charsets"]
+
+[[technique]]
+id = "tile-collision"
+branch = "moving"
+track = "assembly"
+after = ["tile-maps"]
+
+[[technique]]
+id = "sprite-background-collision"
+branch = "moving"
+track = "assembly"
+after = ["hardware-sprites", "custom-charsets"]
+
+[[technique]]
+id = "jump-physics"
+branch = "moving"
+track = "assembly"
+after = ["fixed-point-motion"]
+
+[[technique]]
+id = "ball-physics"
+branch = "moving"
+track = "assembly"
+after = ["fixed-point-motion"]
+
+[[technique]]
+id = "enemy-state-machines"
+branch = "minds"
+track = "assembly"
+after = ["object-tables"]
+
+[[technique]]
+id = "enemy-personalities"
+branch = "minds"
+track = "assembly"
+after = ["tile-maps", "enemy-state-machines"]
+
+[[technique]]
+id = "boss-patterns"
+branch = "minds"
+track = "assembly"
+after = ["enemy-state-machines"]
+
+[[technique]]
+id = "opponent-ai"
+branch = "minds"
+track = "assembly"
+after = ["enemy-state-machines"]
+
+[[technique]]
+id = "power-ups"
+branch = "rules"
+track = "assembly"
+after = ["object-tables"]
+
+[[technique]]
+id = "weapon-systems"
+branch = "rules"
+track = "assembly"
+after = ["projectiles", "object-tables"]
+
+[[technique]]
+id = "raster-split-screen"
+branch = "drawing"
+track = "assembly"
+after = ["raster-interrupts"]
+
+[[technique]]
+id = "status-panel"
+branch = "interfaces"
+track = "assembly"
+after = ["raster-split-screen", "custom-charsets"]
+
+[[technique]]
+id = "smooth-scrolling"
+branch = "drawing"
+track = "assembly"
+after = ["tile-maps", "raster-interrupts"]
+
+[[technique]]
+id = "level-streaming"
+branch = "world"
+track = "assembly"
+after = ["smooth-scrolling"]
+
+[[technique]]
+id = "camera"
+branch = "moving"
+track = "assembly"
+after = ["smooth-scrolling"]
+
+[[technique]]
+id = "parallax-layers"
+branch = "drawing"
+track = "assembly"
+after = ["smooth-scrolling"]
+
+[[technique]]
+id = "sorting"
+branch = "data"
+track = "assembly"
+after = ["object-tables"]
+
+[[technique]]
+id = "sprite-multiplexing"
+branch = "drawing"
+track = "assembly"
+after = ["hardware-sprites", "raster-interrupts", "sorting"]
+
+[[technique]]
+id = "large-sprites"
+branch = "drawing"
+track = "assembly"
+after = ["sprite-multiplexing"]
+
+[[technique]]
+id = "sid-music-player"
+branch = "sound"
+track = "assembly"
+after = ["sid-sound-effects", "raster-interrupts"]
+
+[[technique]]
+id = "music-and-effects-sharing"
+branch = "sound"
+track = "assembly"
+after = ["sid-music-player"]
+
+[[technique]]
+id = "per-line-raster-effects"
+branch = "drawing"
+track = "assembly"
+after = ["raster-split-screen"]
+
+[[technique]]
+id = "pseudo-3d-road"
+branch = "drawing"
+track = "assembly"
+after = ["per-line-raster-effects"]
+
+[[technique]]
+id = "sprite-stretching"
+branch = "drawing"
+track = "assembly"
+after = ["hardware-sprites", "per-line-raster-effects"]
+
+[[technique]]
+id = "stable-raster-interrupts"
+branch = "time"
+track = "assembly"
+after = ["raster-interrupts"]
+
+[[technique]]
+id = "raster-time-budgeting"
+branch = "time"
+track = "assembly"
+after = ["raster-interrupts"]
+
+[[technique]]
+id = "room-data"
+branch = "world"
+track = "assembly"
+after = ["tile-maps"]
+
+[[technique]]
+id = "persistent-state"
+branch = "world"
+track = "assembly"
+after = ["room-data"]
+
+[[technique]]
+id = "disk-io"
+branch = "beyond"
+track = "assembly"
+after = ["kernal-routines"]
+
+[[technique]]
+id = "save-games"
+branch = "beyond"
+track = "assembly"
+after = ["disk-io", "persistent-state"]
+
+[[technique]]
+id = "isometric-projection"
+branch = "drawing"
+track = "assembly"
+after = ["custom-charsets", "hardware-sprites"]
+
+[[technique]]
+id = "depth-sorting"
+branch = "drawing"
+track = "assembly"
+after = ["isometric-projection", "sorting"]
+
+[[technique]]
+id = "two-player-input"
+branch = "input"
+track = "assembly"
+after = ["joystick-input"]
+
+[[technique]]
+id = "kernal-routines"
+branch = "system"
+track = "assembly"
+after = ["6510-registers-and-memory"]
+
+[[technique]]
+id = "bank-switching"
+branch = "data"
+track = "assembly"
+after = ["6510-registers-and-memory"]
+note = "The $01 memory configuration and the VIC-II's four 16K banks."
+
+[[technique]]
+id = "multicolour-bitmaps"
+branch = "drawing"
+track = "assembly"
+after = ["screen-and-colour-memory", "bank-switching"]
+
+[[technique]]
+id = "fli-graphics"
+branch = "drawing"
+track = "assembly"
+after = ["multicolour-bitmaps", "stable-raster-interrupts"]
+
+[[technique]]
+id = "border-opening"
+branch = "drawing"
+track = "assembly"
+after = ["hardware-sprites", "stable-raster-interrupts"]
+
+[[technique]]
+id = "vsp-scrolling"
+branch = "drawing"
+track = "assembly"
+after = ["smooth-scrolling", "stable-raster-interrupts"]
+
+[[technique]]
+id = "sid-filter-and-adsr"
+branch = "sound"
+track = "assembly"
+after = ["sid-sound-effects"]
+
+[[technique]]
+id = "sid-digi-samples"
+branch = "sound"
+track = "assembly"
+after = ["sid-music-player"]
+
+[[technique]]
+id = "sid-8580-differences"
+branch = "sound"
+track = "assembly"
+after = ["sid-filter-and-adsr"]
+note = "Writing sound that works on both SID chips, the 6581 and the 8580."
+
+[[technique]]
+id = "cia-timers"
+branch = "time"
+track = "assembly"
+after = ["raster-interrupts"]
+
+[[technique]]
+id = "paddles-and-mouse"
+branch = "input"
+track = "assembly"
+after = ["joystick-input"]
+
+[[technique]]
+id = "tape-turbo-loading"
+branch = "beyond"
+track = "assembly"
+after = ["kernal-routines"]
+
+[[technique]]
+id = "fast-loaders"
+branch = "beyond"
+track = "assembly"
+after = ["disk-io"]
+
+[[technique]]
+id = "drive-code"
+branch = "beyond"
+track = "assembly"
+after = ["fast-loaders"]
+note = "Programs that run on the 1541's own 6502."
+
+[[technique]]
+id = "decompression"
+branch = "data"
+track = "assembly"
+after = ["6510-registers-and-memory"]
+
+[[technique]]
+id = "geos-applications"
+branch = "interfaces"
+track = "assembly"
+after = ["kernal-routines"]
+
+[[technique]]
+id = "rs232-user-port"
+branch = "beyond"
+track = "assembly"
+after = ["cia-timers"]
+note = "The user port's serial line, for modems and two-machine links."
+
+[[technique]]
+id = "reu-dma"
+branch = "data"
+track = "assembly"
+after = ["bank-switching"]
+note = "The RAM Expansion Unit's DMA controller."
+
+[[technique]]
+id = "supercpu-65816"
+branch = "time"
+track = "assembly"
+after = ["6510-registers-and-memory"]
+evidence = "partly"
+note = "The SuperCPU's 65816 at 20 MHz."
+
+[[technique]]
+id = "multiplying-and-dividing"
+branch = "numbers"
+track = "assembly"
+after = ["sixteen-bit-arithmetic"]
+
+[[technique]]
+id = "fixed-point-trigonometry"
+branch = "numbers"
+track = "assembly"
+after = ["fixed-point-motion", "multiplying-and-dividing"]
+
+[[technique]]
+id = "friction"
+branch = "moving"
+track = "assembly"
+after = ["fixed-point-motion"]
+
+[[technique]]
+id = "circle-collisions"
+branch = "moving"
+track = "assembly"
+after = ["fixed-point-motion"]
+
+[[technique]]
+id = "formations"
+branch = "moving"
+track = "assembly"
+after = ["fixed-point-motion", "object-tables"]
+
+[[technique]]
+id = "grid-pathfinding"
+branch = "minds"
+track = "assembly"
+after = ["tile-maps"]
+
+[[technique]]
+id = "influence-maps"
+branch = "minds"
+track = "assembly"
+after = ["grid-pathfinding"]
+
+[[technique]]
+id = "move-generation"
+branch = "minds"
+track = "assembly"
+after = ["object-tables"]
+
+[[technique]]
+id = "minimax"
+branch = "minds"
+track = "assembly"
+after = ["move-generation"]
+
+[[technique]]
+id = "alpha-beta-pruning"
+branch = "minds"
+track = "assembly"
+after = ["minimax"]
+
+[[technique]]
+id = "two-word-parser"
+branch = "words"
+track = "assembly"
+after = ["custom-charsets", "keyboard-input"]
+
+[[technique]]
+id = "text-compression"
+branch = "words"
+track = "assembly"
+after = ["6510-registers-and-memory"]
+
+[[technique]]
+id = "procedural-worlds"
+branch = "world"
+track = "assembly"
+after = ["lfsr-random-numbers", "room-data"]
+
+[[technique]]
+id = "fog-of-war"
+branch = "world"
+track = "assembly"
+after = ["tile-maps"]
+
+[[technique]]
+id = "line-clears"
+branch = "rules"
+track = "assembly"
+after = ["tile-maps"]
+
+[[technique]]
+id = "menus-and-options"
+branch = "interfaces"
+track = "assembly"
+after = ["joystick-input", "custom-charsets"]
+
+[[technique]]
+id = "high-score-entry"
+branch = "interfaces"
+track = "assembly"
+after = ["custom-charsets", "joystick-input"]
+
+[[technique]]
+id = "recorded-input-demos"
+branch = "rules"
+track = "assembly"
+after = ["joystick-input", "lfsr-random-numbers"]
+note = "Attract-mode demos played back from recorded input."
+
+[[technique]]
+id = "level-editor"
+branch = "interfaces"
+track = "assembly"
+after = ["menus-and-options", "tile-maps"]
+
+[[technique]]
+id = "music-editor"
+branch = "sound"
+track = "assembly"
+after = ["sid-music-player", "menus-and-options"]
+
+[[technique]]
+id = "turn-agreement"
+branch = "beyond"
+track = "assembly"
+after = ["rs232-user-port"]
+
+[[technique]]
+id = "resuming-a-match"
+branch = "beyond"
+track = "assembly"
+after = ["turn-agreement", "persistent-state"]
+
+[[technique]]
+id = "filled-3d"
+branch = "drawing"
+track = "assembly"
+after = ["fixed-point-trigonometry", "multicolour-bitmaps"]
+
+[[technique]]
+id = "ultimate64-turbo"
+branch = "time"
+track = "assembly"
+after = ["raster-time-budgeting"]
+evidence = "web sources"
+note = "Post-period: the Ultimate 64's faster CPU modes, and code that still runs at 1 MHz."
+
+[[technique]]
+id = "stereo-sid"
+branch = "sound"
+track = "assembly"
+after = ["sid-music-player"]
+evidence = "needs source"
+note = "Post-period: a second SID, as on the Ultimate 64 and SIDFX."
+
+[[technique]]
+id = "flash-cart-and-sd-storage"
+branch = "beyond"
+track = "assembly"
+after = ["disk-io"]
+evidence = "needs source"
+note = "Post-period: running a learner's program on real hardware from an SD card or flash cartridge."
+
+# ---------------------------------------------------------------- techniques: MEGA65
+
+[[technique]]
+id = "45gs02-cpu"
+branch = "data"
+track = "mega65"
+after = ["6510-registers-and-memory"]
+evidence = "web sources"
+note = "The MEGA65's 45GS02: 6502 compatible, with 32-bit extensions."
+
+[[technique]]
+id = "vic-iv-modes"
+branch = "drawing"
+track = "mega65"
+after = ["45gs02-cpu", "custom-charsets"]
+evidence = "web sources"
+
+[[technique]]
+id = "mega65-dma"
+branch = "data"
+track = "mega65"
+after = ["45gs02-cpu"]
+evidence = "web sources"
+
+[[technique]]
+id = "mega65-audio"
+branch = "sound"
+track = "mega65"
+after = ["45gs02-cpu", "sid-sound-effects"]
+evidence = "web sources"
+note = "Four SIDs and digital audio."
+
+[[technique]]
+id = "mega65-storage"
+branch = "beyond"
+track = "mega65"
+after = ["45gs02-cpu"]
+evidence = "web sources"
+note = "The SD card and disk images."
+
+# ---------------------------------------------------------------- productions: machine briefing
+
+[[production]]
+id = "machine/meet-the-machine"
+name = "Meet the Machine"
+kind = "briefing"
+track = "machine"
+status = "proposal"
+introduces = ["c64-history", "vicii-overview", "sid-overview", "c64-memory-map"]
+proposal = "machine/proposal.md"
+note = "Candidate code-free briefing, like the Spectrum's."
+
+# ---------------------------------------------------------------- productions: Commodore BASIC V2
+
+[[production]]
+id = "basic/meet-c64-basic"
+name = "Meet C64 BASIC"
+kind = "teaching"
+track = "basic"
+status = "published"
+introduces = ["basic-programs-and-variables", "basic-decisions-and-loops", "basic-subroutines-and-game-loop", "basic-screen-memory", "basic-colour-ram", "basic-sid-poke", "basic-joystick-peek", "basic-moving-shape", "basic-saving-a-program", "basic-fixing-errors"]
+
+[[production]]
+id = "basic/skyline"
+name = "Skyline"
+kind = "game"
+track = "basic"
+status = "published"
+introduces = ["basic-screen-codes", "basic-random-numbers"]
+after = [{ production = "basic/meet-c64-basic", thread = "Drawing the screen", why = "explore PRINT, variables, loops and the screen in Meet C64 BASIC first if useful" }]
+
+[[production]]
+id = "basic/oracle"
+name = "Oracle"
+kind = "game"
+track = "basic"
+status = "published"
+introduces = ["basic-string-lists"]
+after = [{ production = "basic/meet-c64-basic", thread = "Words and text", why = "explore PRINT, variables, loops and the screen in Meet C64 BASIC first if useful" }]
+
+[[production]]
+id = "basic/reflex"
+name = "Reflex"
+kind = "game"
+track = "basic"
+status = "published"
+introduces = ["basic-jiffy-clock", "basic-get-keypress"]
+after = [{ production = "basic/meet-c64-basic", thread = "Time and coordination", why = "explore PRINT, variables, loops and the screen in Meet C64 BASIC first if useful" }]
+
+[[production]]
+id = "basic/tally"
+name = "Tally"
+kind = "game"
+track = "basic"
+status = "published"
+introduces = ["basic-arrays-as-counters", "basic-bar-charts"]
+after = [{ production = "basic/meet-c64-basic", thread = "Where the data lives", why = "explore PRINT, variables, loops and the screen in Meet C64 BASIC first if useful" }]
+
+[[production]]
+id = "basic/bleeper"
+name = "Bleeper"
+kind = "game"
+track = "basic"
+status = "published"
+introduces = ["basic-sid-voice", "basic-sequences-in-arrays"]
+after = [{ production = "basic/meet-c64-basic", thread = "Sound", why = "explore PRINT, variables, loops and the screen in Meet C64 BASIC first if useful" }]
+
+[[production]]
+id = "basic/safe-cracker"
+name = "Safe Cracker"
+kind = "game"
+track = "basic"
+status = "published"
+introduces = ["basic-higher-lower-deduction", "basic-colour-feedback"]
+after = [{ production = "basic/meet-c64-basic", thread = "Rules and their order", why = "explore PRINT, variables, loops and the screen in Meet C64 BASIC first if useful" }]
+
+[[production]]
+id = "basic/rover"
+name = "Rover"
+kind = "game"
+track = "basic"
+status = "published"
+introduces = ["basic-continuous-game-loop", "basic-look-ahead-collision"]
+after = [{ production = "basic/meet-c64-basic", thread = "Moving in real time", why = "explore PRINT, variables, loops and the screen in Meet C64 BASIC first if useful" }]
+
+[[production]]
+id = "basic/dropzone"
+name = "Dropzone"
+kind = "game"
+track = "basic"
+status = "published"
+introduces = ["basic-velocity-and-gravity", "basic-fuel-and-outcomes"]
+after = [{ production = "basic/meet-c64-basic", thread = "Moving in real time", why = "explore PRINT, variables, loops and the screen in Meet C64 BASIC first if useful" }]
+
+[[production]]
+id = "basic/gridlock"
+name = "Gridlock"
+kind = "game"
+track = "basic"
+status = "retiring"
+
+[[production]]
+id = "basic/codebreaker"
+name = "Codebreaker"
+kind = "game"
+track = "basic"
+status = "retiring"
+
+[[production]]
+id = "basic/meet-the-vic-ii"
+name = "Meet the VIC-II"
+kind = "teaching"
+track = "basic"
+status = "retiring"
+
+[[production]]
+id = "basic/glyph"
+name = "Glyph"
+kind = "game"
+track = "basic"
+status = "retiring"
+
+[[production]]
+id = "basic/sidestep"
+name = "Sidestep"
+kind = "game"
+track = "basic"
+status = "retiring"
+
+[[production]]
+id = "basic/nibbler"
+name = "Nibbler"
+kind = "game"
+track = "basic"
+status = "retiring"
+
+[[production]]
+id = "basic/bouncer"
+name = "Bouncer"
+kind = "game"
+track = "basic"
+status = "retiring"
+
+[[production]]
+id = "basic/treasure-map"
+name = "Treasure Map"
+kind = "game"
+track = "basic"
+status = "retiring"
+
+[[production]]
+id = "basic/quizmaster"
+name = "Quizmaster"
+kind = "game"
+track = "basic"
+status = "retiring"
+
+[[production]]
+id = "basic/vectors"
+name = "Vectors"
+kind = "game"
+track = "basic"
+status = "retiring"
+
+[[production]]
+id = "basic/cascade"
+name = "Cascade"
+kind = "game"
+track = "basic"
+status = "retiring"
+
+[[production]]
+id = "basic/soundsmith"
+name = "Soundsmith"
+kind = "game"
+track = "basic"
+status = "retiring"
+
+[[production]]
+id = "basic/raster"
+name = "Raster"
+kind = "game"
+track = "basic"
+status = "retiring"
+
+[[production]]
+id = "basic/salvage-run"
+name = "Salvage Run"
+kind = "game"
+track = "basic"
+status = "retiring"
+
+[[production]]
+id = "basic/dungeon"
+name = "Dungeon"
+kind = "game"
+track = "basic"
+status = "retiring"
+
+[[production]]
+id = "basic/trackside"
+name = "Trackside"
+kind = "game"
+track = "basic"
+status = "retiring"
+
+[[production]]
+id = "basic/showtime"
+name = "Showtime"
+kind = "game"
+track = "basic"
+status = "retiring"
+
+[[production]]
+id = "basic/glide-pt1"
+name = "Glide, part 1"
+kind = "game"
+track = "basic"
+status = "retiring"
+
+[[production]]
+id = "basic/glide-pt2"
+name = "Glide, part 2"
+kind = "game"
+track = "basic"
+status = "retiring"
+
+[[production]]
+id = "basic/strongroom-pt1"
+name = "Strongroom, part 1"
+kind = "game"
+track = "basic"
+status = "retiring"
+
+[[production]]
+id = "basic/strongroom-pt2"
+name = "Strongroom, part 2"
+kind = "game"
+track = "basic"
+status = "retiring"
+
+[[production]]
+id = "basic/clash"
+name = "Clash"
+kind = "game"
+track = "basic"
+status = "retiring"
+
+[[production]]
+id = "basic/conductor"
+name = "Conductor"
+kind = "game"
+track = "basic"
+status = "retiring"
+
+[[production]]
+id = "basic/homestead"
+name = "Homestead"
+kind = "game"
+track = "basic"
+status = "retiring"
+
+[[production]]
+id = "basic/masterwork"
+name = "Masterwork"
+kind = "game"
+track = "basic"
+status = "retiring"
+
+# ---------------------------------------------------------------- productions: 6510 assembly
+
+[[production]]
+id = "assembly/meet-the-machine"
+name = "Meet the Machine"
+kind = "teaching"
+track = "assembly"
+status = "published"
+introduces = ["6510-registers-and-memory", "screen-and-colour-memory", "keyboard-input", "sixteen-bit-arithmetic", "first-sid-sound", "debugging-by-observation"]
+note = "Sixteen units: registers and memory, the screen and colour maps, branching, the keyboard, loops, the stack, arithmetic, bits and debugging by observation."
+
+[[production]]
+id = "assembly/starfield"
+name = "Starfield"
+kind = "game"
+track = "assembly"
+status = "published"
+introduces = ["hardware-sprites", "joystick-input", "sid-sound-effects", "raster-interrupts", "sprite-collision", "projectiles", "lfsr-random-numbers", "decimal-score"]
+after = [{ production = "assembly/meet-the-machine", thread = "Where the data lives", why = "use the registers, screen memory, loops and arithmetic from Meet the Machine" }]
+note = "Today's slide-and-fire shooter. It stays the track's opening game until a new first game replaces it; the rebuild then takes its address."
+
+[[production]]
+id = "assembly/starfield-rebuild"
+name = "Starfield, rebuilt"
+kind = "game"
+track = "assembly"
+status = "proposal"
+note = "Candidate: Starfield with a late-era look, moved to where the techniques it uses are already taught, as Flock was on the Amiga. Its place and what it introduces are decided after this tree."
+
+[[production]]
+id = "assembly/platform-panic"
+name = "Platform Panic"
+kind = "game"
+track = "assembly"
+status = "retiring"
+
+[[production]]
+id = "assembly/maze-raider"
+name = "Maze Raider"
+kind = "game"
+track = "assembly"
+status = "retiring"
+
+[[production]]
+id = "assembly/brick-basher"
+name = "Brick Basher"
+kind = "game"
+track = "assembly"
+status = "retiring"
+
+[[production]]
+id = "assembly/night-raid"
+name = "Night Raid"
+kind = "game"
+track = "assembly"
+status = "retiring"
+
+[[production]]
+id = "assembly/velocity"
+name = "Velocity"
+kind = "game"
+track = "assembly"
+status = "retiring"
+
+[[production]]
+id = "assembly/hornet"
+name = "Hornet"
+kind = "game"
+track = "assembly"
+status = "retiring"
+
+[[production]]
+id = "assembly/sid-symphony"
+name = "SID Symphony"
+kind = "game"
+track = "assembly"
+status = "retiring"
+
+[[production]]
+id = "assembly/catacombs"
+name = "Catacombs"
+kind = "game"
+track = "assembly"
+status = "retiring"
+
+[[production]]
+id = "assembly/raster-rider"
+name = "Raster Rider"
+kind = "game"
+track = "assembly"
+status = "retiring"
+
+[[production]]
+id = "assembly/maelstrom"
+name = "Maelstrom"
+kind = "game"
+track = "assembly"
+status = "retiring"
+
+[[production]]
+id = "assembly/deephold"
+name = "Deephold"
+kind = "game"
+track = "assembly"
+status = "retiring"
+
+[[production]]
+id = "assembly/tumbledown"
+name = "Tumbledown"
+kind = "game"
+track = "assembly"
+status = "retiring"
+
+[[production]]
+id = "assembly/mega-blaster"
+name = "Mega Blaster"
+kind = "game"
+track = "assembly"
+status = "retiring"
+
+[[production]]
+id = "assembly/knuckle"
+name = "Knuckle"
+kind = "game"
+track = "assembly"
+status = "retiring"
+
+[[production]]
+id = "assembly/strata"
+name = "Strata"
+kind = "game"
+track = "assembly"
+status = "retiring"
