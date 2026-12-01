@@ -45,6 +45,14 @@ The owner agreed the [C64 skill tree](plans/2026-12-01-c64-skill-tree.md) on 1 D
 - [ ] **Retire the old C64 titles** from the website catalogues.
 - [ ] **A Commodore 128 skill tree,** as its own system, agreed in principle on 1 December 2026.
 
+## Rebuild Meteor Storm for the 128K
+
+After the 1 December 2026 visual review, the owner chose a late-era look for Meteor Storm, as for Dash, Flock and Starfield. In the [Spectrum skill tree](platforms/sinclair-zx-spectrum/curriculum.md) the rebuilt game sits mid-track as a 128K showcase: masked sprites over a detailed backdrop, double buffering with the shadow screen, and AY music and effects on interrupts. Earlier new games teach object pools, collision, the frame clock, dirty rectangles and profiling, and 128K paging. Today's 36-lesson course stays published as the assembly opener until a new first game replaces it.
+
+- [ ] **Write the rebuild plan,** as Flock's was written, starting from the accepted prototype's play: the timed course, boost and star scoring.
+- [ ] **Source the shadow screen.** The tree marks 128K screen switching as needing a primary source.
+- [ ] **Fold C05 into the rebuild,** or close it with a note: its profiling companion targets today's unit 20.
+
 ## Proposal for an Atari 2600 assembly course
 
 The owner agreed the direction in principle: Meet the Atari 2600 followed by eight games, with advanced display and cartridge techniques taught inside the games. The [course proposal](platforms/atari-2600/assembly/course-proposal.md) sets out the checkpoint sequence, target configurations and tool verification. The first bounded delivery proposed there is the gate game and the introductory build-and-run path. Review the introduction and game brief before commissioning that delivery.
