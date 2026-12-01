@@ -12,19 +12,19 @@ This map is a view of the NES [skill tree](skill-tree.toml). Techniques form the
 
 Continuous movement, velocity, gravity, jumps, physics and steering.
 
-14 techniques, 9 open.
+14 techniques, 8 open.
 
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
-| Simple jumps | 6502 assembly | Controller input | Dash |
+| Simple jumps | 6502 assembly | Controller input | Dash, Fresh Coat |
 | Run movement | 6502 assembly | Fixed point numbers, Button edges | Dash, rebuilt |
 | Jumps that feel right | 6502 assembly | Run movement, Simple jumps | Dash, rebuilt |
-| Tile collision | 6502 assembly | Nametables and attributes, Controller input | Dash |
+| Tile collision | 6502 assembly | Nametables and attributes, Controller input | Dash, Fresh Coat |
 | Box collision | 6502 assembly | OAM sprites | Dash, Orchard |
 | Ball tile collision | 6502 assembly | Tile collision | *open slot* |
 | Tile grid movement | 6502 assembly | Nametables and attributes, Controller input | *open slot* |
 | Aimed shots | 6502 assembly | Fixed point numbers, Box collision | *open slot* |
-| Ladders | 6502 assembly | Tile collision | *open slot* |
+| Ladders | 6502 assembly | Tile collision | Fresh Coat |
 | One way platforms | 6502 assembly | Tile collision | *open slot* |
 | Moving platforms | 6502 assembly | Tile collision, Box collision | *open slot* |
 | Slopes | 6502 assembly | Tile collision | *open slot* |
@@ -76,7 +76,7 @@ Boards, maps, rooms, hidden information, and what the player can and cannot see.
 
 Variables, arrays, records, pools, memory layout, encoding, compression and paging.
 
-10 techniques, 4 open.
+10 techniques, 3 open.
 
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
@@ -85,7 +85,7 @@ Variables, arrays, records, pools, memory layout, encoding, compression and pagi
 | Subroutines and stack | 6502 assembly | 6502 registers memory | Meet the Machine |
 | Debugging by observation | 6502 assembly | 6502 registers memory | Meet the Machine |
 | Graphics conversion | 6502 assembly | Tile bitplanes | Rink |
-| Debugging with symbols | 6502 assembly | Debugging by observation | *open slot* |
+| Debugging with symbols | 6502 assembly | Debugging by observation | Fresh Coat |
 | Object pools | 6502 assembly | Indexed loops | Orchard |
 | Ring buffer | 6502 assembly | Indexed loops | *open slot* |
 | Compression | 6502 assembly | Bit operations, Indexed loops | *open slot* |
@@ -163,11 +163,11 @@ Strings, printing and wrapping text, parsing commands, dictionaries, dialogue, t
 
 Opponents and enemies: fixed rules, patrols, state machines, pathfinding, search and influence.
 
-6 techniques, 6 open.
+6 techniques, 5 open.
 
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
-| Patrols and waypoints | 6502 assembly | Box collision | *open slot* |
+| Patrols and waypoints | 6502 assembly | Box collision | Fresh Coat |
 | Chase ai | 6502 assembly | Tile grid movement | *open slot* |
 | Grid pathfinding | 6502 assembly | Chase ai, Ring buffer | *open slot* |
 | Enemy formations | 6502 assembly | Metasprites | *open slot* |
@@ -257,11 +257,13 @@ flowchart TD
   assembly_pop_up["Pop-up"]
   assembly_orchard["Orchard"]
   assembly_rink["Rink"]
+  assembly_fresh_coat["Fresh Coat"]
   assembly_dash_rebuild["Dash, rebuilt"]
   assembly_meet_the_machine --> assembly_dash
   assembly_meet_the_machine --> assembly_pop_up
   assembly_pop_up --> assembly_orchard
   assembly_orchard --> assembly_rink
+  assembly_rink --> assembly_fresh_coat
   assembly_rink -.-> assembly_dash_rebuild
   assembly_pop_up -.-> assembly_dash_rebuild
   assembly_dash -.-> assembly_dash_rebuild
@@ -275,6 +277,7 @@ flowchart TD
 | Pop-up | game | Agreed | Drawing the screen, Input, Sound, Words and text, Numbers | Meet the Machine | OAM sprites, Nametables and attributes, Button edges, APU sound effects, Tile text, Decimal counters |
 | Orchard | game | Agreed | Moving in real time, Where the data lives, Numbers, Rules and their order, Input | Pop-up | Box collision, Object pools, Random numbers, Game states, Two player input |
 | Rink | game | Agreed | Drawing the screen, Numbers, Where the data lives | Orchard | Metasprites, Sprite flipping, Sprite animation, Fixed point numbers, Signed numbers, Graphics conversion |
+| Fresh Coat | game | Proposal | Moving in real time, Minds, Where the data lives | Rink | Tile collision, Simple jumps, Ladders, Patrols and waypoints, Debugging with symbols |
 | Dash, rebuilt | game | Proposal | Moving in real time, Drawing the screen, Reading a world, Time and coordination | Rink (derived), Pop-up (derived), Dash (derived), Meet the Machine (derived) | Run movement, Jumps that feel right, Scrolling column feed, Stage data, Sprite zero split, NTSC PAL timing, Palette swaps, Background tile animation |
 
 Notes:
@@ -283,6 +286,7 @@ Notes:
 - **Pop-up**: Bonk critters in six holes laid out like the controller, for score, through tune rounds to a finale and overtime. The first of four new games before Dash, rebuilt; its brief was agreed on 1 December 2026 ([brief](games/pop-up/brief.md)).
 - **Orchard**: Catch fruit in a basket and bank it at the cart before a rotten apple spoils it; game B adds wasps. The second of four new games before Dash, rebuilt; its brief was agreed on 1 December 2026 ([brief](games/orchard/brief.md)).
 - **Rink**: Skate through numbered gates on a frozen pond against the clock, for medals, or race a second player. The third of four new games before Dash, rebuilt; its brief was agreed on 1 December 2026 ([brief](games/rink/brief.md)).
+- **Fresh Coat**: Repaint every ledge of a building, tile by tile, with a limited bucket, ladders, committed jumps and patrolling pigeons. The last of four new games before Dash, rebuilt; the owner chose the concept on 1 December 2026 ([brief](games/fresh-coat/brief.md)).
 - **Dash, rebuilt**: The scrolling cross-country race. Its plan was agreed on 1 December 2026 as the first game ([plan](../../plans/2026-12-01-dash-rebuild.md), [brief](games/dash/brief.md)). The same day it moved mid-track as the movement and scrolling showcase, and its plan and brief are being reworked to match. Earlier new games, designed to fill the open slots, teach what else it uses: metasprites, button edges, fixed point, graphics conversion and debugging with symbols.
 
 Retiring: Crate Escape, Fracture Point, Pellet Panic, Fangs for the Memory, Thunder Run, Pixel Plains, Ion Trail, Crypt Crawler, Gridlock, Iron Assault, Pavement Justice, Tarmac Terror, Echoes of Eponium, Requiem for a Mapper.
