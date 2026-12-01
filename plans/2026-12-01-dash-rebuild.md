@@ -33,11 +33,7 @@ Dash is the NES course's first game. Its art is one-colour 8×8 tiles on a black
    4. lamps at night
 
    Each animation frame also costs background tiles, so whatever lies past the vertical-blank time measured in step 4, or past the 256-tile budget measured in step 3, is dropped from the bottom of the list. The finish-line unit teaches the system; the polish unit adds the rest.
-7. **How learners make the graphics.** Build198x's `image` command has no NES target. The options:
-   - (a) Hand-write the tile bytes in the listings, as now. That's direct, but laborious at this scale.
-   - (b) Add an NES tile-and-palette target to Build198x, then teach drawing in a PNG and converting it.
-
-   *Recommend:* (b), with one unit that hand-writes a single tile first, so the bytes stay explained. The [graphics specification](../specifications/graphics-and-audio.md) makes making assets part of the curriculum. Option (b) needs an issue on build198x and that work done first.
+7. **How learners make the graphics.** *Agreed 2026-12-01:* learners draw in any pixel editor and convert with a new NES target for Build198x `image`. The target covers 2bpp tiles, palettes per 16×16 area, and the tile budget, with a report. Unit 2 still hand-writes one tile, so the bytes stay explained. This follows the [graphics specification](../specifications/graphics-and-audio.md), which makes asset creation part of the teaching. Step 2 files the Build198x issue and lands the target before any lesson depends on it.
 8. **Target region.** At 50 Hz, PAL machines run movement and music about 17% slower than NTSC, unless the program adjusts. *Recommend:* build for NTSC, which is what the emulator defaults to. Make running on a PAL machine an explicit experiment, as the [graphics and audio specification](../specifications/graphics-and-audio.md) asks for explicit regional comparisons.
 9. **How the runner moves.** A late-era look with early-era movement feels stiff. *Recommend:* teach speed that builds up and runs down, a jump that goes higher the longer A is held, a few frames' grace to jump after leaving an edge, and an early press still counting on landing. Link these to the Craft section's Game Feel material.
 10. **Unit addresses.** Units will be renumbered. *Recommend:* redirect every old address to its nearest new unit, as the Spectrum retirement did. Retire none silently.
