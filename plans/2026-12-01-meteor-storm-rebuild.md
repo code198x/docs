@@ -1,6 +1,6 @@
 # Rebuild Meteor Storm: a scrolling voyage on the 128K
 
-Status: in discussion. Decisions 1 to 5 are agreed; the rest are open and are settled one at a time with the owner.
+Status: in discussion. Decisions 1 to 6 are agreed; the rest are open and are settled one at a time with the owner.
 
 ## Why
 
@@ -31,7 +31,10 @@ The [Spectrum skill tree](../platforms/sinclair-zx-spectrum/curriculum.md) place
    5. the storm's heart, combining them before clear space
 
    Stars to collect appear throughout.
-6. **Lives, checkpoints and scoring.** Open.
+6. **Lives, checkpoints and scoring.** *Agreed 2026-12-01:*
+   - Three lives, with an extra one at score milestones. Losing a life restarts the ship at the start of the current place.
+   - Score comes from stars, doubled while boosting, and a bonus for taking each place's richer fork. A best score is kept for the session, as today.
+   - Game over returns to the title, where an assist option continues from the last place reached.
 7. **Graphics: sprites, backdrop and the art pipeline.** Open.
 8. **Sound.** Open.
 9. **Machines: 128K models, and the 48K.** Open.
