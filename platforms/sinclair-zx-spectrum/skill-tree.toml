@@ -330,7 +330,7 @@ id = "basic-calling-machine-code"
 branch = "system"
 track = "basic"
 after = ["basic-variables-and-input"]
-note = "USR and bounded machine-code helpers, if the deferred performance-revisit thread resumes."
+note = "USR and bounded machine-code helpers: a candidate for some later BASIC games, agreed through their briefs, and for the deferred performance-revisit thread."
 
 # ---------------------------------------------------------------- techniques: assembly
 
