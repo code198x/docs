@@ -257,7 +257,7 @@ flowchart TD
   assembly_pop_up["Pop-up"]
   assembly_dash_rebuild["Dash, rebuilt"]
   assembly_meet_the_machine --> assembly_dash
-  assembly_meet_the_machine -.-> assembly_pop_up
+  assembly_meet_the_machine --> assembly_pop_up
   assembly_pop_up -.-> assembly_dash_rebuild
   assembly_dash -.-> assembly_dash_rebuild
   assembly_meet_the_machine -.-> assembly_dash_rebuild
@@ -267,13 +267,13 @@ flowchart TD
 |---|---|---|---|---|---|
 | Meet the Machine | teaching | Published | Where the data lives, Numbers, Drawing the screen, Rules and their order, Time and coordination, Input, Sound |  | 6502 registers memory, Number representation, PPU window palettes, Tile bitplanes, Test and branch, NMI frame heartbeat, Controller input, Indexed loops, Subroutines and stack, Add subtract carry, Bit operations, Multi byte numbers, APU pulse tone, Debugging by observation |
 | Dash | game | Published | Drawing the screen, Moving in real time, Numbers, Words and text, Rules and their order, Sound | Meet the Machine | OAM sprites, Sprite animation, Simple jumps, Nametables and attributes, Tile collision, Box collision, Decimal counters, Tile text, Game states, APU sound effects |
-| Pop-up | game | Proposal | Drawing the screen, Input, Sound, Words and text, Numbers | Meet the Machine (derived) | OAM sprites, Nametables and attributes, Button edges, APU sound effects, Tile text, Decimal counters |
+| Pop-up | game | Agreed | Drawing the screen, Input, Sound, Words and text, Numbers | Meet the Machine | OAM sprites, Nametables and attributes, Button edges, APU sound effects, Tile text, Decimal counters |
 | Dash, rebuilt | game | Proposal | Moving in real time, Drawing the screen, Reading a world, Time and coordination | Pop-up (derived), Dash (derived), Meet the Machine (derived) | Run movement, Jumps that feel right, Scrolling column feed, Stage data, Sprite zero split, NTSC PAL timing, Palette swaps, Background tile animation |
 
 Notes:
 
 - **Dash**: Today's seventeen-unit single-screen game. It stays the track's opening game until simpler new games replace it; the rebuild below then takes its address.
-- **Pop-up**: Bonk critters in six holes laid out like the controller, for score, through tune rounds to a finale and overtime. The first of four new games before Dash, rebuilt; the owner chose the concept on 1 December 2026 ([brief](games/pop-up/brief.md)).
+- **Pop-up**: Bonk critters in six holes laid out like the controller, for score, through tune rounds to a finale and overtime. The first of four new games before Dash, rebuilt; its brief was agreed on 1 December 2026 ([brief](games/pop-up/brief.md)).
 - **Dash, rebuilt**: The scrolling cross-country race. Its plan was agreed on 1 December 2026 as the first game ([plan](../../plans/2026-12-01-dash-rebuild.md), [brief](games/dash/brief.md)). The same day it moved mid-track as the movement and scrolling showcase, and its plan and brief are being reworked to match. Earlier new games, designed to fill the open slots, teach what else it uses: metasprites, button edges, fixed point, graphics conversion and debugging with symbols.
 
 Retiring: Crate Escape, Fracture Point, Pellet Panic, Fangs for the Memory, Thunder Run, Pixel Plains, Ion Trail, Crypt Crawler, Gridlock, Iron Assault, Pavement Justice, Tarmac Terror, Echoes of Eponium, Requiem for a Mapper.

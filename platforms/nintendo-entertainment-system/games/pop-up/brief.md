@@ -4,7 +4,7 @@ Format: [Game brief](../../../../specifications/brief.md)
 
 | | |
 |---|---|
-| **Status** | Proposal, 1 December 2026. The owner chose the concept the same day and asked for it to be pushed further: critter types, a score and high score, a chain multiplier, tune rounds, a finale critter and overtime. Two [design stress passes](design-stress-2026-12-01.md) followed, and this brief answers every finding they marked as blocking the prototype. The rest wait for the playtest. The brief awaits review. |
+| **Status** | Agreed specification, 1 December 2026. The owner chose the concept and asked for it to be pushed further: critter types, a score and high score, a chain multiplier, tune rounds, a finale critter and overtime. Two [design stress passes](design-stress-2026-12-01.md) followed, and the brief answers every finding they marked as blocking the prototype; the rest wait for the playtest. |
 | **System / track** | Nintendo Entertainment System / 6502 assembly (ca65 syntax) |
 | **Position** | The first of four new games before [Dash, rebuilt](../dash/brief.md), following Meet the Machine. The [skill tree](../../curriculum.md) sets the order. |
 | **Target** | NES or Famicom, NTSC (PAL runs, slower; see exclusions); one standard controller; NROM cartridge (32 KB program, 8 KB tile data) |
