@@ -44,6 +44,12 @@ The owner agreed the [C64 skill tree](plans/2026-12-01-c64-skill-tree.md) on 1 D
 - [ ] **Rewrite the C64 BASIC course** to its [agreed plan](plans/2026-12-01-c64-basic-rewrite.md): a rewritten Meet C64 BASIC and eight games (Darts, Penalty shoot-out, Artillery duel, Fishing, Pipeline, Trader, Lift operator, Rhythm). Start with Rhythm's feasibility prototype; Reflex and Quizmaster retire.
 - [ ] **A Commodore 128 skill tree,** as its own system, agreed in principle on 1 December 2026.
 
+## Pilot courses on the Spectrum
+
+The owner agreed on 1 December 2026 that games are the spine of a track and short courses sit between them, in three strands: machine, asset and design. Every stage of a course ends in a challenge checked in the browser ([PROJECT.md](PROJECT.md#entry-and-progression)). The Spectrum pilots two courses before they spread.
+
+- [ ] **Pilot courses** to the [agreed plan](plans/2026-12-01-course-pilot.md): a course specification, courses in the skill tree, machine state for the page, checked challenges, asset checks, then a 128K paging course and a sprite course, and a pilot review. Step 1, the specification, can start now.
+
 ## Rebuild Meteor Storm for the 128K
 
 After the 1 December 2026 visual review, the owner chose a late-era look for Meteor Storm, as for Dash, Flock and Starfield. In the [Spectrum skill tree](platforms/sinclair-zx-spectrum/curriculum.md) the rebuilt game sits mid-track as a 128K showcase: double buffering with the shadow screen and software scrolling, with AY music and effects reused from an earlier game. Earlier new games teach what else it uses: the first game teaches pixel sprites, object pools, collision and the frame clock; [Lamplight](platforms/sinclair-zx-spectrum/games/lamplight/brief.md), after Allotment, teaches masked sprites, dirty rectangles, the back buffer and profiling; and [Splash!](platforms/sinclair-zx-spectrum/games/splash/brief.md), after Lamplight, teaches 128K paging and AY music and effects on interrupts. Today's 36-lesson course stays published as the assembly opener until the new first game replaces it. That game is [Jarful](platforms/sinclair-zx-spectrum/games/jarful/brief.md), whose brief the owner agreed on 1 December 2026 after a [design stress pass](platforms/sinclair-zx-spectrum/games/jarful/design-stress-2026-12-01.md).
