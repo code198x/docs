@@ -801,9 +801,9 @@ name = "Flock, rebuilt"
 kind = "game"
 track = "assembly"
 status = "proposal"
-introduces = ["flee-and-flock", "sprite-reuse", "colour-cycling"]
+introduces = ["flee-and-flock", "sprite-reuse", "attached-sprites", "colour-cycling"]
 proposal = "https://github.com/code198x/docs/pull/334"
-note = "Candidate: the herding game, moved to where the techniques it uses are already taught. Its draft plan also uses tile maps, Paula samples, attached sprites, PAL and NTSC detection and tracker music; which of those earlier games teach, and which Flock teaches itself, is the placement decision after this tree."
+note = "Candidate: the herding game. Placed mid-track on 1 December 2026 as the sprite showcase: it introduces flocking, sprite reuse, attached sprites and colour cycling, and earlier new games teach what else it uses: fixed-point motion and object tables, tile maps and Blitter objects, Copper splits and Paula samples, and tracker music."
 
 [[production]]
 id = "assembly/exodus-candidate"

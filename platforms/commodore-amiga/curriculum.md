@@ -34,7 +34,7 @@ Continuous movement, velocity, gravity, jumps, physics and steering.
 
 Characters, pixels, sprites, masks, colour limits, scrolling, layers, projection and 3D.
 
-37 techniques, 20 open.
+37 techniques, 19 open.
 
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
@@ -51,7 +51,7 @@ Characters, pixels, sprites, masks, colour limits, scrolling, layers, projection
 | Colour cycling | 68000 assembly | Copper colour, Vertical blank timing | Flock, rebuilt |
 | Playfield sprite priority | 68000 assembly | Hardware sprites | *open slot* |
 | Sprite reuse | 68000 assembly | Hardware sprites, Object tables | Flock, rebuilt |
-| Attached sprites | 68000 assembly | Hardware sprites | *open slot* |
+| Attached sprites | 68000 assembly | Hardware sprites | Flock, rebuilt |
 | ILBM pictures | 68000 assembly | Bitplane screen | *open slot* |
 | Tile maps | 68000 assembly | Blitter copy | *open slot* |
 | Hardware scrolling | 68000 assembly | Tile maps, Copper display lists | *open slot* |
@@ -277,7 +277,7 @@ flowchart TD
 |---|---|---|---|---|---|
 | Meet the Machine | teaching | Published | Where the data lives, Drawing the screen, Time and coordination, Input, Sound |  | 68000 registers and memory, Bitplane screen, Copper colour, Vertical blank timing, Joystick input, Blitter copy, Hardware sprites, Paula tones, Debugging by observation |
 | Flock | game | Published | Drawing the screen, Moving in real time, Numbers, Where the data lives, Sound | Meet the Machine | Sprite animation, Hardware collision, Timed hazard patterns, Decimal score, Level tables, Sound effects on events |
-| Flock, rebuilt | game | Proposal | Minds, Drawing the screen | Meet the Machine (derived) | Flee and flock, Sprite reuse, Colour cycling |
+| Flock, rebuilt | game | Proposal | Minds, Drawing the screen | Meet the Machine (derived) | Flee and flock, Sprite reuse, Attached sprites, Colour cycling |
 | Exodus (candidate brief) | game | Proposal | Drawing the screen, Reading a world, Minds | Meet the Machine (derived) | Blitter masked objects, Destructible terrain, Autonomous walkers |
 | Copperplate | demo | Proposal | Time and coordination, Drawing the screen, Words and text, The system underneath | Meet the Machine (derived) | Copper display lists, Copper gradients and splits, Bitmap text, OS return |
 
@@ -285,7 +285,7 @@ Notes:
 
 - **Meet the Machine**: Nineteen units: the 68000, the bitmap screen, the Copper, the Blitter, a sprite, Paula and debugging by observation.
 - **Flock**: Today's lane-crossing game. It stays the track's opening game until a new first game replaces it; the rebuild below then takes its address.
-- **Flock, rebuilt**: Candidate: the herding game, moved to where the techniques it uses are already taught. Its draft plan also uses tile maps, Paula samples, attached sprites, PAL and NTSC detection and tracker music; which of those earlier games teach, and which Flock teaches itself, is the placement decision after this tree. [Proposal](https://github.com/code198x/docs/pull/334).
+- **Flock, rebuilt**: Candidate: the herding game. Placed mid-track on 1 December 2026 as the sprite showcase: it introduces flocking, sprite reuse, attached sprites and colour cycling, and earlier new games teach what else it uses: fixed-point motion and object tables, tile maps and Blitter objects, Copper splits and Paula samples, and tracker music. [Proposal](https://github.com/code198x/docs/pull/334).
 - **Exodus (candidate brief)**: Candidate: walkers led through terrain a hand carves and raises. Its brief needs the Stage-1 revision before agreement, and a check that it reads as its own game rather than its 'Lemmings tradition' framing. [Proposal](games/exodus/brief.md).
 - **Copperplate**: Candidate 40K intro in place of the How the Copper Works interval module. [Proposal](games/copperplate/brief.md).
 
