@@ -35,7 +35,7 @@ Dash is the NES course's first game. Its art is one-colour 8×8 tiles on a black
    Each animation frame also costs background tiles, so whatever lies past the vertical-blank time measured in step 4, or past the 256-tile budget measured in step 3, is dropped from the bottom of the list. The finish-line unit teaches the system; the polish unit adds the rest.
 7. **How learners make the graphics.** *Agreed 2026-12-01:* learners draw in any pixel editor and convert with a new NES target for Build198x `image`. The target covers 2bpp tiles, palettes per 16×16 area, and the tile budget, with a report. Unit 2 still hand-writes one tile, so the bytes stay explained. This follows the [graphics specification](../specifications/graphics-and-audio.md), which makes asset creation part of the teaching. Step 2 files the Build198x issue and lands the target before any lesson depends on it.
 8. **Target region.** *Agreed 2026-12-01:* detect and adapt. The game measures the frame rate at start-up and uses speed, clock and music tables for NTSC or PAL, so both play the same. Earlier listings are tuned for NTSC, the emulator's default. The unit after the stage clock teaches detection, because a clock second is 60 frames on NTSC and 50 on PAL. Every later listing carries the tables.
-9. **How the runner moves.** A late-era look with early-era movement feels stiff. *Recommend:* teach speed that builds up and runs down, a jump that goes higher the longer A is held, a few frames' grace to jump after leaving an edge, and an early press still counting on landing. Link these to the Craft section's Game Feel material.
+9. **How the runner moves.** *Agreed 2026-12-01:* all four late-era movement features, a unit each. Speed builds up and runs down, with a skid. Holding B sprints, for a race's risk and reward. Holding A longer jumps higher. Jumps get a few frames' grace after leaving an edge, and an early press still counts on landing. Speeds use fixed-point sub-pixel values. The units link to the Craft section's Game Feel material.
 10. **Unit addresses.** Units will be renumbered. *Recommend:* redirect every old address to its nearest new unit, as the Spectrum retirement did. Retire none silently.
 
 ## Carried over from the July design review
@@ -79,33 +79,35 @@ One concept per unit. The count follows from that and isn't fixed. Each unit's p
 2. **A tile with three colours** ★: the two bitplanes, and why the second plane exists.
 3. **A character from six sprites** ★: the 16×24 runner, the OAM buffer and DMA.
 4. **Controller input:** moving the runner, and reacting to a new press rather than a held button.
-5. **Speeding up and slowing down** ★: speed that builds up and runs down.
-6. **Running animation** ★: a frame timer and a six-frame cycle.
-7. **Jumping:** velocity and gravity.
-8. **A jump that feels right** ★: a higher jump for a longer press, grace after leaving an edge, and early presses counted.
-9. **Jump and land sounds.**
-10. **Background tiles:** the nametable, 16×16 blocks and the attribute table, used to draw one screen.
-11. **Standing on the ground:** solid blocks, named size constants, and two-point checks at both feet.
-12. **Walls:** blocking sideways movement against solid blocks.
-13. **Scrolling** ★: the scroll register, a camera that follows the runner, two nametables.
-14. **A long level** ★: drawing new columns off-screen, and level data.
-15. **The status bar** ★: the sprite-0 split, and a decimal score and lives drawn in it.
-16. **The stage clock** ★: a decimal countdown, the time bonus, and losing a life when time runs out.
-17. **Same speed everywhere** ★: detecting NTSC or PAL at start-up, and tables for speeds, the clock and music.
-18. **Tokens:** objects placed from level data, collection, the sparkle and the "+1".
-19. **Collect sound.**
-20. **A rolling hazard:** an animated obstacle, damage and the hurt flash.
-21. **Hazard blocks:** blocks that hurt.
-22. **Three lives:** losing a life to a hazard or the clock, and an extra life for tokens.
-23. **The finish line** ★: ending a stage, and animating background tiles such as the banner.
-24. **Five levels** ★: level tables, a palette per level, faster hazards.
-25. **Pause** ★.
-26. **Title screen:** the logo and PRESS START.
-27. **Game over and continue.**
-28. **Polish:** dust and the extra scenery.
-29. **The last yard:** music and the ending, carrying over today's unit 17 tune sequencer.
+5. **Speeding up and slowing down** ★: fixed-point speed that builds up and runs down, and a skid.
+6. **Sprint** ★: holding B raises top speed.
+7. **Running animation** ★: a frame timer and a six-frame cycle.
+8. **Jumping:** velocity and gravity.
+9. **A jump that feels right** ★: holding A longer jumps higher.
+10. **Forgiving jumps** ★: grace after leaving an edge, and an early press counted on landing.
+11. **Jump and land sounds.**
+12. **Background tiles:** the nametable, 16×16 blocks and the attribute table, used to draw one screen.
+13. **Standing on the ground:** solid blocks, named size constants, and two-point checks at both feet.
+14. **Walls:** blocking sideways movement against solid blocks.
+15. **Scrolling** ★: the scroll register, a camera that follows the runner, two nametables.
+16. **A long level** ★: drawing new columns off-screen, and level data.
+17. **The status bar** ★: the sprite-0 split, and a decimal score and lives drawn in it.
+18. **The stage clock** ★: a decimal countdown, the time bonus, and losing a life when time runs out.
+19. **Same speed everywhere** ★: detecting NTSC or PAL at start-up, and tables for speeds, the clock and music.
+20. **Tokens:** objects placed from level data, collection, the sparkle and the "+1".
+21. **Collect sound.**
+22. **A rolling hazard:** an animated obstacle, damage and the hurt flash.
+23. **Hazard blocks:** blocks that hurt.
+24. **Three lives:** losing a life to a hazard or the clock, and an extra life for tokens.
+25. **The finish line** ★: ending a stage, and animating background tiles such as the banner.
+26. **Five levels** ★: level tables, a palette per level, faster hazards.
+27. **Pause** ★.
+28. **Title screen:** the logo and PRESS START.
+29. **Game over and continue.**
+30. **Polish:** dust and the extra scenery.
+31. **The last yard:** music and the ending, carrying over today's unit 17 tune sequencer.
 
-Today's units 1–17 map onto these, and their audio material carries over where the code still fits. Today's unit 1 splits into the first three. Units 5, 6, 8, 13, 14, 15, 16, 17, 23, 24 and 25 are new. Units 11 and 12 replace the old collision units.
+Today's units 1–17 map onto these, and their audio material carries over where the code still fits. Today's unit 1 splits into the first three. Units 2, 3, 5, 6, 7, 9, 10, 15, 16, 17, 18, 19, 25, 26 and 27 are new. Units 13 and 14 replace the old collision units.
 
 ## Work, in order
 
@@ -136,4 +138,4 @@ Order of landing: code-samples before the website, because the site builds its l
 
 - **The tile budget.** Scrolling, a new theme, more scenery and the game-over screen all compete for 256 tiles. Step 3 gives the real count before any lesson depends on it.
 - **The sprite-0 split** is timing-sensitive. Step 4 proves it in two emulators, and on hardware where possible.
-- **Scope.** The course grows from 17 units to about 29. Keep each unit to one concept, and resist adding features after step 4.
+- **Scope.** The course grows from 17 units to about 31. Keep each unit to one concept, and resist adding features after step 4.
