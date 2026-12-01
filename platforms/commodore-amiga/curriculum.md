@@ -234,7 +234,7 @@ What the machine provides: ROM routines, operating system calls, libraries, file
 
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
-| Returning to workbench | 68000 assembly | 68000 registers and memory | Copperplate |
+| OS return | 68000 assembly | 68000 registers and memory | Copperplate |
 | Blitz compile and run | Blitz Basic |  | Meet Blitz |
 | Blitz modes | Blitz Basic | Blitz compile and run | Meet Blitz |
 | Blitz hardware access | Blitz Basic | Blitz modes | Meet Blitz |
@@ -279,7 +279,7 @@ flowchart TD
 | Flock | game | Published | Drawing the screen, Moving in real time, Numbers, Where the data lives, Sound | Meet the Machine | Sprite animation, Hardware collision, Timed hazard patterns, Decimal score, Level tables, Sound effects on events |
 | Flock, rebuilt | game | Proposal | Minds, Drawing the screen | Meet the Machine (derived) | Flee and flock, Sprite reuse, Colour cycling |
 | Exodus (candidate brief) | game | Proposal | Drawing the screen, Reading a world, Minds | Meet the Machine (derived) | Blitter masked objects, Destructible terrain, Autonomous walkers |
-| Copperplate | demo | Proposal | Time and coordination, Drawing the screen, Words and text, The system underneath | Meet the Machine (derived) | Copper display lists, Copper gradients and splits, Bitmap text, Returning to workbench |
+| Copperplate | demo | Proposal | Time and coordination, Drawing the screen, Words and text, The system underneath | Meet the Machine (derived) | Copper display lists, Copper gradients and splits, Bitmap text, OS return |
 
 Notes:
 

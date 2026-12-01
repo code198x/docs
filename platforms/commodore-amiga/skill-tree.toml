@@ -435,7 +435,7 @@ after = ["debugging-by-observation"]
 note = "Post-period: Emu198x breakpoints and watches from Debug198x symbols."
 
 [[technique]]
-id = "returning-to-workbench"
+id = "os-return"
 branch = "system"
 track = "assembly"
 after = ["68000-registers-and-memory"]
@@ -820,7 +820,7 @@ name = "Copperplate"
 kind = "demo"
 track = "assembly"
 status = "proposal"
-introduces = ["copper-display-lists", "copper-gradients-and-splits", "bitmap-text", "returning-to-workbench"]
+introduces = ["copper-display-lists", "copper-gradients-and-splits", "bitmap-text", "os-return"]
 proposal = "games/copperplate/brief.md"
 note = "Candidate 40K intro in place of the How the Copper Works interval module."
 
