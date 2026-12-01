@@ -25,7 +25,7 @@ short = "NES"
 [[track]]
 id = "assembly"
 name = "6502 assembly"
-note = "Meet the Machine and Dash are published, and Dash's rebuild is agreed ([plan](../../plans/2026-12-01-dash-rebuild.md), [brief](games/dash/brief.md)). Every other technique is an open slot. New games are designed to fill slots, good games first, and each is agreed through a brief. The fourteen coming-soon slots on the website are retiring, but their techniques stay in this tree. The first game targets NROM; mappers arrive with later games that need them."
+note = "Meet the Machine and Dash are published. Dash's rebuild, a scrolling race, sits mid-track, and simpler new games come before it. Every other technique is an open slot. New games are designed to fill slots, good games first, and each is agreed through a brief. The fourteen coming-soon slots on the website are retiring, but their techniques stay in this tree. The first game targets NROM; mappers arrive with later games that need them."
 
 [[track]]
 id = "family-basic"
@@ -121,7 +121,23 @@ branch = "data"
 track = "assembly"
 after = ["6502-registers-memory"]
 
-# ---------------------------------------------------------------- techniques: Dash, as rebuilt
+# ---------------------------------------------------------------- techniques: Dash today
+
+[[technique]]
+id = "oam-sprites"
+branch = "drawing"
+track = "assembly"
+after = ["tile-bitplanes", "nmi-frame-heartbeat"]
+note = "Single sprites in an OAM buffer, copied by DMA every frame."
+
+[[technique]]
+id = "simple-jumps"
+branch = "moving"
+track = "assembly"
+after = ["controller-input"]
+note = "A fixed-height jump under gravity."
+
+# ---------------------------------------------------------------- techniques: Dash rebuilt, and the earlier games it needs
 
 [[technique]]
 id = "graphics-conversion"
@@ -134,14 +150,14 @@ note = "Drawing in PNG and converting with Build198x, within the tile, palette a
 id = "metasprites"
 branch = "drawing"
 track = "assembly"
-after = ["tile-bitplanes", "nmi-frame-heartbeat"]
-note = "A character built from several sprites, kept in an OAM buffer and copied by DMA."
+after = ["oam-sprites"]
+note = "A character built from several sprites moved as one."
 
 [[technique]]
 id = "sprite-animation"
 branch = "drawing"
 track = "assembly"
-after = ["metasprites"]
+after = ["oam-sprites"]
 
 [[technique]]
 id = "button-edges"
@@ -167,7 +183,7 @@ note = "Speed that builds up and runs down, a skid, and a sprint."
 id = "jumps-that-feel-right"
 branch = "moving"
 track = "assembly"
-after = ["run-movement"]
+after = ["run-movement", "simple-jumps"]
 note = "Gravity, a higher jump for a longer press, grace after leaving an edge, and early presses buffered."
 
 [[technique]]
@@ -181,13 +197,13 @@ note = "The nametable, 16×16 blocks, and the attribute table's one palette per 
 id = "tile-collision"
 branch = "moving"
 track = "assembly"
-after = ["nametables-and-attributes", "run-movement"]
+after = ["nametables-and-attributes", "controller-input"]
 
 [[technique]]
 id = "box-collision"
 branch = "moving"
 track = "assembly"
-after = ["metasprites"]
+after = ["oam-sprites"]
 note = "Overlap tests between the runner, hazards and tokens."
 
 [[technique]]
@@ -208,7 +224,7 @@ note = "Stages and their objects read from level data."
 id = "sprite-zero-split"
 branch = "time"
 track = "assembly"
-after = ["scrolling-column-feed", "metasprites"]
+after = ["scrolling-column-feed", "oam-sprites"]
 
 [[technique]]
 id = "decimal-counters"
@@ -248,7 +264,7 @@ note = "Rewriting a list of screen cells within the vertical-blank budget."
 id = "game-states"
 branch = "rules"
 track = "assembly"
-after = ["test-and-branch", "button-edges"]
+after = ["test-and-branch", "controller-input"]
 note = "Title, play, pause, game over and continue."
 
 [[technique]]
@@ -770,16 +786,25 @@ kind = "game"
 track = "assembly"
 status = "published"
 introduces = [
-    "graphics-conversion", "metasprites", "sprite-animation", "button-edges", "fixed-point-numbers",
-    "run-movement", "jumps-that-feel-right", "nametables-and-attributes", "tile-collision", "box-collision",
-    "scrolling-column-feed", "stage-data", "sprite-zero-split", "decimal-counters", "tile-text",
-    "ntsc-pal-timing", "palette-swaps", "background-tile-animation", "game-states", "apu-sound-effects",
-    "debugging-with-symbols",
+    "oam-sprites", "sprite-animation", "simple-jumps", "nametables-and-attributes", "tile-collision",
+    "box-collision", "decimal-counters", "tile-text", "game-states", "apu-sound-effects",
 ]
 after = [
     { production = "assembly/meet-the-machine", thread = "Where the data lives", why = "use the registers, memory, PPU writes and frame heartbeat from Meet the Machine" },
 ]
-note = "Listed as rebuilt: a scrolling cross-country race, agreed 1 December 2026 ([plan](../../plans/2026-12-01-dash-rebuild.md)). The published seventeen units teach a subset until the rebuild lands. It's a deep first game: the NES needs more machinery than the Spectrum before a scrolling game is playable. It also re-teaches tiles and the controller for readers who start here."
+note = "Today's seventeen-unit single-screen game. It stays the track's opening game until simpler new games replace it; the rebuild below then takes its address."
+
+[[production]]
+id = "assembly/dash-rebuild"
+name = "Dash, rebuilt"
+kind = "game"
+track = "assembly"
+status = "proposal"
+introduces = [
+    "run-movement", "jumps-that-feel-right", "scrolling-column-feed", "stage-data", "sprite-zero-split",
+    "ntsc-pal-timing", "palette-swaps", "background-tile-animation",
+]
+note = "The scrolling cross-country race. Its plan was agreed on 1 December 2026 as the first game ([plan](../../plans/2026-12-01-dash-rebuild.md), [brief](games/dash/brief.md)). The same day it moved mid-track as the movement and scrolling showcase, and its plan and brief are being reworked to match. Earlier new games, designed to fill the open slots, teach what else it uses: metasprites, button edges, fixed point, graphics conversion and debugging with symbols."
 
 # ---------------------------------------------------------------- productions: retiring coming-soon slots
 #
