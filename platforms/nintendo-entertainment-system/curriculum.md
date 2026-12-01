@@ -194,13 +194,14 @@ Effects, tunes, several voices, sound chips, samples and composing for them.
 
 Frame clocks, interrupts, budgets, contention, beam timing, and processors that work in parallel.
 
-9 techniques, 5 open.
+10 techniques, 5 open.
 
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
 | NMI frame heartbeat | 6502 assembly | 6502 registers memory | Meet the Machine |
 | Sprite zero split | 6502 assembly | Scrolling column feed, OAM sprites | Dash, rebuilt |
-| NTSC PAL timing | 6502 assembly | NMI frame heartbeat, Fixed point numbers | Dash, rebuilt |
+| Region detection | 6502 assembly | NMI frame heartbeat | Pop-up |
+| NTSC PAL timing | 6502 assembly | Region detection, Fixed point numbers | Rink |
 | Background tile animation | 6502 assembly | Nametables and attributes, NMI frame heartbeat | Dash, rebuilt |
 | Frame budgets | 6502 assembly | NMI frame heartbeat | *open slot* |
 | Vblank update buffer | 6502 assembly | Background tile animation | *open slot* |
@@ -274,11 +275,11 @@ flowchart TD
 |---|---|---|---|---|---|
 | Meet the Machine | teaching | Published | Where the data lives, Numbers, Drawing the screen, Rules and their order, Time and coordination, Input, Sound |  | 6502 registers memory, Number representation, PPU window palettes, Tile bitplanes, Test and branch, NMI frame heartbeat, Controller input, Indexed loops, Subroutines and stack, Add subtract carry, Bit operations, Multi byte numbers, APU pulse tone, Debugging by observation |
 | Dash | game | Published | Drawing the screen, Moving in real time, Numbers, Words and text, Rules and their order, Sound | Meet the Machine | OAM sprites, Sprite animation, Simple jumps, Nametables and attributes, Tile collision, Box collision, Decimal counters, Tile text, Game states, APU sound effects |
-| Pop-up | game | Agreed | Drawing the screen, Input, Sound, Words and text, Numbers | Meet the Machine | OAM sprites, Nametables and attributes, Button edges, APU sound effects, Tile text, Decimal counters |
+| Pop-up | game | Agreed | Drawing the screen, Input, Sound, Words and text, Numbers, Time and coordination | Meet the Machine | OAM sprites, Nametables and attributes, Button edges, APU sound effects, Tile text, Decimal counters, Region detection |
 | Orchard | game | Agreed | Moving in real time, Where the data lives, Numbers, Rules and their order, Input | Pop-up | Box collision, Object pools, Random numbers, Game states, Two player input |
-| Rink | game | Agreed | Drawing the screen, Numbers, Where the data lives | Orchard | Metasprites, Sprite flipping, Sprite animation, Fixed point numbers, Signed numbers, Graphics conversion |
+| Rink | game | Agreed | Drawing the screen, Numbers, Where the data lives, Time and coordination | Orchard | Metasprites, Sprite flipping, Sprite animation, Fixed point numbers, Signed numbers, Graphics conversion, NTSC PAL timing |
 | Fresh Coat | game | Agreed | Moving in real time, Minds, Where the data lives | Rink | Tile collision, Simple jumps, Ladders, Patrols and waypoints, Debugging with symbols |
-| Dash, rebuilt | game | Proposal | Moving in real time, Drawing the screen, Reading a world, Time and coordination | Rink (derived), Pop-up (derived), Dash (derived), Meet the Machine (derived) | Run movement, Jumps that feel right, Scrolling column feed, Stage data, Sprite zero split, NTSC PAL timing, Palette swaps, Background tile animation |
+| Dash, rebuilt | game | Proposal | Moving in real time, Drawing the screen, Reading a world, Time and coordination | Rink (derived), Pop-up (derived), Dash (derived), Meet the Machine (derived) | Run movement, Jumps that feel right, Scrolling column feed, Stage data, Sprite zero split, Palette swaps, Background tile animation |
 
 Notes:
 
@@ -287,7 +288,7 @@ Notes:
 - **Orchard**: Catch fruit in a basket and bank it at the cart before a rotten apple spoils it; game B adds wasps. The second of four new games before Dash, rebuilt; its brief was agreed on 1 December 2026 ([brief](games/orchard/brief.md)).
 - **Rink**: Skate through numbered gates on a frozen pond against the clock, for medals, or race a second player. The third of four new games before Dash, rebuilt; its brief was agreed on 1 December 2026 ([brief](games/rink/brief.md)).
 - **Fresh Coat**: Repaint every ledge of a building, tile by tile, with a limited bucket, ladders, committed jumps and patrolling pigeons. The last of four new games before Dash, rebuilt; its brief was agreed on 1 December 2026 ([brief](games/fresh-coat/brief.md)).
-- **Dash, rebuilt**: The scrolling cross-country race. Its plan was agreed on 1 December 2026 as the first game ([plan](../../plans/2026-12-01-dash-rebuild.md), [brief](games/dash/brief.md)). The same day it moved mid-track as the movement and scrolling showcase, and its plan and brief are being reworked to match. Earlier new games, designed to fill the open slots, teach what else it uses: metasprites, button edges, fixed point, graphics conversion and debugging with symbols.
+- **Dash, rebuilt**: The scrolling cross-country race. Its plan was agreed on 1 December 2026 as the first game ([plan](../../plans/2026-12-01-dash-rebuild.md), [brief](games/dash/brief.md)). The same day it moved mid-track as the movement and scrolling showcase, and its plan and brief are being reworked to match. Earlier new games, designed to fill the open slots, teach what else it uses: metasprites, button edges, fixed point, graphics conversion, debugging with symbols, and adapting to the region, which the owner moved to the first game on 1 December 2026.
 
 Retiring: Crate Escape, Fracture Point, Pellet Panic, Fangs for the Memory, Thunder Run, Pixel Plains, Ion Trail, Crypt Crawler, Gridlock, Iron Assault, Pavement Justice, Tarmac Terror, Echoes of Eponium, Requiem for a Mapper.
 

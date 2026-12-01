@@ -4,10 +4,10 @@ Format: [Game brief](../../../../specifications/brief.md)
 
 | | |
 |---|---|
-| **Status** | Agreed specification, 1 December 2026. The owner chose the concept and asked for it to be pushed further: critter types, a score and high score, a chain multiplier, tune rounds, a finale critter and overtime. Two [design stress passes](design-stress-2026-12-01.md) followed, and the brief answers every finding they marked as blocking the prototype; the rest wait for the playtest. |
+| **Status** | Agreed specification, 1 December 2026. The owner chose the concept and asked for it to be pushed further: critter types, a score and high score, a chain multiplier, tune rounds, a finale critter and overtime. Two [design stress passes](design-stress-2026-12-01.md) followed, and the brief answers every finding they marked as blocking the prototype; the rest wait for the playtest. The owner moved region detection into Pop-up the same day, so every game from the first adapts to NTSC, PAL and Dendy-style consoles. |
 | **System / track** | Nintendo Entertainment System / 6502 assembly (ca65 syntax) |
 | **Position** | The first of four new games before [Dash, rebuilt](../dash/brief.md), following Meet the Machine. The [skill tree](../../curriculum.md) sets the order. |
-| **Target** | NES or Famicom, NTSC (PAL runs, slower; see exclusions); one standard controller; NROM cartridge (32 KB program, 8 KB tile data) |
+| **Target** | NES, Famicom or a Dendy-style clone, NTSC or 50 Hz (detected at start-up); one standard controller; NROM cartridge (32 KB program, 8 KB tile data) |
 | **Implementation state** | Nothing built. Source will live in code-samples under `nintendo-entertainment-system/assembly/pop-up/`; lessons in the website under `src/content/curriculum/nintendo-entertainment-system/assembly/pop-up/`. |
 
 ## Experience and scope
@@ -79,12 +79,12 @@ Across a game, the chain multiplier pulls them towards riskier, faster play. The
 - **Content scale:**
   - eight rounds, three tune rounds, the finale and overtime
   - a run to the finale should take about six minutes; overtime is open-ended
-- **Finished-game promise:** all eight rounds with every critter type, the three tune rounds, the finale, overtime, score, chain and high score, game over, and sound for every event. Stage 23 of the sequence fulfils it.
+- **Finished-game promise:** all eight rounds with every critter type, the three tune rounds, the finale, overtime, score, chain and high score, game over, and sound for every event. Stage 24 of the sequence fulfils it.
 - **Deliberate exclusions:**
   - **A title screen and pause.** The next game teaches game states. Pop-up has only "playing" and "finished", held in one flag, and begins with a count-in instead.
   - **Random pops.** The next game teaches random numbers, where moving objects need them. Pop-up's fixed patterns are a design choice in themselves: rounds you can learn and master.
   - **Animation cycles.** A critter changes look between peeking, up and dizzy, but nothing loops. The third game teaches animation.
-  - **Equal speed on PAL.** Timings are counted in frames and tuned on NTSC. On a PAL console the game, tunes included, runs about a sixth slower. It's still playable, and still in time with itself. Dash, rebuilt, teaches detecting the region and adapting.
+  - **Smooth movement on 50 Hz consoles.** Nothing in Pop-up moves smoothly, so a catch-up update keeps its timing exact without juddering. Rink teaches speed constants for each region, for games with smooth movement.
   - **Two players, and drawing your own art.** Graphics conversion arrives in the third game. Until then the lessons supply converted art.
 - **Design risks:**
   - **Mashing.** Pressing every button would bonk anything that appears. Several things punish it:
@@ -130,6 +130,9 @@ Pop-up belongs to the whack-a-mole genre. Its critters, garden, hole layout, tun
   - printing digits from font tiles
   - counting in decimal, one digit per byte, for the score and high score
   - a multiplier applied by repeated adding
+  - telling an NTSC console from a PAL or Dendy-style one at start-up, by counting how long a frame takes
+  - keeping a 60-updates-a-second game at full speed on a 50 Hz console, by running the update twice every fifth frame
+  - a second table of note pitches, because a PAL console's slower clock flattens every note
 - **Game design:**
   - telegraphing with a peek and a note
   - a cost for wild input
@@ -222,14 +225,15 @@ Every stage builds and runs. One concept per unit; the count follows from that a
 | 13 | A score appears on the field | Printing a number with font tiles | Font tiles, digit routine | Capture shows the digits in place |
 | 14 | The score counts correctly past 9, 99 and 999 | Decimal digits, one per byte, with a carry between them | Score routine | Scripted bonks reach 1,000 and the digits match |
 | 15 | Eight rounds, each faster | Each round's pops from its own looping table; clearing the holes between rounds | Round tables | Scripted rounds show shorter up-times; a slow scripted round loops its table; nothing left up counts as a miss |
-| 16 | Gold, helmeted and friendly critters | Critter types from a table of rules | Type table, new tiles | Scripted runs check each type's rule |
-| 17 | Bonks in a row raise a chain up to ×4 | A multiplier by repeated adding; resetting it | Chain counter | Scripted chains score ×1 to ×4; a whiff resets it |
-| 18 | The best score is kept between games | Comparing decimal numbers digit by digit | High score | A lower score leaves it; a higher one replaces it |
-| 19 | Five misses ends the game; Start plays again after a count-in | A flag for playing and finished | Finished flag, count-in | Scripted misses end play; Start resets all but the high score; nothing pops during the count-in |
-| 20 | Tune rounds after rounds 2, 4 and 6 | One table drives both the pops and the notes | Tune tables | A scripted perfect tune scores the bonus and gives back a miss; the chain is unchanged after it; audio capture plays the tune |
-| 21 | The finale critter ends round 8 | A critter with its own rules, built from more sprites at the hole positions | Finale tiles and table | Three scripted bonks end it; untouched hops count as misses; its fastest hop stays reachable; busiest capture shows no missing sprites |
-| 22 | The win: a tune and a garden of dizzy critters | Ending a run | Win sequence | Scripted run to the finale reaches the win |
-| 23 | Overtime runs until the fifth miss | Repeating tables, mirrored by a lookup and faster each pass; a score that stops at its top | Mirror table, overtime speed | Scripted overtime mirrors each pass, speeds up, and ends on the fifth miss; a score near 999,999 stops there. **Fulfils the finished-game promise.** |
+| 16 | The same game on NTSC, PAL and Dendy-style consoles | Timing one frame at start-up to tell the regions apart; a catch-up update every fifth frame at 50 Hz; a pitch table per clock | Region check, catch-up, pitch tables | Round timings and tune lengths match within a frame a second in Emu198x's NTSC and PAL modes; notes match pitch in audio captures |
+| 17 | Gold, helmeted and friendly critters | Critter types from a table of rules | Type table, new tiles | Scripted runs check each type's rule |
+| 18 | Bonks in a row raise a chain up to ×4 | A multiplier by repeated adding; resetting it | Chain counter | Scripted chains score ×1 to ×4; a whiff resets it |
+| 19 | The best score is kept between games | Comparing decimal numbers digit by digit | High score | A lower score leaves it; a higher one replaces it |
+| 20 | Five misses ends the game; Start plays again after a count-in | A flag for playing and finished | Finished flag, count-in | Scripted misses end play; Start resets all but the high score; nothing pops during the count-in |
+| 21 | Tune rounds after rounds 2, 4 and 6 | One table drives both the pops and the notes | Tune tables | A scripted perfect tune scores the bonus and gives back a miss; the chain is unchanged after it; audio capture plays the tune |
+| 22 | The finale critter ends round 8 | A critter with its own rules, built from more sprites at the hole positions | Finale tiles and table | Three scripted bonks end it; untouched hops count as misses; its fastest hop stays reachable; busiest capture shows no missing sprites |
+| 23 | The win: a tune and a garden of dizzy critters | Ending a run | Win sequence | Scripted run to the finale reaches the win |
+| 24 | Overtime runs until the fifth miss | Repeating tables, mirrored by a lookup and faster each pass; a score that stops at its top | Mirror table, overtime speed | Scripted overtime mirrors each pass, speeds up, and ends on the fifth miss; a score near 999,999 stops there. **Fulfils the finished-game promise.** |
 
 ## Verification and finishing
 
@@ -261,7 +265,8 @@ Every stage builds and runs. One concept per unit; the count follows from that a
   - checking that each critter type is readable at speed
   - checking that every tune can be played perfectly
   - checking that the finale is hard but reachable
-- **Sound and timing:** checked by ear and from audio captures, not screenshots.
+- **Sound and timing:** checked by ear and from audio captures, not screenshots, in both NTSC and PAL modes.
+- **Regions:** the region check is run in Emu198x's NTSC and PAL modes, and on real hardware where available. Its frame-length thresholds come from the NES timing syntheses in the family's reference library.
 - **What would change this design:**
   - If mashing still pays after tuning, the whiff pause grows and friendly critters arrive earlier.
   - If six buttons are uncomfortable in the browser player, the layout drops to the D-pad's four holes, and B and A become tune-round buttons only.

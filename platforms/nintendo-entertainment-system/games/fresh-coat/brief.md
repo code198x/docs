@@ -7,7 +7,7 @@ Format: [Game brief](../../../../specifications/brief.md)
 | **Status** | Agreed specification, 1 December 2026. The owner chose the concept from three. A [design stress pass](design-stress-2026-12-01.md) followed, and the brief answers every finding it raised. |
 | **System / track** | Nintendo Entertainment System / 6502 assembly (ca65 syntax) |
 | **Position** | The fourth and last new game before [Dash, rebuilt](../dash/brief.md), following [Rink](../rink/brief.md). The [skill tree](../../curriculum.md) sets the order. |
-| **Target** | NES or Famicom, NTSC (PAL runs, slower); one or two standard controllers; NROM cartridge (32 KB program, 8 KB tile data) |
+| **Target** | NES, Famicom or a Dendy-style clone, NTSC or 50 Hz (detected at start-up); one or two standard controllers; NROM cartridge (32 KB program, 8 KB tile data) |
 | **Implementation state** | Nothing built. Source will live in code-samples under `nintendo-entertainment-system/assembly/fresh-coat/`; lessons in the website under `src/content/curriculum/nintendo-entertainment-system/assembly/fresh-coat/`. |
 
 ## Experience and scope
@@ -60,7 +60,7 @@ Moment to moment, the player times walks and jumps around the pigeons. Across a 
   - **Scrolling.** Each building is one screen. Dash, rebuilt teaches scrolling.
   - **Steering in the air, and jumps that vary with the press.** Dash, rebuilt teaches jumps that feel right. Fresh Coat's committed jump is a deliberate early-1980s feel, and it makes route planning matter.
   - **One-way platforms and slopes.** Later techniques.
-  - **Equal speed on PAL.** Dash, rebuilt teaches adapting.
+  - **A separate jump for each region by hand.** Rink's speed constants for each region carry over. Scaling the jump's speed and gravity together keeps its height and length the same at 50 and 60 Hz.
 - **Design risks:**
   - **Unpaintable tiles and traps.** A badly laid-out building could hold a tile no route reaches, or a pocket the painter can fall into and never leave. Every building is checked both ways: every tile can be reached, and from everywhere the painter can stand, the start can be reached. A scripted reference run also paints every tile and passes every pigeon without a hit.
   - **Committed jumps that feel unfair.** A fixed arc into a pigeon is the player's mistake only if the arc is readable. The arc is the same everywhere, and the first building teaches it with no pigeons near a gap.
@@ -100,7 +100,7 @@ Fresh Coat belongs to the tile-covering and single-screen platform genres. Its p
 
 **Reinforced:** from the first three games:
 - the painter as a multi-sprite character with animation and flipping
-- fixed-point speeds, for the jump and fall
+- fixed-point speeds, for the jump and fall, with Rink's constants for each region
 - box collision, for pigeons and drips
 - the update queue, for painted tiles and the bucket gauge
 - game states, two players, decimal score and the high score

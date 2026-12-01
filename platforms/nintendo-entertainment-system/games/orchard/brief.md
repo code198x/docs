@@ -7,7 +7,7 @@ Format: [Game brief](../../../../specifications/brief.md)
 | **Status** | Agreed specification, 1 December 2026. The owner chose the concept from three. A [design stress pass](design-stress-2026-12-01.md) followed, and the brief answers every finding it marked as blocking the prototype. The owner then chose landmarks: a lasting new rule every fourth round. |
 | **System / track** | Nintendo Entertainment System / 6502 assembly (ca65 syntax) |
 | **Position** | The second of four new games before [Dash, rebuilt](../dash/brief.md), following [Pop-up](../pop-up/brief.md). The [skill tree](../../curriculum.md) sets the order. |
-| **Target** | NES or Famicom, NTSC (PAL runs, slower); one or two standard controllers; NROM cartridge (32 KB program, 8 KB tile data) |
+| **Target** | NES, Famicom or a Dendy-style clone, NTSC or 50 Hz (detected at start-up); one or two standard controllers; NROM cartridge (32 KB program, 8 KB tile data) |
 | **Implementation state** | Nothing built. Source will live in code-samples under `nintendo-entertainment-system/assembly/orchard/`; lessons in the website under `src/content/curriculum/nintendo-entertainment-system/assembly/orchard/`. |
 
 ## Experience and scope
@@ -83,7 +83,7 @@ Moment to moment, the player chooses which falling fruit to chase and which to l
 - **Deliberate exclusions:**
   - **Smooth acceleration.** The basket moves at a whole number of pixels a frame. The third game teaches fixed point.
   - **Animation cycles.** Fruit wobble by changing a tile, and the basket slumps, but nothing loops. The third game teaches animation.
-  - **Equal speed on PAL.** Timings are tuned on NTSC; on PAL the game runs about a sixth slower. Dash, rebuilt, teaches adapting.
+  - **Speed constants for each region.** Orchard keeps Pop-up's region check and catch-up update. Its fruit fall whole pixels, so the extra update is hard to see. Rink teaches constants for each region, for smooth movement.
   - **A table of names.** One high score per game; entering initials needs text entry, which comes later.
 - **Design risks:**
   - **Parking.** A player could sit at the cart, bank each catch at once and never risk spoiling. Three things should make parking a losing strategy:
@@ -133,6 +133,7 @@ Orchard belongs to the catching genre. Its orchard, basket, banking, bruises and
 - the nametable, the attributes and the update queue
 - button edges, now in a menu
 - sound effects
+- the region check and catch-up update
 - tile text and decimal score
 - the high score
 

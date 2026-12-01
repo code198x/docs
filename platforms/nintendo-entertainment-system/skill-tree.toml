@@ -255,11 +255,18 @@ after = ["nametables-and-attributes"]
 note = "Printing words and numbers from font tiles."
 
 [[technique]]
+id = "region-detection"
+branch = "time"
+track = "assembly"
+after = ["nmi-frame-heartbeat"]
+note = "Telling NTSC, PAL and Dendy-style consoles apart at start-up by timing a frame; a catch-up update every fifth frame at 50 Hz, and a pitch table per clock."
+
+[[technique]]
 id = "ntsc-pal-timing"
 branch = "time"
 track = "assembly"
-after = ["nmi-frame-heartbeat", "fixed-point-numbers"]
-note = "Detecting the region at start-up, with speed, clock and music tables for each."
+after = ["region-detection", "fixed-point-numbers"]
+note = "Speed constants for each region, so smooth movement keeps the same feel at 50 and 60 Hz without a catch-up judder."
 
 [[technique]]
 id = "palette-swaps"
@@ -816,7 +823,7 @@ name = "Pop-up"
 kind = "game"
 track = "assembly"
 status = "agreed"
-introduces = ["oam-sprites", "nametables-and-attributes", "button-edges", "apu-sound-effects", "tile-text", "decimal-counters"]
+introduces = ["oam-sprites", "nametables-and-attributes", "button-edges", "apu-sound-effects", "tile-text", "decimal-counters", "region-detection"]
 after = [
     { production = "assembly/meet-the-machine", thread = "Input", why = "use the controller reading, frame heartbeat, tiles and pulse tones from Meet the Machine" },
 ]
@@ -840,7 +847,7 @@ name = "Rink"
 kind = "game"
 track = "assembly"
 status = "agreed"
-introduces = ["metasprites", "sprite-flipping", "sprite-animation", "fixed-point-numbers", "signed-numbers", "graphics-conversion"]
+introduces = ["metasprites", "sprite-flipping", "sprite-animation", "fixed-point-numbers", "signed-numbers", "graphics-conversion", "ntsc-pal-timing"]
 after = [
     { production = "assembly/orchard", thread = "Moving in real time", why = "use the box collision, random numbers, game states and second controller from Orchard" },
 ]
@@ -866,9 +873,9 @@ track = "assembly"
 status = "proposal"
 introduces = [
     "run-movement", "jumps-that-feel-right", "scrolling-column-feed", "stage-data", "sprite-zero-split",
-    "ntsc-pal-timing", "palette-swaps", "background-tile-animation",
+    "palette-swaps", "background-tile-animation",
 ]
-note = "The scrolling cross-country race. Its plan was agreed on 1 December 2026 as the first game ([plan](../../plans/2026-12-01-dash-rebuild.md), [brief](games/dash/brief.md)). The same day it moved mid-track as the movement and scrolling showcase, and its plan and brief are being reworked to match. Earlier new games, designed to fill the open slots, teach what else it uses: metasprites, button edges, fixed point, graphics conversion and debugging with symbols."
+note = "The scrolling cross-country race. Its plan was agreed on 1 December 2026 as the first game ([plan](../../plans/2026-12-01-dash-rebuild.md), [brief](games/dash/brief.md)). The same day it moved mid-track as the movement and scrolling showcase, and its plan and brief are being reworked to match. Earlier new games, designed to fill the open slots, teach what else it uses: metasprites, button edges, fixed point, graphics conversion, debugging with symbols, and adapting to the region, which the owner moved to the first game on 1 December 2026."
 
 # ---------------------------------------------------------------- productions: retiring coming-soon slots
 #
