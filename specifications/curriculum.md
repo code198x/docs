@@ -148,7 +148,7 @@ A briefing teaches machine facts without teaching a language. Where a language l
 
 Each system's curriculum is recorded as one skill tree in `platforms/<system>/skill-tree.toml`, rendered as that system's curriculum map by `scripts/skill_tree.py`. The tree replaces separate lineup lists: catalogue slots, ladders and proposal tables are views of it or are retired.
 
-A tree opens with a `[system]` table. It holds the system's `name`, a `short` name for prose, and the date the owner `agreed` its shape. Without an agreed date, the map is marked as a draft. `python scripts/skill_tree.py` checks every system's tree, and `--system <folder>` checks one.
+A tree opens with a `[system]` table. It holds the system's `name`, a `short` name for prose, and the date the owner `agreed` its shape. Without an agreed date, the map is marked as a draft. Words a technique id should print in capitals, such as `ppu` or `aga`, go in the tree's `[system.acronyms]` table. Words every system shares, such as `cpu` or `dma`, live in the script, and a tree's entry wins on conflict. `python scripts/skill_tree.py` checks every system's tree, and `--system <folder>` checks one.
 
 **Techniques form the tree.** A technique is one thing a reader learns to do, such as masked sprites or a two-word parser. It belongs to one track, sits on one [skill branch](skill-branches.toml) and names the techniques it builds on. A foundation that two tracks both teach, such as Z80 registers and memory in Spectrum assembly and Z80N, is shared with the other track (`shared_with`); either track's entry can introduce it, and a reader who learned it from either is ready for what builds on it.
 

@@ -44,7 +44,7 @@ COMMITTED = {"published", "agreed"}
 BESIDE_KINDS = {"demo", "tool", "app"}
 PREFERENCE = {"published": 0, "agreed": 1, "proposal": 2}
 FIELDS = {
-    "system": {"name", "short", "agreed"},
+    "system": {"name", "short", "agreed", "acronyms"},
     "branch": {"id", "name", "aliases", "holds"},
     "track": {"id", "name", "owner", "note"},
     "technique": {"id", "branch", "track", "shared_with", "after", "evidence", "note"},
@@ -99,6 +99,9 @@ def analyse(tree, branches):
         _fields(tree["system"], "system", problems, "system")
         if not tree["system"].get("name"):
             problems.append("system: needs a name")
+        acronyms = tree["system"].get("acronyms", {})
+        if not isinstance(acronyms, dict) or not all(isinstance(k, str) and isinstance(v, str) and v for k, v in acronyms.items()):
+            problems.append("system: acronyms must map each word to a label")
 
     track_ids = set()
     for track in tree.get("track", []):
@@ -416,22 +419,18 @@ def read_website(website, system):
 # ------------------------------------------------------------- the map
 
 STATUS_LABEL = {"published": "Published", "agreed": "Agreed", "proposal": "Proposal", "retiring": "Retiring"}
+# Family-wide labels for technique-id words. A tree adds its own system's
+# words in [system.acronyms], and a tree's entry wins on conflict.
 ACRONYMS = {
-    "z80": "Z80", "z80n": "Z80N", "ay": "AY", "dma": "DMA", "128k": "128K", "mmu": "MMU", "nex": "NEX",
-    "nextbasic": "NextBASIC", "nextzxos": "NextZXOS", "basic": "BASIC", "3d": "3D", "rom": "ROM",
-    "ulaplus": "ULAplus", "esxdos": "esxDOS", "sd": "SD",
-    # Amiga
-    "amos": "AMOS", "amal": "AMAL", "sam": "SAM", "mod": "MOD", "os": "OS", "ilbm": "ILBM", "ehb": "EHB",
-    "dos": "DOS", "cia": "CIA", "ham": "HAM", "iff": "IFF", "gui": "GUI",
-    "aga": "AGA", "ecs": "ECS", "cd32": "CD32", "cd": "CD", "cpu": "CPU", "fpu": "FPU", "rtg": "RTG",
-    "ahi": "AHI", "saga": "SAGA", "ammx": "AMMX", "pistorm": "PiStorm",
-    # NES
-    "nes": "NES", "ppu": "PPU", "apu": "APU", "oam": "OAM", "chr": "CHR", "prg": "PRG", "nmi": "NMI",
-    "irq": "IRQ", "nrom": "NROM", "cnrom": "CNROM", "uxrom": "UxROM", "mmc1": "MMC1", "mmc3": "MMC3",
-    "bcd": "BCD",
-    # Shared
+    "dma": "DMA", "basic": "BASIC", "3d": "3D", "rom": "ROM", "cpu": "CPU", "fpu": "FPU", "os": "OS",
+    "dos": "DOS", "gui": "GUI", "sd": "SD", "irq": "IRQ", "nmi": "NMI", "bcd": "BCD",
     "pal": "PAL", "ntsc": "NTSC",
 }
+
+
+def acronyms_for(tree):
+    """The family-wide labels, overlaid with the tree's own."""
+    return {**ACRONYMS, **tree.get("system", {}).get("acronyms", {})}
 
 
 def render(tree, branches, analysis):
@@ -446,6 +445,7 @@ def render(tree, branches, analysis):
                 taught.setdefault(technique, []).append(prod["name"])
     track_names = {t["id"]: t["name"] for t in tracks}
     system = tree.get("system", {})
+    acr = acronyms_for(tree)
     name = system.get("name", "System")
     short = system.get("short", name)
     if system.get("agreed"):
@@ -474,9 +474,9 @@ def render(tree, branches, analysis):
                 f"{len(members)} techniques, {open_count} open.", "",
                 "| Technique | Track | Builds on | Taught in |", "|---|---|---|---|"]
         for tech in _topological(members):
-            builds = ", ".join(_label(p) for p in tech.get("after", []))
+            builds = ", ".join(_label(p, acr) for p in tech.get("after", []))
             where = ", ".join(taught.get(tech["id"], [])) or "*open slot*"
-            name = _label(tech["id"])
+            name = _label(tech["id"], acr)
             if tech.get("evidence"):
                 name += f" ({tech['evidence']})"
             out.append(f"| {name} | {', '.join(track_names[t] for t in _tracks_of(tech))} | {builds} | {where} |")
@@ -514,7 +514,7 @@ def render(tree, branches, analysis):
             "Techniques a proposal needs that no production introduces yet. Each is either taught by the proposal itself when it is designed, or waits for a production that fills the slot.", ""]
     if analysis.gaps or analysis.waiting:
         for pid, missing in analysis.gaps.items():
-            out.append(f"- **{by_id[pid]['name']}** needs {', '.join(_label(t) for t in missing)}.")
+            out.append(f"- **{by_id[pid]['name']}** needs {', '.join(_label(t, acr) for t in missing)}.")
         for pid in analysis.waiting:
             out.append(f"- **{by_id[pid]['name']}** waits for a game to sit beside.")
     else:
@@ -535,7 +535,8 @@ def _row(prod, by_id, tree, branches, analysis):
         name = f"{by_id[source]['name']} (derived)"
         if name not in follows:
             follows.append(name)
-    introduces = ", ".join(_label(t) for t in prod.get("introduces", []))
+    acr = acronyms_for(tree)
+    introduces = ", ".join(_label(t, acr) for t in prod.get("introduces", []))
     return f"| {prod['name']} | {prod['kind']} | {STATUS_LABEL[prod['status']]} | {', '.join(on)} | {', '.join(follows)} | {introduces} |"
 
 
@@ -585,8 +586,8 @@ def _node(pid):
     return re.sub(r"[^A-Za-z0-9]", "_", pid)
 
 
-def _label(technique):
-    words = [ACRONYMS.get(word, word) for word in technique.split("-")]
+def _label(technique, acronyms=ACRONYMS):
+    words = [acronyms.get(word, word) for word in technique.split("-")]
     text = " ".join(words)
     return text[0].upper() + text[1:]
 
