@@ -808,16 +808,19 @@ after = [
 ]
 note = "Today's seventeen-unit single-screen game. It stays the track's opening game until simpler new games replace it; the rebuild below then takes its address."
 
-# ---------------------------------------------------------------- productions: proposals
+# ---------------------------------------------------------------- productions: agreed and proposed
 
 [[production]]
 id = "assembly/pop-up"
 name = "Pop-up"
 kind = "game"
 track = "assembly"
-status = "proposal"
+status = "agreed"
 introduces = ["oam-sprites", "nametables-and-attributes", "button-edges", "apu-sound-effects", "tile-text", "decimal-counters"]
-note = "Bonk critters in six holes laid out like the controller, for score, through tune rounds to a finale and overtime. The first of four new games before Dash, rebuilt; the owner chose the concept on 1 December 2026 ([brief](games/pop-up/brief.md))."
+after = [
+    { production = "assembly/meet-the-machine", thread = "Input", why = "use the controller reading, frame heartbeat, tiles and pulse tones from Meet the Machine" },
+]
+note = "Bonk critters in six holes laid out like the controller, for score, through tune rounds to a finale and overtime. The first of four new games before Dash, rebuilt; its brief was agreed on 1 December 2026 ([brief](games/pop-up/brief.md))."
 
 [[production]]
 id = "assembly/dash-rebuild"
