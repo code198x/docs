@@ -265,10 +265,11 @@ Dealing with people: menus, editing, text entry, mice, windows and on-machine ed
 
 What the machine provides: ROM routines, operating system calls, libraries, files and multitasking.
 
-1 techniques, 1 open.
+2 techniques, 2 open.
 
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
+| BASIC calling machine code | Commodore BASIC V2 | BASIC programs and variables | *open slot* |
 | KERNAL routines | 6510 assembly | 6510 registers and memory | *open slot* |
 
 ### Beyond the machine

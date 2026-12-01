@@ -400,6 +400,13 @@ track = "basic"
 after = ["basic-subroutines-and-game-loop"]
 
 [[technique]]
+id = "basic-calling-machine-code"
+branch = "system"
+track = "basic"
+after = ["basic-programs-and-variables"]
+note = "SYS and small machine-code helpers: a candidate for some later BASIC games, agreed through their briefs."
+
+[[technique]]
 id = "basic-sid-synced-play"
 branch = "time"
 track = "basic"
