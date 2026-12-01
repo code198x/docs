@@ -1205,13 +1205,26 @@ introduces = ["masked-sprites", "frame-budget-profiling", "dirty-rectangles", "b
 note = "Working title. Brief agreed for now on 1 December 2026, to be pushed further before building starts: a lamplighter crosses detailed rooftops at dusk, lighting every lamp on each screen, through four streets of five screens. It teaches the drawing the rebuilt Meteor Storm needs."
 
 [[production]]
+id = "assembly/splash"
+name = "Splash!"
+kind = "game"
+track = "assembly"
+status = "proposal"
+after = [
+  { production = "assembly/lamplight", thread = "Drawing the screen", why = "draw two large masked fighters through Lamplight's back buffer and dirty rectangles" },
+]
+proposal = "games/splash/brief.md"
+introduces = ["128k-paging", "ay-music-on-interrupts", "fair-random-generator", "rom-routines"]
+note = "Working title. Brief drafted on 1 December 2026: quarterstaff duels on a log over a river at a summer fair, against a ladder of eight rivals or a second player. Each rival's animation fills a paged bank."
+
+[[production]]
 id = "assembly/meteor-storm-rebuild"
 name = "Meteor Storm, rebuilt"
 kind = "game"
 track = "assembly"
 status = "proposal"
-introduces = ["shadow-screen-double-buffering", "ay-music-on-interrupts", "software-scrolling"]
-note = "Candidate: Meteor Storm with a late-era look on the 128K, placed mid-track on 1 December 2026 after the visual review, as a vertical scrolling voyage. It introduces double buffering with the shadow screen, AY music and effects on interrupts, and software scrolling. Earlier new games teach what else it uses: pixel sprites, object pools, collision and the frame clock; then masked sprites, dirty rectangles, the back buffer and profiling; and 128K paging."
+introduces = ["shadow-screen-double-buffering", "software-scrolling"]
+note = "Candidate: Meteor Storm with a late-era look on the 128K, placed mid-track on 1 December 2026 after the visual review, as a vertical scrolling voyage. It introduces double buffering with the shadow screen and software scrolling. Earlier new games teach what else it uses: Jarful teaches pixel sprites, object pools, collision and the frame clock; Lamplight teaches masked sprites, dirty rectangles, the back buffer and profiling; and Splash! teaches 128K paging and AY music and effects on interrupts."
 
 [[production]]
 id = "assembly/allotment"

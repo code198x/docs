@@ -100,7 +100,7 @@ Boards, maps, rooms, hidden information, and what the player can and cannot see.
 
 Variables, arrays, records, pools, memory layout, encoding, compression and paging.
 
-14 techniques, 5 open.
+14 techniques, 4 open.
 
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
@@ -112,7 +112,7 @@ Variables, arrays, records, pools, memory layout, encoding, compression and pagi
 | Debugging with evidence | Z80 assembly | Z80 registers memory | Meet Assembly |
 | Object pools | Z80 assembly | Z80 registers memory | Meteor Storm, Jarful |
 | Rotation tables | Z80 assembly | Z80 registers memory | *open slot* |
-| 128K paging | Z80 assembly | Z80 registers memory | *open slot* |
+| 128K paging | Z80 assembly | Z80 registers memory | Splash! |
 | Compressed levels (needs source) | Z80 assembly | Text compression, World data | *open slot* |
 | NextBASIC editing | Spectrum Next: NextBASIC |  | NextBASIC entry game |
 | Memory banks BASIC | Spectrum Next: NextBASIC | NextBASIC editing | *open slot* |
@@ -152,14 +152,14 @@ Reading the player: keyboards, joysticks, paddles, light guns, analogue sticks, 
 
 Arithmetic on the machine: multi-byte and signed values, multiplying and dividing without hardware help, decimal and BCD, fixed point, lookup tables, trigonometry and random numbers.
 
-5 techniques, 3 open.
+5 techniques, 2 open.
 
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
 | Fixed point numbers | Z80 assembly | Z80 registers memory | Lamplight |
 | Multiplying and dividing | Z80 assembly | Z80 registers memory | *open slot* |
 | Decimal scores | Z80 assembly | Z80 registers memory | Jarful |
-| Fair random generator | Z80 assembly | Z80 registers memory | *open slot* |
+| Fair random generator | Z80 assembly | Z80 registers memory | Splash! |
 | Fixed point trigonometry (needs source) | Z80 assembly | Fixed point angles, Multiplying and dividing | *open slot* |
 
 ### Words and text
@@ -208,7 +208,7 @@ Effects, tunes, several voices, sound chips, samples and composing for them.
 | Beeper effects | Z80 assembly | Z80 registers memory | Meteor Storm, Jarful |
 | Beeper title tune | Z80 assembly | Beeper effects | Flooded complex |
 | Two channel beeper music | Z80 assembly | Beeper title tune, Frame budget profiling | *open slot* |
-| AY music on interrupts | Z80 assembly | Frame clock, Beeper effects | Meteor Storm, rebuilt |
+| AY music on interrupts | Z80 assembly | Frame clock, Beeper effects | Splash! |
 | Sampled sound (partly) | Z80 assembly | Cycle exact timing, AY music on interrupts | *open slot* |
 | Music editing | Z80 assembly | Two channel beeper music, On machine editor | Beeper music editor |
 | Enhanced sound arrangement | Z80 assembly | AY music on interrupts | Enhanced sound production |
@@ -253,12 +253,12 @@ Dealing with people: menus, editing, text entry, mice, windows and on-machine ed
 
 What the machine provides: ROM routines, operating system calls, libraries, files and multitasking.
 
-4 techniques, 3 open.
+4 techniques, 2 open.
 
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
 | BASIC calling machine code | Sinclair BASIC | BASIC variables and input | *open slot* |
-| ROM routines | Z80 assembly | Z80 registers memory | *open slot* |
+| ROM routines | Z80 assembly | Z80 registers memory | Splash! |
 | NextZXOS calls | Spectrum Next: NextBASIC | NextBASIC editing | *open slot* |
 | Next registers | Spectrum Next: Z80N assembly | Z80N instructions | Meet the Next |
 
@@ -387,6 +387,7 @@ flowchart TD
   assembly_meteor_storm["Meteor Storm"]
   assembly_jarful["Jarful"]
   assembly_lamplight["Lamplight"]
+  assembly_splash["Splash!"]
   assembly_meteor_storm_rebuild["Meteor Storm, rebuilt"]
   assembly_allotment["Allotment"]
   assembly_flooded_complex["Flooded complex"]
@@ -398,14 +399,16 @@ flowchart TD
   assembly_meet_assembly --> assembly_jarful
   assembly_jarful --> assembly_lamplight
   assembly_allotment --> assembly_lamplight
+  assembly_lamplight --> assembly_splash
+  assembly_splash -.-> assembly_meteor_storm_rebuild
   assembly_lamplight -.-> assembly_meteor_storm_rebuild
-  assembly_meteor_storm -.-> assembly_meteor_storm_rebuild
   assembly_allotment -.-> assembly_meteor_storm_rebuild
   assembly_meet_assembly --> assembly_allotment
   assembly_jarful --> assembly_allotment
   assembly_allotment -.-> assembly_flooded_complex
+  assembly_splash -.-> assembly_flooded_complex
   assembly_meteor_storm -.-> assembly_flooded_complex
-  assembly_meteor_storm_rebuild -.-> assembly_enhanced_sound
+  assembly_splash -.-> assembly_enhanced_sound
   assembly_flooded_complex -.-> assembly_networked_card_game
   assembly_jarful -.-> assembly_eight_by_one
 ```
@@ -416,11 +419,12 @@ flowchart TD
 | Meteor Storm | game | Published | Drawing the screen, Where the data lives, Moving in real time, Time and coordination, Sound, Beyond the machine | Meet Assembly | Pixel sprites, Object pools, Collision, Frame clock, Drawing budgets, Beeper effects, Loading screen |
 | Jarful | game | Agreed | Drawing the screen, Where the data lives, Moving in real time, Time and coordination, Sound, Beyond the machine, Numbers | Meet Assembly | Pixel sprites, Object pools, Collision, Frame clock, Drawing budgets, Beeper effects, Loading screen, Attribute clash handling, Decimal scores |
 | Lamplight | game | Agreed | Drawing the screen, Time and coordination, Numbers, Moving in real time | Jarful, Allotment | Masked sprites, Frame budget profiling, Dirty rectangles, Back buffer, Fixed point numbers, Fixed point motion |
-| Meteor Storm, rebuilt | game | Proposal | Drawing the screen, Sound | Lamplight (derived), Meteor Storm (derived), Allotment (derived) | Shadow screen double buffering, AY music on interrupts, Software scrolling |
+| Splash! | game | Proposal | Where the data lives, Sound, Numbers, The system underneath | Lamplight | 128K paging, AY music on interrupts, Fair random generator, ROM routines |
+| Meteor Storm, rebuilt | game | Proposal | Drawing the screen | Splash! (derived), Lamplight (derived), Allotment (derived) | Shadow screen double buffering, Software scrolling |
 | Allotment | game | Agreed | Drawing the screen, Minds, Input, Interfaces | Meet Assembly, Jarful | Tile maps, Grid pathfinding, Enemy state machines, Joystick interfaces, Menus and options |
-| Flooded complex | game | Proposal | Reading a world, Beyond the machine, Sound | Allotment (derived), Meteor Storm (derived) | World data, Persistent state, Tape save, Beeper title tune |
+| Flooded complex | game | Proposal | Reading a world, Beyond the machine, Sound | Allotment (derived), Splash! (derived), Meteor Storm (derived) | World data, Persistent state, Tape save, Beeper title tune |
 | Beeper music editor | tool | Proposal | Sound |  | Music editing |
-| Enhanced sound production | demo | Proposal | Sound | Meteor Storm, rebuilt (derived) | Enhanced sound arrangement |
+| Enhanced sound production | demo | Proposal | Sound | Splash! (derived) | Enhanced sound arrangement |
 | Networked card game | game | Proposal | Beyond the machine | Flooded complex (derived) | Turn agreement, Resuming a match |
 | Eight by One | demo | Proposal | Time and coordination, Drawing the screen | Jarful (derived) | Cycle exact timing, Border effects, Multicolour |
 
@@ -429,7 +433,8 @@ Notes:
 - **Meteor Storm**: Its extension, units 24 to 35, adds sound for every event, colour by place, an explosion, a voyage of harder storms, an attract screen and a loading screen. It stays the track's opening game until Jarful replaces it; the rebuild below then takes its address.
 - **Jarful**: Working title. Brief agreed on 1 December 2026 as the new opening game, replacing today's Meteor Storm: carry a jar through a dark meadow, catching fireflies whose glow draws moths, and bank the load at a lantern before the moon sets. [Proposal](games/jarful/brief.md).
 - **Lamplight**: Working title. Brief agreed for now on 1 December 2026, to be pushed further before building starts: a lamplighter crosses detailed rooftops at dusk, lighting every lamp on each screen, through four streets of five screens. It teaches the drawing the rebuilt Meteor Storm needs. [Proposal](games/lamplight/brief.md).
-- **Meteor Storm, rebuilt**: Candidate: Meteor Storm with a late-era look on the 128K, placed mid-track on 1 December 2026 after the visual review, as a vertical scrolling voyage. It introduces double buffering with the shadow screen, AY music and effects on interrupts, and software scrolling. Earlier new games teach what else it uses: pixel sprites, object pools, collision and the frame clock; then masked sprites, dirty rectangles, the back buffer and profiling; and 128K paging.
+- **Splash!**: Working title. Brief drafted on 1 December 2026: quarterstaff duels on a log over a river at a summer fair, against a ladder of eight rivals or a second player. Each rival's animation fills a paged bank. [Proposal](games/splash/brief.md).
+- **Meteor Storm, rebuilt**: Candidate: Meteor Storm with a late-era look on the 128K, placed mid-track on 1 December 2026 after the visual review, as a vertical scrolling voyage. It introduces double buffering with the shadow screen and software scrolling. Earlier new games teach what else it uses: Jarful teaches pixel sprites, object pools, collision and the frame clock; Lamplight teaches masked sprites, dirty rectangles, the back buffer and profiling; and Splash! teaches 128K paging and AY music and effects on interrupts.
 - **Allotment**: Working title. Pests path to a prize marrow through hedges the player plants, so the player builds the maze; a planting that seals the marrow off is refused. [Proposal](games/allotment/brief.md).
 - **Flooded complex**: Candidate: a workboat, changing water levels and route choices that carry between recoveries. [Proposal](https://github.com/code198x/docs/pull/324).
 - **Beeper music editor**: Candidate tool: write the tunes a two-channel beeper player performs.
@@ -483,8 +488,6 @@ Notes:
 
 Techniques a proposal needs that no production introduces yet. Each is either taught by the proposal itself when it is designed, or waits for a production that fills the slot.
 
-- **Meteor Storm, rebuilt** needs 128K paging.
-- **Flooded complex** needs ROM routines.
 - **Beeper music editor** needs Two channel beeper music, On machine editor.
 - **Eight by One** needs Contended memory.
 - **Beeper music editor** waits for a game to sit beside.
