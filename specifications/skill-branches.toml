@@ -21,7 +21,6 @@ holds = "Characters, pixels, sprites, masks, colour limits, scrolling, layers, p
 [[branch]]
 id = "world"
 name = "Reading a world"
-aliases = ["Reading a board", "Reading hidden information"]
 holds = "Boards, maps, rooms, hidden information, and what the player can and cannot see."
 
 [[branch]]
