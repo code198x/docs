@@ -839,12 +839,12 @@ id = "assembly/rink"
 name = "Rink"
 kind = "game"
 track = "assembly"
-status = "proposal"
+status = "agreed"
 introduces = ["metasprites", "sprite-flipping", "sprite-animation", "fixed-point-numbers", "signed-numbers", "graphics-conversion"]
 after = [
     { production = "assembly/orchard", thread = "Moving in real time", why = "use the box collision, random numbers, game states and second controller from Orchard" },
 ]
-note = "Skate through numbered gates on a frozen pond against the clock, for medals, or race a second player. The third of four new games before Dash, rebuilt; the owner chose the concept on 1 December 2026 ([brief](games/rink/brief.md))."
+note = "Skate through numbered gates on a frozen pond against the clock, for medals, or race a second player. The third of four new games before Dash, rebuilt; its brief was agreed on 1 December 2026 ([brief](games/rink/brief.md))."
 
 [[production]]
 id = "assembly/dash-rebuild"

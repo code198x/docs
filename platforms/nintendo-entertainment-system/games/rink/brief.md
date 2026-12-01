@@ -4,7 +4,7 @@ Format: [Game brief](../../../../specifications/brief.md)
 
 | | |
 |---|---|
-| **Status** | Proposal, 1 December 2026. The owner chose the concept the same day, from three. A [design stress pass](design-stress-2026-12-01.md) followed, and the brief answers every finding it marked as blocking the prototype, and the three it left for the playtest. The brief awaits review. |
+| **Status** | Agreed specification, 1 December 2026. The owner chose the concept from three. A [design stress pass](design-stress-2026-12-01.md) followed, and the brief answers every finding it raised. |
 | **System / track** | Nintendo Entertainment System / 6502 assembly (ca65 syntax) |
 | **Position** | The third of four new games before [Dash, rebuilt](../dash/brief.md), following [Orchard](../orchard/brief.md). The [skill tree](../../curriculum.md) sets the order. |
 | **Target** | NES or Famicom, NTSC (PAL runs, slower); one or two standard controllers; NROM cartridge (32 KB program, 8 KB tile data) |
