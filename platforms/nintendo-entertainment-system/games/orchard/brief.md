@@ -4,7 +4,7 @@ Format: [Game brief](../../../../specifications/brief.md)
 
 | | |
 |---|---|
-| **Status** | Proposal, 1 December 2026. The owner chose the concept the same day, from three. A [design stress pass](design-stress-2026-12-01.md) followed, and the brief answers every finding it marked as blocking the prototype. The brief awaits review. |
+| **Status** | Proposal, 1 December 2026. The owner chose the concept the same day, from three. A [design stress pass](design-stress-2026-12-01.md) followed, and the brief answers every finding it marked as blocking the prototype. The owner then chose landmarks: a lasting new rule every fourth round. The brief awaits review. |
 | **System / track** | Nintendo Entertainment System / 6502 assembly (ca65 syntax) |
 | **Position** | The second of four new games before [Dash, rebuilt](../dash/brief.md), following [Pop-up](../pop-up/brief.md). The [skill tree](../../curriculum.md) sets the order. |
 | **Target** | NES or Famicom, NTSC (PAL runs, slower); one or two standard controllers; NROM cartridge (32 KB program, 8 KB tile data) |
@@ -38,6 +38,15 @@ Moment to moment, the player chooses which falling fruit to chase and which to l
   - The tree refills for the next round.
   - Each round drops fruit faster, with more pears, more rotten apples and, in game B, more wasps. The rise continues until play can't be sustained.
   - No fruit ever falls more pixels in a frame than the basket's catch height, so every catch that looks like a catch counts.
+- **Landmarks.** Every fourth round brings a new rule, announced with a message. The rule stays in the mix for every later round, in both games.
+
+  | Round | Landmark | Rule |
+  |---|---|---|
+  | 4 | Wind | Fruit drift sideways as they fall. A pennant on the cart shows the wind's direction and strength before each drop. Drifting fruit stop at the orchard's edges and never drift into the cart. |
+  | 8 | Magpie | A magpie crosses the top of the screen, then dives at a spot marked by its shadow on the ground. A basket under the shadow loses one unbanked fruit. It never dives at the cart. |
+  | 12 | Bunches | A branch drops three fruit together, spread a little apart, and the player chooses which to chase. |
+
+  After round 12, the rounds keep rising, with all three rules mixed in.
 - **Score.**
   - Banked fruit scores. The basket's unbanked value shows beside the score, so the player can see what's at risk.
   - Each game keeps its own high score.
@@ -69,8 +78,8 @@ Moment to moment, the player chooses which falling fruit to chase and which to l
   - Three baskets per player.
   - After a lost basket, play resumes with the next fruit, after a short pause.
   - Game over returns to the title screen, keeping the high scores.
-- **Content scale:** endless rounds, rising until play can't be sustained. A good first game in game A lasts about five minutes.
-- **Finished-game promise:** the title screen, one and two players, games A and B, every fruit, wasps, banking, bruises, baskets, rounds, pause, game over, high scores and sound for every event. Stage 21 of the sequence fulfils it.
+- **Content scale:** endless rounds, with landmarks at rounds 4, 8 and 12, rising until play can't be sustained. A good first game in game A lasts about five minutes.
+- **Finished-game promise:** the title screen, one and two players, games A and B, every fruit, wasps, the three landmarks, banking, bruises, baskets, rounds, pause, game over, high scores and sound for every event. Stage 24 of the sequence fulfils it.
 - **Deliberate exclusions:**
   - **Smooth acceleration.** The basket moves at a whole number of pixels a frame. The third game teaches fixed point.
   - **Animation cycles.** Fruit wobble by changing a tile, and the basket slumps, but nothing loops. The third game teaches animation.
@@ -175,12 +184,12 @@ Orchard belongs to the catching genre. Its orchard, basket, banking, bruises and
   | Limit | Notes |
   |---|---|
   | 256 background tiles | The orchard, the tree with hanging fruit, the cart, the heap, the font and the title. Well below the limit. |
-  | 256 sprite tiles | Four fruit, the basket full, empty and slumped, and a wasp. |
-  | 64 sprites, 8 per scanline | The basket is three sprites; at most five falling things at once, fruit and wasps together, one sprite each. |
+  | 256 sprite tiles | Four fruit, the basket full, empty and slumped, a wasp, the magpie and its shadow. |
+  | 64 sprites, 8 per scanline | The basket is three sprites. At most five other things move at once: fruit and wasps take one sprite each, and the magpie takes two. Its shadow takes one and replaces a fruit. |
   | Four background and four sprite palettes | One background palette per 16×16 area: tree, ground, cart and heap, text. Fruit types share the sprite palettes, so shape must carry the difference. |
   | Vertical-blank time | Clearing and refilling tree tiles, and digits: a few tiles a frame through Pop-up's update queue. |
 - **Sound:**
-  - the rustle, catches, the golden chime, the squelch, the bruise, the till, the wasp buzz, the sting, round clear and game over
+  - the rustle, catches, the golden chime, the squelch, the bruise, the till, the wasp buzz, the sting, a gust, the magpie's call, round clear and game over
   - a short phrase on the title screen
   - all on the two pulse channels
 - **Accessibility:**
@@ -213,9 +222,12 @@ Every stage builds and runs. One concept per unit; the count follows from that a
 | 16 | Choosing one or two players and game A or B | A menu read with button edges | Menu | Scripted Select cycles the choices; held Select moves once |
 | 17 | Pause | A paused state | Pause handling | Start freezes everything; resumes cleanly |
 | 18 | Wasps in game B | Moving on two axes; turning at the edges; a sting | Wasp slots and rules | Scripted sting costs a basket; game A has no wasps |
-| 19 | Player 2 on the second controller | Reading the second controller; why Start stays on controller 1 | Second read | Scripted input on controller 2 moves player 2's basket; Start on controller 1 pauses player 2's turn |
-| 20 | Two players take turns | Two sets of player variables, swapped at each turn; clearing what belongs to no one | Player blocks | Scores, baskets, rounds, trees and heaps stay separate; nothing falling survives a turn change |
-| 21 | A high score for each game | Recap: comparing decimal numbers; one per game | High score table | Each game's best survives the other's play. **Fulfils the finished-game promise.** |
+| 19 | Round 4: wind | Drift on a second axis, every few frames; a background tile as a gauge | Wind rule, pennant tiles | Drifting fruit stop at the edges and never enter the cart; a catch still counts |
+| 20 | Round 8: the magpie | A two-phase enemy: cross, then dive at a telegraphed spot | Magpie slots, shadow | The dive takes one unbanked fruit, nothing from an empty basket, and never targets the cart |
+| 21 | Round 12: bunches | One event allocating several objects | Bunch rule | Three fruit fall together within the five-object cap; a sixth thing waits |
+| 22 | Player 2 on the second controller | Reading the second controller; why Start stays on controller 1 | Second read | Scripted input on controller 2 moves player 2's basket; Start on controller 1 pauses player 2's turn |
+| 23 | Two players take turns | Two sets of player variables, swapped at each turn; clearing what belongs to no one | Player blocks | Scores, baskets, rounds, trees and heaps stay separate; nothing falling survives a turn change |
+| 24 | A high score for each game | Recap: comparing decimal numbers; one per game | High score table | Each game's best survives the other's play. **Fulfils the finished-game promise.** |
 
 ## Verification and finishing
 
@@ -227,6 +239,9 @@ Every stage builds and runs. One concept per unit; the count follows from that a
   - a rotten catch with an empty and a full basket
   - banking with nothing in the basket
   - a sting, and a sting in the same frame as a catch and a fifth bruise: one basket lost, the catch counted first
+  - wind pushing fruit at each orchard edge and towards the cart
+  - the magpie diving on an empty basket, a full one, and a basket held still by banking
+  - a bunch of three under the five-object cap
   - fruit at the top fall speed caught at the basket's top edge
 - **Boundaries:**
   - the fifth bruise costs a basket
@@ -244,4 +259,4 @@ Every stage builds and runs. One concept per unit; the count follows from that a
 - **What would change this design:**
   - If parking at the cart wins, the cart moves to the middle, or banking takes time.
   - If wasps feel unfair, they telegraph their dive from the nest.
-- **Patterns to extract:** a shuffle bag, and banking unbanked value.
+- **Patterns to extract:** a shuffle bag, banking unbanked value, and a telegraphed dive.

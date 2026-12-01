@@ -88,3 +88,12 @@ Attacked: the [brief](brief.md) as first drafted on 1 December 2026. Stage 1: ag
 **Answer before Stage 2:** B1, B2, B3, L1, L2, L4 and M3.
 
 **Can wait for the playtest:** L3 (landmarks), M1 and M2.
+
+## Landmarks, as chosen
+
+The owner chose a new rule at every fourth round, kept for all later rounds, in answer to L3. Each rule was attacked as it was written, and the brief already carries the answers:
+- **Wind could drift fruit into the cart,** which would bank fruit without a catch and reward parking. Drifting fruit stop at the orchard's edges and never enter the cart.
+- **Wind could push fruit past the catch cap.** Sideways drift stays well below a pixel a frame, so B1's speed cap still holds.
+- **A magpie flying at basket height would be unavoidable.** It crosses high instead, and dives only at a spot its shadow marks first.
+- **A magpie could punish banking.** The bank holds the basket still, so a dive at the cart would be unfair. The magpie never targets the cart.
+- **Bunches could break the sprite budget.** A bunch counts as three of the five moving things, and the magpie counts as two plus a shadow.
