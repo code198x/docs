@@ -14,6 +14,7 @@ The [Spectrum curriculum map](sinclair-zx-spectrum/curriculum.md) shows every Sp
 | ZX Spectrum | [Bright Spark](sinclair-zx-spectrum/games/bright-spark/brief.md) | Seven replacement lessons published |
 | ZX Spectrum | [Volley](sinclair-zx-spectrum/games/volley/brief.md) | Eight approved lessons published; [prototype and teaching record](sinclair-zx-spectrum/games/volley/prototype.md) |
 | ZX Spectrum | [Touchdown](sinclair-zx-spectrum/games/touchdown/brief.md) | Moving lander and landscape scope agreed; [six-stage prototype](sinclair-zx-spectrum/games/touchdown/prototype.md) played; [eleven-lesson brief](sinclair-zx-spectrum/games/touchdown/lesson-brief.md) proposed for review |
+| NES | [Dash](nintendo-entertainment-system/games/dash/brief.md) | Rebuild agreed 1 December 2026 as a scrolling cross-country race on NROM; [plan](../plans/2026-12-01-dash-rebuild.md) and [art board](nintendo-entertainment-system/games/dash/art-board/README.md); the current 17 lessons stay published until it lands |
 
 | ZX Spectrum | [Tail Chase](sinclair-zx-spectrum/games/tail-chase/brief.md) | Native prototype accepted; [execution record](sinclair-zx-spectrum/games/tail-chase/prototype.md); [twelve checkpoints and ten published lessons](sinclair-zx-spectrum/games/tail-chase/lessons.md) |
 
@@ -94,7 +95,7 @@ with Blitz and other languages following the same evidence-led method.
 | ZX Spectrum | [Three in a Row](sinclair-zx-spectrum/games/three-in-a-row/brief.md) |
 | ZX Spectrum | [Yearfall](sinclair-zx-spectrum/games/yearfall/brief.md) |
 
-Additional designs without a `brief.md` are [Blockstorm](sinclair-zx-spectrum/games/blockstorm/spec.md) and [Dorin](sinclair-zx-spectrum/games/dorin/spec.md). The [NES Dash investigation](nintendo-entertainment-system/games/dash/design-stress-2026-07-05.md) also remains useful review evidence. Other files beside the briefs contain specific game specifications, prototype observations or development plans. Source and executable evidence remain in the sample repository; this directory does not prove the current build or playability of a game.
+Additional designs without a `brief.md` are [Blockstorm](sinclair-zx-spectrum/games/blockstorm/spec.md) and [Dorin](sinclair-zx-spectrum/games/dorin/spec.md). The [July 2026 Dash design review](nintendo-entertainment-system/games/dash/design-stress-2026-07-05.md) remains review evidence beside Dash's brief. Other files beside the briefs contain specific game specifications, prototype observations or development plans. Source and executable evidence remain in the sample repository; this directory does not prove the current build or playability of a game.
 
 When a design is re-specified, replace obsolete passages and retire redundant companion files rather than appending amendment banners. Create new game briefs only for agreed review work, using the [brief specification](../specifications/brief.md).
 
