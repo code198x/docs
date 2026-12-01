@@ -1,6 +1,6 @@
 # Rebuild Dash: late-era art, a larger runner and scrolling levels
 
-Status: plan agreed 2026-12-01, all ten decisions settled. Next: step 1 records the brief, and step 2 starts the Build198x NES target.
+Status: plan agreed 2026-12-01, all ten decisions settled. Step 1 is done: the [brief](../platforms/nintendo-entertainment-system/games/dash/brief.md) records it. Next is step 2, the Build198x NES target.
 
 ## Why
 
@@ -93,8 +93,8 @@ Before the lessons are written, run a fresh design stress test on the five level
   - Keep the hurt flash within photosensitivity guidance. It's a small area, but today's 7.5 flashes per second deserves a check.
   - The browser player's keyboard and touch controls must suit a long scrolling game.
 - **Pattern Library and Vault:**
-  - Write up these techniques as NES patterns: the six-sprite character, column drawing for scrolling, the sprite-0 split, 16×16 blocks with attributes, palette swaps per level, and background-tile animation.
-  - Add or extend Vault entries for NROM and for the sprite-0 hit.
+  - Most of the techniques already have NES patterns and Vault entries, which the [brief](../platforms/nintendo-entertainment-system/games/dash/brief.md#learning-and-connections) lists and the lessons link to. They include the multi-sprite OAM pattern, the sprite-zero split, nametable scrolling, column feeding and the PPU entry.
+  - New work: an NROM Vault entry, and patterns for detecting NTSC or PAL, for animating background cells in a scrolling view, and for converting a stage from a PNG.
 - **An assist option:** a title-screen choice of a longer clock and more lives, for families and younger players.
 - **Design your own stage:** a closing unit in which learners draw a small PNG, one pixel per 16×16 block and one colour per block type. Build198x converts it to stage data, and they play the stage they made. The conversion extends [build198x#136](https://github.com/build198x/build198x/issues/136).
 - **Motion in the lessons:** movement can't be seen in a still. The units on acceleration, sprinting, jumping, forgiving jumps, scrolling and animation use short capture-scripted Emu198x clips beside their stills.
