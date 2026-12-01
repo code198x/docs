@@ -24,7 +24,7 @@ Dash is the NES course's first game. Its art is one-colour 8×8 tiles on a black
 1. **World theme and goal: originality.** *Agreed 2026-12-01:* Dash is a **cross-country race**. Each level is a stage through a different place, for example a meadow, a forest, a village, a coast, and a night run. Each stage ends at a **finish banner with tape**, with bunting and spectators near the end. The reason: a right-scrolling platformer ending at a flagpole, with brick blocks, coins, rounded hills, bushes and white clouds, reads as *Super Mario Bros.*, even though every pixel is original. Coins, bricks, the mine and the spikes are rethemed to fit the race, for example medals or tokens, hay bales or crates, rolling barrels, and hurdles or thorn hedges. Step 3 settles them, with an originality review against well-known games before the art is frozen.
 2. **How a level is won.** *Agreed 2026-12-01:* reach the finish tape before the stage clock runs out. Tokens add to the score, and five give a life. Time left at the finish becomes a bonus. Running out of time costs a life. The clock removes July's safe camping (F1).
 3. **Scroll direction.** *Agreed 2026-12-01:* right only. The camera follows the runner forwards and never moves back, like a race course, so new columns are only ever drawn on one side. Two-way scrolling can be an optional experiment.
-4. **Level length.** *Agreed 2026-12-01:* stages grow from three screens to six: 3, 4, 5, 6 and 6 screens of 256 px. A first-timer finishes stage 1 quickly, and length joins hazard speed and the clock in the difficulty curve. Level data costs about one byte per 16 px column.
+4. **Level length.** *Agreed 2026-12-01, then reopened the same day:* the starting point is stages that grow from three screens to six: 3, 4, 5, 6 and 6 screens of 256 px. The owner wants to consider longer stages, perhaps up to about twelve screens. Settle the lengths after the stage-1 playtests (step 5), using how long a first run takes and where players lose lives. The cartridge doesn't limit length, because level data costs about one byte per 16 px column. Any stage longer than about six screens gets a mid-stage checkpoint, a place to restart after losing a life, and that adds a unit.
 5. **The fixed status bar.** *Agreed 2026-12-01:* a split on sprite 0. The bar is background tiles at the top of the screen, showing the score, time, lives and stage. A sprite at its bottom edge triggers the PPU's sprite-0 hit, and the program then sets the playfield's scroll. The bar is 32 px tall, so the playfield sits on the 16×16 grid that palettes use.
 6. **Background animation while scrolling.** *Agreed 2026-12-01:* animate everything the budgets allow, using one general system: a list of animated cells, rewritten during vertical blank beside column drawing. In priority order:
    1. the finish banner
@@ -43,20 +43,20 @@ Dash is the NES course's first game. Its art is one-colour 8×8 tiles on a black
     | 1 See Your Character | 1 The cartridge and a palette |
     | 2 Controller Input | 4 Controller input |
     | 3 Jump | 8 Jumping |
-    | 4 Obstacle | 22 A rolling hazard |
-    | 5 Jump Sound | 11 Jump and land sounds |
-    | 6 Background Tiles | 12 Background tiles |
-    | 7 Platform Collision | 13 Standing on the ground |
-    | 8 Wall Collision | 14 Walls |
-    | 9 Collectible Items | 20 Tokens |
-    | 10 Score Display | 17 The status bar |
-    | 11 Collect Sound | 21 Collect sound |
-    | 12 Hazard Tiles | 23 Hazard blocks |
-    | 13 Three Lives | 24 Three lives |
-    | 14 Game Over Screen | 29 Game over and continue |
-    | 15 Title Screen + Restart | 28 Title screen |
-    | 16 Integration + Polish | 30 Polish |
-    | 17 The Last Yard | 31 The last yard |
+    | 4 Obstacle | 23 A rolling hazard |
+    | 5 Jump Sound | 12 Jump and land sounds |
+    | 6 Background Tiles | 13 Background tiles |
+    | 7 Platform Collision | 14 Standing on the ground |
+    | 8 Wall Collision | 15 Walls |
+    | 9 Collectible Items | 21 Tokens |
+    | 10 Score Display | 18 The status bar |
+    | 11 Collect Sound | 22 Collect sound |
+    | 12 Hazard Tiles | 24 Hazard blocks |
+    | 13 Three Lives | 25 Three lives |
+    | 14 Game Over Screen | 32 Game over and continue |
+    | 15 Title Screen + Restart | 30 Title screen |
+    | 16 Integration + Polish | 33 Polish |
+    | 17 The Last Yard | 34 The last yard |
 
 ## Carried over from the July design review
 
@@ -89,6 +89,10 @@ Before the lessons are written, run a fresh design stress test on the five level
 - **Pattern Library and Vault:**
   - Write up these techniques as NES patterns: the six-sprite character, column drawing for scrolling, the sprite-0 split, 16×16 blocks with attributes, palette swaps per level, and background-tile animation.
   - Add or extend Vault entries for NROM and for the sprite-0 hit.
+- **An assist option:** a title-screen choice of a longer clock and more lives, for families and younger players.
+- **Design your own stage:** a closing unit in which learners draw a small PNG, one pixel per 16×16 block and one colour per block type. Build198x converts it to stage data, and they play the stage they made. The conversion extends [build198x#136](https://github.com/build198x/build198x/issues/136).
+- **Motion in the lessons:** movement can't be seen in a still. The units on acceleration, sprinting, jumping, forgiving jumps, scrolling and animation use short capture-scripted Emu198x clips beside their stills.
+- **Debugging with the family's tools:** Asm198x writes Debug198x symbols and Emu198x reads them. One early unit teaches breakpoints, watching variables and stepping. Later units use them where bugs are likely: the camera, column drawing, the sprite-0 split and collision.
 - **Proof beyond one emulator:** confirm the sprite-0 split and frame timing in a second accurate emulator, and on real hardware via a flash cartridge if one is available.
 
 ## Proposed teaching order
@@ -103,31 +107,35 @@ One concept per unit. The count follows from that and isn't fixed. Each unit's p
 6. **Sprint** ★: holding B raises top speed.
 7. **Running animation** ★: a frame timer and a six-frame cycle.
 8. **Jumping:** velocity and gravity.
-9. **A jump that feels right** ★: holding A longer jumps higher.
-10. **Forgiving jumps** ★: grace after leaving an edge, and an early press counted on landing.
-11. **Jump and land sounds.**
-12. **Background tiles:** the nametable, 16×16 blocks and the attribute table, used to draw one screen.
-13. **Standing on the ground:** solid blocks, named size constants, and two-point checks at both feet.
-14. **Walls:** blocking sideways movement against solid blocks.
-15. **Scrolling** ★: the scroll register, a camera that follows the runner, two nametables.
-16. **A long level** ★: drawing new columns off-screen, and level data.
-17. **The status bar** ★: the sprite-0 split, and a decimal score and lives drawn in it.
-18. **The stage clock** ★: a decimal countdown, the time bonus, and losing a life when time runs out.
-19. **Same speed everywhere** ★: detecting NTSC or PAL at start-up, and tables for speeds, the clock and music.
-20. **Tokens:** objects placed from level data, collection, the sparkle and the "+1".
-21. **Collect sound.**
-22. **A rolling hazard:** an animated obstacle, damage and the hurt flash.
-23. **Hazard blocks:** blocks that hurt.
-24. **Three lives:** losing a life to a hazard or the clock, and an extra life for tokens.
-25. **The finish line** ★: ending a stage, and animating background tiles such as the banner.
-26. **Five stages** ★: stage tables, a palette per stage, faster hazards.
-27. **Pause** ★.
-28. **Title screen:** the logo and PRESS START.
-29. **Game over and continue.**
-30. **Polish:** dust and the extra scenery.
-31. **The last yard:** music and the ending, carrying over today's unit 17 tune sequencer.
+9. **Watching it work** ★: Emu198x with Debug198x symbols. Breakpoints, watching variables, and stepping through the jump.
+10. **A jump that feels right** ★: holding A longer jumps higher.
+11. **Forgiving jumps** ★: grace after leaving an edge, and an early press counted on landing.
+12. **Jump and land sounds.**
+13. **Background tiles:** the nametable, 16×16 blocks and the attribute table, used to draw one screen.
+14. **Standing on the ground:** solid blocks, named size constants, and two-point checks at both feet.
+15. **Walls:** blocking sideways movement against solid blocks.
+16. **Scrolling** ★: the scroll register, a camera that follows the runner, two nametables.
+17. **A long level** ★: drawing new columns off-screen, and level data.
+18. **The status bar** ★: the sprite-0 split, and a decimal score and lives drawn in it.
+19. **The stage clock** ★: a decimal countdown, the time bonus, and losing a life when time runs out.
+20. **Same speed everywhere** ★: detecting NTSC or PAL at start-up, and tables for speeds, the clock and music.
+21. **Tokens:** objects placed from level data, collection, the sparkle and the "+1".
+22. **Collect sound.**
+23. **A rolling hazard:** an animated obstacle, damage and the hurt flash.
+24. **Hazard blocks:** blocks that hurt.
+25. **Three lives:** losing a life to a hazard or the clock, and an extra life for tokens.
+26. **The finish line** ★: ending a stage, and animating background tiles such as the banner.
+27. **Checkpoints** ★, only if stages pass about six screens: a mid-stage restart point.
+28. **Five stages** ★: stage tables, a palette per stage, faster hazards.
+29. **Pause** ★.
+30. **Title screen:** the logo and PRESS START.
+31. **Assist option** ★: choosing a longer clock and more lives on the title screen.
+32. **Game over and continue.**
+33. **Polish:** dust and the extra scenery.
+34. **The last yard:** music and the ending, carrying over today's unit 17 tune sequencer.
+35. **Design your own stage** ★: drawing a stage as a PNG, converting it with Build198x, and playing it.
 
-Today's units 1–17 map onto these, and their audio material carries over where the code still fits. Today's unit 1 splits into the first three. Units 5, 6, 7, 9, 10, 15, 16, 17, 18, 19, 25, 26 and 27 are new. Units 13 and 14 replace the old collision units.
+Today's units 1–17 map onto these, and their audio material carries over where the code still fits. Today's unit 1 splits into the first three. Units 5, 6, 7, 9, 10, 11, 16, 17, 18, 19, 20, 26, 27, 28, 29, 31 and 35 are new. Units 14 and 15 replace the old collision units.
 
 ## Work, in order
 
@@ -139,15 +147,19 @@ Each step lands as its own pull request, and each says how it was verified.
    - The build fails on any broken limit.
    - Captures show each level, the title screen and the game-over screen within the tile, sprite and palette budgets.
    - Hazards stay readable in every palette.
-4. **Finish the whole game first** in code-samples: the final unit, playable from title to ending, with sprite-per-line and vertical-blank timing measured in Emu198x. *Verify:*
+4. **Build stage 1 completely** before the rest: the final art, movement, scrolling, the status bar and clock, one hazard, tokens and the finish. *Verify:*
+   - It runs within the tile, sprite and vertical-blank budgets, and the sprite-0 split holds.
+   - Scripted runs finish the stage, and lose a life to the hazard and to the clock.
+5. **Playtest stage 1 with real people:** a beginner, a child and a teacher, plus one beginner working through the first few lessons in draft. Record what each found hard or unclear, how long a first run took, and where lives were lost. Settle decision 4 from this. *Verify:* notes are written up in the Dash folder in `docs`, with the changes they caused.
+6. **Finish the whole game** in code-samples: the final unit, playable from title to ending, with sprite-per-line and vertical-blank timing measured in Emu198x. *Verify:*
    - It builds with Asm198x.
    - Scripted Emu198x runs, on both NTSC and PAL timing, reach the finish on every stage, lose a life on each hazard and to the clock, score past 99, pause, and continue after game over.
    - Stage times match between NTSC and PAL within a frame per second.
    - A second emulator, and real hardware where available, shows the same split and timing.
-5. **Stress-test the level design** with a fresh design-stress pass on all five levels, before units are derived. *Verify:* no BREAKS. Fix any BLEEDS or record why it stays.
-6. **Derive the units backwards** from the finished game, each a working subset with its snippets, capture scripts and proof manifest. *Verify:* `build-verification` and `executable-proof` pass in CI for every unit, and each capture script reaches its stated result.
-7. **Write the lessons** to the [unit specification](../specifications/unit.md), with predict, trace and change questions where they help. Link the movement units to Game Feel. Recapture every image from the scripts. Add redirects. *Verify:* `npm run check:release` passes in the website, and every old Dash address resolves.
-8. **Patterns, Vault and pages:**
+7. **Stress-test the level design** with a fresh design-stress pass on all five levels, before units are derived. *Verify:* no BREAKS. Fix any BLEEDS or record why it stays.
+8. **Derive the units backwards** from the finished game, each a working subset with its snippets, capture scripts and proof manifest. *Verify:* `build-verification` and `executable-proof` pass in CI for every unit, and each capture script reaches its stated result.
+9. **Write the lessons** to the [unit specification](../specifications/unit.md), with predict, trace and change questions where they help. Link the movement units to Game Feel. Recapture every image from the scripts, with short clips for the units that teach motion. Add redirects. *Verify:* `npm run check:release` passes in the website, and every old Dash address resolves.
+10. **Patterns, Vault and pages:**
    - Add the NES patterns and Vault entries listed above.
    - Update the homepage strip, the Dash landing page and the NES system page with new captures.
    - Check the browser player's controls for the new game.
@@ -157,5 +169,5 @@ Order of landing: code-samples before the website, because the site builds its l
 ## Risks
 
 - **The tile budget.** Scrolling, a new theme, more scenery and the game-over screen all compete for 256 tiles. Step 3 gives the real count before any lesson depends on it.
-- **The sprite-0 split** is timing-sensitive. Step 4 proves it in two emulators, and on hardware where possible.
-- **Scope.** The course grows from 17 units to about 31. Keep each unit to one concept, and resist adding features after step 4.
+- **The sprite-0 split** is timing-sensitive. Steps 4 and 6 prove it in two emulators, and on hardware where possible.
+- **Scope.** The course grows from 17 units to about 35, one fewer if no stage needs checkpoints. Keep each unit to one concept, and resist adding features after the stage-1 playtests.
