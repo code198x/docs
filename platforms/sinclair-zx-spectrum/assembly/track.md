@@ -28,12 +28,13 @@ prerequisites in the tree. A proposal follows whatever teaches what it needs;
 a prerequisite nothing teaches yet is reported as a gap, to be taught by the
 proposal itself or by an earlier production.
 
-Every step is a [finished game, not a tech demo](../../../PROJECT.md#entry-and-progression).
-Sound, loaders and timing tricks enter the track inside a production that
-needs them. Meet Assembly is the one exception: a teaching module of guided
-exercises that leads into Meteor Storm, the track's first game, as the
-[charter](../../../PROJECT.md#entry-and-progression) allows for a track's
-opening. Every new game is original: the suggested rebuilds of published
+Games are the spine, and [courses sit between them](../../../PROJECT.md#entry-and-progression):
+short machine, asset and design courses with every stage checked in the
+browser. Meet Assembly is the track's first course and leads into its first
+game. Supporting machinery, such as paging, sound drivers and loaders, can be
+taught in a course that a game then assumes. The Spectrum pilots courses first,
+with 128K paging and a sprite the Spectrum can show
+([pilot plan](../../../plans/2026-12-01-course-pilot.md)). Every new game is original: the suggested rebuilds of published
 BASIC games were withdrawn. A rebuild needs its own agreed teaching purpose, as
 the charter requires for any revisit.
 
