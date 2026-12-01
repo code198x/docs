@@ -1,6 +1,6 @@
 # Rebuild Meteor Storm: a scrolling voyage on the 128K
 
-Status: in discussion. Decisions 1 to 8 are agreed; the rest are open and are settled one at a time with the owner.
+Status: in discussion. Decisions 1 to 9 are agreed; the rest are open and are settled one at a time with the owner.
 
 ## Why
 
@@ -46,5 +46,133 @@ The [Spectrum skill tree](../platforms/sinclair-zx-spectrum/curriculum.md) place
    - A different theme for each of the five places, changing as the ship crosses into it, so the music marks the journey's progress.
    - A title tune and a game-over phrase.
    - Every tune is our own or clearly licensed, with its provenance kept beside the source.
-9. **Machines: 128K models, and the 48K.** Open.
-10. **Unit addresses:** where each of today's 36 units redirects. Open.
+9. **Machines.** *Agreed 2026-12-01:* every 128K model and the Pentagon: the 128, +2, +2A and +3, and the Pentagon 128.
+   - Timing comes from the frame interrupt rather than cycle counting, so the game plays the same on each.
+   - The course notes where the models differ: memory contention and paging details.
+   - Every model gets test runs. Emu198x has machine crates for the 128K, the Amstrad +2A and +3 class, and the Pentagon 128.
+   - No 48K version.
+10. **Unit addresses.** *Proposed:* each old address redirects to the nearest rebuilt unit when the rebuild is published. Several of today's units teach first-game fundamentals (pixel addressing, the frame interrupt, object pools) that move to the new opening game. When that game's units exist, point those redirects at them instead, and update this table with any change to the teaching order.
+
+    | Old unit | Redirects to new unit |
+    |---|---|
+    | 01 Carry a pixel into the next byte | 6 The ship |
+    | 02 Prepare eight horizontal positions | 6 The ship |
+    | 03 Find a pixel in Spectrum memory | 6 The ship |
+    | 04 Draw the whole ship | 6 The ship |
+    | 05 Erase before moving | 2 Double buffering |
+    | 06 Give the interrupt a small job | 21 AY music on interrupts |
+    | 07 Count frames, choose updates | 25 Measuring the frame |
+    | 08 Put steering on the frame clock | 7 Light inertia |
+    | 09 Let a meteor move independently | 9 Meteors in sizes |
+    | 10 Distinguish a hit from a near miss | 11 Hits and near misses |
+    | 11 Give the game clear phases | 13 Lives and checkpoints |
+    | 12 Give each object a record | 9 Meteors in sizes |
+    | 13 Walk the pool and reuse a slot | 9 Meteors in sizes |
+    | 14 Make a storm with an end | 20 The storm's heart |
+    | 15 Give meteors a gentle drift | 19 The nebula |
+    | 16 Collect something worth the risk | 12 Stars and scoring |
+    | 17 Turn a score into readable digits | 5 The side panel |
+    | 18 Measure time without counting distance | 25 Measuring the frame |
+    | 19 Show seconds and hundredths | 5 The side panel |
+    | 20 Hold Space to boost | 8 Boost |
+    | 21 Draw once, check twice | 2 Double buffering |
+    | 22 Keep the best time and score | 26 Title, loading screen and best score |
+    | 23 Make the instructions fit | 26 Title, loading screen and best score |
+    | 24 Turn a click into a tone | 23 Effects on the third channel |
+    | 25 Give every event a sound | 23 Effects on the third channel |
+    | 26 Pay for sound in the frame | 25 Measuring the frame |
+    | 27 Break the ship apart | 11 Hits and near misses |
+    | 28 Colour the storm by place | 16 Places |
+    | 29 Chain storms into a voyage | 14 The route |
+    | 30 Let the score outgrow a byte | 12 Stars and scoring |
+    | 31 Reward each storm cleared | 15 Forks |
+    | 32 Make each storm harder | 17 The dense belt |
+    | 33 Remember the furthest storm | 27 Game over and continuing |
+    | 34 Let the title play itself | 26 Title, loading screen and best score |
+    | 35 Draw a loading screen | 26 Title, loading screen and best score |
+    | 36 Keep and share the game | 29 Releasing the game |
+
+## Carried over from today's game
+
+- **The feel the owner accepted after native play:** scattered meteors at independent speeds, stars worth the risk, unlimited boost, and screen motion as travel, not gravity. The rebuild keeps these where its new design allows.
+- **C05,** the queued profiling companion for today's unit 20, folds into the rebuild's "Measuring the frame" unit or closes with a note.
+- **The shadow screen's source:** the Spectrum tree marks 128K screen switching as needing a primary source. Find one before any lesson relies on it.
+
+## Limits every step must keep
+
+- **Frame time:** scrolling, masked sprites, the AY player and game logic must fit the frame budget on every supported model. Measure the worst case in Emu198x for each one.
+- **Memory:** the 128K's pages hold the two screens, the backdrop tiles for five places, the sprites, the route data and five themes. Map the pages before the art is final.
+- **Colour:** the play area uses one ink and paper at a time; only the panel and title use full colour.
+- **Sound:** three AY channels, two for music and one for effects.
+- **Taught code only:** every listing contains only code that unit, an earlier unit or an earlier game has taught.
+
+## Also in scope
+
+- **Pause,** and the **assist option** of decision 6.
+- **Accessibility:** meteors must read by shape and brightness against each place's backdrop, the ring shadow's sweep must stay fair and within photosensitivity guidance, and the game's state must be clear without sound.
+- **Debugging with the family's tools:** one early unit uses Emu198x with Debug198x symbols; later units use them for the scroll, the double buffer and the route data.
+- **Motion in the lessons:** the units on scrolling, inertia, boost and each place use short capture-scripted clips beside their stills.
+- **Design your own place:** a closing unit in which learners draw a place as a small PNG, convert it to tiles and route data with Build198x, and fly through it.
+- **Pattern Library and Vault:** write up shadow-screen double buffering, vertical software scrolling and AY music on interrupts as Spectrum patterns; add or extend a Vault entry for the Pentagon.
+- **Proof beyond one emulator:** confirm timing on each model in a second accurate emulator, and on real hardware where available.
+
+## Proposed teaching order
+
+One concept per unit. The count follows from that and isn't fixed. Units build on the earlier games' code and say which game taught each technique they use.
+
+1. **Two screens:** the 128K's pages and the shadow screen.
+2. **Double buffering:** drawing on the hidden screen and switching.
+3. **A backdrop from tiles:** one place's tile map.
+4. **Scrolling the backdrop.**
+5. **The side panel:** the play area and the full-colour panel.
+6. **The ship:** a masked sprite.
+7. **Light inertia:** sideways speed in fixed point.
+8. **Boost:** doubling the scroll.
+9. **Meteors in sizes:** masked sprites of several sizes from an object pool.
+10. **Watching it work:** Emu198x with Debug198x symbols.
+11. **Hits and near misses.**
+12. **Stars and scoring.**
+13. **Lives and checkpoints.**
+14. **The route:** level data for a hand-built course.
+15. **Forks:** choosing a path, and the richer-fork bonus.
+16. **Places:** colour and backdrop by place.
+17. **The dense belt.**
+18. **The ring planet's shadow:** a sweeping light.
+19. **The nebula:** drag and drift.
+20. **The storm's heart:** and clear space.
+21. **AY music on interrupts.**
+22. **A theme per place.**
+23. **Effects on the third channel.**
+24. **The voyage map** in the panel.
+25. **Measuring the frame:** keeping the scroll smooth on every model.
+26. **Title, loading screen and best score.**
+27. **Game over and continuing.**
+28. **Polish:** pause and the remaining details.
+29. **Releasing the game:** tape and disk images.
+30. **Design your own place.**
+
+## Work, in order
+
+Each step lands as its own pull request, and each says how it was verified.
+
+1. **Record the agreed plan** in a rewritten Meteor Storm `brief.md`, keeping the accepted prototype's record as history. Update the `work.md` entry.
+2. **Graphics tooling:** file and build a Build198x `image` target for Spectrum tiles and masked sprites. *Verify:* it converts the art board's sources to byte-identical data.
+3. **Art board:** a standalone 128K program showing the target look: a scrolling place with the side panel, masked meteors in sizes, the ship and the title. Its generator refuses to build anything that breaks a limit. *Verify:* captures on every supported model, with the frame time measured.
+4. **Prototype:** one place with scrolling, the ship, meteors, stars and a checkpoint. *Verify:* scripted runs cross the place and lose a life, on every model.
+5. **Playtest with real people:** a beginner, a child and a teacher. Record how the voyage feels, where it frustrates, and how forks are chosen. *Verify:* notes in the Meteor Storm folder in `docs`, with the changes they caused.
+6. **Finish the whole game** once the earlier games it builds on exist. *Verify:* it builds with Asm198x; scripted Emu198x runs on every model complete the voyage by each fork, lose lives, continue and reach game over; frame time and memory are measured.
+7. **Stress-test the five places.** *Verify:* no BREAKS. Fix any BLEEDS or record why it stays.
+8. **Derive the units backwards** from the finished game. *Verify:* CI builds and proves every unit.
+9. **Write the lessons,** recapture every image and clip, and add the redirects. *Verify:* `npm run check:release` passes in the website, and every old Meteor Storm address resolves.
+10. **Patterns, Vault and pages.**
+
+Steps 2 to 5 stand alone, so they can run before the earlier games exist.
+
+## Risks
+
+- **Frame time.** Scrolling plus masked sprites is the costliest drawing on the Spectrum. Step 3 measures it on every model before the design depends on a frame rate.
+- **Model differences.** Contended memory differs between the Sinclair and Amstrad 128Ks, and the Pentagon has none. Timing from the frame interrupt keeps play the same; the art board proves it.
+- **The ring shadow.** A hazard you can only see in a sweeping light must stay fair. The playtest checks it.
+- **Memory.** Five places of tiles and five themes must fit the pages alongside two screens.
+- **Waiting on other games.** The finished game depends on several earlier games; its standalone steps keep moving meanwhile.
+- **Scope.** About 30 units. Keep each to one concept.
