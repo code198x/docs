@@ -83,7 +83,12 @@ No further BASIC game is commissioned. Progression work deepens the existing gam
 
 Spectrum assembly grows from the open techniques in the [Spectrum skill tree](platforms/sinclair-zx-spectrum/curriculum.md), as the [track page](platforms/sinclair-zx-spectrum/assembly/track.md) explains. Meet Assembly and Meteor Storm are published. Each further production is agreed through its own brief.
 
-The next assembly game is agreed: [Allotment](platforms/sinclair-zx-spectrum/games/allotment/brief.md) (working title), which teaches the tile-map techniques. Its next step is a native prototype of the central planting decision. The flooded-complex brief (docs#324) follows it in the tree and still needs ROM routines, which its brief must teach.
+Two productions are agreed, and the next step for each is a native prototype:
+
+- [Allotment](platforms/sinclair-zx-spectrum/games/allotment/brief.md) (working title), the next assembly game, which teaches the tile-map techniques. Prototype the central planting decision.
+- [Signwriter](platforms/sinclair-zx-spectrum/games/signwriter/brief.md), the BASIC screen and character designer that closes the BASIC track, with an optional stage that saves to SD on a DivMMC.
+
+The flooded-complex brief (docs#324) follows Allotment in the tree and still needs ROM routines, which its brief must teach.
 
 Ready to start, one website pull request each. After each one, update the skill tree in the same session so its website check stays green.
 
@@ -91,11 +96,7 @@ Ready to start, one website pull request each. After each one, update the skill 
 2. Merge the "Reading a board" and "Reading hidden information" threads into "Reading a world".
 3. Mine the old assembly Meet the Machine units for experiments worth keeping, then retire the module with redirects.
 
-Waiting for the owner:
-
-1. **The Signwriter brief**, the BASIC tool that closes the BASIC track, with its optional DivMMC save exercise.
-2. **The Spectrum Next tracks.** Their techniques in the tree are a first draft.
-3. **The track page's [open questions](platforms/sinclair-zx-spectrum/assembly/track.md#open-questions):** whether Meet Assembly ends in a game, and whether the Next needs its own Z80N introduction.
+The Spectrum Next tracks stay as a map in the tree: NextBASIC, and Z80N assembly, which a reader enters from Meet Assembly or from its own entry, Meet the Next. No Next brief is written until Next programs can be run and checked (Emu198x has no Next machine) and primary sources for the hardware are in `reference/`.
 
 Later, render the tree on the site from published productions only.
 

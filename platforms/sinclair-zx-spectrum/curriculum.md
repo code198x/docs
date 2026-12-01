@@ -100,7 +100,7 @@ Boards, maps, rooms, hidden information, and what the player can and cannot see.
 
 Variables, arrays, records, pools, memory layout, encoding, compression and paging.
 
-14 techniques, 6 open.
+14 techniques, 5 open.
 
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
@@ -108,7 +108,7 @@ Variables, arrays, records, pools, memory layout, encoding, compression and pagi
 | Memory map | Machine briefing |  | Meet the Machine |
 | BASIC variables and input | Sinclair BASIC |  | Meet BASIC |
 | BASIC circular storage | Sinclair BASIC |  | Tail Chase |
-| Z80 registers memory | Z80 assembly |  | Meet Assembly |
+| Z80 registers memory | Z80 assembly, Spectrum Next: Z80N assembly |  | Meet Assembly, Meet the Next |
 | Debugging with evidence | Z80 assembly | Z80 registers memory | Meet Assembly |
 | Object pools | Z80 assembly | Z80 registers memory | Meteor Storm |
 | Rotation tables | Z80 assembly | Z80 registers memory | *open slot* |
@@ -116,7 +116,7 @@ Variables, arrays, records, pools, memory layout, encoding, compression and pagi
 | Compressed levels (needs source) | Z80 assembly | Text compression, World data | *open slot* |
 | NextBASIC editing | Spectrum Next: NextBASIC |  | NextBASIC entry game |
 | Memory banks BASIC | Spectrum Next: NextBASIC | NextBASIC editing | *open slot* |
-| Z80N instructions | Spectrum Next: Z80N assembly | Z80 registers memory | *open slot* |
+| Z80N instructions | Spectrum Next: Z80N assembly | Z80 registers memory | Meet the Next |
 | MMU paging | Spectrum Next: Z80N assembly | Next registers | *open slot* |
 
 ### Rules and their order
@@ -253,14 +253,14 @@ Dealing with people: menus, editing, text entry, mice, windows and on-machine ed
 
 What the machine provides: ROM routines, operating system calls, libraries, files and multitasking.
 
-4 techniques, 4 open.
+4 techniques, 3 open.
 
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
 | BASIC calling machine code | Sinclair BASIC | BASIC variables and input | *open slot* |
 | ROM routines | Z80 assembly | Z80 registers memory | *open slot* |
 | NextZXOS calls | Spectrum Next: NextBASIC | NextBASIC editing | *open slot* |
-| Next registers | Spectrum Next: Z80N assembly | Z80N instructions | *open slot* |
+| Next registers | Spectrum Next: Z80N assembly | Z80N instructions | Meet the Next |
 
 ### Beyond the machine
 
@@ -345,9 +345,9 @@ flowchart TD
   basic_sonar --> basic_the_caverns
   basic_three_in_a_row --> basic_the_caverns
   basic_the_caverns --> basic_yearfall
-  basic_locksmith -.-> basic_signwriter
-  basic_touchdown -.-> basic_signwriter
-  basic_meet_basic -.-> basic_signwriter
+  basic_touchdown --> basic_signwriter
+  basic_locksmith --> basic_signwriter
+  basic_meet_basic --> basic_signwriter
 ```
 
 | Production | Kind | Status | Branches | Follows | Introduces |
@@ -369,7 +369,7 @@ flowchart TD
 | Yearfall | game | Published | Rules and their order, Interfaces | The Caverns | BASIC resource budgets, BASIC number editing |
 | Night Patrol | game | Published | Minds, Reading a world |  | BASIC sightlines, BASIC map collision |
 | Sinclair BASIC reference lessons | reference | Published |  |  |  |
-| Signwriter | tool | Proposal | Interfaces, Drawing the screen, Beyond the machine | Locksmith (derived), Touchdown (derived), Meet BASIC (derived) | BASIC on machine editor, BASIC drawn titles, SD storage esxDOS |
+| Signwriter | tool | Agreed | Interfaces, Drawing the screen, Beyond the machine | Touchdown, Locksmith, Meet BASIC | BASIC on machine editor, BASIC drawn titles, SD storage esxDOS |
 
 Notes:
 
@@ -424,7 +424,7 @@ Retiring: Meet the Machine (assembly experiments).
 
 ### Spectrum Next: NextBASIC
 
-An independent entry for the Spectrum Next. First draft for review.
+An independent entry for the Spectrum Next. The working map: no brief until Next programs can be run and checked and primary sources are in reference/.
 
 Detail: [assembly/track.md#post-period-enhancements](assembly/track.md#post-period-enhancements)
 
@@ -443,21 +443,25 @@ Notes:
 
 ### Spectrum Next: Z80N assembly
 
-Next hardware from assembly, after Z80 basics. First draft for review. Evidence: the SpecNext wiki snapshot in reference/ (contextual; primary sources still to collect).
+Next hardware from assembly, with its own entry, Meet the Next. The working map: no brief until Next programs can be run and checked and primary sources are in reference/. Evidence so far: a SpecNext wiki snapshot in reference/ (contextual).
 
 Detail: [assembly/track.md#post-period-enhancements](assembly/track.md#post-period-enhancements)
 
 ```mermaid
 flowchart TD
+  next_z80n_meet_the_next["Meet the Next"]
   next_z80n_route_planner["Scrolling route-planning game"]
+  next_z80n_meet_the_next -.-> next_z80n_route_planner
 ```
 
 | Production | Kind | Status | Branches | Follows | Introduces |
 |---|---|---|---|---|---|
-| Scrolling route-planning game | game | Proposal | Drawing the screen |  | Layer 2, Hardware scrolling, Clip windows |
+| Meet the Next | teaching | Proposal | Where the data lives, The system underneath |  | Z80 registers memory, Z80N instructions, Next registers |
+| Scrolling route-planning game | game | Proposal | Drawing the screen | Meet the Next (derived) | Layer 2, Hardware scrolling, Clip windows |
 
 Notes:
 
+- **Meet the Next**: The Z80N track's own entry: Z80 basics on the Next, then what Z80N and the Next registers add. Readers who finished Meet Assembly already have the Z80 basics, which both modules teach.
 - **Scrolling route-planning game**: The candidate named in the post-period direction.
 
 ## Gaps in proposals
@@ -468,7 +472,6 @@ Techniques a proposal needs that no production introduces yet. Each is either ta
 - **Beeper music editor** needs Two channel beeper music, On machine editor.
 - **Enhanced sound production** needs AY music on interrupts.
 - **Eight by One** needs Contended memory, Attribute clash handling.
-- **Scrolling route-planning game** needs Next registers.
 - **Beeper music editor** waits for a game to sit beside.
 - **Enhanced sound production** waits for a game to sit beside.
 - **Eight by One** waits for a game to sit beside.

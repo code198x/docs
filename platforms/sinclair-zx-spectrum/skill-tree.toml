@@ -36,13 +36,13 @@ note = "Meet Assembly and Meteor Storm are published. Every other technique is a
 id = "next-basic"
 name = "Spectrum Next: NextBASIC"
 owner = "assembly/track.md#post-period-enhancements"
-note = "An independent entry for the Spectrum Next. First draft for review."
+note = "An independent entry for the Spectrum Next. The working map: no brief until Next programs can be run and checked and primary sources are in reference/."
 
 [[track]]
 id = "next-z80n"
 name = "Spectrum Next: Z80N assembly"
 owner = "assembly/track.md#post-period-enhancements"
-note = "Next hardware from assembly, after Z80 basics. First draft for review. Evidence: the SpecNext wiki snapshot in reference/ (contextual; primary sources still to collect)."
+note = "Next hardware from assembly, with its own entry, Meet the Next. The working map: no brief until Next programs can be run and checked and primary sources are in reference/. Evidence so far: a SpecNext wiki snapshot in reference/ (contextual)."
 
 # ---------------------------------------------------------------- techniques: machine briefing
 
@@ -319,6 +319,7 @@ note = "USR and bounded machine-code helpers, if the deferred performance-revisi
 id = "z80-registers-memory"
 branch = "data"
 track = "assembly"
+shared_with = ["next-z80n"]
 
 [[technique]]
 id = "screen-bytes"
@@ -1129,7 +1130,12 @@ id = "basic/signwriter"
 name = "Signwriter"
 kind = "tool"
 track = "basic"
-status = "proposal"
+status = "agreed"
+after = [
+  { production = "basic/touchdown", thread = "Drawing the screen", why = "design the user-defined graphics Touchdown typed in as bytes" },
+  { production = "basic/locksmith", thread = "Interfaces", why = "edit a picture with the single-key commands and checked input Locksmith used" },
+  { production = "basic/meet-basic", thread = "Beyond the machine", why = "save work to tape and load it back, as Meet BASIC's programs did" },
+]
 proposal = "games/signwriter/brief.md"
 introduces = ["basic-on-machine-editor", "basic-drawn-titles", "sd-storage-esxdos"]
 note = "Screen and character designer whose output gives Volley, Brick Bash and Sonar loading screens and drawn titles, with an optional DivMMC save-and-reopen exercise."
@@ -1229,6 +1235,15 @@ track = "next-basic"
 status = "proposal"
 introduces = ["nextbasic-editing", "hardware-sprites-basic"]
 note = "A small finished game using hardware sprites, as the post-period direction sets out."
+
+[[production]]
+id = "next-z80n/meet-the-next"
+name = "Meet the Next"
+kind = "teaching"
+track = "next-z80n"
+status = "proposal"
+introduces = ["z80-registers-memory", "z80n-instructions", "next-registers"]
+note = "The Z80N track's own entry: Z80 basics on the Next, then what Z80N and the Next registers add. Readers who finished Meet Assembly already have the Z80 basics, which both modules teach."
 
 [[production]]
 id = "next-z80n/route-planner"
