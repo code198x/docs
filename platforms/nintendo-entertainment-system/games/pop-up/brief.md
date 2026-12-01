@@ -4,7 +4,7 @@ Format: [Game brief](../../../../specifications/brief.md)
 
 | | |
 |---|---|
-| **Status** | Proposal, 1 December 2026. The concept was chosen by the owner the same day; the brief awaits review. |
+| **Status** | Proposal, 1 December 2026. The owner chose the concept the same day and asked for it to be pushed further: critter types, a score and high score, a chain multiplier, tune rounds, a finale critter and overtime. The brief awaits review. |
 | **System / track** | Nintendo Entertainment System / 6502 assembly (ca65 syntax) |
 | **Position** | The first of four new games before [Dash, rebuilt](../dash/brief.md), following Meet the Machine. The [skill tree](../../curriculum.md) sets the order. |
 | **Target** | NES or Famicom, NTSC (PAL runs, slower; see exclusions); one standard controller; NROM cartridge (32 KB program, 8 KB tile data) |
@@ -12,30 +12,66 @@ Format: [Game brief](../../../../specifications/brief.md)
 
 ## Experience and scope
 
-Critters pop out of six holes in a vegetable patch, and the player bonks them before they duck back down. The holes are laid out like the controller: four in a cross on the left for the D-pad, and two on the right for B and A. Each button bonks its own hole. Moment to moment, the player watches for the next critter, reaches for the matching button, and decides whether a critter that has been up a while is still worth chasing. A round is ten bonks. Each round brings critters up faster and for less time.
+Critters pop out of six holes in a vegetable patch, and the player bonks them before they duck back down. The holes are laid out like the controller: four in a cross on the left for the D-pad, and two on the right for B and A. Each button bonks its own hole. Each hole also has its own note, so the patch is an instrument as well as a target.
 
+Moment to moment, the player watches for the next critter and reaches for its button. They also judge what they see:
+- a gold critter is worth chasing across the pad
+- a helmeted one needs a second bonk
+- a friendly one must be left alone
+
+Across a game, the chain multiplier pulls them towards riskier, faster play. The tune rounds ask them to listen as well as look. Round 8 ends with a finale critter, and overtime then runs for score until the misses run out.
+
+- **Critters.** Each type arrives in a round of its own, and later rounds mix them:
+
+  | Critter | First round | Rule |
+  |---|---|---|
+  | Plain | 1 | One bonk. |
+  | Gold | 3 | Up only briefly; worth five times as much. |
+  | Helmeted | 5 | The first bonk knocks the helmet off; the second counts. |
+  | Friendly | 7 | Never bonk it. A bonk costs a miss and breaks the chain. Letting it duck is free. |
+
+- **Score and chain:**
+  - Every bonk scores, multiplied by the chain.
+  - The chain rises by one every five bonks in a row, up to ×4. A miss, a whiff or a bonked friendly resets it to ×1.
+  - The score, the chain and the high score are shown in digits. The high score lasts until the console is switched off.
+- **Rounds:**
+  - A round is ten bonks; friendly critters don't count.
+  - Each round's pops come from its own table, faster each round.
+  - Patterns are fixed, so practice pays, as in an arcade game you learn.
+- **Tune rounds.** After rounds 2, 4 and 6:
+  - Critters pop in time with a short tune, and each bonk plays its hole's note, so bonking along plays the tune.
+  - A tune round can't be lost, and misses don't count against the player.
+  - Every bonk scores, and a perfect tune earns a large bonus.
+  - The three tunes are original and use only the six hole notes.
+- **Finale.** Round 8 ends with a big critter that burrows from hole to hole and sends plain and friendly decoys up while it moves. It takes three bonks, and each bonk speeds it up.
+- **Overtime.** After the finale, play continues with no round limit. The round tables repeat at top speed, mirrored left to right on each pass, until the fifth miss.
 - **Feedback:**
-  - A critter peeks before it pops up fully, so the eye has a moment to find it.
-  - A bonk shows a star and a dizzy critter, with a sound.
-  - Every hole has its own pop-up note, rising from the bottom of the cross to A, so sound points the player at the right hole.
-  - A bonk on an empty hole is a whiff: a dull sound, and the mallet needs a moment before it can swing again.
-  - A critter that ducks away untouched is a miss, with its own sound.
-- **Progress:** three rows of pips drawn on the field: ten for bonks in this round, five for misses, and eight for rounds.
-- **Failure and retry:** five misses ends the game. Start plays again from round 1.
-- **Ending:** clearing round 8 wins, with a short tune and a garden full of dizzy critters. Start plays again.
-- **Content scale:** eight rounds. A winning game should take about three minutes, so a lost game is quick to retry.
-- **Finished-game promise:** the field, six holes, all eight rounds, misses and game over, the win, and sound for every event. Stage 16 of the sequence fulfils it.
+  - A critter peeks before it pops up fully.
+  - A bonk shows a star, a dizzy critter and the points scored.
+  - A whiff makes a dull sound, and the mallet needs a moment before it can swing again.
+  - A miss has its own sound, and the chain counter drops back visibly.
+- **Progress:** pips on the field show the bonks in this round and the misses left.
+- **Failure and retry:**
+  - Five misses ends the game, in any round or in overtime.
+  - Start plays again from round 1, keeping the high score.
+- **Content scale:**
+  - eight rounds, three tune rounds, the finale and overtime
+  - a run to the finale should take about six minutes; overtime is open-ended
+- **Finished-game promise:** all eight rounds with every critter type, the three tune rounds, the finale, overtime, score, chain and high score, game over, and sound for every event. Stage 23 of the sequence fulfils it.
 - **Deliberate exclusions:**
-  - **A score in digits.** The pips carry progress; the next game teaches decimal counting and text.
-  - **A title screen and pause.** The next game teaches game states. Pop-up has only "playing" and "finished", held in one flag.
+  - **A title screen and pause.** The next game teaches game states. Pop-up has only "playing" and "finished", held in one flag, and starts the instant it's switched on.
+  - **Random pops.** The next game teaches random numbers, where moving objects need them. Pop-up's fixed patterns are a design choice in themselves: rounds you can learn and master.
   - **Animation cycles.** A critter changes look between peeking, up and dizzy, but nothing loops. The third game teaches animation.
-  - **Equal speed on PAL.** Timings are counted in frames and tuned on NTSC. On a PAL console the game runs about a sixth slower, which is still playable. Dash, rebuilt, teaches detecting the region and adapting.
+  - **Equal speed on PAL.** Timings are counted in frames and tuned on NTSC. On a PAL console the game, tunes included, runs about a sixth slower. It's still playable, and still in time with itself. Dash, rebuilt, teaches detecting the region and adapting.
   - **Two players, and drawing your own art.** Graphics conversion arrives in the third game. Until then the lessons supply converted art.
 - **Design risks:**
-  - **Mashing.** Pressing every button at once would bonk anything that appears. The whiff pause is the answer, and the playtest checks that mashing loses to watching.
-  - **Sprite limits.** The middle row holds four holes. Pop-up allows at most three critters up at once, so a row never needs more than eight sprites, the bonk star included.
-  - **Fairness.** Two critters on opposite sides at speed may be unreachable. The playtest sets the round timings, and each round's table can widen the gap between pops.
-  - **A first game that feels small.** The look, the sound and the speed-up must carry it. The art board is checked against the 1982–83 polish bar before lessons are written.
+  - **Mashing.** Pressing every button would bonk anything that appears. The whiff pause, the chain reset and the friendly critter each punish it. The playtest checks that mashing scores far less than watching.
+  - **Sprite limits.**
+    - The middle row holds four holes. At most three critters are up at once, so a row needs at most eight sprites, the bonk star included.
+    - The finale critter is four sprites wide. While it's up, at most one decoy shares its row.
+  - **Fairness.** Two critters on opposite sides at speed may be unreachable. The playtest sets each round's table, and the tables can widen the gap between pops.
+  - **Overtime that is memorised.** Fixed tables, mirrored, may become rote for the best players. That's acceptable for a first game; random overtime is a natural exercise once the next game teaches random numbers.
+  - **Tune rounds that feel unfair.** A tune's rhythm may be faster than its pops can be reached. The tunes are written for the hole layout and playtested.
 
 ### Nearest authored games
 
@@ -45,10 +81,10 @@ Inspected:
 - the published Meteor Storm course on the Spectrum
 
 How they compare:
-- **Reflex** times one reaction to one signal. Pop-up asks where as well as when, across six targets at once, with a round structure and an ending.
+- **Reflex** times one reaction to one signal. Pop-up asks where as well as when, and whether to strike at all, across six targets, with a score, rounds and an ending.
 - **Dash and Meteor Storm** move a character around the screen. In Pop-up nothing moves under the player's control. The controller itself is the map.
 
-Pop-up belongs to the whack-a-mole genre. Its critters, garden and hole layout are original.
+Pop-up belongs to the whack-a-mole genre. Its critters, garden, hole layout, tune rounds and finale are original.
 
 ## Learning and connections
 
@@ -56,25 +92,28 @@ Pop-up belongs to the whack-a-mole genre. Its critters, garden and hole layout a
 - **Hardware:**
   - sprites in OAM, a buffer copied by DMA every frame, and a 16×16 critter built from four sprites at fixed places
   - the nametable, 16×16 blocks, and the attribute table's one palette per 16×16 area
-  - changing background tiles during vertical blank, for the pips
-  - APU pulse-channel sound effects, and a short tune played from a table
+  - changing background tiles during vertical blank, for pips, digits and the chain counter
+  - APU pulse-channel sound effects, and tunes played from a table
 - **Programming:**
   - a new press as distinct from a held button, from this frame's and last frame's controller bytes
   - per-hole timers counted in frames
-  - tables that set each round's timings
-  - a pseudo-random sequence from a shift register, once a fixed pattern proves too easy to learn
+  - tables that drive behaviour: hole positions, critter types, each round's pops and each tune
+  - printing digits from font tiles
+  - counting in decimal, one digit per byte, for the score and high score
+  - a multiplier applied by repeated adding
 - **Game design:**
   - telegraphing with a peek and a note
   - a cost for wild input
-  - a difficulty curve in eight steps
-  - a winnable ending
+  - risk and reward in the chain
+  - a difficulty curve in eight steps, with breathers between
+  - a climax, and an open-ended mode for mastery
 
-**Reinforced:** the cartridge header, reset and palettes, the frame heartbeat, controller reading, indexed loops, subroutines, bit operations and 16-bit pointers, all from Meet the Machine.
+**Reinforced:** the cartridge header, reset and palettes, the frame heartbeat, controller reading, indexed loops, subroutines, carrying between bytes and 16-bit pointers, all from Meet the Machine.
 
 **Starting point:** Meet the Machine's eighteen units. A reader arriving from another system's 6502 course can start at unit 1, which restates the cartridge and the frame heartbeat.
 
 **Connections that exist:**
-- **Craft:** [Game Feel](https://code198x.com/craft/game-feel/), unit 1, "Respond to input", for the bonk's immediate feedback. [Maths for Games](https://code198x.com/craft/maths-for-games/), units 1–4, for what a random sequence should look like.
+- **Craft:** [Game Feel](https://code198x.com/craft/game-feel/), unit 1, "Respond to input", for the bonk's immediate feedback.
 - **NES patterns:**
   - [controller reading](https://code198x.com/patterns/nintendo-nes/assembly/input/controller-reading/)
   - [multi-sprite OAM](https://code198x.com/patterns/nintendo-nes/assembly/rendering/multi-sprite-oam/)
@@ -82,22 +121,24 @@ Pop-up belongs to the whack-a-mole genre. Its critters, garden and hole layout a
   - [palette loading](https://code198x.com/patterns/nintendo-nes/assembly/rendering/palette-loading/)
   - [NMI game loop](https://code198x.com/patterns/nintendo-nes/assembly/framework/nmi-game-loop/)
   - [action cooldown](https://code198x.com/patterns/nintendo-nes/assembly/framework/action-cooldown/)
-  - [seeded random](https://code198x.com/patterns/nintendo-nes/assembly/framework/seeded-random/)
+  - [score counter](https://code198x.com/patterns/nintendo-nes/assembly/framework/score-counter/)
+  - [decimal format](https://code198x.com/patterns/nintendo-nes/assembly/framework/decimal-format/)
   - [sound effects](https://code198x.com/patterns/nintendo-nes/assembly/audio/sound-effects/)
   - [square wave](https://code198x.com/patterns/nintendo-nes/assembly/audio/square-wave/)
+  - [music command stream](https://code198x.com/patterns/nintendo-nes/assembly/audio/music-command-stream/)
 - **Cross-platform pattern:** [edge detection](https://code198x.com/patterns/cross-platform/input/edge-detection/).
 - **Vault:**
   - [PPU](https://code198x.com/vault/hardware/ppu/)
   - [APU](https://code198x.com/vault/hardware/apu/)
   - [cartridge](https://code198x.com/vault/hardware/cartridge/)
   - [attribute-aware design](https://code198x.com/vault/techniques/attribute-aware-design/)
-  - [random numbers](https://code198x.com/vault/techniques/random-numbers/)
 
 **Authoring work, not yet written:**
 - a Vault entry on the NES controller
 - a Vault entry on the whack-a-mole genre, once its history is sourced
+- patterns for a chain multiplier, and for pops driven by a tune
 
-**Neighbouring games:** Meet the Machine comes before. The second new game follows, adding moving objects that collide, a score in digits, and a title screen. Pop-up hands it a reason for each: the pips stop at ten, and the game starts the instant it's switched on.
+**Neighbouring games:** Meet the Machine comes before. The second new game follows, adding moving objects that collide, random numbers and a title screen. Pop-up gives it a reason for each. Its overtime repeats, and it starts the instant it's switched on. Its critters also never leave their holes.
 
 ## Target and tools
 
@@ -107,28 +148,29 @@ Pop-up belongs to the whack-a-mole genre. Its critters, garden and hole layout a
 - **Graphics:** supplied as converted tile, screen and palette data, included with `.incbin`. Each unit says what the bytes are; the third game teaches making them. The supplied data is produced by the Build198x NES tiles converter ([build198x/build198x#136](https://github.com/build198x/build198x/issues/136)) once it lands.
 - **Emulator:** Emu198x-NES, with scripted input and capture runs for evidence.
 - **On the website:** each unit's program runs in the browser player.
-- **Build time versus runtime:** art conversion happens at build time. Everything else, including pips and the random sequence, happens at runtime.
+- **Build time versus runtime:** art conversion happens at build time. Everything else happens at runtime.
 
 ## Graphics, sound and content
 
-- **Supplied assets:** the lessons supply the field, the critters, the star and the pips, with their PNG sources. The learner may replace any of them, within the budgets below; the lessons explain how once graphics conversion is taught.
-- **Look:** the Dash [art board](../dash/art-board/README.md) sets the drawing style: bold outlines, flat colour, small repeating patterns. A vegetable patch with soil mounds for holes, each labelled with its button: an arrow, B or A. The critters are designed on Pop-up's own art board, original and checked against well-known games before they're frozen.
+- **Supplied assets:** the lessons supply the field, the critters, the star, the pips and the font, with their PNG sources. The learner may replace any of them, within the budgets below; the lessons explain how once graphics conversion is taught.
+- **Look:** the Dash [art board](../dash/art-board/README.md) sets the drawing style: bold outlines, flat colour, small repeating patterns. A vegetable patch with soil mounds for holes, each labelled with its button: an arrow, B or A. The critters, including the four types and the finale critter, are designed on Pop-up's own art board. They're original, read apart by shape as well as colour, and are checked against well-known games before they're frozen.
 - **Budgets:**
 
   | Limit | Notes |
   |---|---|
-  | 256 background tiles | The field, button labels and pips. Far below the limit; no text font is needed yet. |
-  | 256 sprite tiles | Critter peeking, up and dizzy; the star. |
-  | 64 sprites, 8 per scanline | At most three critters up at once, four sprites each, plus a four-sprite star. |
-  | Four background and four sprite palettes | One palette per 16×16 area: the soil, the leaves, the labels and the pips. |
-  | Vertical-blank time | Pip updates only: a few tiles a frame. |
-- **Sound:** six pop-up notes, bonk, whiff, miss, round clear, game over, and a short win tune. All on the two pulse channels; triangle and noise wait for later games.
+  | 256 background tiles | The field, button labels, pips, digits and a short font for messages. Far below the limit. |
+  | 256 sprite tiles | Four critter types in peeking, up and dizzy; the helmet; the finale critter; the star; points. |
+  | 64 sprites, 8 per scanline | At most three critters up at once, four sprites each, plus a four-sprite star. The finale critter allows one decoy on its row. |
+  | Four background and four sprite palettes | One background palette per 16×16 area: the soil, the leaves, the labels, and the digits and pips. Sprites share the four sprite palettes; the friendly critter's must differ from the plain critter's. |
+  | Vertical-blank time | Digits, pips and the chain counter: a handful of tiles a frame, queued and capped. |
+- **Sound:** six hole notes, bonk, helmet knock, whiff, miss, chain up, round clear, game over, and the three tunes. All on the two pulse channels; triangle and noise wait for later games.
 - **Accessibility:**
   - Each hole is marked by its button label as well as its position.
   - Each hole has its own note, so a critter can be found by ear.
+  - Critter types differ in shape, not only colour.
   - The star never flashes the screen.
   - The browser player's keyboard and touch layouts are checked so six buttons are comfortable together.
-- **Provenance:** all art, sound and code are original and made for Code198x.
+- **Provenance:** all art, sound, tunes and code are original and made for Code198x.
 
 ## Runnable development sequence
 
@@ -147,20 +189,45 @@ Every stage builds and runs. One concept per unit; the count follows from that a
 | 9 | All six buttons bonk their own holes | Indexing by button bit; up to three critters at once | Button-to-hole table | Scripted presses on each button bonk each hole |
 | 10 | Pressing on an empty hole costs a moment | A cooldown timer | Whiff timer | Mashing scripted input bonks fewer than aimed input |
 | 11 | Every event has a sound | APU pulse-channel effects, one note per hole | Sound tables | Audio capture holds each sound |
-| 12 | Bonks and misses fill rows of pips | Changing background tiles during vertical blank | Pip routine | Captures show the pips matching scripted events |
-| 13 | Rounds speed up | Timing tables per round | Round table, round pips | Scripted rounds show shorter up-times |
-| 14 | The critters stop following a learnable pattern | A shift-register random sequence, seeded by the frame count | Random routine | Two runs with different start frames differ; no hole starves over 1,000 pops |
-| 15 | Five misses ends the game; Start plays again | A flag for playing and finished | Finished flag | Scripted misses end play; Start resets every counter |
-| 16 | Clearing round 8 wins, with a tune | A tune played from a table of notes | Win tune | Scripted perfect run reaches the win; audio capture holds the tune. **Fulfils the finished-game promise.** |
+| 12 | Bonks and misses fill rows of pips | Changing background tiles during vertical blank | Pip routine, update queue | Captures show the pips matching scripted events |
+| 13 | A score appears on the field | Printing a number with font tiles | Font tiles, digit routine | Capture shows the digits in place |
+| 14 | The score counts correctly past 9, 99 and 999 | Decimal digits, one per byte, with a carry between them | Score routine | Scripted bonks reach 1,000 and the digits match |
+| 15 | Eight rounds, each faster | Each round's pops from its own table | Round tables | Scripted rounds show shorter up-times |
+| 16 | Gold, helmeted and friendly critters | Critter types from a table of rules | Type table, new tiles | Scripted runs check each type's rule |
+| 17 | Bonks in a row raise a chain up to ×4 | A multiplier by repeated adding; resetting it | Chain counter | Scripted chains score ×1 to ×4; a whiff resets it |
+| 18 | The best score is kept between games | Comparing decimal numbers digit by digit | High score | A lower score leaves it; a higher one replaces it |
+| 19 | Five misses ends the game; Start plays again | A flag for playing and finished | Finished flag | Scripted misses end play; Start resets all but the high score |
+| 20 | Tune rounds after rounds 2, 4 and 6 | One table drives both the pops and the notes | Tune tables | A scripted perfect tune scores the bonus; audio capture plays the tune |
+| 21 | The finale critter ends round 8 | A critter with its own rules, built from more sprites | Finale tiles and table | Three scripted bonks end it; busiest capture shows no missing sprites |
+| 22 | The win: a tune and a garden of dizzy critters | Ending a run | Win sequence | Scripted run to the finale reaches the win |
+| 23 | Overtime runs until the fifth miss | Repeating tables, mirrored by a lookup | Mirror table | Scripted overtime mirrors each pass and ends on the fifth miss. **Fulfils the finished-game promise.** |
 
 ## Verification and finishing
 
-- **Rules:** scripted runs cover a bonk on every hole, a whiff, a miss, a held button across a pop-up, two buttons pressed in the same frame, and three critters up at once.
-- **Boundaries:** the fifth miss ends the game; the tenth bonk ends the round; the win follows round 8, never round 9.
-- **Retry:** after game over and after the win, Start clears the pips, the round and the timers. A scripted second game matches a first.
-- **Sprite limits:** a capture of the busiest moment shows no missing sprites.
-- **Randomness:** a long scripted run counts pops per hole and checks that none is starved.
-- **Playtests:** first with the round timings, then with the whole game, checking that mashing loses to watching and that round 8 is hard but reachable.
+- **Rules:** scripted runs cover:
+  - a bonk on every hole
+  - every critter type
+  - a whiff
+  - a miss
+  - a held button across a pop-up
+  - two buttons pressed in the same frame
+  - three critters up at once
+- **Score:** chains at every step score the expected totals, and the digits roll over 9, 99, 999 and 9,999 correctly. The high score survives Start.
+- **Boundaries:**
+  - The fifth miss ends the game.
+  - The tenth bonk ends a round.
+  - A tune round never ends the game.
+  - The finale ends on its third bonk.
+- **Retry:** after game over, Start clears everything except the high score. A scripted second game matches a first.
+- **Sprite limits:** captures of the busiest moments, a full middle row and the finale, show no missing sprites.
+- **Playtests:**
+  - first with rounds 1–4, then with the whole game
+  - checking that mashing scores far less than watching
+  - checking that each critter type is readable at speed
+  - checking that every tune can be played perfectly
+  - checking that the finale is hard but reachable
 - **Sound and timing:** checked by ear and from audio captures, not screenshots.
-- **What would change this design:** if mashing still wins after tuning the whiff pause, or if six buttons prove uncomfortable in the browser player, the layout drops to the D-pad's four holes and A becomes a bonus button.
-- **Patterns to extract:** pips drawn during vertical blank, and per-slot timers in frames.
+- **What would change this design:**
+  - If mashing still pays after tuning, the whiff pause grows and friendly critters arrive earlier.
+  - If six buttons are uncomfortable in the browser player, the layout drops to the D-pad's four holes, and B and A become tune-round buttons only.
+- **Patterns to extract:** pips and digits drawn from an update queue during vertical blank, per-slot timers in frames, a chain multiplier, and pops driven by a tune.
