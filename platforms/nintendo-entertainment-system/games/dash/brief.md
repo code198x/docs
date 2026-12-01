@@ -4,9 +4,9 @@ Format: [Game brief](../../../../specifications/brief.md)
 
 | | |
 |---|---|
-| **Status** | Agreed specification, 1 December 2026, then moved mid-track the same day; needs reworking. The [skill tree](../../curriculum.md) places the rebuild after simpler new games, as the movement and scrolling showcase. Its sequence below still assumes it's the first game. Today's 17-unit Dash stays published as the opening game until the new games replace it. |
+| **Status** | Agreed specification, 1 December 2026, reworked the same day for its place mid-track. The [skill tree](../../curriculum.md) places it fifth, after Pop-up, Orchard, Rink and Fresh Coat, as the movement and scrolling showcase. It introduces seven techniques and recaps the rest. The owner added a rival runner with the room that freed. Today's 17-unit Dash stays published until the rebuild replaces it at the same address. |
 | **System / track** | Nintendo Entertainment System / 6502 assembly (ca65 syntax) |
-| **Position** | The NES course's first game |
+| **Position** | The fifth game of the NES assembly track, after [Fresh Coat](../fresh-coat/brief.md) |
 | **Target** | NES or Famicom, NTSC or PAL (detected at start-up); one standard controller; NROM cartridge (32 KB program, 8 KB tile data, vertical mirroring) |
 | **Decisions and build order** | [Rebuild plan](../../../../plans/2026-12-01-dash-rebuild.md) |
 | **Target look** | [Art board](art-board/README.md) |
@@ -16,6 +16,13 @@ Format: [Game brief](../../../../specifications/brief.md)
 
 Dash is a **cross-country race**. The runner sprints right through five stages: a meadow, a forest, a village, a coast and a night run. Each stage ends at a finish banner, and a clock runs throughout. Moment to moment, the player reads the ground ahead, decides when to sprint and when to ease off, times jumps over hurdles and gaps, and avoids rolling barrels. Across a stage, the clock pulls them forward. Tokens on riskier lines tempt them off the safe route. A leftover-time bonus rewards a clean run.
 
+- **The rival:**
+  - every stage has a computer rival, drawn in its own palette, who runs a set route from a table of waypoints
+  - the rival never touches the runner or the hazards; it only sets the pace
+  - a progress strip in the status bar shows both runners' places, so the rival is readable even off screen
+  - finishing ahead earns a bonus; losing to the rival costs nothing
+  - a lost life restarts both runners together, from the stage start or the checkpoint
+  - the assist option slows the rival
 - **Feedback:**
   - Movement builds up and runs down, with a skid when changing direction.
   - Collecting a token sparkles and shows "+1".
@@ -28,7 +35,7 @@ Dash is a **cross-country race**. The runner sprints right through five stages: 
   - Game over offers to continue from the stage reached, with the score reset.
   - An assist option on the title screen gives a longer clock and more lives.
 - **Content scale:** five stages, starting at 3, 4, 5, 6 and 6 screens. Lengths are settled after the stage-1 playtest. The owner has asked to consider longer stages, and any stage past about six screens gets a checkpoint. A first stage should take about a minute. The stage-1 playtest measures how long a full run would take.
-- **Finished-game promise:** the title screen, all five stages with their palettes, the finish, game over and continue, pause, both regions, and music. Stage 34 of the sequence fulfils it. Stage 35, designing your own stage, extends it.
+- **Finished-game promise:** the title screen, all five stages with their palettes and rivals, the finish, game over and continue, pause, both regions, and music. Stage 26 of the sequence fulfils it. Stage 27, designing your own stage, extends it.
 - **Deliberate exclusions:**
   - scrolling backwards
   - enemies that chase
@@ -41,7 +48,7 @@ Dash is a **cross-country race**. The runner sprints right through five stages: 
 - **Design risks:**
   - the 256-tile budget once scrolling art and the theme are final
   - the timing of the sprite-0 split
-  - a course of about 35 units staying one concept per unit
+  - a rival route that stays beatable but close on every stage, in both regions
   - stage lengths that test patience rather than skill
 
   The plan's stage-1 slice and playtest address each of these before the rest is built.
@@ -66,33 +73,28 @@ The theme was chosen so that the look doesn't echo *Super Mario Bros.*: a race t
 
 **Introduced:**
 - **Programming:**
-  - fixed-point arithmetic for position and speed
-  - a game loop driven by the NMI interrupt
-  - state machines for the title, playing, paused and game-over screens
-  - stage data from tables and object placement from level data
-  - decimal counting for the score and clock
+  - running with momentum on the ground, a sprint, and a skid
+  - jumps whose height follows the press, with grace after an edge and an early press buffered
+  - a camera, and feeding columns into the nametable ahead of it
+  - stage data converted from a PNG
+  - a rival driven by waypoints, moved smoothly between them
 - **Hardware:**
-  - the NROM cartridge and the iNES header
-  - palettes and the two bitplanes of a tile
-  - sprites in OAM and DMA, and a character built from six sprites
-  - the nametable, 16×16 blocks and the attribute table
-  - the scroll register, and drawing columns ahead of the camera
-  - the sprite-0 split, and the time available in vertical blank
-  - NTSC and PAL timing, and APU sound
+  - the scroll register and two nametables
+  - the sprite-0 split for a fixed status bar
+  - a palette for each stage
+  - animating background cells inside a scrolling view
 - **Game design:**
-  - acceleration, sprint, jumps whose height follows the press, edge grace and early-press buffering
   - stage pacing and a difficulty curve
-  - readability across palettes
-  - risk and reward in token placement
-- **Assets:** tiles, palettes and the 16×16 attribute grid, converted from PNG.
-- **Tools:** breakpoints and watching variables with Debug198x symbols in Emu198x.
+  - risk and reward in token placement and sprinting
+  - a rival that sets the pace without touching the player
+- **Assets:** a stage drawn as a PNG, one pixel per 16×16 block.
 
-**Reinforced:** controller reading, sound effects and the tune sequencer from today's Dash, collision against tiles, and lives and score.
+**Reinforced:** from the four games before: sprites, the screen and attributes, button edges, sound effects and tunes, tile text and decimal numbers, box collision, object slots, game states, a six-sprite character with animation, fixed-point and signed numbers, speed constants for each region, graphics conversion, tile collision and tile properties, and debugging with symbols, which the camera, column feeding and the split use where bugs are likely.
 
-**Starting point:** the first unit assumes no NES knowledge, only the 6502 assembly the track opens with. A reader arriving from another system's course can start at unit 1. Each unit restates what it builds on.
+**Starting point:** Fresh Coat. Dash opens by recapping its runner on solid ground, then changes how it moves. A reader arriving from elsewhere needs a multi-sprite character, fixed point and tile collision; the first two units restate them.
 
 **Connections that exist:**
-- **Craft:** [Game Feel](https://code198x.com/craft/game-feel/), whose units on acceleration and on jumping and forgiveness match units 5–11. [Maths for Games](https://code198x.com/craft/maths-for-games/), for velocity, gravity and fixed point.
+- **Craft:** [Game Feel](https://code198x.com/craft/game-feel/), whose units on acceleration and on jumping and forgiveness match stages 3–7. [Maths for Games](https://code198x.com/craft/maths-for-games/), for velocity, gravity and fixed point.
 - **NES patterns:**
   - [multi-sprite OAM](https://code198x.com/patterns/nintendo-nes/assembly/rendering/multi-sprite-oam/)
   - [sprite-zero split](https://code198x.com/patterns/nintendo-nes/assembly/rendering/sprite-zero-split/)
@@ -124,7 +126,7 @@ The theme was chosen so that the look doesn't echo *Super Mario Bros.*: a race t
 - a Vault entry on NROM
 - patterns for detecting NTSC or PAL, for animating background cells inside a scrolling view, and for converting a stage from a PNG
 
-**Neighbouring games:** Dash is the first NES game. It hands the next one a reason to reach for a bigger cartridge: the 256-tile limit it works within. That later game isn't agreed yet.
+**Neighbouring games:** [Fresh Coat](../fresh-coat/brief.md) comes before. Its committed jump, single screens and one walking speed are what Dash's movement and scrolling answer. Dash hands the next game a reason to reach for a bigger cartridge: the 256-tile limit it works within. That later game isn't agreed yet.
 
 ## Target and tools
 
@@ -138,7 +140,7 @@ The theme was chosen so that the look doesn't echo *Super Mario Bros.*: a race t
 
 ## Graphics, sound and content
 
-- **Supplied assets:** the lessons supply all the art: PNG sources and the converted data. Each unit explains how it was made and converted, and how to replace it. The lessons suggest alternatives: any pixel editor with Build198x, a dedicated NES tile editor, or bytes written by hand. Unit 2 hand-writes one tile so the bytes stay explained.
+- **Supplied assets:** the lessons supply all the art: PNG sources and the converted data. Each unit explains how it was made and converted, and how to replace it. The lessons suggest alternatives: any pixel editor with Build198x, a dedicated NES tile editor, or bytes written by hand. Learners met the conversion in Rink; Dash adds converting whole stages.
 - **Look:** the [art board](art-board/README.md) sets the drawing style: bold outlines, flat colour with small repeating patterns, and repetition you can see. The subjects change for the race theme, for example hurdles, hay bales, rolling barrels and a finish banner. A 16×24 runner, built from six sprites.
 - **Budgets:**
 
@@ -146,13 +148,13 @@ The theme was chosen so that the look doesn't echo *Super Mario Bros.*: a race t
   |---|---|
   | 256 background tiles | Shared by every screen, every animation frame and all text. The art board uses 251, before the switch to reusable 16×16 blocks. |
   | 256 sprite tiles | |
-  | 64 sprites, 8 per scanline | |
-  | Four background and four sprite palettes | One palette per 16×16 area. |
+  | 64 sprites, 8 per scanline | The runner and the rival are two sprites wide each and often share rows. A rolling hazard is two more, leaving two for tokens and effects. Stage design keeps every row within eight; an effect that would make a ninth waits a frame. |
+  | Four background and four sprite palettes | One palette per 16×16 area. Sprites: the runner, the rival, hazards, and tokens with effects. |
   | Vertical-blank time | Shared by column drawing, animation and palette changes. |
 - **Animation:**
   - **Sprites:** a six-frame run, rolling hazards, spinning tokens, a sparkle, a "+1", dust and a hurt flash.
   - **Background:** the finish banner first, then flowers and bunting, coast water, and night lamps, as the budgets allow.
-- **Sound:** jump, land, collect, hurt, the finish, an extra life, and pause. Each stage opens with a short phrase, and music and the ending carry over the current unit 17 tune sequencer. Pausing silences the game.
+- **Sound:** jump, land, collect, hurt, the finish, an extra life, and pause. Each stage opens with a short phrase, and music and the ending use the tunes-from-tables approach Pop-up teaches. Pausing silences the game.
 - **Accessibility:**
   - Hazards read by shape as well as colour in every palette.
   - The hurt flash stays within photosensitivity guidance.
@@ -166,41 +168,33 @@ Every stage builds and runs. Units follow the order of the plan. One concept per
 
 | Stage | Playable or inspectable result | New idea and local explanation | Changes to code/data/assets | How to check it |
 |---|---|---|---|---|
-| 1 | A coloured screen from a working cartridge | The NROM header, reset and palettes | Header, reset routine, palette table | Emu198x shows the backdrop colour; build passes |
-| 2 | One three-colour tile on screen | Two bitplanes give each pixel two bits | One hand-written tile | Capture shows three colours plus the backdrop |
-| 3 | The 16×24 runner standing still | Six sprites as one character; OAM and DMA | Runner tiles from PNG, OAM buffer | Capture matches the art; six OAM entries |
-| 4 | The runner moves left and right | Reading the controller; new press versus held | Input routine | Scripted input moves the runner a set distance |
-| 5 | Movement speeds up and slows down, with a skid | Fixed-point speed | Speed and position variables | Scripted run records the expected speed curve |
-| 6 | Holding B sprints | A second top speed | Sprint constant | Same input with B covers more ground |
-| 7 | The runner animates while moving | A frame timer and a six-frame cycle | Animation table | Clip shows the cycle; stands still when idle |
-| 8 | The runner jumps | Velocity and gravity | Vertical speed | Scripted jump peaks at the expected height |
-| 9 | The jump inspected in Emu198x | Breakpoints, watching variables, Debug198x symbols | Symbols build option | Breakpoint stops at the jump's peak |
-| 10 | A longer press jumps higher | Cutting the rise when A is released | Jump rule | Short and long presses peak at different heights |
-| 11 | Forgiving jumps | Edge grace and early-press buffering | Grace and buffer timers | Scripted late and early presses both jump |
-| 12 | Jump and land sounds | APU pulse channel effects | Sound effects | Audio capture holds both sounds |
-| 13 | A screen of scenery behind the runner | Nametable, 16×16 blocks, attributes | Block set, first screen | Capture matches the art within palette limits |
-| 14 | The runner stands on the ground | Solid blocks, size constants, checks at both feet | Collision routine | Runner lands on ground and ledge in scripted runs |
-| 15 | Walls block the runner | Sideways collision | Wall checks | Runner stops at the wall; jumps over it |
-| 16 | The view follows the runner across two screens | The scroll register and a camera | Camera variables | Clip shows smooth scrolling; no tearing |
-| 17 | A long stage | Drawing columns off-screen from level data | Stage 1 data | Scripted run reaches the end of the data; columns correct in captures |
-| 18 | A fixed status bar | The sprite-0 split | Status bar, split code | Bar stays still while scrolling, on NTSC and PAL |
-| 19 | A stage clock | Decimal countdown, time bonus, timeout | Clock routine | Clock reaches zero in the scripted time; life lost |
-| 20 | The same speed on NTSC and PAL | Detecting the region; timing tables | Region tables | Stage times match within a frame per second in both modes |
-| 21 | Tokens to collect | Objects from level data; sparkle and "+1" | Token sprites and placement | Collection raises the score past 99 correctly |
-| 22 | Collect sound | A second effect, sharing the channel | Sound data | Audio capture holds the sound |
-| 23 | A rolling hazard | Animated obstacle, damage, hurt flash | Hazard sprites and logic | Scripted contact costs a life; flash shown |
-| 24 | Blocks that hurt | Block properties | Hazard blocks | Landing on one costs a life |
-| 25 | Three lives and extra lives | Lives state; five tokens give a life | Lives routine | Scripted losses end the game; five tokens add a life |
-| 26 | A finish line | Ending a stage; animating background cells | Banner and animation list | Reaching the banner ends the stage; banner animates |
-| 27 | Checkpoints, if stages pass about six screens | A restart point | Checkpoint state | Losing a life restarts at the checkpoint |
-| 28 | Five stages | Stage tables and a palette per stage | Stage data 2–5, palettes | Scripted runs finish every stage |
-| 29 | Pause | A paused state | Pause handling | Start freezes play and the clock; resumes cleanly |
-| 30 | A title screen | Drawing a separate screen; the logo | Title art | Capture matches; Start begins the game |
-| 31 | An assist option | A setting that changes rules | Assist flag | Assist run has a longer clock and more lives |
-| 32 | Game over and continue | Ending and restarting state | Game-over screen | Continue resumes at the stage reached, with the score reset |
-| 33 | Polish | Dust and extra animated scenery, as budgets allow | Effects | Tile and vertical-blank budgets still hold |
-| **34** | **The finished game** | Music and the ending | Tunes, ending | Full scripted play from title to ending in both regions |
-| 35 | A stage you designed | Converting a PNG to stage data | Learner's PNG | Learner's stage loads and plays |
+| 1 | The runner standing at the start of stage 1 | Recap: a six-sprite character from Rink, a screen of 16×16 blocks, palettes | Runner, first screen | Capture matches the art |
+| 2 | The runner walks and jumps as Fresh Coat's painter did | Recap: tile collision and a fixed jump; why it feels stiff for a race | Movement, collision | Scripted walk and jump land on the ground and ledge |
+| 3 | Speed builds up and runs down, with a skid | Running with momentum on the ground: acceleration, friction and turning | Run constants | A scripted run traces the expected speed curve; reversing skids |
+| 4 | Holding B sprints | A second top speed | Sprint constant | The same input with B covers more ground |
+| 5 | The runner animates with its speed | Recap: animation timed by speed, with a skid frame | Run cycle | A clip shows the cycle quicken; standing still stops it |
+| 6 | A longer press jumps higher | Cutting the rise when A is released | Jump rule | Short and long presses peak at different heights |
+| 7 | Forgiving jumps | Grace after leaving an edge; an early press counted on landing | Grace and buffer timers | Scripted late and early presses both jump |
+| 8 | Jump and land sounds | Recap: sound effects | Sounds | Audio capture holds both |
+| 9 | The view follows the runner across two screens | The scroll register, a camera, two nametables | Camera | A clip shows smooth scrolling with no tearing |
+| 10 | A long stage | Drawing columns off-screen as the camera moves | Column feeder | A scripted run reaches the end; columns correct in captures |
+| 11 | Stage 1 drawn as a PNG | Stage data: converting a stage picture with Build198x, one pixel per block | Stage 1 PNG, converted data | The converted stage plays the same as the hand-built one |
+| 12 | A fixed status bar | The sprite-0 split | Status bar, split | The bar stays still while scrolling, on NTSC and PAL |
+| 13 | A stage clock | Recap: a decimal countdown; seconds per region from Rink's constants | Clock | The clock reaches zero in the scripted time on both regions; a life is lost |
+| 14 | Tokens to collect | Recap: objects placed from stage data, in slots; the sparkle and "+1" | Token sprites, placement | Collection scores past 99 correctly |
+| 15 | A rolling hazard | Recap: box collision; a hurt flash | Hazard | Scripted contact costs a life; the flash is shown |
+| 16 | Blocks that hurt | Recap: tile properties | Hazard blocks | Landing on one costs a life |
+| 17 | Lives, and an extra life for five tokens | Recap: lives | Lives | Scripted losses end the game; five tokens add a life |
+| 18 | A finish line | Animating background cells in a scrolling view | Banner, animation list | Reaching the banner ends the stage; the banner animates |
+| 19 | A rival runs the stage | A character driven by a table of waypoints, moved smoothly between them | Rival tiles, waypoint tables | The rival's finishing time matches its table on both regions |
+| 20 | The race shows in the status bar | A progress strip: both runners' places along the stage; a bonus for beating the rival | Progress strip | The strip tracks both runners; finishing first pays the bonus once |
+| 21 | Checkpoints, if stages pass about six screens | A restart point | Checkpoint state | Losing a life restarts at the checkpoint, with the rival held back to match |
+| 22 | Five stages | Stage tables and a palette for each stage | Stage data 2–5, palettes | Scripted runs finish every stage |
+| 23 | A title screen, assist option and pause | Recap: game states; a setting that changes the rules | Title, assist flag, pause | Assist gives a longer clock, more lives and a slower rival; pause freezes everything |
+| 24 | Game over and continue | Recap: ending and restarting state | Game-over screen | Continue resumes at the stage reached, with the score reset |
+| 25 | Polish | Dust, and more animated scenery as the budgets allow | Effects | Tile and vertical-blank budgets still hold |
+| **26** | **The finished game** | Music and the ending | Tunes, ending | Full scripted play from title to ending in both regions |
+| 27 | A stage you designed | Recap: converting a stage PNG; designing a fair stage | Learner's PNG | The learner's stage loads and plays |
 
 ## Verification and finishing
 
@@ -210,6 +204,7 @@ Every stage builds and runs. Units follow the order of the plan. One concept per
   - The clock reaching zero.
   - Scores past 99 (F2).
   - Every token reachable by a route the player can read (F4).
+  - The rival finishes each stage at its table's time in both regions, beatable by a reference run with a clear margin, and restarts with the runner after a lost life.
 - **Input:**
   - A held A doesn't repeat jumps.
   - Grace and buffer windows behave at their edges.

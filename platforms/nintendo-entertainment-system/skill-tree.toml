@@ -875,7 +875,10 @@ introduces = [
     "run-movement", "jumps-that-feel-right", "scrolling-column-feed", "stage-data", "sprite-zero-split",
     "palette-swaps", "background-tile-animation",
 ]
-note = "The scrolling cross-country race. Its plan was agreed on 1 December 2026 as the first game ([plan](../../plans/2026-12-01-dash-rebuild.md), [brief](games/dash/brief.md)). The same day it moved mid-track as the movement and scrolling showcase, and its plan and brief are being reworked to match. Earlier new games, designed to fill the open slots, teach what else it uses: metasprites, button edges, fixed point, graphics conversion, debugging with symbols, and adapting to the region, which the owner moved to the first game on 1 December 2026."
+after = [
+    { production = "assembly/fresh-coat", thread = "Moving in real time", why = "start from Fresh Coat's runner on solid ground, then change how it moves" },
+]
+note = "The scrolling cross-country race, now with a rival runner on every stage. Its plan was agreed on 1 December 2026 as the first game ([plan](../../plans/2026-12-01-dash-rebuild.md), [brief](games/dash/brief.md)) and reworked the same day for its place fifth, after Pop-up, Orchard, Rink and Fresh Coat, as the movement and scrolling showcase. It introduces seven techniques and recaps the rest."
 
 # ---------------------------------------------------------------- productions: retiring coming-soon slots
 #

@@ -265,10 +265,7 @@ flowchart TD
   assembly_pop_up --> assembly_orchard
   assembly_orchard --> assembly_rink
   assembly_rink --> assembly_fresh_coat
-  assembly_rink -.-> assembly_dash_rebuild
-  assembly_pop_up -.-> assembly_dash_rebuild
-  assembly_dash -.-> assembly_dash_rebuild
-  assembly_meet_the_machine -.-> assembly_dash_rebuild
+  assembly_fresh_coat --> assembly_dash_rebuild
 ```
 
 | Production | Kind | Status | Branches | Follows | Introduces |
@@ -279,7 +276,7 @@ flowchart TD
 | Orchard | game | Agreed | Moving in real time, Where the data lives, Numbers, Rules and their order, Input | Pop-up | Box collision, Object pools, Random numbers, Game states, Two player input |
 | Rink | game | Agreed | Drawing the screen, Numbers, Where the data lives, Time and coordination | Orchard | Metasprites, Sprite flipping, Sprite animation, Fixed point numbers, Signed numbers, Graphics conversion, NTSC PAL timing |
 | Fresh Coat | game | Agreed | Moving in real time, Minds, Where the data lives | Rink | Tile collision, Simple jumps, Ladders, Patrols and waypoints, Debugging with symbols |
-| Dash, rebuilt | game | Proposal | Moving in real time, Drawing the screen, Reading a world, Time and coordination | Rink (derived), Pop-up (derived), Dash (derived), Meet the Machine (derived) | Run movement, Jumps that feel right, Scrolling column feed, Stage data, Sprite zero split, Palette swaps, Background tile animation |
+| Dash, rebuilt | game | Proposal | Moving in real time, Drawing the screen, Reading a world, Time and coordination | Fresh Coat | Run movement, Jumps that feel right, Scrolling column feed, Stage data, Sprite zero split, Palette swaps, Background tile animation |
 
 Notes:
 
@@ -288,7 +285,7 @@ Notes:
 - **Orchard**: Catch fruit in a basket and bank it at the cart before a rotten apple spoils it; game B adds wasps. The second of four new games before Dash, rebuilt; its brief was agreed on 1 December 2026 ([brief](games/orchard/brief.md)).
 - **Rink**: Skate through numbered gates on a frozen pond against the clock, for medals, or race a second player. The third of four new games before Dash, rebuilt; its brief was agreed on 1 December 2026 ([brief](games/rink/brief.md)).
 - **Fresh Coat**: Repaint every ledge of a building, tile by tile, with a limited bucket, ladders, committed jumps and patrolling pigeons. The last of four new games before Dash, rebuilt; its brief was agreed on 1 December 2026 ([brief](games/fresh-coat/brief.md)).
-- **Dash, rebuilt**: The scrolling cross-country race. Its plan was agreed on 1 December 2026 as the first game ([plan](../../plans/2026-12-01-dash-rebuild.md), [brief](games/dash/brief.md)). The same day it moved mid-track as the movement and scrolling showcase, and its plan and brief are being reworked to match. Earlier new games, designed to fill the open slots, teach what else it uses: metasprites, button edges, fixed point, graphics conversion, debugging with symbols, and adapting to the region, which the owner moved to the first game on 1 December 2026.
+- **Dash, rebuilt**: The scrolling cross-country race, now with a rival runner on every stage. Its plan was agreed on 1 December 2026 as the first game ([plan](../../plans/2026-12-01-dash-rebuild.md), [brief](games/dash/brief.md)) and reworked the same day for its place fifth, after Pop-up, Orchard, Rink and Fresh Coat, as the movement and scrolling showcase. It introduces seven techniques and recaps the rest.
 
 Retiring: Crate Escape, Fracture Point, Pellet Panic, Fangs for the Memory, Thunder Run, Pixel Plains, Ion Trail, Crypt Crawler, Gridlock, Iron Assault, Pavement Justice, Tarmac Terror, Echoes of Eponium, Requiem for a Mapper.
 
