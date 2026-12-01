@@ -4,7 +4,7 @@ This directory holds system-specific curriculum specifications alongside retaine
 
 Use these designs alongside authored lessons, sample sources and capture manifests. Their mechanics and observations are useful evidence; old counts, ordering, tool availability and historical comparisons need checking. No existing brief becomes an approved replacement sequence by surviving this cleanup.
 
-The [Spectrum curriculum map](sinclair-zx-spectrum/curriculum.md) shows every Spectrum track and open slot, rendered from the [Spectrum skill tree](sinclair-zx-spectrum/skill-tree.toml).
+The [Spectrum curriculum map](sinclair-zx-spectrum/curriculum.md) shows every Spectrum track and open slot, rendered from the [Spectrum skill tree](sinclair-zx-spectrum/skill-tree.toml). The [NES curriculum map](nintendo-entertainment-system/curriculum.md) is a draft view of the [NES skill tree](nintendo-entertainment-system/skill-tree.toml).
 
 ## Current specifications
 
