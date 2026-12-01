@@ -38,7 +38,11 @@ These come from Flock's role as the first Amiga game and aren't reopened by the 
    | 6, 7 | Sheep 5 and 6 | one pair (`ENSP7` set) |
 
    Each pair shares three colour registers (`COLOR17`–`19` for sprites 0 and 1, and so on), so the dog and the fox share a palette, as does each pair of sheep. The art must work inside that. A black sheep comes as a pair, or from a Copper colour change on the lines it occupies.
-6. **Graphics:** background depth, sprite colours, and how the art is made and converted. Open.
+6. **Graphics.** *Agreed 2026-12-01:*
+   - **A 16-colour background:** 4 low-res bitplanes, a static picture set up once. It keeps `COLOR00`–`15` to itself, and the sprites keep `COLOR16`–`31`. With 5 planes the background's upper 16 colours would be the sprite palettes, a trade too hard for a first Amiga game. Copper colour changes can stretch the palette further.
+   - **The palette carries the collision rule:** every water colour shares one bit pattern, so `CLXCON` can match it (decision 4).
+   - **The lessons supply the art,** as for Dash: PNG sources plus converted bitplane, sprite and palette data, so every learner reaches a game that looks finished. The lessons explain how the art was made and converted and how to swap in your own, and one early unit still writes a sprite's bytes by hand.
+   - **Conversion uses Build198x `image`.** It already writes Amiga IFF/ILBM screens. Hardware sprites (two bitplanes in the control-word layout, per-pair palettes) need a new target, filed as a Build198x issue before any lesson depends on it.
 7. **Levels:** how many fields, and what each adds. Open.
 8. **Sound:** tones only, or samples. Open.
 9. **Region:** PAL only, or detect and adapt. Open.
