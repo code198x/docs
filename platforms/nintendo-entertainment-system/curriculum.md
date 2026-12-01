@@ -249,7 +249,7 @@ Tape, disks, loaders, peripherals, networks and sharing work between machines.
 
 ### 6502 assembly
 
-Meet the Machine and Dash are published. Dash's rebuild, a scrolling race, sits mid-track. Before it come as many simpler new games as its techniques need, so each concept arrives gently. The owner set that direction on 1 December 2026. Every other technique is an open slot. New games are designed to fill slots, good games first, and each is agreed through a brief. The fourteen coming-soon slots on the website are retiring, but their techniques stay in this tree. The first game targets NROM; mappers arrive with later games that need them.
+Meet the Machine and Dash are published. Four new games come next, all agreed on 1 December 2026: Pop-up, Orchard, Rink and Fresh Coat. Dash, rebuilt follows them as the scrolling showcase. The owner's direction that day was as many simpler games before Dash as its techniques need, so each concept arrives gently. Every other technique is an open slot. New games are designed to fill slots, good games first, and each is agreed through a brief. The website's fourteen earlier coming-soon slots were retired on 1 December 2026, and its catalogue now lists the five agreed games. Their techniques stay in this tree. The first game targets NROM; mappers arrive with later games that need them.
 
 ```mermaid
 flowchart TD
@@ -286,8 +286,6 @@ Notes:
 - **Rink**: Skate through numbered gates on a frozen pond against the clock, for medals, or race a second player. The third of four new games before Dash, rebuilt; its brief was agreed on 1 December 2026 ([brief](games/rink/brief.md)).
 - **Fresh Coat**: Repaint every ledge of a building, tile by tile, with a limited bucket, ladders, committed jumps and patrolling pigeons. The last of four new games before Dash, rebuilt; its brief was agreed on 1 December 2026 ([brief](games/fresh-coat/brief.md)).
 - **Dash, rebuilt**: The scrolling cross-country race, now with a rival runner on every stage. Its plan was agreed on 1 December 2026 as the first game ([plan](../../plans/2026-12-01-dash-rebuild.md), [brief](games/dash/brief.md)) and reworked the same day for its place fifth, after Pop-up, Orchard, Rink and Fresh Coat, as the movement and scrolling showcase. It introduces seven techniques and recaps the rest. The owner agreed the rework on 1 December 2026.
-
-Retiring: Crate Escape, Fracture Point, Pellet Panic, Fangs for the Memory, Thunder Run, Pixel Plains, Ion Trail, Crypt Crawler, Gridlock, Iron Assault, Pavement Justice, Tarmac Terror, Echoes of Eponium, Requiem for a Mapper.
 
 ### Family BASIC
 
