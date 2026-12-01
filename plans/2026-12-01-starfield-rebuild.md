@@ -1,0 +1,43 @@
+# Rebuild Starfield: constellations, with a late-era C64 look
+
+Status: in discussion. Decision 1 is agreed; the rest are open and are settled one at a time with the owner.
+
+## Why
+
+Starfield is today's first C64 assembly game. A visual review on 1 December 2026 found it far below the machine:
+- single-colour hi-res sprites on black
+- `*` characters for stars
+- a plain-digit status line
+- a title that is the word STARFIELD over PRESS FIRE
+
+Commercial C64 shooters of 1983 to 1985 already had multicolour sprites, custom character sets, a drawn logo and explosions.
+
+The owner chose a late-era look, and the [C64 skill tree](2026-12-01-c64-skill-tree.md) moves the rebuild out of the first-game slot so its limits come from the game.
+
+The July 2026 design review's two ways to play forever were fixed in unit 17: enemies spread across the field and home in on the ship. The rebuild keeps that hunt.
+
+## Starfield's place
+
+*Agreed 2026-12-01:* mid-track, as a single-screen shooter, so later scrolling shooters stay distinct.
+
+- **Starfield introduces** sprite multiplexing, multicolour sprites with animation states, and formations.
+- **Earlier new games teach** what else it uses: custom charsets, raster splits and a status panel, fixed-point motion and object tables, sorting, and a SID music player. Their briefs are agreed separately.
+- **Today's Starfield stays published** as the track's opening game until a new first game replaces it. The rebuilt Starfield then takes its address.
+
+## Decisions
+
+1. **What makes it its own.** *Agreed 2026-12-01:* **constellations**.
+   - Enemies arrive as constellations: star patterns that hold their shape, then break apart and come for the player's column.
+   - Clearing every star of one completes it on a sky chart that fills across the game.
+   - The name, the formations and the multiplexing all serve one idea.
+   - The silhouette is star shapes, not *Galaga*'s rows. With formations and big waves, the rebuild risked reading as *Galaga*, as Dash risked reading as *Super Mario Bros.* and Flock as *Frogger*.
+   - Still open, under decision 7: whether the constellations are the real sky's or invented.
+2. **How a game is won and lost.** Open.
+3. **How constellations behave:** holding shape, breaking apart, and the hunt. Open.
+4. **The ship and its weapon.** Open.
+5. **The sprite budget and multiplexing:** how many sprites on a line, and what happens when a line overflows. Open.
+6. **Graphics:** the backdrop, the status panel, colour and the art pipeline. Open.
+7. **Waves and the sky chart:** how many constellations, and how they ramp. Open.
+8. **Sound:** music and effects. Open.
+9. **Region:** PAL only, or detect and adapt. Open.
+10. **Unit addresses:** where each of today's 17 units redirects. Open.
