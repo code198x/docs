@@ -206,7 +206,7 @@ Opponents and enemies: fixed rules, patrols, state machines, pathfinding, search
 
 Effects, tunes, several voices, sound chips, samples and composing for them.
 
-15 techniques, 10 open.
+15 techniques, 9 open.
 
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
@@ -218,7 +218,7 @@ Effects, tunes, several voices, sound chips, samples and composing for them.
 | First SID sound | 6510 assembly | 6510 registers and memory | Meet the Machine |
 | SID sound effects | 6510 assembly | First SID sound | Starfield |
 | SID music player | 6510 assembly | SID sound effects, Raster interrupts | *open slot* |
-| Music and effects sharing | 6510 assembly | SID music player | *open slot* |
+| Music and effects sharing | 6510 assembly | SID music player | Starfield, rebuilt |
 | SID filter and ADSR | 6510 assembly | SID sound effects | *open slot* |
 | SID digi samples | 6510 assembly | SID music player | *open slot* |
 | SID 8580 differences | 6510 assembly | SID filter and ADSR | *open slot* |
@@ -369,13 +369,13 @@ flowchart TD
 |---|---|---|---|---|---|
 | Meet the Machine | teaching | Published | Where the data lives, Drawing the screen, Input, Numbers, Sound |  | 6510 registers and memory, Screen and colour memory, Keyboard input, Sixteen bit arithmetic, First SID sound, Debugging by observation |
 | Starfield | game | Published | Drawing the screen, Input, Sound, Time and coordination, Moving in real time, Numbers | Meet the Machine | Hardware sprites, Joystick input, SID sound effects, Raster interrupts, Sprite collision, Projectiles, LFSR random numbers, Decimal score |
-| Starfield, rebuilt | game | Proposal | Drawing the screen, Moving in real time | Starfield (derived) | Sprite multiplexing, Multicolour sprites, Sprite animation states, Formations |
+| Starfield, rebuilt | game | Proposal | Drawing the screen, Moving in real time, Sound | Starfield (derived) | Sprite multiplexing, Multicolour sprites, Sprite animation states, Formations, Music and effects sharing |
 
 Notes:
 
 - **Meet the Machine**: Sixteen units: registers and memory, the screen and colour maps, branching, the keyboard, loops, the stack, arithmetic, bits and debugging by observation.
 - **Starfield**: Today's slide-and-fire shooter. It stays the track's opening game until a new first game replaces it; the rebuild then takes its address.
-- **Starfield, rebuilt**: Candidate: Starfield with a late-era look. Placed mid-track on 1 December 2026 as a single-screen shooter: it introduces sprite multiplexing, multicolour sprites with animation states, and formations, and earlier new games teach what else it uses: custom charsets, raster splits and a status panel, fixed-point motion and object tables, and a SID music player.
+- **Starfield, rebuilt**: Candidate: Starfield with a late-era look. Placed mid-track on 1 December 2026 as a single-screen shooter: it introduces sprite multiplexing, multicolour sprites with animation states, formations, and sharing SID voices between music and effects, and earlier new games teach what else it uses: custom charsets, raster splits and a status panel, fixed-point motion and object tables, and a SID music player.
 
 Retiring: Platform Panic, Maze Raider, Brick Basher, Night Raid, Velocity, Hornet, SID Symphony, Catacombs, Raster Rider, Maelstrom, Deephold, Tumbledown, Mega Blaster, Knuckle, Strata.
 
@@ -387,4 +387,4 @@ Post-period. The MEGA65, a new machine in the line of Commodore's unreleased C65
 
 Techniques a proposal needs that no production introduces yet. Each is either taught by the proposal itself when it is designed, or waits for a production that fills the slot.
 
-- **Starfield, rebuilt** needs Sorting, Fixed point motion, Object tables.
+- **Starfield, rebuilt** needs Sorting, Fixed point motion, Object tables, SID music player.
