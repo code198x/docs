@@ -31,7 +31,7 @@ Continuous movement, velocity, gravity, jumps, physics and steering.
 
 Characters, pixels, sprites, masks, colour limits, scrolling, layers, projection and 3D.
 
-36 techniques, 20 open.
+36 techniques, 18 open.
 
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
@@ -45,7 +45,7 @@ Characters, pixels, sprites, masks, colour limits, scrolling, layers, projection
 | Screen bytes | Z80 assembly | Z80 registers memory | Meet Assembly |
 | Pixel sprites | Z80 assembly | Screen bytes | Meteor Storm |
 | Attribute clash handling | Z80 assembly | Pixel sprites | *open slot* |
-| Masked sprites | Z80 assembly | Pixel sprites | *open slot* |
+| Masked sprites | Z80 assembly | Pixel sprites | Meteor Storm, rebuilt |
 | Tile maps | Z80 assembly | Screen bytes | Allotment |
 | Location pictures (needs source) | Z80 assembly | Screen bytes | *open slot* |
 | Dirty rectangles | Z80 assembly | Masked sprites, Frame budget profiling | *open slot* |
@@ -55,7 +55,7 @@ Characters, pixels, sprites, masks, colour limits, scrolling, layers, projection
 | Software scrolling | Z80 assembly | Back buffer, Tile maps | *open slot* |
 | Isometric projection | Z80 assembly | Masked sprites, World data | *open slot* |
 | Depth sorting | Z80 assembly | Isometric projection | *open slot* |
-| Shadow screen double buffering (paging yes; screen flipping needs source) | Z80 assembly | 128K paging, Back buffer | *open slot* |
+| Shadow screen double buffering (paging yes; screen flipping needs source) | Z80 assembly | 128K paging, Back buffer | Meteor Storm, rebuilt |
 | Sprite scaling tables (needs source) | Z80 assembly | Compiled sprites | *open slot* |
 | Pseudo 3D road (needs source) | Z80 assembly | Sprite scaling tables, Shadow screen double buffering | *open slot* |
 | Clipping (needs source) | Z80 assembly | Screen bytes | *open slot* |
@@ -198,7 +198,7 @@ Opponents and enemies: fixed rules, patrols, state machines, pathfinding, search
 
 Effects, tunes, several voices, sound chips, samples and composing for them.
 
-12 techniques, 6 open.
+12 techniques, 5 open.
 
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
@@ -208,7 +208,7 @@ Effects, tunes, several voices, sound chips, samples and composing for them.
 | Beeper effects | Z80 assembly | Z80 registers memory | Meteor Storm |
 | Beeper title tune | Z80 assembly | Beeper effects | Flooded complex |
 | Two channel beeper music | Z80 assembly | Beeper title tune, Frame budget profiling | *open slot* |
-| AY music on interrupts | Z80 assembly | Frame clock, Beeper effects | *open slot* |
+| AY music on interrupts | Z80 assembly | Frame clock, Beeper effects | Meteor Storm, rebuilt |
 | Sampled sound (partly) | Z80 assembly | Cycle exact timing, AY music on interrupts | *open slot* |
 | Music editing | Z80 assembly | Two channel beeper music, On machine editor | Beeper music editor |
 | Enhanced sound arrangement | Z80 assembly | AY music on interrupts | Enhanced sound production |
@@ -385,6 +385,7 @@ Detail: [assembly/track.md](assembly/track.md)
 flowchart TD
   assembly_meet_assembly["Meet Assembly"]
   assembly_meteor_storm["Meteor Storm"]
+  assembly_meteor_storm_rebuild["Meteor Storm, rebuilt"]
   assembly_allotment["Allotment"]
   assembly_flooded_complex["Flooded complex"]
   assembly_beeper_music_editor(["Beeper music editor"])
@@ -392,10 +393,12 @@ flowchart TD
   assembly_networked_card_game["Networked card game"]
   assembly_eight_by_one(["Eight by One"])
   assembly_meet_assembly --> assembly_meteor_storm
+  assembly_meteor_storm -.-> assembly_meteor_storm_rebuild
   assembly_meet_assembly --> assembly_allotment
   assembly_meteor_storm --> assembly_allotment
   assembly_allotment -.-> assembly_flooded_complex
   assembly_meteor_storm -.-> assembly_flooded_complex
+  assembly_meteor_storm_rebuild -.-> assembly_enhanced_sound
   assembly_flooded_complex -.-> assembly_networked_card_game
 ```
 
@@ -403,16 +406,18 @@ flowchart TD
 |---|---|---|---|---|---|
 | Meet Assembly | teaching | Published | Where the data lives, Drawing the screen, Input, Time and coordination |  | Z80 registers memory, Screen bytes, Keyboard input, Frame interrupts, Debugging with evidence |
 | Meteor Storm | game | Published | Drawing the screen, Where the data lives, Moving in real time, Time and coordination, Sound, Beyond the machine | Meet Assembly | Pixel sprites, Object pools, Collision, Frame clock, Drawing budgets, Beeper effects, Loading screen |
+| Meteor Storm, rebuilt | game | Proposal | Drawing the screen, Sound | Meteor Storm (derived) | Masked sprites, Shadow screen double buffering, AY music on interrupts |
 | Allotment | game | Agreed | Drawing the screen, Minds, Input, Interfaces | Meet Assembly, Meteor Storm | Tile maps, Grid pathfinding, Enemy state machines, Joystick interfaces, Menus and options |
 | Flooded complex | game | Proposal | Reading a world, Beyond the machine, Sound | Allotment (derived), Meteor Storm (derived) | World data, Persistent state, Tape save, Beeper title tune |
 | Beeper music editor | tool | Proposal | Sound |  | Music editing |
-| Enhanced sound production | demo | Proposal | Sound |  | Enhanced sound arrangement |
+| Enhanced sound production | demo | Proposal | Sound | Meteor Storm, rebuilt (derived) | Enhanced sound arrangement |
 | Networked card game | game | Proposal | Beyond the machine | Flooded complex (derived) | Turn agreement, Resuming a match |
 | Eight by One | demo | Proposal | Time and coordination, Drawing the screen |  | Cycle exact timing, Border effects, Multicolour |
 
 Notes:
 
-- **Meteor Storm**: Its extension, units 24 to 35, adds sound for every event, colour by place, an explosion, a voyage of harder storms, an attract screen and a loading screen.
+- **Meteor Storm**: Its extension, units 24 to 35, adds sound for every event, colour by place, an explosion, a voyage of harder storms, an attract screen and a loading screen. It stays the track's opening game until a new first game replaces it; the rebuild below then takes its address.
+- **Meteor Storm, rebuilt**: Candidate: Meteor Storm with a late-era look on the 128K, placed mid-track on 1 December 2026 after the visual review. It introduces masked sprites over a detailed backdrop, double buffering with the shadow screen, and AY music and effects on interrupts. Earlier new games teach what else it uses: object pools, collision, the frame clock, dirty rectangles and profiling, and 128K paging.
 - **Allotment**: Working title. Pests path to a prize marrow through hedges the player plants, so the player builds the maze; a planting that seals the marrow off is refused. [Proposal](games/allotment/brief.md).
 - **Flooded complex**: Candidate: a workboat, changing water levels and route choices that carry between recoveries. [Proposal](https://github.com/code198x/docs/pull/324).
 - **Beeper music editor**: Candidate tool: write the tunes a two-channel beeper player performs.
@@ -466,10 +471,9 @@ Notes:
 
 Techniques a proposal needs that no production introduces yet. Each is either taught by the proposal itself when it is designed, or waits for a production that fills the slot.
 
+- **Meteor Storm, rebuilt** needs 128K paging, Back buffer.
 - **Flooded complex** needs ROM routines.
 - **Beeper music editor** needs Two channel beeper music, On machine editor.
-- **Enhanced sound production** needs AY music on interrupts.
 - **Eight by One** needs Contended memory, Attribute clash handling.
 - **Beeper music editor** waits for a game to sit beside.
-- **Enhanced sound production** waits for a game to sit beside.
 - **Eight by One** waits for a game to sit beside.
