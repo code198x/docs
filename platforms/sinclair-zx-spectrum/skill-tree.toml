@@ -14,6 +14,13 @@
 # equal to the catalogue's `suggests`, with the same thread and reason. Run the
 # script with --website to check they still agree.
 
+# ---------------------------------------------------------------- system
+
+[system]
+name = "ZX Spectrum"
+short = "Spectrum"
+agreed = "30 November 2026"
+
 # ---------------------------------------------------------------- tracks
 
 [[track]]

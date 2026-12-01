@@ -1,13 +1,17 @@
-"""Validate a system's skill tree and render its curriculum map.
+"""Validate each system's skill tree and render its curriculum map.
 
 Techniques form the tree: each sits on a family-wide skill branch
 (specifications/skill-branches.toml) and names the techniques it builds on.
 Productions say which techniques they introduce. What a production needs, and
 which productions it follows, comes from those prerequisites.
 
-    python scripts/skill_tree.py                  # validate; fail if the map is stale
-    python scripts/skill_tree.py --write          # validate and rewrite the map
+Every platforms/<system>/skill-tree.toml is a tree; its map is curriculum.md
+beside it. With no --system, every tree is checked.
+
+    python scripts/skill_tree.py                  # validate; fail if a map is stale
+    python scripts/skill_tree.py --write          # validate and rewrite the maps
     python scripts/skill_tree.py --website DIR    # also check against the website catalogues
+    python scripts/skill_tree.py --system nintendo-entertainment-system   # one system only
 """
 
 import argparse
@@ -18,9 +22,21 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 BRANCHES = ROOT / "specifications" / "skill-branches.toml"
-SYSTEM = "sinclair-zx-spectrum"
-TREE = ROOT / "platforms" / SYSTEM / "skill-tree.toml"
-MAP = ROOT / "platforms" / SYSTEM / "curriculum.md"
+PLATFORMS = ROOT / "platforms"
+
+
+def systems():
+    """Every system with a skill tree, by its platforms/ folder name."""
+    return sorted(path.parent.name for path in PLATFORMS.glob("*/skill-tree.toml"))
+
+
+def tree_path(system):
+    return PLATFORMS / system / "skill-tree.toml"
+
+
+def map_path(system):
+    return PLATFORMS / system / "curriculum.md"
+
 
 KINDS = ["briefing", "teaching", "reference", "game", "demo", "tool", "app"]
 STATUSES = ["published", "agreed", "proposal", "retiring"]
@@ -28,6 +44,7 @@ COMMITTED = {"published", "agreed"}
 BESIDE_KINDS = {"demo", "tool", "app"}
 PREFERENCE = {"published": 0, "agreed": 1, "proposal": 2}
 FIELDS = {
+    "system": {"name", "short", "agreed"},
     "branch": {"id", "name", "aliases", "holds"},
     "track": {"id", "name", "owner", "note"},
     "technique": {"id", "branch", "track", "shared_with", "after", "evidence", "note"},
@@ -42,13 +59,17 @@ CATALOGUE_STATUS = {
 }
 
 
-def load(path=TREE):
+def load(path):
     with open(path, "rb") as handle:
         return tomllib.load(handle)
 
 
 def load_branches(path=BRANCHES):
     return load(path)["branch"]
+
+
+def load_system(system):
+    return load(tree_path(system))
 
 
 class Analysis:
@@ -73,6 +94,11 @@ def analyse(tree, branches):
         branch_ids.add(branch.get("id"))
         thread_names.add(branch.get("name"))
         thread_names.update(branch.get("aliases", []))
+
+    if "system" in tree:
+        _fields(tree["system"], "system", problems, "system")
+        if not tree["system"].get("name"):
+            problems.append("system: needs a name")
 
     track_ids = set()
     for track in tree.get("track", []):
@@ -377,13 +403,13 @@ def _edge_key(edge, track, tree_edge=False):
     return target, edge.get("thread", ""), edge.get("why", "")
 
 
-def read_website(website):
+def read_website(website, system):
     catalogues = {}
-    folder = Path(website) / "src" / "content" / "modules" / SYSTEM
+    folder = Path(website) / "src" / "content" / "modules" / system
     for path in sorted(folder.glob("*.yaml")):
         catalogues[path.stem] = read_catalogue(path.read_text(encoding="utf-8"))
     if not catalogues:
-        raise FileNotFoundError(f"no Spectrum catalogues under {folder}")
+        raise FileNotFoundError(f"no {system} catalogues under {folder}")
     return catalogues
 
 
@@ -408,15 +434,22 @@ def render(tree, branches, analysis):
             for technique in prod.get("introduces", []):
                 taught.setdefault(technique, []).append(prod["name"])
     track_names = {t["id"]: t["name"] for t in tracks}
+    system = tree.get("system", {})
+    name = system.get("name", "System")
+    short = system.get("short", name)
+    if system.get("agreed"):
+        status = f"**Status:** The shape of the curriculum below was agreed on {system['agreed']}. Each production keeps its own status: a proposal still needs its brief agreed before it is built, and nothing unagreed appears on the site."
+    else:
+        status = "**Status:** Draft. The shape of the curriculum below awaits the owner's agreement. Each production keeps its own status: a proposal still needs its brief agreed before it is built, and nothing unagreed appears on the site."
 
     out = [
-        "# ZX Spectrum curriculum map",
+        f"# {name} curriculum map",
         "",
         "<!-- Generated from skill-tree.toml by scripts/skill_tree.py. Edit the tree, then run `python scripts/skill_tree.py --write`. -->",
         "",
-        "**Status:** The shape of the curriculum below was agreed on 30 November 2026. Each production keeps its own status: a proposal still needs its brief agreed before it is built, and nothing unagreed appears on the site.",
+        status,
         "",
-        "This map is a view of the Spectrum [skill tree](skill-tree.toml). Techniques form the tree: each sits on one of the family-wide [skill branches](../../specifications/skill-branches.toml) and builds on earlier techniques. Productions introduce techniques. A technique nothing introduces yet is an **open slot**, where a new game, demo, tool or app could go. *Follows* names the earlier productions that help; it never locks anything, because every track can be entered on its own.",
+        f"This map is a view of the {short} [skill tree](skill-tree.toml). Techniques form the tree: each sits on one of the family-wide [skill branches](../../specifications/skill-branches.toml) and builds on earlier techniques. Productions introduce techniques. A technique nothing introduces yet is an **open slot**, where a new game, demo, tool or app could go. *Follows* names the earlier productions that help; it never locks anything, because every track can be entered on its own.",
         "",
         "## Skill branches",
         "",
@@ -547,32 +580,43 @@ def _label(technique):
     return text[0].upper() + text[1:]
 
 
-def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--write", action="store_true", help="rewrite the curriculum map")
-    parser.add_argument("--website", help="website checkout to compare with")
-    args = parser.parse_args(argv)
-
-    tree, branches = load(), load_branches()
+def check(system, write=False, website=None):
+    """Validate one system's tree and its map. Returns an exit status."""
+    tree, branches = load_system(system), load_branches()
     analysis = analyse(tree, branches)
     problems = list(analysis.problems)
-    if args.website:
-        problems += compare_with_website(tree, read_website(args.website))
+    if website:
+        problems += compare_with_website(tree, read_website(website, system))
     if problems:
         for problem in problems:
-            print(f"skill tree: {problem}", file=sys.stderr)
+            print(f"skill tree ({system}): {problem}", file=sys.stderr)
         return 1
 
     rendered = render(tree, branches, analysis)
-    if args.write:
-        MAP.write_text(rendered, encoding="utf-8")
-        print(f"wrote {MAP.relative_to(ROOT)}")
-    elif not MAP.exists() or MAP.read_text(encoding="utf-8") != rendered:
-        print(f"skill tree: {MAP.relative_to(ROOT)} is stale; run python scripts/skill_tree.py --write", file=sys.stderr)
+    path = map_path(system)
+    if write:
+        path.write_text(rendered, encoding="utf-8")
+        print(f"wrote {path.relative_to(ROOT)}")
+    elif not path.exists() or path.read_text(encoding="utf-8") != rendered:
+        print(f"skill tree ({system}): {path.relative_to(ROOT)} is stale; run python scripts/skill_tree.py --write", file=sys.stderr)
         return 1
     open_slots = len({t["id"] for t in tree["technique"]} - {x for p in tree["production"] if p["status"] != "retiring" for x in p.get("introduces", [])})
-    print(f"skill tree: {len(tree['technique'])} techniques ({open_slots} open), {len(tree['production'])} productions; valid")
+    print(f"skill tree ({system}): {len(tree['technique'])} techniques ({open_slots} open), {len(tree['production'])} productions; valid")
     return 0
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--write", action="store_true", help="rewrite the curriculum maps")
+    parser.add_argument("--website", help="website checkout to compare with")
+    parser.add_argument("--system", action="append", choices=systems(),
+                        help="check only this system (repeatable); default: every system with a tree")
+    args = parser.parse_args(argv)
+    chosen = args.system or systems()
+    if not chosen:
+        print("skill tree: no platforms/*/skill-tree.toml found", file=sys.stderr)
+        return 1
+    return max(check(system, args.write, args.website) for system in chosen)
 
 
 if __name__ == "__main__":

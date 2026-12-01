@@ -200,6 +200,33 @@ class AnalyseTests(unittest.TestCase):
         self.assert_problem(tree, "unknown fields ['uses']")
 
 
+class SystemTests(unittest.TestCase):
+    def test_an_unknown_system_field_is_reported(self):
+        tree = tree_with(lambda t: t.update(system={"name": "Test", "colour": "red"}))
+        self.assertTrue(any("system: unknown fields ['colour']" in p for p in st.analyse(tree, BRANCHES).problems))
+
+    def test_a_system_needs_a_name(self):
+        tree = tree_with(lambda t: t.update(system={"short": "Test"}))
+        self.assertIn("system: needs a name", st.analyse(tree, BRANCHES).problems)
+
+    def render(self, system):
+        tree = tree_with(lambda t: t.update(system=system))
+        return st.render(tree, BRANCHES, st.analyse(tree, BRANCHES))
+
+    def test_the_map_is_titled_and_introduced_by_the_system(self):
+        text = self.render({"name": "Nintendo Entertainment System", "short": "NES"})
+        self.assertTrue(text.startswith("# Nintendo Entertainment System curriculum map\n"))
+        self.assertIn("This map is a view of the NES [skill tree]", text)
+
+    def test_an_unagreed_tree_renders_as_a_draft(self):
+        self.assertIn("**Status:** Draft.", self.render({"name": "Test"}))
+
+    def test_an_agreed_tree_states_its_date(self):
+        text = self.render({"name": "Test", "agreed": "1 December 2026"})
+        self.assertIn("was agreed on 1 December 2026.", text)
+        self.assertNotIn("Draft.", text)
+
+
 class WebsiteTests(unittest.TestCase):
     def catalogues(self, text=CATALOGUE):
         return {"asm": st.read_catalogue(text)}
@@ -247,18 +274,31 @@ class WebsiteTests(unittest.TestCase):
 
 
 class RealTreeTests(unittest.TestCase):
-    def test_the_branches_and_spectrum_tree_are_valid(self):
-        self.assertEqual(st.validate(st.load()), [])
+    def test_every_system_tree_is_found(self):
+        self.assertIn("sinclair-zx-spectrum", st.systems())
 
-    def test_the_committed_map_matches_the_tree(self):
-        tree, branches = st.load(), st.load_branches()
-        self.assertEqual(st.MAP.read_text(encoding="utf-8"), st.render(tree, branches, st.analyse(tree, branches)),
-                         "curriculum.md is stale; run python scripts/skill_tree.py --write")
+    def test_every_tree_is_valid_and_names_its_system(self):
+        for system in st.systems():
+            with self.subTest(system=system):
+                tree = st.load_system(system)
+                self.assertEqual(st.validate(tree), [])
+                self.assertTrue(tree.get("system", {}).get("name"), f"{system}: add a [system] table with a name")
+
+    def test_every_committed_map_matches_its_tree(self):
+        branches = st.load_branches()
+        for system in st.systems():
+            with self.subTest(system=system):
+                tree = st.load_system(system)
+                self.assertEqual(st.map_path(system).read_text(encoding="utf-8"),
+                                 st.render(tree, branches, st.analyse(tree, branches)),
+                                 f"{system}/curriculum.md is stale; run python scripts/skill_tree.py --write")
 
     @unittest.skipUnless(os.environ.get("CODE198X_WEBSITE"), "set CODE198X_WEBSITE to a website checkout")
-    def test_the_spectrum_tree_agrees_with_the_website(self):
+    def test_every_tree_agrees_with_the_website(self):
         website = Path(os.environ["CODE198X_WEBSITE"])
-        self.assertEqual(st.compare_with_website(st.load(), st.read_website(website)), [])
+        for system in st.systems():
+            with self.subTest(system=system):
+                self.assertEqual(st.compare_with_website(st.load_system(system), st.read_website(website, system)), [])
 
 
 if __name__ == "__main__":
