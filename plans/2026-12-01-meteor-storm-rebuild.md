@@ -1,6 +1,6 @@
 # Rebuild Meteor Storm: a scrolling voyage on the 128K
 
-Status: in discussion. Decisions 1 to 9 are agreed; the rest are open and are settled one at a time with the owner.
+Status: plan agreed 2026-12-01, all ten decisions settled. Next: step 1 rewrites the brief, and step 2 files the Build198x Spectrum tile and masked-sprite target. The finished game waits for the earlier games it builds on.
 
 ## Why
 
@@ -51,7 +51,7 @@ The [Spectrum skill tree](../platforms/sinclair-zx-spectrum/curriculum.md) place
    - The course notes where the models differ: memory contention and paging details.
    - Every model gets test runs. Emu198x has machine crates for the 128K, the Amstrad +2A and +3 class, and the Pentagon 128.
    - No 48K version.
-10. **Unit addresses.** *Proposed:* each old address redirects to the nearest rebuilt unit when the rebuild is published. Several of today's units teach first-game fundamentals (pixel addressing, the frame interrupt, object pools) that move to the new opening game. When that game's units exist, point those redirects at them instead, and update this table with any change to the teaching order.
+10. **Unit addresses.** *Agreed 2026-12-01:* each old address redirects to the nearest rebuilt unit when the rebuild is published. Several of today's units teach first-game fundamentals (pixel addressing, the frame interrupt, object pools) that move to the new opening game. When that game's units exist, point those redirects at them instead, and update this table with any change to the teaching order.
 
     | Old unit | Redirects to new unit |
     |---|---|
