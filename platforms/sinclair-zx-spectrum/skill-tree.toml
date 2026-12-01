@@ -1183,8 +1183,8 @@ name = "Meteor Storm, rebuilt"
 kind = "game"
 track = "assembly"
 status = "proposal"
-introduces = ["masked-sprites", "shadow-screen-double-buffering", "ay-music-on-interrupts"]
-note = "Candidate: Meteor Storm with a late-era look on the 128K, placed mid-track on 1 December 2026 after the visual review. It introduces masked sprites over a detailed backdrop, double buffering with the shadow screen, and AY music and effects on interrupts. Earlier new games teach what else it uses: object pools, collision, the frame clock, dirty rectangles and profiling, and 128K paging."
+introduces = ["masked-sprites", "shadow-screen-double-buffering", "ay-music-on-interrupts", "software-scrolling"]
+note = "Candidate: Meteor Storm with a late-era look on the 128K, placed mid-track on 1 December 2026 after the visual review. It introduces masked sprites over a detailed backdrop, double buffering with the shadow screen, AY music and effects on interrupts, and software scrolling for its scrolling voyage. Earlier new games teach what else it uses: object pools, collision, the frame clock, dirty rectangles and profiling, and 128K paging."
 
 [[production]]
 id = "assembly/allotment"

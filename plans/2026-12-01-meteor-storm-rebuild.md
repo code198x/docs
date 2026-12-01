@@ -1,12 +1,12 @@
 # Rebuild Meteor Storm: a scrolling voyage on the 128K
 
-Status: in discussion. Decision 1 is agreed; the rest are open and are settled one at a time with the owner.
+Status: in discussion. Decisions 1 and 2 are agreed; the rest are open and are settled one at a time with the owner.
 
 ## Why
 
 Meteor Storm is today's first Spectrum assembly game: a timed, boosted dodge through a meteor field, accepted after native play, with 36 published lessons. A visual review on 1 December 2026 found it closest of the first games to the bar. It still had an empty black playfield, an unframed status area, a plain font and one small meteor shape. The owner chose a late-era look, as for Dash, Flock and Starfield.
 
-The [Spectrum skill tree](../platforms/sinclair-zx-spectrum/curriculum.md) places the rebuild mid-track as a 128K showcase. It introduces masked sprites over a detailed backdrop, double buffering with the shadow screen, and AY music on interrupts. Earlier new games teach object pools, collision, the frame clock, dirty rectangles and profiling, and 128K paging. Today's course stays published as the assembly opener until a new first game replaces it, and the rebuild then takes its address.
+The [Spectrum skill tree](../platforms/sinclair-zx-spectrum/curriculum.md) places the rebuild mid-track as a 128K showcase. It introduces masked sprites over a detailed backdrop, double buffering with the shadow screen, AY music on interrupts, and software scrolling (added with decision 2). Earlier new games teach object pools, collision, the frame clock, dirty rectangles and profiling, and 128K paging. Today's course stays published as the assembly opener until a new first game replaces it, and the rebuild then takes its address.
 
 ## Decisions
 
@@ -15,7 +15,9 @@ The [Spectrum skill tree](../platforms/sinclair-zx-spectrum/curriculum.md) place
    - The route has forks where the player chooses a safer or a richer path.
    - Boost, lives and checkpoints replace the timed, one-life run.
    - It stays distinct from its neighbours: Starfield (C64) is now the shooter, and the Spectrum BASIC games already have a lander (Touchdown) and a docking game (Drift). It does not add shooting.
-2. **Where scrolling is taught.** Open.
+2. **Scrolling.** *Agreed 2026-12-01:* Meteor Storm teaches it, and the voyage scrolls vertically.
+   - Software scrolling becomes the rebuild's fourth signature technique. It builds on a back buffer from an earlier new game and tile maps from Allotment, so Meteor Storm stays mid-track.
+   - The ship flies up the screen and the storm streams down, as today's meteors and stars do. Forks read as left or right branches.
 3. **Colour and attribute clash.** Open.
 4. **The ship: movement, boost and inertia.** Open.
 5. **Hazards and places.** Open.

@@ -31,7 +31,7 @@ Continuous movement, velocity, gravity, jumps, physics and steering.
 
 Characters, pixels, sprites, masks, colour limits, scrolling, layers, projection and 3D.
 
-36 techniques, 18 open.
+36 techniques, 17 open.
 
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
@@ -52,7 +52,7 @@ Characters, pixels, sprites, masks, colour limits, scrolling, layers, projection
 | Compiled sprites | Z80 assembly | Masked sprites, Frame budget profiling | *open slot* |
 | Stack blits | Z80 assembly | Compiled sprites | *open slot* |
 | Back buffer | Z80 assembly | Dirty rectangles | *open slot* |
-| Software scrolling | Z80 assembly | Back buffer, Tile maps | *open slot* |
+| Software scrolling | Z80 assembly | Back buffer, Tile maps | Meteor Storm, rebuilt |
 | Isometric projection | Z80 assembly | Masked sprites, World data | *open slot* |
 | Depth sorting | Z80 assembly | Isometric projection | *open slot* |
 | Shadow screen double buffering (paging yes; screen flipping needs source) | Z80 assembly | 128K paging, Back buffer | Meteor Storm, rebuilt |
@@ -394,6 +394,7 @@ flowchart TD
   assembly_eight_by_one(["Eight by One"])
   assembly_meet_assembly --> assembly_meteor_storm
   assembly_meteor_storm -.-> assembly_meteor_storm_rebuild
+  assembly_allotment -.-> assembly_meteor_storm_rebuild
   assembly_meet_assembly --> assembly_allotment
   assembly_meteor_storm --> assembly_allotment
   assembly_allotment -.-> assembly_flooded_complex
@@ -406,7 +407,7 @@ flowchart TD
 |---|---|---|---|---|---|
 | Meet Assembly | teaching | Published | Where the data lives, Drawing the screen, Input, Time and coordination |  | Z80 registers memory, Screen bytes, Keyboard input, Frame interrupts, Debugging with evidence |
 | Meteor Storm | game | Published | Drawing the screen, Where the data lives, Moving in real time, Time and coordination, Sound, Beyond the machine | Meet Assembly | Pixel sprites, Object pools, Collision, Frame clock, Drawing budgets, Beeper effects, Loading screen |
-| Meteor Storm, rebuilt | game | Proposal | Drawing the screen, Sound | Meteor Storm (derived) | Masked sprites, Shadow screen double buffering, AY music on interrupts |
+| Meteor Storm, rebuilt | game | Proposal | Drawing the screen, Sound | Meteor Storm (derived), Allotment (derived) | Masked sprites, Shadow screen double buffering, AY music on interrupts, Software scrolling |
 | Allotment | game | Agreed | Drawing the screen, Minds, Input, Interfaces | Meet Assembly, Meteor Storm | Tile maps, Grid pathfinding, Enemy state machines, Joystick interfaces, Menus and options |
 | Flooded complex | game | Proposal | Reading a world, Beyond the machine, Sound | Allotment (derived), Meteor Storm (derived) | World data, Persistent state, Tape save, Beeper title tune |
 | Beeper music editor | tool | Proposal | Sound |  | Music editing |
@@ -417,7 +418,7 @@ flowchart TD
 Notes:
 
 - **Meteor Storm**: Its extension, units 24 to 35, adds sound for every event, colour by place, an explosion, a voyage of harder storms, an attract screen and a loading screen. It stays the track's opening game until a new first game replaces it; the rebuild below then takes its address.
-- **Meteor Storm, rebuilt**: Candidate: Meteor Storm with a late-era look on the 128K, placed mid-track on 1 December 2026 after the visual review. It introduces masked sprites over a detailed backdrop, double buffering with the shadow screen, and AY music and effects on interrupts. Earlier new games teach what else it uses: object pools, collision, the frame clock, dirty rectangles and profiling, and 128K paging.
+- **Meteor Storm, rebuilt**: Candidate: Meteor Storm with a late-era look on the 128K, placed mid-track on 1 December 2026 after the visual review. It introduces masked sprites over a detailed backdrop, double buffering with the shadow screen, AY music and effects on interrupts, and software scrolling for its scrolling voyage. Earlier new games teach what else it uses: object pools, collision, the frame clock, dirty rectangles and profiling, and 128K paging.
 - **Allotment**: Working title. Pests path to a prize marrow through hedges the player plants, so the player builds the maze; a planting that seals the marrow off is refused. [Proposal](games/allotment/brief.md).
 - **Flooded complex**: Candidate: a workboat, changing water levels and route choices that carry between recoveries. [Proposal](https://github.com/code198x/docs/pull/324).
 - **Beeper music editor**: Candidate tool: write the tunes a two-channel beeper player performs.
