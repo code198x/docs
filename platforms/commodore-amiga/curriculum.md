@@ -39,7 +39,7 @@ Continuous movement, velocity, gravity, jumps, physics and steering.
 
 Characters, pixels, sprites, masks, colour limits, scrolling, layers, projection and 3D.
 
-53 techniques, 35 open.
+65 techniques, 47 open.
 
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
@@ -78,6 +78,17 @@ Characters, pixels, sprites, masks, colour limits, scrolling, layers, projection
 | Clipping | 68000 assembly | Blitter line drawing | *open slot* |
 | Wireframe 3D | 68000 assembly | Fixed point trigonometry, Clipping | *open slot* |
 | Filled 3D | 68000 assembly | Wireframe 3D, Blitter area fill, Double buffering | *open slot* |
+| ECS display modes | 68000 assembly | Bitplane screen | *open slot* |
+| AGA palette | 68000 assembly | Copper colour | *open slot* |
+| AGA eight bitplanes | 68000 assembly | AGA palette | *open slot* |
+| AGA wide sprites | 68000 assembly | Hardware sprites, AGA fetch modes | *open slot* |
+| Chunky to planar | 68000 assembly | 68020 instructions, Bitplane screen | *open slot* |
+| Akiko chunky to planar (partly) | 68000 assembly | Chunky to planar | *open slot* |
+| Texture mapped 3D | 68000 assembly | Chunky to planar, Filled 3D | *open slot* |
+| Raycasting | 68000 assembly | Chunky to planar, Fixed point trigonometry | *open slot* |
+| RTG graphics (needs source) | 68000 assembly | System libraries | *open slot* |
+| PiStorm RTG (web sources) | 68000 assembly | RTG graphics, PiStorm acceleration | *open slot* |
+| SAGA chunky screens (web sources) | Apollo Vampire: 68080 and SAGA | Vampire 68080 core, AGA palette | *open slot* |
 | AMOS screens and palette | AMOS | AMOS programs and variables | Meet AMOS |
 | AMOS drawing | AMOS | AMOS screens and palette | Meet AMOS |
 | AMOS bobs | AMOS | AMOS drawing | Meet AMOS |
@@ -95,6 +106,7 @@ Characters, pixels, sprites, masks, colour limits, scrolling, layers, projection
 | Blitz dual playfield | Blitz Basic | Blitz smooth scrolling | *open slot* |
 | Blitz tile maps | Blitz Basic | Blitz shapes and blitting | *open slot* |
 | Blitz copper lists (needs source) | Blitz Basic | Blitz slices | *open slot* |
+| Blitz AGA displays (needs source) | Blitz Basic | Blitz slices | *open slot* |
 | Blitz copper splits | Blitz Basic | Blitz copper lists | *open slot* |
 
 ### Reading a world
@@ -121,7 +133,7 @@ Boards, maps, rooms, hidden information, and what the player can and cannot see.
 
 Variables, arrays, records, pools, memory layout, encoding, compression and paging.
 
-17 techniques, 9 open.
+19 techniques, 11 open.
 
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
@@ -133,6 +145,8 @@ Variables, arrays, records, pools, memory layout, encoding, compression and pagi
 | Interleaved bitplanes | 68000 assembly | Blitter copy | *open slot* |
 | Chip and fast memory | 68000 assembly | 68000 registers and memory | *open slot* |
 | Data compression | 68000 assembly | 68000 registers and memory | *open slot* |
+| 68020 instructions | 68000 assembly | 68000 registers and memory | *open slot* |
+| Vampire 68080 core (web sources) | Apollo Vampire: 68080 and SAGA | 68020 instructions | *open slot* |
 | AMOS programs and variables | AMOS |  | Meet AMOS |
 | AMOS procedures | AMOS | AMOS decisions and loops | Meet AMOS |
 | AMOS personal best | AMOS | AMOS programs and variables | Bank or Risk |
@@ -163,7 +177,7 @@ Game loops, turns, update order, game rules, scoring, economies and fairness.
 
 Reading the player: keyboards, joysticks, paddles, light guns, analogue sticks, mice and touch; debouncing, chords, repeats and deadzones.
 
-9 techniques, 6 open.
+10 techniques, 7 open.
 
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
@@ -172,6 +186,7 @@ Reading the player: keyboards, joysticks, paddles, light guns, analogue sticks, 
 | Keyboard input | 68000 assembly | 68000 registers and memory | *open slot* |
 | Two player input | 68000 assembly | Joystick input | *open slot* |
 | Proportional controllers | 68000 assembly | Joystick input | *open slot* |
+| CD32 pad (partly) | 68000 assembly | Joystick input | *open slot* |
 | AMOS joystick | AMOS | AMOS programs and variables | Meet AMOS |
 | AMOS mouse zones | AMOS | AMOS screens and palette | *open slot* |
 | AMOS two player | AMOS | AMOS joystick | *open slot* |
@@ -181,7 +196,7 @@ Reading the player: keyboards, joysticks, paddles, light guns, analogue sticks, 
 
 Arithmetic on the machine: multi-byte and signed values, multiplying and dividing without hardware help, decimal and BCD, fixed point, lookup tables, trigonometry and random numbers.
 
-5 techniques, 3 open.
+7 techniques, 5 open.
 
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
@@ -189,6 +204,8 @@ Arithmetic on the machine: multi-byte and signed values, multiplying and dividin
 | Pseudo random numbers | 68000 assembly | 68000 registers and memory | *open slot* |
 | Multiplying and dividing | 68000 assembly | 68000 registers and memory | *open slot* |
 | Fixed point trigonometry | 68000 assembly | Fixed point motion, Multiplying and dividing | *open slot* |
+| FPU maths | 68000 assembly | 68020 instructions | *open slot* |
+| Vampire AMMX (web sources) | Apollo Vampire: 68080 and SAGA | Vampire 68080 core | *open slot* |
 | AMOS random numbers | AMOS | AMOS programs and variables | Bank or Risk |
 
 ### Words and text
@@ -234,7 +251,7 @@ Opponents and enemies: fixed rules, patrols, state machines, pathfinding, search
 
 Effects, tunes, several voices, sound chips, samples and composing for them.
 
-16 techniques, 13 open.
+19 techniques, 16 open.
 
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
@@ -249,6 +266,9 @@ Effects, tunes, several voices, sound chips, samples and composing for them.
 | Software channel mixing (needs source) | 68000 assembly | Paula streaming | *open slot* |
 | Music editor | 68000 assembly | Tracker music replay, Menus and options | *open slot* |
 | Narrator speech | 68000 assembly | System libraries | *open slot* |
+| CD32 CD audio (needs source) | 68000 assembly | System libraries | *open slot* |
+| AHI audio (web sources) | 68000 assembly | System libraries | *open slot* |
+| SAGA audio (web sources) | Apollo Vampire: 68080 and SAGA | Vampire 68080 core, Paula samples | *open slot* |
 | AMOS sound | AMOS | AMOS programs and variables | Meet AMOS |
 | AMOS music | AMOS | AMOS sound | *open slot* |
 | AMOS SAM samples | AMOS | AMOS sound | *open slot* |
@@ -259,7 +279,7 @@ Effects, tunes, several voices, sound chips, samples and composing for them.
 
 Frame clocks, interrupts, budgets, contention, beam timing, and processors that work in parallel.
 
-14 techniques, 10 open.
+18 techniques, 14 open.
 
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
@@ -272,6 +292,10 @@ Frame clocks, interrupts, budgets, contention, beam timing, and processors that 
 | Copper interrupts | 68000 assembly | Copper display lists, Vertical blank interrupts | *open slot* |
 | Blitter interrupts | 68000 assembly | Blitter copy, Vertical blank interrupts | *open slot* |
 | CIA timers | 68000 assembly | Vertical blank interrupts | *open slot* |
+| AGA fetch modes | 68000 assembly | AGA palette | *open slot* |
+| CPU caches | 68000 assembly | 68020 instructions | *open slot* |
+| 68060 optimisation (partly) | 68000 assembly | CPU caches | *open slot* |
+| PiStorm acceleration (web sources) | 68000 assembly | Running on every model | *open slot* |
 | AMOS frame loop | AMOS | AMOS decisions and loops | Meet AMOS |
 | AMOS measuring speed | AMOS | AMOS frame loop | *open slot* |
 | AMOS compiler | AMOS | AMOS measuring speed | *open slot* |
@@ -300,12 +324,14 @@ Dealing with people: menus, editing, text entry, mice, windows and on-machine ed
 
 What the machine provides: ROM routines, operating system calls, libraries, files and multitasking.
 
-7 techniques, 3 open.
+9 techniques, 5 open.
 
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
 | OS friendly startup | 68000 assembly | 68000 registers and memory | *open slot* |
 | System libraries | 68000 assembly | OS friendly startup | *open slot* |
+| Running on every model | 68000 assembly | OS friendly startup, CPU caches | *open slot* |
+| Vampire standalone (web sources) | Apollo Vampire: 68080 and SAGA | Vampire 68080 core | *open slot* |
 | Blitz compile and run | Blitz Basic |  | Meet Blitz |
 | Blitz modes | Blitz Basic | Blitz compile and run | Meet Blitz |
 | Blitz hardware access | Blitz Basic | Blitz modes | Meet Blitz |
@@ -316,7 +342,7 @@ What the machine provides: ROM routines, operating system calls, libraries, file
 
 Tape, disks, loaders, peripherals, networks and sharing work between machines.
 
-10 techniques, 9 open.
+12 techniques, 11 open.
 
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
@@ -327,6 +353,8 @@ Tape, disks, loaders, peripherals, networks and sharing work between machines.
 | Serial link play | 68000 assembly | 68000 registers and memory | *open slot* |
 | Turn agreement | 68000 assembly | Serial link play | *open slot* |
 | Resuming a match | 68000 assembly | Turn agreement, Persistent state | *open slot* |
+| Hard drive installation | 68000 assembly | DOS file loading | *open slot* |
+| Flash floppy and SD storage (needs source) | 68000 assembly | DOS file loading | *open slot* |
 | AMOS saving programs | AMOS | AMOS programs and variables | Meet AMOS |
 | AMOS save and load | AMOS | AMOS room data, AMOS saving programs | *open slot* |
 | Blitz file io and saving | Blitz Basic | Blitz types | *open slot* |
@@ -335,7 +363,7 @@ Tape, disks, loaders, peripherals, networks and sharing work between machines.
 
 ### 68000 assembly
 
-Meet the Machine and Flock are published. The old lineup's sixteen coming-soon titles are retiring; their techniques stay as open slots. New games are designed to fill slots, good games first, and each is agreed through a brief. Flock is to be rebuilt as a herding game and moved to where the techniques it needs are already taught, so it can be the best version of itself; until a new first game replaces it, today's Flock stays the track's opening game.
+Meet the Machine and Flock are published. The old lineup's sixteen coming-soon titles are retiring; their techniques stay as open slots. New games are designed to fill slots, good games first, and each is agreed through a brief. Flock is to be rebuilt as a herding game and moved to where the techniques it needs are already taught, so it can be the best version of itself; until a new first game replaces it, today's Flock stays the track's opening game. Later chipsets and CPUs (ECS, AGA, the CD32, the 68020 to 68060, RTG and AHI) and post-period accelerators such as PiStorm sit in this track as techniques that build on the classic ones.
 
 ```mermaid
 flowchart TD
@@ -415,6 +443,10 @@ Notes:
 - **Switch puzzle**: Candidate opening game: switching a cell also switches its neighbours, and the goal is all lights off. Compare it with the retiring Gridlock slot before agreement. [Proposal](blitz/course-brief.md).
 
 Retiring: Flashpoint, Gridlock, Tarmac, Star Drift, Ballistic, Skyfire, Slipstream.
+
+### Apollo Vampire: 68080 and SAGA
+
+Post-period. Apollo's FPGA accelerators and the V4 standalone are close to a new machine, so they get their own track, as the Spectrum Next does. Specifications so far come mostly from Apollo's own pages, which disagree in places. No brief until Vampire programs can be run and checked.
 
 ## Gaps in proposals
 
