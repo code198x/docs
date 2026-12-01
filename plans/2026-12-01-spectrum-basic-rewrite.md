@@ -1,6 +1,6 @@
 # Rewrite the Spectrum BASIC course: nine fuller games
 
-Status: in discussion. Decisions 1 to 3 are agreed; the grouping, order and redirects are proposed for the owner's approval.
+Status: plan agreed 2026-12-01. Next: a brief for each kept game, starting with Locksmith, and the Meet BASIC and Signwriter briefs.
 
 ## Why
 
@@ -27,7 +27,9 @@ The owner chose a second rewrite to that bar, as for the [C64](2026-12-01-c64-ba
 
    Six retire: Bright Spark, Volley, Sonar, Three in a Row, Cipher and Quickstep. Quickstep's lanes of traffic read as *Frogger*, the problem that led to Flock's rebuild.
 
-## Proposed grouping and order
+## Grouping and order
+
+*Agreed 2026-12-01.*
 
 | Group | Games, in order | Connection |
 |---|---|---|
@@ -39,7 +41,9 @@ The owner chose a second rewrite to that bar, as for the [C64](2026-12-01-c64-ba
 
 Every track can still be entered on its own; the order is a suggestion, not a gate.
 
-## Proposed redirects
+## Redirects
+
+*Agreed 2026-12-01.*
 
 When the rewritten course is published, each kept game's old units redirect to its rebuilt units, and Meet BASIC's to its rewritten units. Unit-level targets are set once the new units exist. Retired games point at the kept game nearest their ideas:
 
