@@ -851,12 +851,12 @@ id = "assembly/fresh-coat"
 name = "Fresh Coat"
 kind = "game"
 track = "assembly"
-status = "proposal"
+status = "agreed"
 introduces = ["tile-collision", "simple-jumps", "ladders", "patrols-and-waypoints", "debugging-with-symbols"]
 after = [
     { production = "assembly/rink", thread = "Moving in real time", why = "use the multi-sprite character, animation, fixed point and box collision from Rink" },
 ]
-note = "Repaint every ledge of a building, tile by tile, with a limited bucket, ladders, committed jumps and patrolling pigeons. The last of four new games before Dash, rebuilt; the owner chose the concept on 1 December 2026 ([brief](games/fresh-coat/brief.md))."
+note = "Repaint every ledge of a building, tile by tile, with a limited bucket, ladders, committed jumps and patrolling pigeons. The last of four new games before Dash, rebuilt; its brief was agreed on 1 December 2026 ([brief](games/fresh-coat/brief.md))."
 
 [[production]]
 id = "assembly/dash-rebuild"
