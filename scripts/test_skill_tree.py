@@ -147,6 +147,36 @@ class AnalyseTests(unittest.TestCase):
                                     "introduces": ["registers"]})
         self.assert_problem(tree_with(change), "belongs to the asm track")
 
+    def test_a_shared_technique_can_be_introduced_by_either_track(self):
+        def change(t):
+            t["track"].append({"id": "next", "name": "Next"})
+            item(t, "technique", "registers")["shared_with"] = ["next"]
+            t["technique"].append({"id": "copper", "branch": "drawing", "track": "next", "after": ["registers"]})
+            t["production"].append({"id": "next/meet", "name": "Meet", "kind": "teaching", "track": "next",
+                                    "status": "published", "introduces": ["registers"]})
+            t["production"].append({"id": "next/game", "name": "Game", "kind": "game", "track": "next",
+                                    "status": "agreed", "introduces": ["copper"],
+                                    "after": [{"production": "asm/intro", "thread": "Where the data lives",
+                                               "why": "learn the registers"}]})
+        shared = tree_with(change)
+        self.assertEqual(self.analyse(shared).problems, [])
+
+        def through_the_other_entry(t):
+            change(t)
+            item(t, "production", "next/game")["after"][0]["production"] = "next/meet"
+        self.assertEqual(self.analyse(tree_with(through_the_other_entry)).problems, [])
+
+        def unshared(t):
+            change(t)
+            del item(t, "technique", "registers")["shared_with"]
+        self.assert_problem(tree_with(unshared), "belongs to the asm track")
+
+    def test_a_technique_is_shared_only_with_other_known_tracks(self):
+        self.assert_problem(tree_with(lambda t: item(t, "technique", "registers").update(shared_with=["nowhere"])),
+                            "shared with unknown track 'nowhere'")
+        self.assert_problem(tree_with(lambda t: item(t, "technique", "registers").update(shared_with=["asm"])),
+                            "shared with its own track 'asm'")
+
     def test_duplicates_kinds_statuses_and_ids(self):
         def change(t):
             t["production"].append(dict(item(t, "production", "asm/two")))
