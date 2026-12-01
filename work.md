@@ -18,6 +18,10 @@ For later expansion, the owner chose to deepen the existing systems before addin
 2. **Lineup overlap** ([review](audit/2026-11-lineup-overlap/REPORT.md)): agree or reject each recommended change to a coming-soon slot. The Spectrum's coming-soon slots are retired under the [Spectrum skill tree](platforms/sinclair-zx-spectrum/curriculum.md), so the review's Spectrum recommendations lapse. Golf appears in both the BBC ladder and the AMOS swap, so it needs one agreed home.
 3. **BBC Micro BASIC** ([ladder](platforms/bbc-micro/basic/ladder.md)): agree the sequence, then close the [support-surface gaps](platforms/bbc-micro/support-surface.md) before setting `devReady` or writing lessons.
 
+## Proposal: rebuild Dash with late-era art and scrolling levels
+
+The owner chose a full rebuild of the NES course's first game. It covers a late-era look, a 16×24 runner, five level palettes, a title screen, more animation and scenery, animated background tiles and scrolling levels, all on NROM. Every lesson will be rewritten. The [plan](plans/2026-12-01-dash-rebuild.md) lists seven decisions to agree before any build starts. The [art board](platforms/nintendo-entertainment-system/games/dash/art-board/README.md) shows the target look running within the cartridge's limits.
+
 ## Proposal for an Atari 2600 assembly course
 
 The owner agreed the direction in principle: Meet the Atari 2600 followed by eight games, with advanced display and cartridge techniques taught inside the games. The [course proposal](platforms/atari-2600/assembly/course-proposal.md) sets out the checkpoint sequence, target configurations and tool verification. The first bounded delivery proposed there is the gate game and the introductory build-and-run path. Review the introduction and game brief before commissioning that delivery.
