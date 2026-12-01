@@ -35,19 +35,19 @@ Continuous movement, velocity, gravity, jumps, physics and steering.
 
 Characters, pixels, sprites, masks, colour limits, scrolling, layers, projection and 3D.
 
-18 techniques, 11 open.
+18 techniques, 9 open.
 
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
 | PPU window palettes | 6502 assembly | 6502 registers memory | Meet the Machine |
 | Tile bitplanes | 6502 assembly | PPU window palettes | Meet the Machine |
 | OAM sprites | 6502 assembly | Tile bitplanes, NMI frame heartbeat | Dash, Pop-up |
-| Metasprites | 6502 assembly | OAM sprites | *open slot* |
-| Sprite animation | 6502 assembly | OAM sprites | Dash |
+| Metasprites | 6502 assembly | OAM sprites | Rink |
+| Sprite animation | 6502 assembly | OAM sprites | Dash, Rink |
 | Nametables and attributes | 6502 assembly | Tile bitplanes, Indexed loops | Dash, Pop-up |
 | Scrolling column feed | 6502 assembly | Nametables and attributes, NMI frame heartbeat | Dash, rebuilt |
 | Palette swaps | 6502 assembly | PPU window palettes, NMI frame heartbeat | Dash, rebuilt |
-| Sprite flipping | 6502 assembly | Metasprites | *open slot* |
+| Sprite flipping | 6502 assembly | Metasprites | Rink |
 | Sprite priority | 6502 assembly | Metasprites, Nametables and attributes | *open slot* |
 | Large sprites | 6502 assembly | Metasprites | *open slot* |
 | Sprite multiplexing | 6502 assembly | Metasprites | *open slot* |
@@ -76,7 +76,7 @@ Boards, maps, rooms, hidden information, and what the player can and cannot see.
 
 Variables, arrays, records, pools, memory layout, encoding, compression and paging.
 
-10 techniques, 5 open.
+10 techniques, 4 open.
 
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
@@ -84,7 +84,7 @@ Variables, arrays, records, pools, memory layout, encoding, compression and pagi
 | Indexed loops | 6502 assembly | Test and branch | Meet the Machine |
 | Subroutines and stack | 6502 assembly | 6502 registers memory | Meet the Machine |
 | Debugging by observation | 6502 assembly | 6502 registers memory | Meet the Machine |
-| Graphics conversion | 6502 assembly | Tile bitplanes | *open slot* |
+| Graphics conversion | 6502 assembly | Tile bitplanes | Rink |
 | Debugging with symbols | 6502 assembly | Debugging by observation | *open slot* |
 | Object pools | 6502 assembly | Indexed loops | Orchard |
 | Ring buffer | 6502 assembly | Indexed loops | *open slot* |
@@ -132,7 +132,7 @@ Reading the player: keyboards, joysticks, paddles, light guns, analogue sticks, 
 
 Arithmetic on the machine: multi-byte and signed values, multiplying and dividing without hardware help, decimal and BCD, fixed point, lookup tables, trigonometry and random numbers.
 
-10 techniques, 4 open.
+10 techniques, 2 open.
 
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
@@ -140,11 +140,11 @@ Arithmetic on the machine: multi-byte and signed values, multiplying and dividin
 | Add subtract carry | 6502 assembly | Number representation | Meet the Machine |
 | Bit operations | 6502 assembly | Number representation | Meet the Machine |
 | Multi byte numbers | 6502 assembly | Add subtract carry | Meet the Machine |
-| Fixed point numbers | 6502 assembly | Multi byte numbers | *open slot* |
+| Fixed point numbers | 6502 assembly | Multi byte numbers | Rink |
 | Decimal counters | 6502 assembly | Add subtract carry | Dash, Pop-up |
 | Multiply divide | 6502 assembly | Multi byte numbers, Bit operations | *open slot* |
 | Random numbers | 6502 assembly | Bit operations | Orchard |
-| Signed numbers | 6502 assembly | Add subtract carry | *open slot* |
+| Signed numbers | 6502 assembly | Add subtract carry | Rink |
 | Distances | 6502 assembly | Signed numbers | *open slot* |
 
 ### Words and text
@@ -256,10 +256,13 @@ flowchart TD
   assembly_dash["Dash"]
   assembly_pop_up["Pop-up"]
   assembly_orchard["Orchard"]
+  assembly_rink["Rink"]
   assembly_dash_rebuild["Dash, rebuilt"]
   assembly_meet_the_machine --> assembly_dash
   assembly_meet_the_machine --> assembly_pop_up
   assembly_pop_up --> assembly_orchard
+  assembly_orchard --> assembly_rink
+  assembly_rink -.-> assembly_dash_rebuild
   assembly_pop_up -.-> assembly_dash_rebuild
   assembly_dash -.-> assembly_dash_rebuild
   assembly_meet_the_machine -.-> assembly_dash_rebuild
@@ -271,13 +274,15 @@ flowchart TD
 | Dash | game | Published | Drawing the screen, Moving in real time, Numbers, Words and text, Rules and their order, Sound | Meet the Machine | OAM sprites, Sprite animation, Simple jumps, Nametables and attributes, Tile collision, Box collision, Decimal counters, Tile text, Game states, APU sound effects |
 | Pop-up | game | Agreed | Drawing the screen, Input, Sound, Words and text, Numbers | Meet the Machine | OAM sprites, Nametables and attributes, Button edges, APU sound effects, Tile text, Decimal counters |
 | Orchard | game | Agreed | Moving in real time, Where the data lives, Numbers, Rules and their order, Input | Pop-up | Box collision, Object pools, Random numbers, Game states, Two player input |
-| Dash, rebuilt | game | Proposal | Moving in real time, Drawing the screen, Reading a world, Time and coordination | Pop-up (derived), Dash (derived), Meet the Machine (derived) | Run movement, Jumps that feel right, Scrolling column feed, Stage data, Sprite zero split, NTSC PAL timing, Palette swaps, Background tile animation |
+| Rink | game | Proposal | Drawing the screen, Numbers, Where the data lives | Orchard | Metasprites, Sprite flipping, Sprite animation, Fixed point numbers, Signed numbers, Graphics conversion |
+| Dash, rebuilt | game | Proposal | Moving in real time, Drawing the screen, Reading a world, Time and coordination | Rink (derived), Pop-up (derived), Dash (derived), Meet the Machine (derived) | Run movement, Jumps that feel right, Scrolling column feed, Stage data, Sprite zero split, NTSC PAL timing, Palette swaps, Background tile animation |
 
 Notes:
 
 - **Dash**: Today's seventeen-unit single-screen game. It stays the track's opening game until simpler new games replace it; the rebuild below then takes its address.
 - **Pop-up**: Bonk critters in six holes laid out like the controller, for score, through tune rounds to a finale and overtime. The first of four new games before Dash, rebuilt; its brief was agreed on 1 December 2026 ([brief](games/pop-up/brief.md)).
 - **Orchard**: Catch fruit in a basket and bank it at the cart before a rotten apple spoils it; game B adds wasps. The second of four new games before Dash, rebuilt; its brief was agreed on 1 December 2026 ([brief](games/orchard/brief.md)).
+- **Rink**: Skate through numbered gates on a frozen pond against the clock, for medals, or race a second player. The third of four new games before Dash, rebuilt; the owner chose the concept on 1 December 2026 ([brief](games/rink/brief.md)).
 - **Dash, rebuilt**: The scrolling cross-country race. Its plan was agreed on 1 December 2026 as the first game ([plan](../../plans/2026-12-01-dash-rebuild.md), [brief](games/dash/brief.md)). The same day it moved mid-track as the movement and scrolling showcase, and its plan and brief are being reworked to match. Earlier new games, designed to fill the open slots, teach what else it uses: metasprites, button edges, fixed point, graphics conversion and debugging with symbols.
 
 Retiring: Crate Escape, Fracture Point, Pellet Panic, Fangs for the Memory, Thunder Run, Pixel Plains, Ion Trail, Crypt Crawler, Gridlock, Iron Assault, Pavement Justice, Tarmac Terror, Echoes of Eponium, Requiem for a Mapper.
@@ -290,4 +295,4 @@ The Famicom's keyboard BASIC. Working map only: the [feasibility note](basic/fam
 
 Techniques a proposal needs that no production introduces yet. Each is either taught by the proposal itself when it is designed, or waits for a production that fills the slot.
 
-- **Dash, rebuilt** needs Fixed point numbers.
+None.
