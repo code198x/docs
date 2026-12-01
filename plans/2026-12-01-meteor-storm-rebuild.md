@@ -1,6 +1,6 @@
 # Rebuild Meteor Storm: a scrolling voyage on the 128K
 
-Status: in discussion. Decisions 1 and 2 are agreed; the rest are open and are settled one at a time with the owner.
+Status: in discussion. Decisions 1 to 3 are agreed; the rest are open and are settled one at a time with the owner.
 
 ## Why
 
@@ -18,7 +18,7 @@ The [Spectrum skill tree](../platforms/sinclair-zx-spectrum/curriculum.md) place
 2. **Scrolling.** *Agreed 2026-12-01:* Meteor Storm teaches it, and the voyage scrolls vertically.
    - Software scrolling becomes the rebuild's fourth signature technique. It builds on a back buffer from an earlier new game and tile maps from Allotment, so Meteor Storm stays mid-track.
    - The ship flies up the screen and the storm streams down, as today's meteors and stars do. Forks read as left or right branches.
-3. **Colour and attribute clash.** Open.
+3. **Colour and attribute clash.** *Agreed 2026-12-01:* a single-colour play area, coloured by place. The play area uses one ink and paper at a time, so masked sprites never clash and read cleanly over a detailed backdrop at speed. The colours change by place along the voyage, for example a blue belt or an amber nebula. The status panel and title are in full colour.
 4. **The ship: movement, boost and inertia.** Open.
 5. **Hazards and places.** Open.
 6. **Lives, checkpoints and scoring.** Open.
