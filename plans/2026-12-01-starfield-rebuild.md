@@ -1,6 +1,6 @@
 # Rebuild Starfield: constellations, with a late-era C64 look
 
-Status: in discussion. Decisions 1 to 9 are agreed; the rest are open and are settled one at a time with the owner.
+Status: plan agreed 2026-12-01, all ten decisions settled. Next: step 1 rewrites the brief, and step 2 files the Build198x C64 sprite and character-set target. The finished game waits for the earlier games it builds on.
 
 ## Why
 
@@ -66,7 +66,7 @@ The July 2026 design review's two ways to play forever were fixed in unit 17: en
    - At start-up the game counts the lines in a frame: 312 on PAL, 262 or 263 on NTSC.
    - It then picks tables for speeds, the music tempo and the raster positions of the split and the multiplexer.
    - PAL and NTSC C64s also differ in cycles per line (63 against 64 or 65), so raster-timed code is checked on both.
-10. **Unit addresses.** *Proposed:* each old address redirects to the new unit covering the same idea, when the rebuilt Starfield is published. If the teaching order changes during the build, update this mapping with it.
+10. **Unit addresses.** *Agreed 2026-12-01:* each old address redirects to the new unit covering the same idea, when the rebuilt Starfield is published. If the teaching order changes during the build, update this mapping with it.
 
     | Old unit | Redirects to new unit |
     |---|---|
