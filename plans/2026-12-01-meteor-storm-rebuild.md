@@ -1,6 +1,6 @@
 # Rebuild Meteor Storm: a scrolling voyage on the 128K
 
-Status: in discussion. Decisions 1 to 4 are agreed; the rest are open and are settled one at a time with the owner.
+Status: in discussion. Decisions 1 to 5 are agreed; the rest are open and are settled one at a time with the owner.
 
 ## Why
 
@@ -23,7 +23,14 @@ The [Spectrum skill tree](../platforms/sinclair-zx-spectrum/curriculum.md) place
    - Sideways speed builds up and runs down over a few frames, so dodges feel weighted without being sluggish. This uses fixed-point motion from an earlier game.
    - Boost stays unlimited and doubles the scroll, trading reaction time for distance and points.
    - Keys, and a Kempston or Sinclair joystick, using Allotment's joystick interfaces.
-5. **Hazards and places.** Open.
+5. **Places and hazards.** *Agreed 2026-12-01:* five places, one new idea each, each with its own colour and backdrop:
+   1. an open belt, with meteors in sizes: big ones slow, small ones fast
+   2. a dense belt, where the route forks
+   3. a ring planet's shadow, where meteors show only as a light sweeps past
+   4. a nebula that slows boost and drifts the ship
+   5. the storm's heart, combining them before clear space
+
+   Stars to collect appear throughout.
 6. **Lives, checkpoints and scoring.** Open.
 7. **Graphics: sprites, backdrop and the art pipeline.** Open.
 8. **Sound.** Open.
