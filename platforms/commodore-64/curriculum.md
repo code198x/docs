@@ -12,7 +12,7 @@ This map is a view of the C64 [skill tree](skill-tree.toml). Techniques form the
 
 Continuous movement, velocity, gravity, jumps, physics and steering.
 
-16 techniques, 11 open.
+16 techniques, 10 open.
 
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
@@ -31,13 +31,13 @@ Continuous movement, velocity, gravity, jumps, physics and steering.
 | Camera | 6510 assembly | Smooth scrolling | *open slot* |
 | Friction | 6510 assembly | Fixed point motion | *open slot* |
 | Circle collisions | 6510 assembly | Fixed point motion | *open slot* |
-| Formations | 6510 assembly | Fixed point motion, Object tables | *open slot* |
+| Formations | 6510 assembly | Fixed point motion, Object tables | Starfield, rebuilt |
 
 ### Drawing the screen
 
 Characters, pixels, sprites, masks, colour limits, scrolling, layers, projection and 3D.
 
-33 techniques, 26 open.
+33 techniques, 23 open.
 
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
@@ -54,14 +54,14 @@ Characters, pixels, sprites, masks, colour limits, scrolling, layers, projection
 | BASIC smooth scrolling | Commodore BASIC V2 | BASIC custom characters, BASIC raster reads | *open slot* |
 | Screen and colour memory | 6510 assembly | 6510 registers and memory | Meet the Machine |
 | Hardware sprites | 6510 assembly | Screen and colour memory | Starfield |
-| Multicolour sprites | 6510 assembly | Hardware sprites | *open slot* |
-| Sprite animation states | 6510 assembly | Hardware sprites | *open slot* |
+| Multicolour sprites | 6510 assembly | Hardware sprites | Starfield, rebuilt |
+| Sprite animation states | 6510 assembly | Hardware sprites | Starfield, rebuilt |
 | Custom charsets | 6510 assembly | Screen and colour memory | *open slot* |
 | Tile maps | 6510 assembly | Custom charsets | *open slot* |
 | Raster split screen | 6510 assembly | Raster interrupts | *open slot* |
 | Smooth scrolling | 6510 assembly | Tile maps, Raster interrupts | *open slot* |
 | Parallax layers | 6510 assembly | Smooth scrolling | *open slot* |
-| Sprite multiplexing | 6510 assembly | Hardware sprites, Raster interrupts, Sorting | *open slot* |
+| Sprite multiplexing | 6510 assembly | Hardware sprites, Raster interrupts, Sorting | Starfield, rebuilt |
 | Large sprites | 6510 assembly | Sprite multiplexing | *open slot* |
 | Per line raster effects | 6510 assembly | Raster split screen | *open slot* |
 | Pseudo 3D road | 6510 assembly | Per line raster effects | *open slot* |
@@ -362,19 +362,20 @@ flowchart TD
   assembly_starfield["Starfield"]
   assembly_starfield_rebuild["Starfield, rebuilt"]
   assembly_meet_the_machine --> assembly_starfield
+  assembly_starfield -.-> assembly_starfield_rebuild
 ```
 
 | Production | Kind | Status | Branches | Follows | Introduces |
 |---|---|---|---|---|---|
 | Meet the Machine | teaching | Published | Where the data lives, Drawing the screen, Input, Numbers, Sound |  | 6510 registers and memory, Screen and colour memory, Keyboard input, Sixteen bit arithmetic, First SID sound, Debugging by observation |
 | Starfield | game | Published | Drawing the screen, Input, Sound, Time and coordination, Moving in real time, Numbers | Meet the Machine | Hardware sprites, Joystick input, SID sound effects, Raster interrupts, Sprite collision, Projectiles, LFSR random numbers, Decimal score |
-| Starfield, rebuilt | game | Proposal |  |  |  |
+| Starfield, rebuilt | game | Proposal | Drawing the screen, Moving in real time | Starfield (derived) | Sprite multiplexing, Multicolour sprites, Sprite animation states, Formations |
 
 Notes:
 
 - **Meet the Machine**: Sixteen units: registers and memory, the screen and colour maps, branching, the keyboard, loops, the stack, arithmetic, bits and debugging by observation.
 - **Starfield**: Today's slide-and-fire shooter. It stays the track's opening game until a new first game replaces it; the rebuild then takes its address.
-- **Starfield, rebuilt**: Candidate: Starfield with a late-era look, moved to where the techniques it uses are already taught, as Flock was on the Amiga. Its place and what it introduces are decided after this tree.
+- **Starfield, rebuilt**: Candidate: Starfield with a late-era look. Placed mid-track on 1 December 2026 as a single-screen shooter: it introduces sprite multiplexing, multicolour sprites with animation states, and formations, and earlier new games teach what else it uses: custom charsets, raster splits and a status panel, fixed-point motion and object tables, and a SID music player.
 
 Retiring: Platform Panic, Maze Raider, Brick Basher, Night Raid, Velocity, Hornet, SID Symphony, Catacombs, Raster Rider, Maelstrom, Deephold, Tumbledown, Mega Blaster, Knuckle, Strata.
 
@@ -386,4 +387,4 @@ Post-period. The MEGA65, a new machine in the line of Commodore's unreleased C65
 
 Techniques a proposal needs that no production introduces yet. Each is either taught by the proposal itself when it is designed, or waits for a production that fills the slot.
 
-None.
+- **Starfield, rebuilt** needs Sorting, Fixed point motion, Object tables.
