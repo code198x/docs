@@ -1209,13 +1209,13 @@ id = "assembly/splash"
 name = "Splash!"
 kind = "game"
 track = "assembly"
-status = "proposal"
+status = "agreed"
 after = [
   { production = "assembly/lamplight", thread = "Drawing the screen", why = "draw two large masked fighters through Lamplight's back buffer and dirty rectangles" },
 ]
 proposal = "games/splash/brief.md"
 introduces = ["128k-paging", "ay-music-on-interrupts", "fair-random-generator", "rom-routines"]
-note = "Working title. Brief drafted on 1 December 2026: quarterstaff duels on a log over a river at a summer fair, against a ladder of eight rivals or a second player. Each rival's animation fills a paged bank."
+note = "Working title. Brief agreed on 1 December 2026: quarterstaff duels on a log over a river at a summer fair, against a ladder of eight rivals or a second player. Each rival's animation fills a paged bank."
 
 [[production]]
 id = "assembly/meteor-storm-rebuild"
