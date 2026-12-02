@@ -24,22 +24,24 @@ Courses keep games about play. A game that needs supporting machinery, such as p
 
 ## Shape
 
-- **Four to six stages.** Fewer means the skill is probably a unit inside a game. More means it is probably two courses.
+- **Four to eight stages.** Fewer means the skill is probably a unit inside a game. More means it is probably two courses.
 - **One idea per stage.** Each stage has a short explanation, something to see or hear early, and one challenge.
-- **Short stages.** A stage takes about five to fifteen minutes for a learner meeting the idea for the first time.
-- **A light running theme.** A course has a small setting of its own that gives its challenges a reason, such as a lighthouse keeper's log for a paging course. The theme is a thread, not a game: no scoring, lives or story that a learner must follow to understand the skill. The owner agrees each course's theme before it is written.
+- **Punchy stages.** A stage takes about five minutes for a learner meeting the idea for the first time, and rarely more than ten. A stage too small to hold a real challenge, one where the learner changes something and sees a result, joins its neighbour.
+- **A running theme, if it helps.** A course may have a small setting of its own that gives its challenges a reason, such as a lighthouse keeper's log for a paging course. A theme is a thread, not a game: no scoring, lives or story that a learner must follow to understand the skill. Themes are optional until the pilot review shows whether they earn their place; the owner agrees any theme before the course is written.
 - **Any order the tree allows.** A course assumes only what its tree edges say. It recaps anything else it needs, as games do.
 
 ## Stages
 
 Each stage has:
 
-1. **What we are doing and why.** One or two sentences tying the stage to the theme and to the game the course feeds.
+1. **What we are doing and why.** One or two sentences tying the stage to the game the course feeds, and to the theme if there is one.
 2. **The explanation.** Short, concrete and visual where it can be, in the Usborne-style approach of the [writing voice](writing-voice.md). It links to the Vault or Pattern Library for depth, never for something the challenge needs.
 3. **The challenge.** A task with a clear finish: "make the border flash red when bank 3 is paged in", not "experiment with paging". It starts from supplied code or art, so the learner changes one thing rather than building from nothing.
 4. **The check.** It runs when the learner asks, and says in plain words what passed, what didn't, and where to look.
 5. **"Show me".** Always available. It reveals a working answer with a short explanation of why it works.
 6. **Move on.** The learner can always go to the next stage without passing. The stage is then marked as shown or skipped, not passed.
+
+A stage may later gain a short video. The written explanation stays complete without it, and every video has captions and a transcript.
 
 A stage has a stable id, written in the course's brief. The id never changes once the stage is published, even if the stage is rewritten.
 
@@ -101,7 +103,7 @@ A course's brief lives at `platforms/<system>/courses/<slug>/brief.md` and recor
 - **Feeds:** the games, demos or tools that assume it. Each must be published or agreed.
 - **Assumes:** the tree edges it relies on, if any.
 - **Models:** the machine models the checks run on, such as the 128K and +2A for paging.
-- **Theme:** a sentence, once agreed.
+- **Theme:** a sentence, if the course has one.
 - **Stages:** for each, its stable id, the idea, the challenge, the check and the wrong solutions the tests use.
 - **Capabilities:** the packages its checks need, and whether each is released.
 
@@ -118,14 +120,14 @@ The course is a production of kind `course` in the system's skill tree. It intro
 
 ## Before a course is published
 
-- The brief is agreed, including its theme.
+- The brief is agreed, including any theme.
 - Every check passes its three-solution tests in CI, and every "show me" passes its own check.
 - Every capability it needs is released, with an exact version pinned by the website.
 - The owner has worked through the course, and at least one reader who didn't write it has tried it. Record where they used "show me" and where a check rejected a correct answer.
 - The games it feeds link to it, and it links to them.
 
-## Open questions for the owner's review
+## Opening modules
 
-1. **Opening modules.** [PROJECT.md](../PROJECT.md#entry-and-progression) calls Meet BASIC and Meet Assembly the first course of their tracks, but they have no checked stages. Should they gain checks when they are next revised, or stay as they are, as teaching modules that count as courses?
-2. **Stage length.** Is five to fifteen minutes the right size, or should stages be shorter still, closer to the Treehouse and Rails for Zombies model the pilot aims for?
-3. **Theme approval.** Agree each theme with its brief, or agree a handful of themes up front for the pilot courses?
+A track's opening module, such as Meet BASIC, Meet Assembly or Meet the Machine, is the first course of its track ([PROJECT.md](../PROJECT.md#entry-and-progression)), so it gains checked stages like any other course. The owner decided this on 2 December 2026. Opening modules keep their own length and pace, since they teach a whole first program rather than one skill, but each stage that ends in something the learner does ends in a check.
+
+They gain checks once the pilot has proved the challenge component. A module that is already being rewritten, such as Meet BASIC under the agreed BASIC rewrite, adds them as part of that rewrite.

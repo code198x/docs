@@ -86,16 +86,16 @@ Each step is one reviewable change.
      - a mask that covers the sprite
    - *Verified by* the same three-solution tests as step 4.
 6. **Pilot course: 128K paging.**
-   - Four to six stages:
+   - Four to eight short stages:
      - what the banks are
      - writing the paging port and keeping a copy
      - reading data from a bank
      - paging safely around the frame interrupt
      - telling a 128K from a 48K
-   - Its running theme is agreed with the owner before writing.
+   - Whether it has a running theme is agreed with the owner before writing. Themes are optional; trying one pilot course with a theme and one without would let the review compare them.
    - *Verified by* every stage passing in the 128K and +2A models, and the "paging inside an interrupt" stage catching the classic fault.
 7. **Pilot course: a sprite the Spectrum can show.**
-   - Four to six stages:
+   - Four to eight short stages:
      - pixels and bytes
      - one ink and one paper per cell
      - drawing within that limit
@@ -108,7 +108,8 @@ Each step is one reviewable change.
    - Record:
      - where checks rejected a correct answer
      - where learners used "show me"
-     - how long each stage took
+     - how long each stage took, against the five-minute aim
+     - whether a running theme helped or got in the way
    - Then decide whether courses spread to other tracks, and in what order.
    - *Verified by* a written pilot review in this plan's folder.
 
@@ -118,6 +119,7 @@ Steps 1, 2, 3 and 5 can run in parallel: the specification here, the tree in `sc
 
 ## Follow-ups that wait for the pilot
 
+- **Checked stages in opening modules.** Meet Assembly, Meet the Machine and the other opening modules gain checks once the challenge component is proved; Meet BASIC gains them in its agreed rewrite ([course specification](../specifications/course.md#opening-modules)).
 - **Splash! as a 48K game with 128K extras:** AY music and more animation when a 128K is found, with paging and AY taught by courses. The rebuilt Meteor Storm then moves later in the track. The owner raised this on 1 December 2026; it needs its own decision once the paging course exists.
 - **Moving machinery out of agreed briefs:**
   - Lamplight's profiling and fixed-point numbers
