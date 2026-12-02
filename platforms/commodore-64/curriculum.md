@@ -352,7 +352,7 @@ flowchart TD
 
 ### 6510 assembly
 
-Meet the Machine and Starfield are published. The old lineup's fifteen coming-soon titles retired on 1 December 2026; their techniques stay as open slots. New games are designed to fill slots, good games first, and each is agreed through a brief. Starfield is to be rebuilt with a late-era look and moved to where the techniques it needs are already taught; until a new first game replaces it, today's Starfield stays the track's opening game. Period upgrades (the RAM Expansion Unit, the SuperCPU, the 8580 SID) and post-period hardware such as the Ultimate 64 sit in this track as techniques that build on the classic ones.
+Meet the Machine and Starfield are published. The old lineup's fifteen coming-soon titles retired on 1 December 2026; their techniques stay as open slots. New games are chosen for being worth playing and introduce only what their play needs; supporting machinery goes to courses, and each game is agreed through a brief. Starfield is to be rebuilt with a late-era look and moved to where the techniques it needs are already taught; until a new first game replaces it, today's Starfield stays the track's opening game. Period upgrades (the RAM Expansion Unit, the SuperCPU, the 8580 SID) and post-period hardware such as the Ultimate 64 sit in this track as techniques that build on the classic ones.
 
 ```mermaid
 flowchart TD

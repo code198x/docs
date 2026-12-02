@@ -124,6 +124,8 @@ There are no universal unit durations, fixed code-diff limits or required counts
 
 For each arrival, state the knowledge used and explain enough to proceed. Within a game, continue from the preceding runnable state. Across games, show exactly which files and ideas are reused and where to obtain and understand them. Independent entry does not mean unexplained starter engines.
 
+A game assumes courses before earlier games, so it can be started from anywhere its courses can. It builds on an earlier game's code only for a reason of play, such as extending the learner's own engine; its brief states the reason, so a reviewer can check it. Every line of a game's program is taught in that game, in a course it names or in an earlier game it names.
+
 Teach a naive approach before an upgrade when experiencing its limitation makes the upgrade meaningful. Do not manufacture failure or repeat a detour solely to satisfy a formula. Restructuring can itself be a lesson when its purpose and effects are visible.
 
 Offer optional experiments after guided work. Do not introduce pass/fail gates, hints-and-restores systems or gamification without an educational need. Production verification is separate from learner assessment.
@@ -154,11 +156,33 @@ A tree opens with a `[system]` table. It holds the system's `name`, a `short` na
 
 **Skill branches are shared by every system.** They are named for what programs do, not for any machine's chips, so a reader's skills in, say, *Sound* or *Numbers* grow across games, tracks and systems. The website's threads name branches. Add a branch only when a technique on some system fits none of the existing ones, and record why in the pull request.
 
+When a technique fits two branches, put it on the branch for what the learner gains. On the Atari 2600, a two-line kernel trades vertical resolution for time, so it sits on *Time and coordination*; rewriting the playfield mid-line is about the picture, so it sits on *Drawing the screen*.
+
+Branches are one way to group techniques. Others, such as grouping by the part of the machine a technique uses, can be added as views when a path or page needs them, without moving a technique off its branch. A machine's hardware shape, such as having no hardware sprites, belongs in its [system profile](system-profile.md) and machine briefing rather than in the branches.
+
 **Productions introduce techniques.** A game, demo, tool, app or teaching module lists the techniques it introduces. What it needs, and which productions it follows, come from those techniques' prerequisites. Published and agreed productions must follow what they need through real links; the website's `suggests` edges are those links, and the tree must match them. A proposal's links are derived, and a prerequisite nothing teaches yet is reported as a gap.
 
-**Open slots are the work queue.** A technique no production introduces yet is an open slot. Design new productions to fill slots, good games first: start from a game worth playing that needs a group of open techniques. Demos, tools and apps sit beside a game whose technique they need.
+**Open slots show what is untaught; they do not commission games.** A technique no production introduces yet is an open slot. Choose a game because it is worth playing, and let it introduce only what its play needs. Supporting machinery in an open slot goes to a course. A slot with no good game and no course waits. Before agreeing a brief, ask whether the game would be worth making if no later game existed. Demos, tools and apps sit beside a game whose technique they need.
 
 **Links help; they never lock.** Every track keeps independent entry. A production's links say what helps before it, not what a reader must have finished.
+
+## Paths
+
+A path is a curated route through a system's skill tree for a kind of reader, such as an artist, a musician, a producer or an absolute beginner. It is a view over the tree, not a separate curriculum: it selects and orders the tree's games and courses, and adds nothing of its own. Paths share progress, so changing path loses nothing. An artist's path runs mostly through asset and design courses, and its work still lands in a game.
+
+A path is defined once and needs no account to follow. Like every public view of the tree, it shows only published and agreed work.
+
+## Progress and checks
+
+The website stays static, with no hosting costs.
+
+- **Progress lives in the learner's browser.** Course progress is keyed by the tree's stable technique ids, not by page addresses, so it survives lessons moving. Learners can export their progress to a file and import it on another device, or show it to a teacher.
+- **Checks never need a server.** An optimisation challenge compares the learner's result with a published reference figure and their own best, not with a leaderboard.
+- **No accounts, analytics, leaderboards, classroom dashboards or LTI.** An anonymous count of check outcomes may be added only if it adds no hosting cost and has its own agreed decision first; it records a stage and its outcome, with no identifier or cookie, and a public page lists what it collects. Accounts and LTI wait until a real school or university asks.
+
+Every checkpoint builds and passes its checks in CI. Every course check is tested with its reference solution, a different correct solution and at least one wrong one, and must fail on the wrong one. Full executable proofs stay where a claim is load-bearing, as the family's [executable curriculum proofs](../../../decisions/executable-curriculum-proofs.md) decision sets out.
+
+A capability a lesson needs, such as an asset-limit check, a playback view or a debugger panel, is built as a published family package in the sibling that owns that work. The website uses the package now, and Studio198x uses the same one when it starts; lessons never depend on Studio198x itself. A small check that only one lesson will ever use can stay in the website. The family's [lesson capabilities](../../../decisions/lesson-capabilities-ship-as-family-packages.md) decision holds this rule.
 
 ## Choosing system projects
 

@@ -58,6 +58,10 @@ Keep explanations of the studied game's controls, rules and behaviour local enou
 
 Studies do not each require a curriculum game or remake. Select practical examples when they serve a clear teaching purpose: a deliberately limited behaviour experiment can be sufficient. A fuller original game can grow in playable stages when it earns a place in progression. Multiple implementations can be worth considering when different machines or languages reveal useful choices; they are not an automatic porting programme or a change to current delivery priorities.
 
+A study may close with **Rebuild it**: a challenge to recreate one of the game's techniques in original code, where a technique suits it. It never reproduces the game's code, art or sound.
+
+Useful questions, not a template: the context (machine, year, market and team), the constraints the team worked against, the techniques, why the game played the way it did, and how it was received and whom it influenced. Follow the ones the evidence supports.
+
 Use our own implementation and original presentation. Check source licences before reusing code, and permissions before reusing protected artwork, sound, text or other expression. Assess the proposed name, branding and presentation separately before publication; acknowledgement does not substitute for permission. A historical game's availability, age or an imitation elsewhere is not a rights clearance. The existing capture/imagery decisions still govern historical illustrations. Record unresolved rights questions before choosing what to reuse, without claiming that a code rewrite alone resolves every issue.
 
 ## Bound the work
