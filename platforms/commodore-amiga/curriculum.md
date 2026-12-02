@@ -363,7 +363,7 @@ Tape, disks, loaders, peripherals, networks and sharing work between machines.
 
 ### 68000 assembly
 
-Meet the Machine and Flock are published. The old lineup's sixteen coming-soon titles retired on 1 December 2026; their techniques stay as open slots. New games are designed to fill slots, good games first, and each is agreed through a brief. Flock is to be rebuilt as a herding game and moved to where the techniques it needs are already taught, so it can be the best version of itself; until a new first game replaces it, today's Flock stays the track's opening game. Later chipsets and CPUs (ECS, AGA, the CD32, the 68020 to 68060, RTG and AHI) and post-period accelerators such as PiStorm sit in this track as techniques that build on the classic ones.
+Meet the Machine and Flock are published. The old lineup's sixteen coming-soon titles retired on 1 December 2026; their techniques stay as open slots. New games are chosen for being worth playing and introduce only what their play needs; supporting machinery goes to courses, and each game is agreed through a brief. Flock is to be rebuilt as a herding game and moved to where the techniques it needs are already taught, so it can be the best version of itself; until a new first game replaces it, today's Flock stays the track's opening game. Later chipsets and CPUs (ECS, AGA, the CD32, the 68020 to 68060, RTG and AHI) and post-period accelerators such as PiStorm sit in this track as techniques that build on the classic ones.
 
 ```mermaid
 flowchart TD

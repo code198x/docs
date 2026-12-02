@@ -2,6 +2,8 @@
 
 A pattern is a concrete technique a reader can adapt to their own project. It explains a recurring problem, an implementation and the conditions under which that implementation is useful. Lessons provide guided complete experiences; shared modules develop concepts; the Vault supplies context.
 
+Write every pattern for a reader who has taken no course. The library stays useful on its own; a learner's progress never changes what it shows, and it has no collecting, badges or unlocks.
+
 ## Agreed breadth
 
 The Pattern Library supplies concrete techniques readers can adapt. It covers the small routines needed to get a machine doing something as well as the larger structures that grow from them: reading a key, sampling a joystick, making a sound, drawing a sprite, organising a game loop, and handling more complex behaviour and presentation. A technique does not need to originate in a game study or be an advanced design pattern.

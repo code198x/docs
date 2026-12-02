@@ -249,7 +249,7 @@ Tape, disks, loaders, peripherals, networks and sharing work between machines.
 
 ### 6502 assembly
 
-Meet the Machine and Dash are published. Four new games come next, all agreed on 1 December 2026: Pop-up, Orchard, Rink and Fresh Coat. Dash, rebuilt follows them as the scrolling showcase. The owner's direction that day was as many simpler games before Dash as its techniques need, so each concept arrives gently. Every other technique is an open slot. New games are designed to fill slots, good games first, and each is agreed through a brief. The website's fourteen earlier coming-soon slots were retired on 1 December 2026, and its catalogue now lists the five agreed games. Their techniques stay in this tree. The first game targets NROM; mappers arrive with later games that need them.
+Meet the Machine and Dash are published. Four new games come next, all agreed on 1 December 2026: Pop-up, Orchard, Rink and Fresh Coat. Dash, rebuilt follows them as the scrolling showcase. The owner's direction that day was as many simpler games before Dash as its techniques need, so each concept arrives gently. Every other technique is an open slot. New games are chosen for being worth playing and introduce only what their play needs; supporting machinery goes to courses, and each game is agreed through a brief. The website's fourteen earlier coming-soon slots were retired on 1 December 2026, and its catalogue now lists the five agreed games. Their techniques stay in this tree. The first game targets NROM; mappers arrive with later games that need them.
 
 ```mermaid
 flowchart TD

@@ -377,7 +377,7 @@ Notes:
 
 ### Z80 assembly
 
-Meet Assembly and Meteor Storm are published. Every other technique is an open slot or has a candidate: new games are designed to fill slots, good games first, and each is agreed through a brief. Post-period enhancements join classic productions where they change what a program can do.
+Meet Assembly and Meteor Storm are published. Every other technique is an open slot or has a candidate. New games are chosen for being worth playing and introduce only what their play needs; supporting machinery goes to courses, and each game is agreed through a brief. Post-period enhancements join classic productions where they change what a program can do.
 
 Detail: [assembly/track.md](assembly/track.md)
 

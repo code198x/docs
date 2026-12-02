@@ -20,6 +20,8 @@ A small BASIC game need not be commercially saleable. Selected ambitious project
 
 State what the project introduces, reinforces and briefly recalls across programming, maths, game design, assets and hardware. Identify knowledge used without requiring attendance at particular lessons. Explain how a reader arriving from elsewhere can understand the starting point.
 
+Add an **assumes** line naming the courses the game builds on, and any earlier game. For an earlier game, give the reason of play, such as extending the learner's own engine; saving teaching is not a reason. Answer one question before the brief is agreed: would this game be worth making if no later game existed? A brief that exists to set up another game, or to fill the skill tree, has not passed it ([curriculum design](curriculum.md#skill-trees)).
+
 Connect to Foundations, Maths for Games, The Craft, existing patterns and Vault entries selectively. Record missing entries as authoring work; do not link to pages that do not exist. Explain the relationship to preceding, following or revisited games and useful contrasts with other systems.
 
 ## Target and tools

@@ -21,12 +21,13 @@ techniques, and readers can take the branches above them in any order. A fixed
 sequence would hide that shape, so the tree records only what each technique
 needs.
 
-A technique that no production introduces yet is an **open slot**. New
-productions are designed to fill slots, good games first: start with a game
-worth playing that needs a group of open techniques, then check its
-prerequisites in the tree. A proposal follows whatever teaches what it needs;
-a prerequisite nothing teaches yet is reported as a gap, to be taught by the
-proposal itself or by an earlier production.
+A technique that no production introduces yet is an **open slot**. Open
+slots show what is untaught; they do not commission games. Start with a game
+worth playing, let it introduce only what its play needs, then check its
+prerequisites in the tree. Supporting machinery in an open slot goes to a
+course. A proposal follows whatever teaches what it needs; a prerequisite
+nothing teaches yet is reported as a gap, to be taught by the proposal itself,
+by a course, or by an earlier game where play gains from building on it.
 
 Games are the spine, and [courses sit between them](../../../PROJECT.md#entry-and-progression):
 short machine, asset and design courses with every stage checked in the
