@@ -83,7 +83,7 @@ Moment to moment, the player chooses which falling fruit to chase and which to l
 - **Deliberate exclusions:**
   - **Smooth acceleration.** The basket moves at a whole number of pixels a frame. The third game teaches fixed point.
   - **Animation cycles.** Fruit wobble by changing a tile, and the basket slumps, but nothing loops. The third game teaches animation.
-  - **Speed constants for each region.** Orchard keeps Pop-up's region check and catch-up update. Its fruit fall whole pixels, so the extra update is hard to see. Rink teaches constants for each region, for smooth movement.
+  - **Speed constants for each region.** Orchard rebuilds the region check and catch-up update as a recap of Pop-up's. Its fruit fall whole pixels, so the extra update is hard to see. Rink teaches constants for each region, for smooth movement.
   - **A table of names.** One high score per game; entering initials needs text entry, which comes later.
 - **Design risks:**
   - **Parking.** A player could sit at the cart, bank each catch at once and never risk spoiling. Three things should make parking a losing strategy:
@@ -188,7 +188,7 @@ Orchard belongs to the catching genre. Its orchard, basket, banking, bruises and
   | 256 sprite tiles | Four fruit, the basket full, empty and slumped, a wasp, the magpie and its shadow. |
   | 64 sprites, 8 per scanline | The basket is three sprites. At most five other things move at once: fruit and wasps take one sprite each, and the magpie takes two. Its shadow takes one and replaces a fruit. |
   | Four background and four sprite palettes | One background palette per 16×16 area: tree, ground, cart and heap, text. Fruit types share the sprite palettes, so shape must carry the difference. |
-  | Vertical-blank time | Clearing and refilling tree tiles, and digits: a few tiles a frame through Pop-up's update queue. |
+  | Vertical-blank time | Clearing and refilling tree tiles, and digits: a few tiles a frame through an update queue, recapped from Pop-up. |
 - **Sound:**
   - the rustle, catches, the golden chime, the squelch, the bruise, the till, the wasp buzz, the sting, a gust, the magpie's call, round clear and game over
   - a short phrase on the title screen
@@ -207,20 +207,20 @@ Every stage builds and runs. One concept per unit; the count follows from that a
 |---|---|---|---|---|
 | 1 | The orchard on screen, tree full of fruit | Recap: nametable, attributes, palettes | Orchard screen | Capture matches the art |
 | 2 | The basket moves along the ground and stops at the edges | Recap: sprites; movement with bounds | Basket, movement | Scripted input reaches both edges and stops |
-| 3 | One apple falls from a branch | A falling object: position plus speed each frame | Fruit sprite, fall routine | Capture series shows the fall |
+| 3 | One apple falls from a branch | A falling object: position plus speed each frame. Recap: the region check and catch-up update | Fruit sprite, fall routine | Capture series shows the fall |
 | 4 | Catching the apple | Box collision: overlap on both axes; why fall speed must stay below the catch height | Collision test | Scripted catches at the basket's edges and middle succeed; a near miss fails; a catch at top speed still counts |
 | 5 | Missed apples bruise; catches score | Recap: the score in digits | Ground check, score | Scripted catch and miss change the score and heap |
 | 6 | Several fruit fall at once | Object slots: allocate on drop, free on landing | Fruit slots | Five at once in a capture; a sixth waits |
-| 7 | Fruit drop from random branches, after a wobble | A shift-register random sequence; choosing among reachable branches; clearing a tree tile | Random routine, wobble | Drops spread across branches over a long run; the choice always ends; the tree tile clears |
+| 7 | Fruit drop from random branches, after a wobble | A shift-register random sequence; choosing among reachable branches; clearing a tree tile. Recap: the update queue | Random routine, wobble | Drops spread across branches over a long run; the choice always ends; the tree tile clears |
 | 8 | Pears, golden apples and rotten apples | Weighted choice and a shuffle bag | Fruit table, bag | Each round's mix matches its table exactly |
 | 9 | The basket fills; banking at the cart | A capacity, and a bank that holds the basket still | Basket count, cart, bank timer | A full basket catches nothing; banking adds to the score and holds the basket for the set time |
 | 10 | A rotten catch spoils the basket | Losing unbanked value | Spoil rule | Scripted rotten catch empties the basket, not the bank |
 | 11 | Sounds for every event | Recap: sound effects | Sound tables | Audio capture holds each sound |
 | 12 | Baskets as lives; five bruises cost one | Lives and a per-round count | Lives, heap | Scripted bruises cost a basket; the heap clears |
 | 13 | Rounds: the tree empties, refills, and speeds up | Round tables; a fair minimum gap between drops | Round tables, refill | Scripted rounds end when the tree is bare; drops never closer than the gap |
-| 14 | Playing, round clear and game over as states | A state machine replacing Pop-up's flag | State variable, handlers | Each state reached by script; no state is a dead end |
+| 14 | Playing, round clear and game over as states | A state machine replacing the single playing flag | State variable, handlers | Each state reached by script; no state is a dead end |
 | 15 | A title screen; Start begins | A second screen; seeding the random sequence from the wait | Title screen | Two runs started at different frames differ |
-| 16 | Choosing one or two players and game A or B | A menu read with button edges | Menu | Scripted Select cycles the choices; held Select moves once |
+| 16 | Choosing one or two players and game A or B | A menu. Recap: button edges | Menu | Scripted Select cycles the choices; held Select moves once |
 | 17 | Pause | A paused state | Pause handling | Start freezes everything; resumes cleanly |
 | 18 | Wasps in game B | Moving on two axes; turning at the edges; a sting | Wasp slots and rules | Scripted sting costs a basket; game A has no wasps |
 | 19 | Round 4: wind | Drift on a second axis, every few frames; a background tile as a gauge | Wind rule, pennant tiles | Drifting fruit stop at the edges and never enter the cart; a catch still counts |
