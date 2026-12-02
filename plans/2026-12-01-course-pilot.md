@@ -78,6 +78,11 @@ Each step is one reviewable change.
      - at least one wrong solution
 
      The check must fail on the wrong one.
+
+4b. **Checked challenges for BASIC.**
+   - The same challenge component, on today's "BASIC and run" editor (`BasicAndRun.astro`). A BASIC check reads the same machine state as an assembly one, after the learner's program runs.
+   - Runs in parallel with step 4 and the BASIC rewrite; neither waits for it. Meet BASIC gains checked stages when it is ready.
+   - *Verified by* the same three-solution tests as step 4.
 5. **Asset checks.**
    - Decided by the synthesis's D5 ([lesson capabilities](../../../decisions/lesson-capabilities-ship-as-family-packages.md)): many lessons will use this check, so it ships as a published Build198x package built from the same Rust as the converter. Filed as [build198x#139](https://github.com/build198x/build198x/issues/139).
    - The check covers:
@@ -115,11 +120,11 @@ Each step is one reviewable change.
 
 ## Order
 
-Steps 1, 2, 3 and 5 can run in parallel: the specification here, the tree in `scripts/`, the emulator and Build198x in their own sessions. Step 4 follows the specification. The sprite course (step 7) is likely ready before the paging course (step 6), since it needs only a 48K and build198x#139; write it first if so.
+Steps 1, 2, 3, 4b and 5 can run in parallel: the specification here, the tree in `scripts/`, the emulator and Build198x in their own sessions. Step 4 follows the specification. The sprite course (step 7) is likely ready before the paging course (step 6), since it needs only a 48K and build198x#139; write it first if so.
 
 ## Follow-ups that wait for the pilot
 
-- **Checked stages in opening modules.** Meet Assembly, Meet the Machine and the other opening modules gain checks once the challenge component is proved; Meet BASIC gains them in its agreed rewrite ([course specification](../specifications/course.md#opening-modules)).
+- **Checked stages in opening modules.** Meet Assembly, Meet the Machine and the other opening modules gain checks once the challenge component is proved. Meet BASIC gains them when the BASIC checker (step 4b) is ready; the BASIC rewrite doesn't wait for it ([course specification](../specifications/course.md#opening-modules)).
 - **Splash! as a 48K game with 128K extras:** AY music and more animation when a 128K is found, with paging and AY taught by courses. The rebuilt Meteor Storm then moves later in the track. The owner raised this on 1 December 2026; it needs its own decision once the paging course exists.
 - **Moving machinery out of agreed briefs:**
   - Lamplight's profiling and fixed-point numbers
