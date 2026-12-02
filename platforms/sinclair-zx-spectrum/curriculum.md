@@ -436,7 +436,7 @@ Notes:
 - **Splash!**: Working title. Brief agreed on 1 December 2026: quarterstaff duels on a log over a river at a summer fair, against a ladder of eight rivals or a second player. Each rival's animation fills a paged bank. [Proposal](games/splash/brief.md).
 - **Meteor Storm, rebuilt**: Candidate: Meteor Storm with a late-era look on the 128K, placed mid-track on 1 December 2026 after the visual review, as a vertical scrolling voyage. It introduces double buffering with the shadow screen and software scrolling. Earlier new games teach what else it uses: Jarful teaches pixel sprites, object pools, collision and the frame clock; Lamplight teaches masked sprites, dirty rectangles, the back buffer and profiling; and Splash! teaches 128K paging and AY music and effects on interrupts.
 - **Allotment**: Working title. Pests path to a prize marrow through hedges the player plants, so the player builds the maze; a planting that seals the marrow off is refused. [Proposal](games/allotment/brief.md).
-- **Flooded complex**: Candidate: a workboat, changing water levels and route choices that carry between recoveries. [Proposal](https://github.com/code198x/docs/pull/324).
+- **Flooded complex**: Candidate: a workboat, changing water levels and route choices that carry between recoveries. [Proposal](games/flooded-complex/brief.md).
 - **Beeper music editor**: Candidate tool: write the tunes a two-channel beeper player performs.
 - **Enhanced sound production**: Post-period: a small sound production around an original tune.
 - **Networked card game**: Rachel, Steve's own card game, is one candidate; the networking techniques can hold other productions too.

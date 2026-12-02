@@ -1,6 +1,8 @@
-# A 48K Spectrum exploration game and the wider Spectrum lineup
+# Flooded complex (working title)
 
-**Status** — Proposal for a second opinion. The game, prototypes and lineup are candidates for review.
+**Status:** proposal, open for a second opinion. The game and its prototypes are candidates for review; nothing is built until the brief is agreed.
+**System / track:** ZX Spectrum 48K / Z80 assembly. The [skill tree](../../curriculum.md) holds its place.
+**Assumes:** Meet Assembly.
 
 ## The game
 
@@ -29,24 +31,10 @@ The nearest published comparison is *The Caverns*. Both involve exploring linked
 
 Use a stock **48K PAL ZX Spectrum** with Z80 assembly, keyboard controls and a self-starting tape. Follow the Asm198x build and native emulator approach used for *Meteor Storm*. Record the actual assembler, emulator and ROM configuration used. Test from a fresh load through normal inputs. Check both job orders, room re-entry, a moored boat through a water change, cargo delivery exactly once, recovery from an unhelpful move and a clean restart. We can play the game for design review ourselves and use a Codex walkthrough for any eventual teaching sequence. [Meteor Storm build and execution record](../meteor-storm/checkpoints.md)
 
-The teaching opportunity is to build a world larger than the screen. A room definition describes terrain and possible links. Water levels, gates, boat position and cargo records describe what the player has changed. On re-entry, the program uses both to decide which routes are open and what to draw. Teach the complete game in working stages after the prototype earns that scope. [Proposed Spectrum assembly ladder](../../assembly/ladder.md)
-
-## The wider Spectrum lineup
-
-| Production | What gives it a reason to exist |
-|---|---|
-| **Classic 48K assembly exploration** | A connected place where decisions change later journeys. |
-| **128K campaign game** | Opponents and places change between turns. A campaign about keeping a fleet running across ports is one candidate. Repairs, deliveries and detours can affect what the player can do next. |
-| **Signwriter** | A finished on-machine tool whose output becomes a title or loading screen in another production. An optional DivMMC workflow makes saving, reopening and exporting part of real creative work. |
-| **Original demo and music** | A complete audiovisual production with its own rhythm. An original passage arranged for different sound configurations can make the added possibilities audible. |
-| **Rachel and Spectranet** | A two-machine card game where turn agreement and resuming after interruption matter to an actual match. |
-| **Spectrum Next** | An independent NextBASIC entry through a small finished game, followed by an original Z80N production. A scrolling game could make reading the terrain ahead and reacting to several moving objects part of the player's skill. |
-
-The post-period direction is recorded separately. Bring SD storage and ULAplus into classic work where they change the activity. Give enhanced sound and networking room for a real production, and let the Spectrum Next route start alongside the classic routes. [Spectrum enhancements direction](https://github.com/code198x/docs/pull/323)
+The teaching opportunity is to build a world larger than the screen. A room definition describes terrain and possible links. Water levels, gates, boat position and cargo records describe what the player has changed. On re-entry, the program uses both to decide which routes are open and what to draw. Teach the complete game in working stages after the prototype earns that scope. The [skill tree](../../curriculum.md) lists the techniques it would introduce.
 
 ## Questions for a second opinion
 
 1. Do the boat and changing water create a distinct game, given how much of the initial promise it shares with *The Caverns*?
 2. What could make the second recovery genuinely change because of the first? Is there a better example of that choice than the winch job?
 3. Which risk should the prototype settle first: reading the altered geography, managing the boat across trips, or keeping travel enjoyable?
-4. Does the wider lineup offer sufficiently different things to make on the Spectrum? Which production or skill is missing?
