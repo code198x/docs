@@ -240,6 +240,81 @@ class SystemTests(unittest.TestCase):
         self.assertNotIn("Draft.", text)
 
 
+class CourseTests(unittest.TestCase):
+    def analyse(self, tree):
+        return st.analyse(tree, BRANCHES)
+
+    def course(self, **fields):
+        entry = {"id": "asm/course", "name": "Masks course", "kind": "course", "track": "asm", "status": "proposal"}
+        entry.update(fields)
+        return entry
+
+    def test_a_course_must_introduce_a_technique(self):
+        tree = tree_with(lambda t: t["production"].append(self.course(introduces=[])))
+        self.assertIn("asm/course: a course must introduce at least one technique", self.analyse(tree).problems)
+
+    def test_an_agreed_course_that_feeds_nothing_is_a_problem(self):
+        def change(t):
+            item(t, "production", "asm/two")["introduces"] = ["tunes"]
+            t["production"].append(self.course(status="agreed", introduces=["masks"], after=[{"production": "asm/one"}]))
+        problems = self.analyse(tree_with(change)).problems
+        self.assertTrue(any(p.startswith("asm/course: a course feeds a game") for p in problems), problems)
+
+    def test_an_agreed_course_followed_by_an_agreed_game_is_sound(self):
+        def change(t):
+            item(t, "production", "asm/two").update(status="agreed", introduces=["scrolling"], after=[{"production": "asm/course"}])
+            t["production"].append(self.course(status="agreed", introduces=["masks"], after=[{"production": "asm/one"}]))
+        self.assertEqual(self.analyse(tree_with(change)).problems, [])
+
+    def test_a_proposed_course_that_feeds_nothing_waits(self):
+        tree = tree_with(lambda t: t["production"].append(self.course(introduces=["scrolling"])))
+        analysis = self.analyse(tree)
+        self.assertEqual(analysis.problems, [])
+        self.assertEqual(analysis.unfed, ["asm/course"])
+        self.assertIn("- **Masks course** waits for a production to feed.", st.render(tree, BRANCHES, analysis))
+
+    def test_a_game_assumes_a_course_before_an_equally_settled_game(self):
+        def change(t):
+            t["production"].append(self.course(introduces=["masks"]))
+            t["production"].append({"id": "asm/three", "name": "Three", "kind": "game", "track": "asm",
+                                    "status": "proposal", "introduces": ["scrolling"]})
+        analysis = self.analyse(tree_with(change))
+        self.assertIn(("asm/course", "masks"), analysis.derived["asm/three"])
+        self.assertNotIn(("asm/two", "masks"), analysis.derived["asm/three"])
+        self.assertEqual(analysis.unfed, [])
+
+    def test_a_course_has_its_own_shape_on_the_map(self):
+        tree = tree_with(lambda t: t["production"].append(self.course(introduces=["scrolling"])))
+        self.assertIn('asm_course[["Masks course"]]', st.render(tree, BRANCHES, self.analyse(tree)))
+
+
+class ModelTests(unittest.TestCase):
+    def tree(self, models, system_models={"48k": "48K", "pentagon-128": "Pentagon 128"}):
+        def change(t):
+            t["system"] = {"name": "Test", "models": system_models}
+            item(t, "production", "asm/one")["models"] = models
+        return tree_with(change)
+
+    def test_a_known_model_is_accepted_and_shown(self):
+        tree = self.tree(["48k", "pentagon-128"])
+        analysis = st.analyse(tree, BRANCHES)
+        self.assertEqual(analysis.problems, [])
+        self.assertIn("- **One**: Runs on: 48K, Pentagon 128.", st.render(tree, BRANCHES, analysis))
+
+    def test_an_unknown_model_is_rejected(self):
+        problems = st.analyse(self.tree(["128k"]), BRANCHES).problems
+        self.assertTrue(any(p.startswith("asm/one: unknown model '128k'") for p in problems), problems)
+
+    def test_a_model_needs_the_system_to_list_its_models(self):
+        tree = tree_with(lambda t: item(t, "production", "asm/one").update(models=["48k"]))
+        self.assertTrue(any("unknown model '48k'; the system's models are not listed" in p
+                            for p in st.analyse(tree, BRANCHES).problems))
+
+    def test_system_models_must_map_ids_to_labels(self):
+        problems = st.analyse(self.tree([], system_models=["48k"]), BRANCHES).problems
+        self.assertIn("system: models must map each model id to a label", problems)
+
+
 class WebsiteTests(unittest.TestCase):
     def catalogues(self, text=CATALOGUE):
         return {"asm": st.read_catalogue(text)}

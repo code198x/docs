@@ -21,6 +21,15 @@ name = "ZX Spectrum"
 short = "Spectrum"
 agreed = "30 November 2026"
 
+# Models a production can name in its `models` list, each with its label on the map.
+[system.models]
+48k = "48K"
+128k = "128K"
+plus2 = "+2"
+plus2a = "+2A"
+plus3 = "+3"
+pentagon-128 = "Pentagon 128"
+
 [system.acronyms]
 z80 = "Z80"
 z80n = "Z80N"
@@ -1184,6 +1193,7 @@ kind = "game"
 track = "assembly"
 status = "agreed"
 proposal = "games/jarful/brief.md"
+models = ["48k", "128k", "plus2", "plus2a", "plus3", "pentagon-128"]
 introduces = ["pixel-sprites", "object-pools", "collision", "frame-clock", "drawing-budgets", "beeper-effects", "loading-screen", "attribute-clash-handling", "decimal-scores"]
 after = [
   { production = "assembly/meet-assembly", thread = "Where the data lives", why = "build on the registers, memory, calls and frame clock Meet Assembly taught" },
@@ -1201,6 +1211,7 @@ after = [
   { production = "assembly/allotment", thread = "Reading a world", why = "build each rooftop screen from Allotment's tile maps, and drive its patrols with Allotment's state machines" },
 ]
 proposal = "games/lamplight/brief.md"
+models = ["48k", "128k", "plus2", "plus2a", "plus3", "pentagon-128"]
 introduces = ["masked-sprites", "frame-budget-profiling", "dirty-rectangles", "back-buffer", "fixed-point-numbers", "fixed-point-motion"]
 note = "Working title. Brief agreed for now on 1 December 2026, to be pushed further before building starts: a lamplighter crosses detailed rooftops at dusk, lighting every lamp on each screen, through four streets of five screens. It teaches the drawing the rebuilt Meteor Storm needs."
 
@@ -1214,6 +1225,7 @@ after = [
   { production = "assembly/lamplight", thread = "Drawing the screen", why = "draw two large masked fighters through Lamplight's back buffer and dirty rectangles" },
 ]
 proposal = "games/splash/brief.md"
+models = ["128k", "plus2", "plus2a", "plus3", "pentagon-128"]
 introduces = ["128k-paging", "ay-music-on-interrupts", "fair-random-generator", "rom-routines"]
 note = "Working title. Brief agreed on 1 December 2026: quarterstaff duels on a log over a river at a summer fair, against a ladder of eight rivals or a second player. Each rival's animation fills a paged bank."
 
@@ -1237,6 +1249,7 @@ after = [
   { production = "assembly/jarful", thread = "Where the data lives", why = "drive every pest from Jarful's object pool" },
 ]
 proposal = "games/allotment/brief.md"
+models = ["48k"]
 introduces = ["tile-maps", "grid-pathfinding", "enemy-state-machines", "joystick-interfaces", "menus-and-options"]
 note = "Working title. Pests path to a prize marrow through hedges the player plants, so the player builds the maze; a planting that seals the marrow off is refused."
 
@@ -1284,8 +1297,9 @@ kind = "demo"
 track = "assembly"
 status = "proposal"
 proposal = "demos/eight-by-one/brief.md"
+models = ["48k", "128k", "plus2", "plus2a", "plus3", "pentagon-128"]
 introduces = ["cycle-exact-timing", "border-effects", "multicolour"]
-note = "Multicolour party demo for the 48K, 128K, +2, +2A, +3 and Pentagon. It explains its own timing, so it can be built before the games it would otherwise follow."
+note = "Multicolour party demo. It explains its own timing, so it can be built before the games it would otherwise follow."
 
 [[production]]
 id = "next-basic/entry-game"
