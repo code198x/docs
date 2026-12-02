@@ -29,6 +29,7 @@ verification and how to add activities after the first learner observations.
 | [Lemmings study draft](studies/lemmings/README.md) | Indirect control, crowds, terrain, collaborative production and a changing rescue game |
 | [Game brief](specifications/brief.md) | The experience, target, teaching, runnable stages and verification of one game |
 | [Unit](specifications/unit.md) | Guided construction, local explanations, questions and publishing checks |
+| [Course](specifications/course.md) | Draft: short checked stages that teach one skill a track's games need |
 | [Content workflow](specifications/content-creation-workflow.md) | Research, agreement, prototyping, authoring and verification |
 | [Writing voice](specifications/writing-voice.md) | Clear British English, audience and responsible historical treatment |
 | [Pseudocode](specifications/pseudocode.md) | Shared explanatory notation |
