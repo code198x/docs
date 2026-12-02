@@ -276,6 +276,14 @@ All four still merge cleanly with `main`.
 | [#3](https://github.com/code198x/docs/issues/3) readiness for six machines | Y5 | Y5's practicality test in action. Its MSX row matches step 3: choose a concrete configuration and firmware first. The capture runner maps only the Spectrum, C64, NES and Amiga. |
 | [#4](https://github.com/code198x/docs/issues/4), [#5](https://github.com/code198x/docs/issues/5), [#6](https://github.com/code198x/docs/issues/6) Vectrex and the 6809 machines | Y4, Y5, Y7 | #5 recommends the Dragon 32 first because it is the only 6809 machine Emu198x runs: Y5's rule. The 6809 family is a Y7 cross-link. |
 
+After the synthesis, on 2 December 2026:
+
+- #10 closed. Its skills-list work moved to [website#1471](https://github.com/code198x/website/issues/1471); paths answer the route-map question; the photographs were already done.
+- #277 closed. Journeys became paths, the paper pilot is #318, the modern-connection work sits in Present-day relevance, and the no-AI-required principle moved to [#374](https://github.com/code198x/docs/issues/374). Its coverage gap (G4) moved to #318.
+- #279 stays open. It should link to the skill trees instead of keeping a second inventory.
+- #278 stays open, with piracy added as a candidate topic.
+- #117, #131, #3 and #4–#6 are unaffected.
+
 ## The ledger
 
 ### Structure
