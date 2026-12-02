@@ -6,7 +6,7 @@ Format: [Game brief](../../../../specifications/brief.md)
 |---|---|
 | **Status** | Agreed specification, 1 December 2026. The owner chose the concept from three. A [design stress pass](design-stress-2026-12-01.md) followed, and the brief answers every finding it raised. The owner moved region adaptation earlier the same day: Pop-up detects the region, and Rink adds speed constants for each region. |
 | **System / track** | Nintendo Entertainment System / 6502 assembly (ca65 syntax) |
-| **Position** | The third of four new games before [Dash, rebuilt](../dash/brief.md), following [Orchard](../orchard/brief.md). The [skill tree](../../curriculum.md) sets the order. |
+| **Position** | After [Orchard](../orchard/brief.md) and before [Fresh Coat](../fresh-coat/brief.md). It stands on its own; the [skill tree](../../curriculum.md) recommends the order. |
 | **Target** | NES, Famicom or a Dendy-style clone, NTSC or 50 Hz (detected at start-up); one or two standard controllers; NROM cartridge (32 KB program, 8 KB tile data) |
 | **Implementation state** | Nothing built. Source will live in code-samples under `nintendo-entertainment-system/assembly/rink/`; lessons in the website under `src/content/curriculum/nintendo-entertainment-system/assembly/rink/`. |
 
@@ -77,7 +77,7 @@ Inspected:
 How they compare:
 - **Drift** shares momentum, but in space with no drag, ending in one slow docking. Rink has friction and braking, a course through gates against a clock, hazards, and a race. Its subject is carrying speed, not killing it.
 - **Orchard** moves at whole pixels with no momentum.
-- **Dash, rebuilt** later teaches acceleration and skids for running. Rink teaches the arithmetic underneath it first, on a surface where momentum is the whole game.
+- **Dash, rebuilt** uses the same arithmetic for running, with acceleration and skids. In Rink, momentum is the whole game.
 
 Rink belongs to the time-trial and skating genres. Its pond, gates, throwers and goose are original.
 
@@ -108,7 +108,7 @@ Rink belongs to the time-trial and skating genres. Its pond, gates, throwers and
 - game states and the title screen
 - the second controller
 
-**Starting point:** Orchard. A reader arriving from elsewhere needs sprites, box collision and a title screen; the first unit restates them.
+**Starting point:** Orchard, as knowledge rather than code. A reader arriving from elsewhere needs sprites, box collision and a title screen; the first unit restates them.
 
 **Connections that exist:**
 - **Craft:**
@@ -132,7 +132,7 @@ Rink belongs to the time-trial and skating genres. Its pond, gates, throwers and
 
 **Neighbouring games:**
 - **Orchard** comes before.
-- **Game 4** follows, with tile collision, a simple jump and debugging with symbols. Rink gives it reasons:
+- **[Fresh Coat](../fresh-coat/brief.md)** follows, with tile collision, a simple jump and debugging with symbols. Rink's play doesn't need them:
   - its bank is only a rectangle
   - its skater can't leave the ice
   - its gate crossing was found wrong by reading numbers on screen, which a debugger makes easier

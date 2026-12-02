@@ -6,7 +6,7 @@ Format: [Game brief](../../../../specifications/brief.md)
 |---|---|
 | **Status** | Agreed specification, 1 December 2026. The owner chose the concept and asked for it to be pushed further: critter types, a score and high score, a chain multiplier, tune rounds, a finale critter and overtime. Two [design stress passes](design-stress-2026-12-01.md) followed, and the brief answers every finding they marked as blocking the prototype; the rest wait for the playtest. The owner moved region detection into Pop-up the same day, so every game from the first adapts to NTSC, PAL and Dendy-style consoles. It then became the closing stage, after the finished game, to keep the first game gentle. |
 | **System / track** | Nintendo Entertainment System / 6502 assembly (ca65 syntax) |
-| **Position** | The first of four new games before [Dash, rebuilt](../dash/brief.md), following Meet the Machine. The [skill tree](../../curriculum.md) sets the order. |
+| **Position** | After Meet the Machine and before [Orchard](../orchard/brief.md). It stands on its own; the [skill tree](../../curriculum.md) recommends the order. |
 | **Target** | NES, Famicom or a Dendy-style clone, NTSC or 50 Hz (detected at start-up); one standard controller; NROM cartridge (32 KB program, 8 KB tile data) |
 | **Implementation state** | Nothing built. Source will live in code-samples under `nintendo-entertainment-system/assembly/pop-up/`; lessons in the website under `src/content/curriculum/nintendo-entertainment-system/assembly/pop-up/`. |
 
@@ -170,7 +170,7 @@ Pop-up belongs to the whack-a-mole genre. Its critters, garden, hole layout, tun
 - a Vault entry on the whack-a-mole genre, once its history is sourced
 - patterns for a chain multiplier, and for pops driven by a tune
 
-**Neighbouring games:** Meet the Machine comes before. The second new game follows, adding moving objects that collide, random numbers and a title screen. Pop-up gives it a reason for each. Its overtime repeats, and it has nowhere to choose how to play. Its critters also never leave their holes. The second game's title screen should also offer what early Famicom arcade-style games commonly did, and Pop-up doesn't: a two-player alternating mode and a choice of game.
+**Neighbouring games:** Meet the Machine comes before. [Orchard](../orchard/brief.md) follows, with moving objects that collide, random numbers and a title screen, none of which Pop-up's play needs. Its overtime repeats, it has nowhere to choose how to play, and its critters never leave their holes. The second game's title screen should also offer what early Famicom arcade-style games commonly did, and Pop-up doesn't: a two-player alternating mode and a choice of game.
 
 ## Target and tools
 

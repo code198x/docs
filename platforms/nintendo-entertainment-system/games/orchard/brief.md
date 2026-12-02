@@ -6,7 +6,7 @@ Format: [Game brief](../../../../specifications/brief.md)
 |---|---|
 | **Status** | Agreed specification, 1 December 2026. The owner chose the concept from three. A [design stress pass](design-stress-2026-12-01.md) followed, and the brief answers every finding it marked as blocking the prototype. The owner then chose landmarks: a lasting new rule every fourth round. |
 | **System / track** | Nintendo Entertainment System / 6502 assembly (ca65 syntax) |
-| **Position** | The second of four new games before [Dash, rebuilt](../dash/brief.md), following [Pop-up](../pop-up/brief.md). The [skill tree](../../curriculum.md) sets the order. |
+| **Position** | After [Pop-up](../pop-up/brief.md) and before [Rink](../rink/brief.md). It stands on its own; the [skill tree](../../curriculum.md) recommends the order. |
 | **Target** | NES, Famicom or a Dendy-style clone, NTSC or 50 Hz (detected at start-up); one or two standard controllers; NROM cartridge (32 KB program, 8 KB tile data) |
 | **Implementation state** | Nothing built. Source will live in code-samples under `nintendo-entertainment-system/assembly/orchard/`; lessons in the website under `src/content/curriculum/nintendo-entertainment-system/assembly/orchard/`. |
 
@@ -137,7 +137,7 @@ Orchard belongs to the catching genre. Its orchard, basket, banking, bruises and
 - tile text and decimal score
 - the high score
 
-**Starting point:** Pop-up. A reader arriving from elsewhere needs sprites, the nametable and printing a decimal score; the first unit restates them.
+**Starting point:** Pop-up, as knowledge rather than code. A reader arriving from elsewhere needs sprites, the nametable and printing a decimal score; the first unit restates them.
 
 **Connections that exist:**
 - **Craft:** [Maths for Games](https://code198x.com/craft/maths-for-games/), units 1–5, for random choices, tallies and what a fair distribution looks like.
@@ -161,7 +161,7 @@ Orchard belongs to the catching genre. Its orchard, basket, banking, bruises and
 
 **Neighbouring games:**
 - **Pop-up** comes before. Orchard takes up what Pop-up's stress pass handed on: a title screen with a choice of game and two players.
-- **The third game** follows, with metasprites, animation, fixed-point movement and graphics conversion. Orchard gives it reasons:
+- **Rink** follows, with metasprites, animation, fixed-point movement and graphics conversion. Orchard's play doesn't need them:
   - the basket moves at whole pixels and can't ease in
   - its wasps don't flap
   - its art was supplied, not drawn by the learner
