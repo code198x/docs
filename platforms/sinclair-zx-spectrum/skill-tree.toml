@@ -679,7 +679,7 @@ after = ["frame-clock", "beeper-effects"]
 id = "shadow-screen-double-buffering"
 branch = "drawing"
 track = "assembly"
-evidence = "paging yes; screen flipping needs source"
+evidence = "[Sinclair 128 service manual, §§4.3–4.4](https://www.rwapsoftware.co.uk/DOC/spectrum128servicemanual.pdf#page=6)"
 after = ["128k-paging", "back-buffer"]
 
 [[technique]]

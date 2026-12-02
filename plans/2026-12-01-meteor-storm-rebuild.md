@@ -96,7 +96,6 @@ The [Spectrum skill tree](../platforms/sinclair-zx-spectrum/curriculum.md) place
 
 - **The feel the owner accepted after native play:** scattered meteors at independent speeds, stars worth the risk, unlimited boost, and screen motion as travel, not gravity. The rebuild keeps these where its new design allows.
 - **C05,** the queued profiling companion for today's unit 20, folds into the rebuild's "Measuring the frame" unit or closes with a note.
-- **The shadow screen's source:** the Spectrum tree marks 128K screen switching as needing a primary source. Find one before any lesson relies on it.
 
 ## Limits every step must keep
 
@@ -121,7 +120,7 @@ The [Spectrum skill tree](../platforms/sinclair-zx-spectrum/curriculum.md) place
 One concept per unit. The count follows from that and isn't fixed. Units build on the earlier games' code and say which game taught each technique they use.
 
 1. **Two screens:** the 128K's pages and the shadow screen.
-2. **Double buffering:** drawing on the hidden screen and switching.
+2. **Double buffering:** draw on the hidden screen before showing it. On the original 128K, port `$7FFD` bit 3 selects the display source: clear for RAM page 5, set for page 7. Bits 0–2 independently select the page the CPU sees at `$C000–$FFFF`; page 5 is also mapped at `$4000`. See the [Sinclair 128 service manual, §§4.3–4.4](https://www.rwapsoftware.co.uk/DOC/spectrum128servicemanual.pdf#page=6) and the [Vault explanation of bank switching](https://code198x.com/vault/techniques/bank-switching/). First try two visibly different pictures. Change only the display bit to switch pictures, then change only the CPU window and check that the displayed picture stays put. The manual establishes the mechanism, not the rebuild's timing or behaviour on other models.
 3. **A backdrop from tiles:** one place's tile map.
 4. **Scrolling the backdrop.**
 5. **The side panel:** the play area and the full-colour panel.

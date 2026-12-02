@@ -52,7 +52,6 @@ After the 1 December 2026 visual review, the owner chose a late-era look for Met
 - [ ] **Build Lamplight** to its [brief](platforms/sinclair-zx-spectrum/games/lamplight/brief.md), agreed for now on 1 December 2026. First, revisit the design with the owner to push it further. Then an art board, a native prototype of Mill Lane, and a stress pass on the prototype that attacks hidden ledges and the lighting timings first. It follows Jarful and Allotment.
 - [ ] **Build Splash!** to its [agreed brief](platforms/sinclair-zx-spectrum/games/splash/brief.md): an art board, then a native prototype of a bout against rival 1 with paging and the AY player, and a stress pass against it that attacks the blocking wobble and the stalling rule first. It follows Lamplight.
 - [ ] **Rebuild Meteor Storm** to its [agreed plan](plans/2026-12-01-meteor-storm-rebuild.md): a vertical scrolling voyage through five places, with forks, lives and checkpoints. Steps 1 to 5 (brief, Build198x Spectrum tile and masked-sprite target, art board, prototype, playtest) can run now; the full game waits for the earlier games it builds on.
-- [ ] **Source the shadow screen.** The tree marks 128K screen switching as needing a primary source.
 - [ ] **Fold C05 into the rebuild,** or close it with a note: its profiling companion targets today's unit 20.
 
 ## Proposal for an Atari 2600 assembly course
