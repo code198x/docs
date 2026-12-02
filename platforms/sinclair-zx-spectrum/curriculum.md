@@ -55,7 +55,7 @@ Characters, pixels, sprites, masks, colour limits, scrolling, layers, projection
 | Software scrolling | Z80 assembly | Back buffer, Tile maps | Meteor Storm, rebuilt |
 | Isometric projection | Z80 assembly | Masked sprites, World data | *open slot* |
 | Depth sorting | Z80 assembly | Isometric projection | *open slot* |
-| Shadow screen double buffering (paging yes; screen flipping needs source) | Z80 assembly | 128K paging, Back buffer | Meteor Storm, rebuilt |
+| Shadow screen double buffering ([Sinclair 128 service manual, §§4.3–4.4](https://www.rwapsoftware.co.uk/DOC/spectrum128servicemanual.pdf#page=6)) | Z80 assembly | 128K paging, Back buffer | Meteor Storm, rebuilt |
 | Sprite scaling tables (needs source) | Z80 assembly | Compiled sprites | *open slot* |
 | Pseudo 3D road (needs source) | Z80 assembly | Sprite scaling tables, Shadow screen double buffering | *open slot* |
 | Clipping (needs source) | Z80 assembly | Screen bytes | *open slot* |
