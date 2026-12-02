@@ -151,6 +151,24 @@ Decided by the owner on 2 December 2026.
 | **Y5** | The owner intends to cover all of the roughly 160 catalogue systems eventually, and is happy for less familiar machines to come early, though they can be harder to start on. Region is not the ordering constraint; how practical a machine is to start on is: emulator support, a toolchain and primary sources. Machines from outside the US, UK and Japan can come early wherever they are practical. |
 | **Y6** | The records stand: AMOS and Blitz are full peers of Amiga assembly, never stepping stones. |
 
+### The tagline and the notes' new ideas
+
+Decided on 2 December 2026:
+
+- **Tagline:** Play · Learn · Build · Understand. Learn names the courses; Understand names the Vault and the history.
+- **Rules, in the records:**
+  - L7: open homebrew SDKs only, never leaked ones; stop where a console runs only signed code.
+  - B11: every console track's first machine course is its development setup.
+  - T10: a "suggest an improvement" link and contributor credit on Vault pages ([website#1470](https://github.com/code198x/website/issues/1470)).
+  - Y7: shared chips and CPU families as cross-links between trees, as tree metadata ([#371](https://github.com/code198x/docs/issues/371)).
+- **Variants of existing kinds, in the records:**
+  - A4, A5, A7, H2: course checks can be reference look-ups, pattern choice, analysis, or trade-offs under a budget. Open-ended answers are compared with a worked answer and don't block the next stage.
+  - G11: a brief may be a demake of an open-source game or one of our own, with a demake plan.
+  - G13: a scripting VM is a game, such as a text-adventure engine with its own bytecode, when a brief wants one. Nothing is written until then.
+  - H7: debugging courses may step through released demos and homebrew whose licence allows it. Comparing a recreation with an original stays with game studies and "Rebuild it".
+- **Parked as issues:** workbooks, O1 ([#372](https://github.com/code198x/docs/issues/372)); showcases and jams, O10 ([#373](https://github.com/code198x/docs/issues/373)); materials that suit a learner's own AI assistant instead of a hosted tutor, T7 ([#374](https://github.com/code198x/docs/issues/374)); translation, B16 ([#375](https://github.com/code198x/docs/issues/375)); board models, H5 ([#376](https://github.com/code198x/docs/issues/376)).
+- **NES:** Pop-up, Orchard, Rink and Fresh Coat stand on their own. Their tree notes and briefs no longer describe them as games before Dash.
+
 ## Step 3: tests
 
 Run on 2 December 2026 against the records on `main`, Emu198x's `main`, and the website's packages. The owner chose the cases: the Spectrum tree, the Atari 2600 as the stress case, the Pentagon 128 as the machine from outside the US, UK and Japan, and the Panasonic FS-A1 (a Japan-only MSX2) as a Japanese machine.
@@ -440,4 +458,6 @@ Step 4 is under way:
 - [emu198x#2427](https://github.com/emu198x/emu198x/issues/2427) asks for a model choice in the browser Spectrum.
 - [#371](https://github.com/code198x/docs/issues/371) carries the tooling: a `models` list on productions, and course progress keyed by technique id.
 
-Still open: where the notes' new ideas go when no content-queue kind fits them; the "Learn. Build. Understand." and "Play · Build · Understand" wording (#277); and retiring the notes file.
+#370 also carries the tagline, the new course-check kinds, the console setup and SDK rules, the demake rule and the NES wording.
+
+Still open: retiring the notes file once #369 and #370 merge.
