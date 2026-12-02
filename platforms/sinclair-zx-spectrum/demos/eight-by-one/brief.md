@@ -1,6 +1,6 @@
 # Eight by One (working title)
 
-**Status:** proposal, for Steve's approval. Nothing is built until it is agreed.
+**Status:** proposal, for the owner's approval. Nothing is built until it is agreed.
 **Kind:** demo (see [What makes a finished demo](../../../../PROJECT.md#what-makes-a-finished-demo))
 **Target:** ZX Spectrum, assembly; runs on the 48K, 128K and +2, +2A and +3, and Pentagon 128
 **Queue:** CC-0001; its explainer is CC-0002 (multicolour, From the Metal)
@@ -26,11 +26,13 @@ Music is an original three-channel AY tune on the 128K, +2, +2A, +3 and Pentagon
 
 Deliberate exclusions: no 3D, no sampled speech, no disk loading, no Interface 1 or other peripherals, and no effects borrowed from published demos. Design risks: multicolour on the contended 48K and 128K leaves little time for anything else in that part, so the music player's timing must be planned with it; and the +2A and +3 contend memory differently from the 128K.
 
-Nearest existing material: no Code198x demo exists yet. The Spectrum assembly ladder proposes multicolour as a later rung ("attribute changes per scanline beyond the 8×8 limit", marked "needs source"); this demo is a production, not that lesson, but its evidence feeds both.
+Nearest existing material: no Code198x demo exists yet. The [Spectrum skill tree](../../curriculum.md) lists multicolour as a technique this demo introduces. The demo is a production, not a lesson, but its evidence feeds the technique's teaching.
 
 ## Learning and connections
 
-The demo is the production-line pilot first (content factory plan, step 9). As a later track step it would introduce racing the beam: counting T-states against the picture, memory contention, and per-model timing. It reinforces attributes, port `$FE` for the border, and interrupt-driven timing. It feeds the From the Metal article on multicolour (CC-0002) and the step 11 walk on Spectrum multicolour. Vault connections: `hardware/ula`, `hardware/ay-3-8912`, `techniques/raster-effects` and `techniques/attribute-aware-design`. There is no Vault entry on multicolour itself yet; step 11 of the plan writes one, and it becomes a link only once it exists.
+The demo is the production-line pilot first (content factory plan, step 9). As a later track step it would introduce racing the beam: counting T-states against the picture, memory contention, and per-model timing. It reinforces attributes, port `$FE` for the border, and interrupt-driven timing.
+
+**Assumes:** Meet Assembly. The demo explains its own timing, so it assumes no earlier game. It feeds the From the Metal article on multicolour (CC-0002) and the step 11 walk on Spectrum multicolour. Vault connections: `hardware/ula`, `hardware/ay-3-8912`, `techniques/raster-effects` and `techniques/attribute-aware-design`. There is no Vault entry on multicolour itself yet; step 11 of the plan writes one, and it becomes a link only once it exists.
 
 ## Target and tools
 
@@ -51,7 +53,7 @@ The demo detects its model at start-up and uses the timing table for it. Values 
 
 Graphics: an original logo or picture designed for multicolour, prepared with Build198x or a small converter, and an original font for the scroller. The picture is chosen to show what 8×1 colour cells make possible, not to imitate a known demo's art.
 
-Sound: an original AY tune, about two minutes, written by an agent in a tracker format the demo's player can read; Steve listens and approves or rejects it as part of reviewing the demo. Credits name every contributor, human and agent, as the project's AI disclosure requires.
+Sound: an original AY tune, about two minutes, written by an agent in a tracker format the demo's player can read; the owner listens and approves or rejects it as part of reviewing the demo. Credits name every contributor, human and agent, as the project's AI disclosure requires.
 
 Scroller text: greetings to the Spectrum scene in general terms, and the credits. No named greetings to real groups without their agreement.
 
@@ -62,9 +64,9 @@ Scroller text: greetings to the Spectrum scene in general terms, and the credits
 | 1. Multicolour proof | One multicolour logo, stable on the 48K | Racing the beam with a timing table | Effect code, logo | Reference capture on the 48K; repeat runs match |
 | 2. All models | The same logo on all four models | Model detection, per-model timing | Timing tables | Per-model reference captures; a deliberately mistimed table fails only on its model |
 | 3. Border | Border bars | The same timing in the border | Border routine | Per-model captures |
-| 4. Music | The tune playing through the parts | An interrupt-driven AY player beside timed effects | Player, tune | Audio capture; Steve listens |
+| 4. Music | The tune playing through the parts | An interrupt-driven AY player beside timed effects | Player, tune | Audio capture; the owner listens |
 | 5. Scroller and transitions | The parts joined with transitions | Pacing, a part sequencer | Sequencer, font, text | The whole demo runs to its end on every model |
-| 6. Loading and end | Tape loading screen, end screen and end marker | Packaging | Loader, end | Loads from tape; end marker reached within the frame budget on every model; Steve watches it |
+| 6. Loading and end | Tape loading screen, end screen and end marker | Packaging | Loader, end | Loads from tape; end marker reached within the frame budget on every model; the owner watches it |
 
 Stage 6 fulfils the finished-demo promise.
 
@@ -72,7 +74,7 @@ Stage 6 fulfils the finished-demo promise.
 
 The production record extends the existing executable proof (`_capture/verify.py` and its `proof.*.json` manifests): pinned tool revisions, a build that assembles identically twice, and then, for each named model, a run that reaches the demo's end marker within a frame budget, reference captures of each timed part that match, and a second run that matches the first. One `verify` command runs all of it and exits non-zero on any failure. Before relying on it, a deliberately mistimed effect must fail on the model it breaks and pass on the others.
 
-A screenshot can't prove timing by itself: the captures are taken at frames chosen inside each timed part, and Steve watches the finished demo on at least one model. Emulator gaps found on the way are recorded as tool issues through the content factory's blocked-work process (step 6), not worked around silently. Emulator results are not original-hardware results; a hardware check is welcome but not promised.
+A screenshot can't prove timing by itself: the captures are taken at frames chosen inside each timed part, and the owner watches the finished demo on at least one model. Emulator gaps found on the way are recorded as tool issues through the content factory's blocked-work process (step 6), not worked around silently. Emulator results are not original-hardware results; a hardware check is welcome but not promised.
 
 Packaging: a tape image with a loading screen, the credits in the scroller and on the end screen, and a short page describing the demo and the models it runs on.
 

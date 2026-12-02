@@ -440,7 +440,7 @@ Notes:
 - **Beeper music editor**: Candidate tool: write the tunes a two-channel beeper player performs.
 - **Enhanced sound production**: Post-period: a small sound production around an original tune.
 - **Networked card game**: Rachel, Steve's own card game, is one candidate; the networking techniques can hold other productions too.
-- **Eight by One**: Multicolour party demo for the 48K, 128K, +2, +2A, +3 and Pentagon. It explains its own timing, so it can be built before the games it would otherwise follow. [Proposal](https://github.com/code198x/docs/pull/310).
+- **Eight by One**: Multicolour party demo for the 48K, 128K, +2, +2A, +3 and Pentagon. It explains its own timing, so it can be built before the games it would otherwise follow. [Proposal](demos/eight-by-one/brief.md).
 
 ### Spectrum Next: NextBASIC
 
