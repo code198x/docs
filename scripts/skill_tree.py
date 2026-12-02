@@ -38,17 +38,17 @@ def map_path(system):
     return PLATFORMS / system / "curriculum.md"
 
 
-KINDS = ["briefing", "teaching", "reference", "game", "demo", "tool", "app"]
+KINDS = ["briefing", "teaching", "reference", "course", "game", "demo", "tool", "app"]
 STATUSES = ["published", "agreed", "proposal", "retiring"]
 COMMITTED = {"published", "agreed"}
 BESIDE_KINDS = {"demo", "tool", "app"}
 PREFERENCE = {"published": 0, "agreed": 1, "proposal": 2}
 FIELDS = {
-    "system": {"name", "short", "agreed", "acronyms"},
+    "system": {"name", "short", "agreed", "acronyms", "models"},
     "branch": {"id", "name", "aliases", "holds"},
     "track": {"id", "name", "owner", "note"},
     "technique": {"id", "branch", "track", "shared_with", "after", "evidence", "note"},
-    "production": {"id", "name", "kind", "track", "status", "after", "introduces", "proposal", "note"},
+    "production": {"id", "name", "kind", "track", "status", "after", "introduces", "models", "proposal", "note"},
     "after": {"production", "thread", "why"},
 }
 # Catalogue status -> tree statuses it may correspond to.
@@ -80,6 +80,7 @@ class Analysis:
         self.derived = {}  # production -> [(introducer, technique)]
         self.gaps = {}  # production -> [technique]
         self.waiting = []  # demos, tools and apps with no game before them yet
+        self.unfed = []  # proposed courses that no production follows yet
 
 
 def analyse(tree, branches):
@@ -102,6 +103,10 @@ def analyse(tree, branches):
         acronyms = tree["system"].get("acronyms", {})
         if not isinstance(acronyms, dict) or not all(isinstance(k, str) and isinstance(v, str) and v for k, v in acronyms.items()):
             problems.append("system: acronyms must map each word to a label")
+    models = tree.get("system", {}).get("models", {})
+    if not isinstance(models, dict) or not all(isinstance(k, str) and isinstance(v, str) and v for k, v in models.items()):
+        problems.append("system: models must map each model id to a label")
+        models = {}
 
     track_ids = set()
     for track in tree.get("track", []):
@@ -146,6 +151,11 @@ def analyse(tree, branches):
         productions[pid] = prod
         if prod.get("kind") not in KINDS:
             problems.append(f"{pid}: unknown kind {prod.get('kind')!r}")
+        elif prod["kind"] == "course" and not prod.get("introduces"):
+            problems.append(f"{pid}: a course must introduce at least one technique")
+        for model in prod.get("models", []):
+            if model not in models:
+                problems.append(f"{pid}: unknown model {model!r}; the system's models are {', '.join(models) or 'not listed'}")
         if prod.get("status") not in STATUSES:
             problems.append(f"{pid}: unknown status {prod.get('status')!r}")
         if prod.get("track") not in track_ids:
@@ -184,7 +194,8 @@ def analyse(tree, branches):
         for technique in prod.get("introduces", []):
             introducers.setdefault(technique, []).append(pid)
     for technique in introducers:
-        introducers[technique].sort(key=lambda p: PREFERENCE[productions[p]["status"]])
+        # Games assume courses first: among equally settled sources, a course wins.
+        introducers[technique].sort(key=lambda p: (PREFERENCE[productions[p]["status"]], productions[p]["kind"] != "course"))
 
     explicit = {pid: [e["production"] for e in prod.get("after", [])] for pid, prod in productions.items()}
     for pid, prod in productions.items():
@@ -218,6 +229,20 @@ def analyse(tree, branches):
     if cycle:
         problems.append("production cycle: " + " -> ".join(cycle))
         return result
+
+    followers = {}
+    for pid, targets in links.items():
+        for target in targets:
+            followers.setdefault(target, []).append(pid)
+    for pid, prod in productions.items():
+        if prod["kind"] != "course" or prod["status"] == "retiring":
+            continue
+        fed = [f for f in followers.get(pid, []) if productions[f]["status"] != "retiring"]
+        if prod["status"] in COMMITTED:
+            if not any(productions[f]["status"] in COMMITTED and pid in explicit[f] for f in fed):
+                problems.append(f"{pid}: a course feeds a game, demo or tool, so a published or agreed production must follow it")
+        elif not fed:
+            result.unfed.append(pid)
 
     for pid, prod in productions.items():
         if prod["kind"] not in BESIDE_KINDS or prod["status"] == "retiring":
@@ -498,11 +523,14 @@ def render(tree, branches, analysis):
             for prod in live:
                 out.append(_row(prod, by_id, tree, branches, analysis))
             out.append("")
-            notes = [p for p in live if p.get("note") or p.get("proposal")]
+            notes = [p for p in live if p.get("note") or p.get("proposal") or p.get("models")]
             if notes:
                 out += ["Notes:", ""]
+                model_names = system.get("models", {})
                 for prod in notes:
                     text = prod.get("note", "")
+                    if prod.get("models"):
+                        text += f" Runs on: {', '.join(model_names[m] for m in prod['models'])}."
                     if prod.get("proposal"):
                         text += f" [Proposal]({prod['proposal']})."
                     out.append(f"- **{prod['name']}**: {text.strip()}")
@@ -512,11 +540,13 @@ def render(tree, branches, analysis):
 
     out += ["## Gaps in proposals", "",
             "Techniques a proposal needs that no production introduces yet. Each is either taught by the proposal itself when it is designed, or waits for a production that fills the slot.", ""]
-    if analysis.gaps or analysis.waiting:
+    if analysis.gaps or analysis.waiting or analysis.unfed:
         for pid, missing in analysis.gaps.items():
             out.append(f"- **{by_id[pid]['name']}** needs {', '.join(_label(t, acr) for t in missing)}.")
         for pid in analysis.waiting:
             out.append(f"- **{by_id[pid]['name']}** waits for a game to sit beside.")
+        for pid in analysis.unfed:
+            out.append(f"- **{by_id[pid]['name']}** waits for a production to feed.")
     else:
         out.append("None.")
     return "\n".join(out).rstrip() + "\n"
@@ -544,7 +574,7 @@ def _diagram(live, by_id, analysis):
     ids = {p["id"] for p in live}
     lines = ["```mermaid", "flowchart TD"]
     for prod in live:
-        shape = ("([", "])") if prod["kind"] in BESIDE_KINDS else ("[", "]")
+        shape = ("([", "])") if prod["kind"] in BESIDE_KINDS else ("[[", "]]") if prod["kind"] == "course" else ("[", "]")
         lines.append(f'  {_node(prod["id"])}{shape[0]}"{prod["name"]}"{shape[1]}')
     edges = []
     for prod in live:

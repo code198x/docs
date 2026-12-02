@@ -431,16 +431,16 @@ flowchart TD
 Notes:
 
 - **Meteor Storm**: Its extension, units 24 to 35, adds sound for every event, colour by place, an explosion, a voyage of harder storms, an attract screen and a loading screen. It stays the track's opening game until Jarful replaces it; the rebuild below then takes its address.
-- **Jarful**: Working title. Brief agreed on 1 December 2026 as the new opening game, replacing today's Meteor Storm: carry a jar through a dark meadow, catching fireflies whose glow draws moths, and bank the load at a lantern before the moon sets. [Proposal](games/jarful/brief.md).
-- **Lamplight**: Working title. Brief agreed for now on 1 December 2026, to be pushed further before building starts: a lamplighter crosses detailed rooftops at dusk, lighting every lamp on each screen, through four streets of five screens. It teaches the drawing the rebuilt Meteor Storm needs. [Proposal](games/lamplight/brief.md).
-- **Splash!**: Working title. Brief agreed on 1 December 2026: quarterstaff duels on a log over a river at a summer fair, against a ladder of eight rivals or a second player. Each rival's animation fills a paged bank. [Proposal](games/splash/brief.md).
+- **Jarful**: Working title. Brief agreed on 1 December 2026 as the new opening game, replacing today's Meteor Storm: carry a jar through a dark meadow, catching fireflies whose glow draws moths, and bank the load at a lantern before the moon sets. Runs on: 48K, 128K, +2, +2A, +3, Pentagon 128. [Proposal](games/jarful/brief.md).
+- **Lamplight**: Working title. Brief agreed for now on 1 December 2026, to be pushed further before building starts: a lamplighter crosses detailed rooftops at dusk, lighting every lamp on each screen, through four streets of five screens. It teaches the drawing the rebuilt Meteor Storm needs. Runs on: 48K, 128K, +2, +2A, +3, Pentagon 128. [Proposal](games/lamplight/brief.md).
+- **Splash!**: Working title. Brief agreed on 1 December 2026: quarterstaff duels on a log over a river at a summer fair, against a ladder of eight rivals or a second player. Each rival's animation fills a paged bank. Runs on: 128K, +2, +2A, +3, Pentagon 128. [Proposal](games/splash/brief.md).
 - **Meteor Storm, rebuilt**: Candidate: Meteor Storm with a late-era look on the 128K, placed mid-track on 1 December 2026 after the visual review, as a vertical scrolling voyage. It introduces double buffering with the shadow screen and software scrolling. Earlier new games teach what else it uses: Jarful teaches pixel sprites, object pools, collision and the frame clock; Lamplight teaches masked sprites, dirty rectangles, the back buffer and profiling; and Splash! teaches 128K paging and AY music and effects on interrupts.
-- **Allotment**: Working title. Pests path to a prize marrow through hedges the player plants, so the player builds the maze; a planting that seals the marrow off is refused. [Proposal](games/allotment/brief.md).
+- **Allotment**: Working title. Pests path to a prize marrow through hedges the player plants, so the player builds the maze; a planting that seals the marrow off is refused. Runs on: 48K. [Proposal](games/allotment/brief.md).
 - **Flooded complex**: Candidate: a workboat, changing water levels and route choices that carry between recoveries. [Proposal](games/flooded-complex/brief.md).
 - **Beeper music editor**: Candidate tool: write the tunes a two-channel beeper player performs.
 - **Enhanced sound production**: Post-period: a small sound production around an original tune.
 - **Networked card game**: Rachel, Steve's own card game, is one candidate; the networking techniques can hold other productions too.
-- **Eight by One**: Multicolour party demo for the 48K, 128K, +2, +2A, +3 and Pentagon. It explains its own timing, so it can be built before the games it would otherwise follow. [Proposal](demos/eight-by-one/brief.md).
+- **Eight by One**: Multicolour party demo. It explains its own timing, so it can be built before the games it would otherwise follow. Runs on: 48K, 128K, +2, +2A, +3, Pentagon 128. [Proposal](demos/eight-by-one/brief.md).
 
 ### Spectrum Next: NextBASIC
 
