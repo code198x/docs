@@ -1246,7 +1246,7 @@ name = "Flooded complex"
 kind = "game"
 track = "assembly"
 status = "proposal"
-proposal = "https://github.com/code198x/docs/pull/324"
+proposal = "games/flooded-complex/brief.md"
 introduces = ["world-data", "persistent-state", "tape-save", "beeper-title-tune"]
 note = "Candidate: a workboat, changing water levels and route choices that carry between recoveries."
 
