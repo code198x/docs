@@ -249,7 +249,7 @@ Tape, disks, loaders, peripherals, networks and sharing work between machines.
 
 ### 6502 assembly
 
-Meet the Machine and Dash are published. Four new games come next, all agreed on 1 December 2026: Pop-up, Orchard, Rink and Fresh Coat. Dash, rebuilt follows them as the scrolling showcase. The owner's direction that day was as many simpler games before Dash as its techniques need, so each concept arrives gently. Every other technique is an open slot. New games are chosen for being worth playing and introduce only what their play needs; supporting machinery goes to courses, and each game is agreed through a brief. The website's fourteen earlier coming-soon slots were retired on 1 December 2026, and its catalogue now lists the five agreed games. Their techniques stay in this tree. The first game targets NROM; mappers arrive with later games that need them.
+Meet the Machine and Dash are published. Four new games come next, all agreed on 1 December 2026: Pop-up, Orchard, Rink and Fresh Coat. Each is a complete game chosen for its play, not a step towards another. Dash, rebuilt follows them as the scrolling showcase. The order is a recommendation. Every other technique is an open slot. New games are chosen for being worth playing and introduce only what their play needs; supporting machinery goes to courses, and each game is agreed through a brief. The website's fourteen earlier coming-soon slots were retired on 1 December 2026, and its catalogue now lists the five agreed games. Their techniques stay in this tree. The first game targets NROM; mappers arrive with later games that need them.
 
 ```mermaid
 flowchart TD
@@ -281,10 +281,10 @@ flowchart TD
 Notes:
 
 - **Dash**: Today's seventeen-unit single-screen game. It stays the track's opening game until simpler new games replace it; the rebuild below then takes its address.
-- **Pop-up**: Bonk critters in six holes laid out like the controller, for score, through tune rounds to a finale and overtime. The first of four new games before Dash, rebuilt; its brief was agreed on 1 December 2026 ([brief](games/pop-up/brief.md)).
-- **Orchard**: Catch fruit in a basket and bank it at the cart before a rotten apple spoils it; game B adds wasps. The second of four new games before Dash, rebuilt; its brief was agreed on 1 December 2026 ([brief](games/orchard/brief.md)).
-- **Rink**: Skate through numbered gates on a frozen pond against the clock, for medals, or race a second player. The third of four new games before Dash, rebuilt; its brief was agreed on 1 December 2026 ([brief](games/rink/brief.md)).
-- **Fresh Coat**: Repaint every ledge of a building, tile by tile, with a limited bucket, ladders, committed jumps and patrolling pigeons. The last of four new games before Dash, rebuilt; its brief was agreed on 1 December 2026 ([brief](games/fresh-coat/brief.md)).
+- **Pop-up**: Bonk critters in six holes laid out like the controller, for score, through tune rounds to a finale and overtime. Its brief was agreed on 1 December 2026 ([brief](games/pop-up/brief.md)).
+- **Orchard**: Catch fruit in a basket and bank it at the cart before a rotten apple spoils it; game B adds wasps. Its brief was agreed on 1 December 2026 ([brief](games/orchard/brief.md)).
+- **Rink**: Skate through numbered gates on a frozen pond against the clock, for medals, or race a second player. Its brief was agreed on 1 December 2026 ([brief](games/rink/brief.md)).
+- **Fresh Coat**: Repaint every ledge of a building, tile by tile, with a limited bucket, ladders, committed jumps and patrolling pigeons. Its brief was agreed on 1 December 2026 ([brief](games/fresh-coat/brief.md)).
 - **Dash, rebuilt**: The scrolling cross-country race, now with a rival runner on every stage. Its plan was agreed on 1 December 2026 as the first game ([plan](../../plans/2026-12-01-dash-rebuild.md), [brief](games/dash/brief.md)) and reworked the same day for its place fifth, after Pop-up, Orchard, Rink and Fresh Coat, as the movement and scrolling showcase. It introduces seven techniques and recaps the rest. The owner agreed the rework on 1 December 2026.
 
 ### Family BASIC

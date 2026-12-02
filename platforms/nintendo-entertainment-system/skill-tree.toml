@@ -39,7 +39,7 @@ mmc3 = "MMC3"
 [[track]]
 id = "assembly"
 name = "6502 assembly"
-note = "Meet the Machine and Dash are published. Four new games come next, all agreed on 1 December 2026: Pop-up, Orchard, Rink and Fresh Coat. Dash, rebuilt follows them as the scrolling showcase. The owner's direction that day was as many simpler games before Dash as its techniques need, so each concept arrives gently. Every other technique is an open slot. New games are chosen for being worth playing and introduce only what their play needs; supporting machinery goes to courses, and each game is agreed through a brief. The website's fourteen earlier coming-soon slots were retired on 1 December 2026, and its catalogue now lists the five agreed games. Their techniques stay in this tree. The first game targets NROM; mappers arrive with later games that need them."
+note = "Meet the Machine and Dash are published. Four new games come next, all agreed on 1 December 2026: Pop-up, Orchard, Rink and Fresh Coat. Each is a complete game chosen for its play, not a step towards another. Dash, rebuilt follows them as the scrolling showcase. The order is a recommendation. Every other technique is an open slot. New games are chosen for being worth playing and introduce only what their play needs; supporting machinery goes to courses, and each game is agreed through a brief. The website's fourteen earlier coming-soon slots were retired on 1 December 2026, and its catalogue now lists the five agreed games. Their techniques stay in this tree. The first game targets NROM; mappers arrive with later games that need them."
 
 [[track]]
 id = "family-basic"
@@ -827,7 +827,7 @@ introduces = ["oam-sprites", "nametables-and-attributes", "button-edges", "apu-s
 after = [
     { production = "assembly/meet-the-machine", thread = "Input", why = "use the controller reading, frame heartbeat, tiles and pulse tones from Meet the Machine" },
 ]
-note = "Bonk critters in six holes laid out like the controller, for score, through tune rounds to a finale and overtime. The first of four new games before Dash, rebuilt; its brief was agreed on 1 December 2026 ([brief](games/pop-up/brief.md))."
+note = "Bonk critters in six holes laid out like the controller, for score, through tune rounds to a finale and overtime. Its brief was agreed on 1 December 2026 ([brief](games/pop-up/brief.md))."
 
 [[production]]
 id = "assembly/orchard"
@@ -839,7 +839,7 @@ introduces = ["box-collision", "object-pools", "random-numbers", "game-states", 
 after = [
     { production = "assembly/pop-up", thread = "Drawing the screen", why = "use the sprites, update queue, tile text and decimal score from Pop-up" },
 ]
-note = "Catch fruit in a basket and bank it at the cart before a rotten apple spoils it; game B adds wasps. The second of four new games before Dash, rebuilt; its brief was agreed on 1 December 2026 ([brief](games/orchard/brief.md))."
+note = "Catch fruit in a basket and bank it at the cart before a rotten apple spoils it; game B adds wasps. Its brief was agreed on 1 December 2026 ([brief](games/orchard/brief.md))."
 
 [[production]]
 id = "assembly/rink"
@@ -851,7 +851,7 @@ introduces = ["metasprites", "sprite-flipping", "sprite-animation", "fixed-point
 after = [
     { production = "assembly/orchard", thread = "Moving in real time", why = "use the box collision, random numbers, game states and second controller from Orchard" },
 ]
-note = "Skate through numbered gates on a frozen pond against the clock, for medals, or race a second player. The third of four new games before Dash, rebuilt; its brief was agreed on 1 December 2026 ([brief](games/rink/brief.md))."
+note = "Skate through numbered gates on a frozen pond against the clock, for medals, or race a second player. Its brief was agreed on 1 December 2026 ([brief](games/rink/brief.md))."
 
 [[production]]
 id = "assembly/fresh-coat"
@@ -863,7 +863,7 @@ introduces = ["tile-collision", "simple-jumps", "ladders", "patrols-and-waypoint
 after = [
     { production = "assembly/rink", thread = "Moving in real time", why = "use the multi-sprite character, animation, fixed point and box collision from Rink" },
 ]
-note = "Repaint every ledge of a building, tile by tile, with a limited bucket, ladders, committed jumps and patrolling pigeons. The last of four new games before Dash, rebuilt; its brief was agreed on 1 December 2026 ([brief](games/fresh-coat/brief.md))."
+note = "Repaint every ledge of a building, tile by tile, with a limited bucket, ladders, committed jumps and patrolling pigeons. Its brief was agreed on 1 December 2026 ([brief](games/fresh-coat/brief.md))."
 
 [[production]]
 id = "assembly/dash-rebuild"

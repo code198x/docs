@@ -6,7 +6,7 @@ Format: [Game brief](../../../../specifications/brief.md)
 |---|---|
 | **Status** | Agreed specification, 1 December 2026. The owner chose the concept from three. A [design stress pass](design-stress-2026-12-01.md) followed, and the brief answers every finding it raised. |
 | **System / track** | Nintendo Entertainment System / 6502 assembly (ca65 syntax) |
-| **Position** | The fourth and last new game before [Dash, rebuilt](../dash/brief.md), following [Rink](../rink/brief.md). The [skill tree](../../curriculum.md) sets the order. |
+| **Position** | After [Rink](../rink/brief.md) and before [Dash, rebuilt](../dash/brief.md). It stands on its own; the [skill tree](../../curriculum.md) recommends the order. |
 | **Target** | NES, Famicom or a Dendy-style clone, NTSC or 50 Hz (detected at start-up); one or two standard controllers; NROM cartridge (32 KB program, 8 KB tile data) |
 | **Implementation state** | Nothing built. Source will live in code-samples under `nintendo-entertainment-system/assembly/fresh-coat/`; lessons in the website under `src/content/curriculum/nintendo-entertainment-system/assembly/fresh-coat/`. |
 
@@ -106,7 +106,7 @@ Fresh Coat belongs to the tile-covering and single-screen platform genres. Its p
 - game states, two players, decimal score and the high score
 - random numbers, for when drips gather
 
-**Starting point:** Rink. A reader arriving from elsewhere needs multi-sprite characters, fixed point and box collision; the first unit restates them.
+**Starting point:** Rink, as knowledge rather than code. A reader arriving from elsewhere needs multi-sprite characters, fixed point and box collision; the first unit restates them.
 
 **Connections that exist:**
 - **NES patterns:**
@@ -126,7 +126,7 @@ Fresh Coat belongs to the tile-covering and single-screen platform genres. Its p
 
 **Neighbouring games:**
 - **Rink** comes before.
-- **Dash, rebuilt** follows. Fresh Coat gives it reasons:
+- **Dash, rebuilt** follows, with what Fresh Coat leaves out:
   - the committed jump can't be steered
   - each building fits on one screen
   - the painter walks at one speed
