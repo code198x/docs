@@ -55,7 +55,8 @@ comparing teaching methods.
   resume may instead restore a saved state. Ask which behaviour the user is
   entitled to expect.
 
-The branch includes expected outcomes checked against the pinned loader and
+These notes include expected outcomes checked against the pinned loader and
 movement rules. A Spectrum run and a learner or accessibility review remain
-pending. Use this guide to record predictions separately from observed runs
+pending. The agreed Spectrum BASIC rewrite will change Crates; recheck this
+pilot against the rewritten Unit 7 before using it with learners. Use this guide to record predictions separately from observed runs
 and learner feedback. [Issue and pilot proposal](https://github.com/code198x/docs/issues/277#issuecomment-7119813257)
