@@ -130,4 +130,4 @@ The course is a production of kind `course` in the system's skill tree. It intro
 
 A track's opening module, such as Meet BASIC, Meet Assembly or Meet the Machine, is the first course of its track ([PROJECT.md](../PROJECT.md#entry-and-progression)), so it gains checked stages like any other course. The owner decided this on 2 December 2026. Opening modules keep their own length and pace, since they teach a whole first program rather than one skill, but each stage that ends in something the learner does ends in a check.
 
-They gain checks once the pilot has proved the challenge component. A module that is already being rewritten, such as Meet BASIC under the agreed BASIC rewrite, adds them as part of that rewrite.
+Assembly modules gain checks once the pilot has proved the challenge component. BASIC needs its own checker, built in parallel on the BASIC editor (pilot step 4b). Neither waits for the other: the agreed BASIC rewrite goes ahead without checks and gives each stage a clear finish a check can test later, and Meet BASIC gains the checks when the BASIC checker is ready.
