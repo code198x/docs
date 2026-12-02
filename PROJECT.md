@@ -1,8 +1,8 @@
 # Code198x: purpose and direction
 
-> Play · Build · Understand
+> Play · Learn · Build · Understand
 
-Code198x is a comprehensive, game-focused project for exploring computing, creativity and their human history. People can enter through playing, making or investigating, and follow the connections between them. Its curriculum develops the knowledge and judgement to create things of their own. Play, build and understand are independent invitations, not a compulsory sequence.
+Code198x is a comprehensive, game-focused project for exploring computing, creativity and their human history. People can enter through playing, learning, making or investigating, and follow the connections between them. Its curriculum develops the knowledge and judgement to create things of their own. Play, learn, build and understand are independent invitations, not a compulsory sequence.
 
 Vintage computers give us environments small enough to understand how the pieces work together: how a variable is represented, how a loop executes, how pictures and sound become data, and how a program communicates with hardware. You can understand the machine and use that understanding to make things.
 
@@ -180,6 +180,8 @@ Say what kind of connection each one is: the **same mechanism** surviving, such 
 Separate the host used to develop a game from the target required to run it. Explain source, built output, asset conversion, assembly, emulation and transfer. Build-time convenience does not add runtime hardware capabilities.
 
 Teach development on the target, historical cross-development and the modern workflow when relevant. Historical examples must be specific and sourced, including hobbyist and professional practice where evidence permits; workflows evolved during a machine's lifetime.
+
+Every console track's first machine course is its development setup: how games for it were made at the time, how homebrew is made now, the family's own toolchain, and running the result on real hardware. Other tools are credited where learners might prefer them. Use only open homebrew SDKs and documentation, never leaked official SDKs. Where a console runs only signed code, the curriculum stops at what it can run without defeating that.
 
 Original configurations are useful starting points, not permanent limits. For an expansion or modern peripheral, specify what it provides, what the original machine still does, how they communicate, which constraint changes and where the new bottleneck appears. Keep stock, expanded and successor-machine claims distinct.
 

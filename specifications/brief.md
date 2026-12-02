@@ -14,6 +14,8 @@ distinguish its status. Prefer a distinct game; a new title, setting or language
 is insufficient. For a deliberate revisit, record the explicitly agreed teaching
 purpose. Do not increase the beginner's teaching load solely to avoid overlap.
 
+A game may be a demake: a modern game reimagined for an older machine. Demake only an open-source game or one of Code198x's own, and add a demake plan saying what the original does, what the target cannot do, and what the demake keeps, changes or drops.
+
 A small BASIC game need not be commercially saleable. Selected ambitious projects may state a higher target. Scope must justify itself through experience and teaching rather than feature parity with another game.
 
 ## Learning and connections

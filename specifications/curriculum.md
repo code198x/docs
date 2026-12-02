@@ -4,7 +4,7 @@ Apply [Project purpose and direction](../PROJECT.md). This specification assigns
 
 ## Participation, games and scope
 
-Apply the charter's Play · Build · Understand invitations without imposing an order. A reader may play, inspect, predict, change a rule, create an asset, investigate evidence or build a program. Offer a clear, worthwhile activity and enough explanation to continue from the reader's actual starting point. Programming is one route into the work; other creative and investigative contributions have value in their own right.
+Apply the charter's Play · Learn · Build · Understand invitations without imposing an order. A reader may play, inspect, predict, change a rule, create an asset, investigate evidence or build a program. Offer a clear, worthwhile activity and enough explanation to continue from the reader's actual starting point. Programming is one route into the work; other creative and investigative contributions have value in their own right.
 
 Games from any era and physical games can provide activities and comparisons within the charter's scope. Card, board or paper play can make rules, state, probability, strategy and interaction tangible. Keep such an activity worthwhile on its own terms; a computer implementation is optional unless it is the agreed purpose. In comparisons, distinguish shared game rules from the controls, presentation, capabilities and costs of each medium or machine.
 
@@ -137,6 +137,17 @@ Consider short quizzes and other checks within units and at useful points across
 Mix prediction, tracing, explanation, diagnosis and small changes to a worked example. A question can revisit an earlier concept in a new game context without assuming the reader attended its original lesson. Supply enough context to attempt it and link to a fuller explanation where useful.
 
 Multiple-choice questions can expose a specific misconception, but recognition alone is not the whole of understanding. Include opportunities to produce an answer, explain a choice or run an experiment. For design and asset questions, several answers may be defensible; discuss the trade-offs rather than inventing a single correct preference.
+
+A course check need not be a program. Other forms suit some skills:
+
+- **Work from the reference:** find a register, a timing or a memory address in the Vault or a primary source, and use it.
+- **Which pattern fits:** choose between Pattern Library entries for a stated job, and say why.
+- **What would you give up:** given a budget of memory, time, colours or parts, decide what to cut.
+- **Analysis:** plan a port or a demake, saying what carries over, what changes and what is lost.
+
+Where an answer can be checked by script, check it. Where several answers are defensible, the learner compares theirs with a worked answer and its criteria, and the stage still opens.
+
+A debugging course can step through a released demo or homebrew program in the debugger where its licence or author allows. The curriculum never distributes commercial software.
 
 Keep feedback explanatory, available without penalty and useful to parents or teachers discussing the work. Readers can pause, retry or continue. Do not make progress depend on a score, add time pressure by default, or turn optional checks into a compulsory examination. See [Unit guidance](unit.md#questions-and-feedback) for authoring examples.
 
