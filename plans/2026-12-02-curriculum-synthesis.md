@@ -1,6 +1,6 @@
 # Curriculum synthesis: the idea ledger
 
-Status: step 3 of 4 is complete. D1–D5 and the minor conflicts are decided and tested; step 4 writes them into the records. Nothing else here is agreed by being listed.
+Status: step 4 of 4 is under way. D1–D5 and the minor conflicts are decided and tested; step 4 writes them into the records. Nothing else here is agreed by being listed.
 
 ## Why
 
@@ -433,4 +433,11 @@ A synthesis that started from N would lose these. Each stays unless a decision r
 
 ## Next
 
-Step 4 writes the decisions and step 3's fixes into the records that own them, and files the Emu198x issues.
+Step 4 is under way:
+
+- [#370](https://github.com/code198x/docs/pull/370) writes D1–D5, the minor decisions and step 3's record fixes into `PROJECT.md`, `curriculum.md`, `brief.md`, `game-studies.md`, `pattern-library.md`, the Spectrum track page and four trees' notes.
+- The umbrella decision `lesson-capabilities-ship-as-family-packages.md` (D5) is on the umbrella's `main`, linked from the Studio198x decision and the index.
+- [emu198x#2427](https://github.com/emu198x/emu198x/issues/2427) asks for a model choice in the browser Spectrum.
+- [#371](https://github.com/code198x/docs/issues/371) carries the tooling: a `models` list on productions, and course progress keyed by technique id.
+
+Still open: where the notes' new ideas go when no content-queue kind fits them; the "Learn. Build. Understand." and "Play · Build · Understand" wording (#277); and retiring the notes file.
