@@ -1283,7 +1283,7 @@ name = "Eight by One"
 kind = "demo"
 track = "assembly"
 status = "proposal"
-proposal = "https://github.com/code198x/docs/pull/310"
+proposal = "demos/eight-by-one/brief.md"
 introduces = ["cycle-exact-timing", "border-effects", "multicolour"]
 note = "Multicolour party demo for the 48K, 128K, +2, +2A, +3 and Pentagon. It explains its own timing, so it can be built before the games it would otherwise follow."
 
