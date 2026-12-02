@@ -1,6 +1,6 @@
 # Pilot courses on the Spectrum
 
-Status: agreed 2026-12-01. Next: step 1 writes the course specification for the owner to review.
+Status: agreed 2026-12-01; amended 2026-12-02 for the [curriculum synthesis](2026-12-02-curriculum-synthesis.md). Step 1, the [course specification](../specifications/course.md), is drafted for the owner to review.
 
 ## Why
 
@@ -32,9 +32,11 @@ The pilot tests the two harder parts before courses spread to other tracks:
    - A machine challenge is checked against memory, registers or the screen after the learner's program runs.
    - An asset challenge is checked against the machine's limits.
 
-   Any correct solution passes, not only the reference one.
+   Any correct solution passes, not only the reference one. The synthesis also allows checks that aren't programs: looking something up in the reference, choosing a pattern, a trade-off under a budget, or an analysis ([curriculum.md](../specifications/curriculum.md#checking-understanding)).
 3. **No one is blocked.** Every stage has "show me", which reveals a working answer, and a way to move on without passing. Skipped stages are marked as such.
-4. **Progress lives in the browser.** It's stored locally, with no accounts, and losing it costs nothing but the ticks.
+4. **Progress lives in the browser.** It's stored locally, with no accounts, and losing it costs nothing but the ticks. The synthesis added two rules ([curriculum.md](../specifications/curriculum.md#progress-and-checks)):
+   - progress is keyed by the skill tree's technique ids, not page addresses, so it survives lessons moving
+   - learners can export their progress to a file and import it elsewhere
 5. **Courses are productions in the skill tree,** of a new kind, `course`. They introduce techniques like any other production, and a game's `after` edges can point to them.
 6. **The three surfaces stay distinct.**
    - A course is where a learner first learns a skill.
@@ -57,17 +59,19 @@ Each step is one reviewable change.
    - *Verified by* the owner's review.
 2. **Courses in the skill tree.**
    - `scripts/skill_tree.py` accepts `kind = "course"`, renders courses on the map, and lets `after` edges point to them.
-   - The session that maintains `scripts/` makes this change.
+   - The session that maintains `scripts/` makes this change, together with the `models` field from [#371](https://github.com/code198x/docs/issues/371), which the paging course needs.
    - *Verified by* the validator accepting a course entry, and rejecting a course that introduces nothing.
 3. **Machine state for the page.**
-   - Emu198x's browser player reports memory, registers and the screen to the page after a run. That's an emulator change, filed as an emu198x issue for the Emu198x session.
-   - *Verified by* a browser test that reads a known byte after a known program.
+   - Mostly done: `@emu198x/zx-spectrum` 0.7.0, which the website already pins, reports memory (`readMemory`), registers (`debugState`), named state (`query`) and the screen (`frameRgba`).
+   - Still missing: it only runs a 48K. The paging course needs a 128K or +2A, filed as [emu198x#2427](https://github.com/emu198x/emu198x/issues/2427) for the Emu198x session. Only the paging course waits for it.
+   - *Verified by* a browser test that reads a known byte after a known program, and for #2427, a known byte from a named bank.
 4. **Checked challenges on the website.**
    - A challenge component extends today's "Assemble and run" editor:
      - it runs the learner's program
      - it applies the stage's check
      - it shows what passed and what didn't, in plain words
      - it opens the next stage
+   - Built and tested first with a 48K machine check, so it doesn't wait for #2427.
    - *Verified by* Playwright tests for every check, with:
      - the reference solution
      - a different correct solution
@@ -75,12 +79,11 @@ Each step is one reviewable change.
 
      The check must fail on the wrong one.
 5. **Asset checks.**
-   - Decide where the sprite's limits are checked: Build198x's image converter built for the browser, or a small check written for the page.
+   - Decided by the synthesis's D5 ([lesson capabilities](../../../decisions/lesson-capabilities-ship-as-family-packages.md)): many lessons will use this check, so it ships as a published Build198x package built from the same Rust as the converter. Filed as [build198x#139](https://github.com/build198x/build198x/issues/139).
    - The check covers:
      - the sprite's size
      - one ink and one paper per 8 × 8 cell
      - a mask that covers the sprite
-   - The decision is recorded in the course specification. Build198x work is filed as a build198x issue.
    - *Verified by* the same three-solution tests as step 4.
 6. **Pilot course: 128K paging.**
    - Four to six stages:
@@ -108,6 +111,10 @@ Each step is one reviewable change.
      - how long each stage took
    - Then decide whether courses spread to other tracks, and in what order.
    - *Verified by* a written pilot review in this plan's folder.
+
+## Order
+
+Steps 1, 2, 3 and 5 can run in parallel: the specification here, the tree in `scripts/`, the emulator and Build198x in their own sessions. Step 4 follows the specification. The sprite course (step 7) is likely ready before the paging course (step 6), since it needs only a 48K and build198x#139; write it first if so.
 
 ## Follow-ups that wait for the pilot
 
