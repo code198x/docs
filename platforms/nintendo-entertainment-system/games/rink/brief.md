@@ -187,15 +187,15 @@ Every stage builds and runs. One concept per unit; the count follows from that a
 | 8 | Skating left and up | Signed speeds and two's complement | Signed velocity | Equal pushes either way travel equal distances |
 | 9 | Eight directions and a top speed | Clamping; a table for diagonal speed | Direction table | Diagonal top speed matches straight top speed within a pixel a second |
 | 10 | Braking with B | Stronger friction; a skid | Brake rule | Braking stops sooner than coasting by the expected margin |
-| 11 | The same glide at 50 Hz | Why a catch-up update judders smooth motion; speed constants for each region | Region constant tables | A scripted push and coast cover the same distance in the same time in NTSC and PAL modes, with no doubled steps |
+| 11 | The same glide at 50 Hz | Recap: the region check. Why a catch-up update judders smooth motion; speed constants for each region | Region constant tables | A scripted push and coast cover the same distance in the same time in NTSC and PAL modes, with no doubled steps |
 | 12 | The skater strokes as it pushes | Animation frames from a table, timed by speed | Frame table | A clip shows the cycle quicken with speed |
 | 13 | Facing in eight directions | Five drawn facings, three flipped | Facing table | Captures match all eight |
 | 14 | The bank bounces or tumbles | Speed into the bank; a tumble animation | Bank rule, tumble frames | Slow contact bounces; fast contact tumbles; gliding along it never tumbles |
-| 15 | Gates in order | Crossing a straight line between two posts: a sign change on one axis, a range on the other; raising the next flags | Gate rule, flag tiles | A crossing at top speed counts; going round a post doesn't; out-of-order gates don't |
-| 16 | A course against the clock | A course table; the clock in digits | Course data, clock | Scripted runs finish in a known time; the clock ending fails the course |
+| 15 | Gates in order | Crossing a straight line between two posts: a sign change on one axis, a range on the other; raising the next flags. Recap: the update queue | Gate rule, flag tiles | A crossing at top speed counts; going round a post doesn't; out-of-order gates don't |
+| 16 | A course against the clock | A course table. Recap: the clock in digits | Course data, clock | Scripted runs finish in a known time; the clock ending fails the course |
 | 17 | Medals and best times | Recap: comparing decimal numbers | Medal table, best times | Medals match the thresholds; best times keep the fastest |
-| 18 | Snowball throwers | A telegraphed throw on a straight fixed-point path; a grace period after getting up | Thrower slots, grace timer | A hit tumbles; no hit lands during a tumble or the grace period |
-| 19 | The goose | A second character with its own animation; wandering at random, seeded by the course | Goose rules | It never enters a gate's zone; two attempts at one course give the same path; contact tumbles the skater |
+| 18 | Snowball throwers | A telegraphed throw on a straight fixed-point path; a grace period after getting up. Recap: box collision | Thrower slots, grace timer | A hit tumbles; no hit lands during a tumble or the grace period |
+| 19 | The goose | A second character with its own animation; wandering at random, seeded by the course. Recap: random numbers | Goose rules | It never enters a gate's zone; two attempts at one course give the same path; contact tumbles the skater |
 | 20 | Sounds for every event | Recap: sound effects; a swish whose rate follows speed | Sound tables | Audio captures hold each sound |
 | 21 | Practice and championship | Recap: game states; retries across a run | Modes, title | Scripted championship ends when retries run out |
 | 22 | Two skaters race | Recap: the second controller; skaters bouncing apart | Second skater, bump rule | Skaters never stay overlapped; the first through every gate wins; the clock ends a race with a winner or a draw |

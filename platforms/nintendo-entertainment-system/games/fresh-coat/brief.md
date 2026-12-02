@@ -60,7 +60,7 @@ Moment to moment, the player times walks and jumps around the pigeons. Across a 
   - **Scrolling.** Each building is one screen. Dash, rebuilt teaches scrolling.
   - **Steering in the air, and jumps that vary with the press.** Dash, rebuilt teaches jumps that feel right. Fresh Coat's committed jump is a deliberate early-1980s feel, and it makes route planning matter.
   - **One-way platforms and slopes.** Later techniques.
-  - **A separate jump for each region by hand.** Rink's speed constants for each region carry over. Scaling the jump's speed and gravity together keeps its height and length the same at 50 and 60 Hz.
+  - **A separate jump for each region by hand.** Speed constants for each region are recapped from Rink and applied to the jump. Scaling the jump's speed and gravity together keeps its height and length the same at 50 and 60 Hz.
 - **Design risks:**
   - **Unpaintable tiles and traps.** A badly laid-out building could hold a tile no route reaches, or a pocket the painter can fall into and never leave. Every building is checked both ways: every tile can be reached, and from everywhere the painter can stand, the start can be reached. A scripted reference run also paints every tile and passes every pigeon without a hit.
   - **Committed jumps that feel unfair.** A fixed arc into a pigeon is the player's mistake only if the arc is readable. The arc is the same everywhere, and the first building teaches it with no pigeons near a gap.
@@ -177,17 +177,17 @@ Every stage builds and runs. One concept per unit; the count follows from that a
 | 5 | Walking off an edge falls | Checking both feet | Foot checks | The painter falls only when both feet are clear |
 | 6 | Walls stop the painter | Checking ahead | Side checks | Scripted walks stop at walls |
 | 7 | A snag at ledge corners, found and fixed | Breakpoints, watching variables and stepping with Debug198x symbols | Symbols build option | A breakpoint on the landing code shows the wrong row; the fix lands cleanly |
-| 8 | The painter jumps | A fixed-height jump with fixed-point speeds; a ceiling | Jump | Scripted jumps peak at the same height everywhere; a ceiling stops them |
-| 9 | Ledges paint as the painter walks | A painted bit per ledge tile, and the screen changed to match | Paint bits, paint rule | Walked tiles change; jumped tiles don't |
+| 8 | The painter jumps | A fixed-height jump; a ceiling. Recap: fixed-point speeds and speed constants for each region | Jump | Scripted jumps peak at the same height everywhere; a ceiling stops them |
+| 9 | Ledges paint as the painter walks | A painted bit per ledge tile, and the screen changed to match. Recap: the update queue | Paint bits, paint rule | Walked tiles change; jumped tiles don't |
 | 10 | A building can be finished | Counting what's left | Tile count | Painting the last tile finishes the building |
 | 11 | Ladders | Climbing, getting on and off | Ladder rules | Scripted climbs reach every floor; getting off lands on the ledge; a jump past a ladder doesn't catch it |
 | 12 | One table for every tile's behaviour | Tile properties | Property table | Each tile behaves by its property in scripted tests |
 | 13 | The bucket and the pots | A resource with a refill | Bucket, pots | An empty bucket paints nothing; a pot fills it |
 | 14 | Pigeons patrol | Walking between two ends and turning | Pigeon slots | Pigeons turn at both ends, never leave their section, and never reach a ladder top |
-| 15 | Pigeons cost lives; the painter restarts safely | Lives, a safe start, painted tiles kept | Lives | A hit restarts at the start; painted tiles remain |
+| 15 | Pigeons cost lives; the painter restarts safely | Lives, a safe start, painted tiles kept. Recap: box collision | Lives | A hit restarts at the start; painted tiles remain |
 | 16 | Jumping over pigeons scores | A test above the pigeon during a jump; a flag per pigeon | Jump-over rule | The first jump over each pigeon scores; later jumps over it don't |
 | 17 | The bonus clock | Recap: a decimal countdown | Clock | Zero costs a life and restarts the clock; finishing adds what's left |
-| 18 | Drips from gutters | Telegraphed falling hazards, timed at random | Drip slots | A drip gathers for longer than a jump before it falls; a hit costs a life |
+| 18 | Drips from gutters | Telegraphed falling hazards, timed at random. Recap: random numbers | Drip slots | A drip gathers for longer than a jump before it falls; a hit costs a life |
 | 19 | Sounds for every event | Recap: sound effects | Sound tables | Audio captures hold each sound |
 | 20 | Eight buildings | A level format; loading palettes per building | Buildings 2–8 | A scripted reference run paints every tile of every building |
 | 21 | The title screen and two players | Recap: game states and turns; a painted map per player | Title, player blocks | Turns keep each player's painted tiles apart |
