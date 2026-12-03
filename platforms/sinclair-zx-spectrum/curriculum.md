@@ -31,7 +31,7 @@ Continuous movement, velocity, gravity, jumps, physics and steering.
 
 Characters, pixels, sprites, masks, colour limits, scrolling, layers, projection and 3D.
 
-36 techniques, 14 open.
+39 techniques, 14 open.
 
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
@@ -44,8 +44,11 @@ Characters, pixels, sprites, masks, colour limits, scrolling, layers, projection
 | BASIC drawn titles | Sinclair BASIC | BASIC custom characters | Signwriter |
 | Screen bytes | Z80 assembly | Z80 registers memory | Meet Assembly |
 | Pixel sprites | Z80 assembly | Screen bytes | Meteor Storm, Jarful |
+| Sprite bytes | Z80 assembly |  | A sprite the Spectrum can show |
+| Attribute art | Z80 assembly | Sprite bytes | A sprite the Spectrum can show |
+| Sprite masks | Z80 assembly | Sprite bytes | A sprite the Spectrum can show |
 | Attribute clash handling | Z80 assembly | Pixel sprites | Jarful |
-| Masked sprites | Z80 assembly | Pixel sprites | Lamplight |
+| Masked sprites | Z80 assembly | Pixel sprites, Sprite masks | Lamplight |
 | Tile maps | Z80 assembly | Screen bytes | Allotment |
 | Location pictures (needs source) | Z80 assembly | Screen bytes | *open slot* |
 | Dirty rectangles | Z80 assembly | Masked sprites, Frame budget profiling | Lamplight |
@@ -385,6 +388,7 @@ Detail: [assembly/track.md](assembly/track.md)
 flowchart TD
   assembly_meet_assembly["Meet Assembly"]
   assembly_meteor_storm["Meteor Storm"]
+  assembly_sprites[["A sprite the Spectrum can show"]]
   assembly_jarful["Jarful"]
   assembly_lamplight["Lamplight"]
   assembly_splash["Splash!"]
@@ -397,7 +401,9 @@ flowchart TD
   assembly_eight_by_one(["Eight by One"])
   assembly_meet_assembly --> assembly_meteor_storm
   assembly_meet_assembly --> assembly_jarful
+  assembly_sprites --> assembly_jarful
   assembly_jarful --> assembly_lamplight
+  assembly_sprites --> assembly_lamplight
   assembly_allotment --> assembly_lamplight
   assembly_lamplight --> assembly_splash
   assembly_splash -.-> assembly_meteor_storm_rebuild
@@ -417,8 +423,9 @@ flowchart TD
 |---|---|---|---|---|---|
 | Meet Assembly | teaching | Published | Where the data lives, Drawing the screen, Input, Time and coordination |  | Z80 registers memory, Screen bytes, Keyboard input, Frame interrupts, Debugging with evidence |
 | Meteor Storm | game | Published | Drawing the screen, Where the data lives, Moving in real time, Time and coordination, Sound, Beyond the machine | Meet Assembly | Pixel sprites, Object pools, Collision, Frame clock, Drawing budgets, Beeper effects, Loading screen |
-| Jarful | game | Agreed | Drawing the screen, Where the data lives, Moving in real time, Time and coordination, Sound, Beyond the machine, Numbers | Meet Assembly | Pixel sprites, Object pools, Collision, Frame clock, Drawing budgets, Beeper effects, Loading screen, Attribute clash handling, Decimal scores |
-| Lamplight | game | Agreed | Drawing the screen, Time and coordination, Numbers, Moving in real time | Jarful, Allotment | Masked sprites, Frame budget profiling, Dirty rectangles, Back buffer, Fixed point numbers, Fixed point motion |
+| A sprite the Spectrum can show | course | Agreed | Drawing the screen |  | Sprite bytes, Attribute art, Sprite masks |
+| Jarful | game | Agreed | Drawing the screen, Where the data lives, Moving in real time, Time and coordination, Sound, Beyond the machine, Numbers | Meet Assembly, A sprite the Spectrum can show | Pixel sprites, Object pools, Collision, Frame clock, Drawing budgets, Beeper effects, Loading screen, Attribute clash handling, Decimal scores |
+| Lamplight | game | Agreed | Drawing the screen, Time and coordination, Numbers, Moving in real time | Jarful, A sprite the Spectrum can show, Allotment | Masked sprites, Frame budget profiling, Dirty rectangles, Back buffer, Fixed point numbers, Fixed point motion |
 | Splash! | game | Agreed | Where the data lives, Sound, Numbers, The system underneath | Lamplight | 128K paging, AY music on interrupts, Fair random generator, ROM routines |
 | Meteor Storm, rebuilt | game | Proposal | Drawing the screen | Splash! (derived), Lamplight (derived), Allotment (derived) | Shadow screen double buffering, Software scrolling |
 | Allotment | game | Agreed | Drawing the screen, Minds, Input, Interfaces | Meet Assembly, Jarful | Tile maps, Grid pathfinding, Enemy state machines, Joystick interfaces, Menus and options |
@@ -431,6 +438,7 @@ flowchart TD
 Notes:
 
 - **Meteor Storm**: Its extension, units 24 to 35, adds sound for every event, colour by place, an explosion, a voyage of harder storms, an attract screen and a loading screen. It stays the track's opening game until Jarful replaces it; the rebuild below then takes its address.
+- **A sprite the Spectrum can show**: Asset course, agreed on 3 December 2026 for the course pilot. Six stages take supplied art from bytes through the one-ink-one-paper cell rule, imported PNGs and masks to a masked sprite on the page's Spectrum. It is designed around its techniques, not one game, so it stands if the track's games change. Runs on: 48K. [Proposal](courses/sprites/brief.md).
 - **Jarful**: Working title. Brief agreed on 1 December 2026 as the new opening game, replacing today's Meteor Storm: carry a jar through a dark meadow, catching fireflies whose glow draws moths, and bank the load at a lantern before the moon sets. Runs on: 48K, 128K, +2, +2A, +3, Pentagon 128. [Proposal](games/jarful/brief.md).
 - **Lamplight**: Working title. Brief agreed for now on 1 December 2026, to be pushed further before building starts: a lamplighter crosses detailed rooftops at dusk, lighting every lamp on each screen, through four streets of five screens. It teaches the drawing the rebuilt Meteor Storm needs. Runs on: 48K, 128K, +2, +2A, +3, Pentagon 128. [Proposal](games/lamplight/brief.md).
 - **Splash!**: Working title. Brief agreed on 1 December 2026: quarterstaff duels on a log over a river at a summer fair, against a ladder of eight rivals or a second player. Each rival's animation fills a paged bank. Runs on: 128K, +2, +2A, +3, Pentagon 128. [Proposal](games/splash/brief.md).
