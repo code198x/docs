@@ -9,7 +9,7 @@ The brief says the page converts art with `@build198x/web`, so the page and the 
 - `build198x image` writes whole screens only (`scr`, Koala, Art Studio, IFF ILBM).
 - `@build198x/web` exposes only the lint.
 
-So the first piece of work is a **new sprite encoder** in Build198x. It handles sheets of frames from the start, because the follow-on [animation course](../platforms/sinclair-zx-spectrum/courses/animation/brief.md) needs them. A single sprite is a sheet of one frame, so the encoder's API won't change when that course is built. It goes in the shared `build198x-image-lint` crate, next to the rules it depends on, and both the CLI and `@build198x/web` call it. Everything on the website waits for its release.
+So the first piece of work is a **new sprite encoder** in Build198x. Sprites are taught by a [pattern shared across machines](../specifications/course.md#courses-shared-across-machines), so the encoder, lint and editor take their rules from a machine's sprite profile in `mediaspec198x`, not from Spectrum code. This plan builds the Spectrum's profile only. Each other machine adds its own, plus the NES, which `mediaspec198x` doesn't describe yet. It handles sheets of frames from the start, because the follow-on [animation course](../platforms/sinclair-zx-spectrum/courses/animation/brief.md) needs them. A single sprite is a sheet of one frame, so the encoder's API won't change when that course is built. It goes in the shared `build198x-image-lint` crate, next to the rules it depends on, and both the CLI and `@build198x/web` call it. Everything on the website waits for its release.
 
 ## Decide in review
 
@@ -21,38 +21,50 @@ So the first piece of work is a **new sprite encoder** in Build198x. It handles 
   A sheet repeats the three blocks for each frame, in reading order. Interleaved mask-and-bitmap pairs are faster to draw, so a game may want them later. They'd be an option, not the default.
 - **CLI output.** I recommend a binary file per block (`<name>.bin`, `<name>.mask.bin`, `<name>.attr.bin`), which an assembler can `INCBIN`. An assembler listing of `DEFB` lines could follow if the curriculum needs one.
 
+- **Sprite profile shape.** I recommend that `mediaspec198x` gain a sprite profile per machine. It would hold:
+  - the sizes allowed;
+  - bits per pixel;
+  - the colour rule, reusing the existing `ConstraintRule` where one fits;
+  - how the background shows through: a mask, or a see-through colour;
+  - the byte layout.
+  
+  The Spectrum's profile is a software sprite: 1 bit per pixel, the attribute rule, a mask, and widths in whole bytes.
+
 ## Tasks
 
 Each task is one PR, verified before the next starts.
 
 ### Build198x
 
-1. **Sprite encoder.** `crates/build198x-image-lint/src/lib.rs` (or a `sprite.rs` module beside it) gains `encode_sprite(pixels, mask, options)`, which returns the three blocks for each frame. The options carry the frame size, which defaults to the whole image. It refuses art with any lint finding and returns the findings, so it never encodes art the Spectrum can't show. The width must be a multiple of 8, and so must the height when the sprite has attributes.
+1. **Spectrum sprite profile.** `crates/mediaspec198x/src/lib.rs` gains the sprite profile type, and `sinclair_zx_spectrum.rs` its profile, with each fact citing `syntheses/sinclair-zx-spectrum/`.
+   - *Verified by* `tests/source_facts.rs` and `tests/consistency.rs` covering the new profile.
+2. **Sprite encoder.** `crates/build198x-image-lint/src/lib.rs` (or a `sprite.rs` module beside it) gains `encode_sprite(machine, pixels, mask, options)`, which reads the machine's sprite profile and returns the three blocks for each frame. The options carry the frame size, which defaults to the whole image. It refuses art with any lint finding and returns the findings, so it never encodes art the Spectrum can't show. The width must be a multiple of 8, and so must the height when the sprite has attributes.
    - *Verified by* unit tests with hand-worked bytes: an 8×8 shape, a 16×16 two-ink sprite with its attributes, a mask, a mirrored shape whose bytes reverse bit order, a two-frame sheet whose frames come out in order, a sheet that doesn't divide into its frame size and is refused, and art with a `cell-colours` finding that is refused. Clippy clean.
-2. **CLI.** `build198x image sprite <png> [--mask <png>] [--frame <w>x<h>] -o <name>` in `crates/build198x`, writing the blocks as decided above.
-   - *Verified by* a CLI test that encodes a fixture PNG and compares the files with the bytes from task 1, plus a refused-art test that exits non-zero with the lint's findings.
-3. **Browser.** `encodeSprite` in `crates/build198x-web/src/lib.rs`, returning the same blocks, or the findings.
-   - *Verified by* `crates/build198x-web/scripts/test-npm.mjs`, extended to encode the same fixture and match task 2's bytes, so the two sides can't drift.
-4. **Release.** Merge the release PR; `@build198x/web` publishes at the release version.
+3. **CLI.** `build198x image sprite --machine <id> <png> [--mask <png>] [--frame <w>x<h>] -o <name>` in `crates/build198x`, writing the blocks as decided above.
+   - *Verified by* a CLI test that encodes a fixture PNG and compares the files with the bytes from task 2, plus a refused-art test that exits non-zero with the lint's findings.
+4. **Browser.** `encodeSprite` in `crates/build198x-web/src/lib.rs`, returning the same blocks, or the findings.
+   - *Verified by* `crates/build198x-web/scripts/test-npm.mjs`, extended to encode the same fixture and match task 3's bytes, so the two sides can't drift.
+5. **Release.** Merge the release PR; `@build198x/web` publishes at the release version.
    - *Verified by* `npm view @build198x/web version` matching the release, and `encodeSprite` present in the published package.
 
 ### Website
 
-5. **Depend on `@build198x/web`.** Pin the release exactly in `package.json`, as the other family packages are.
+6. **Depend on `@build198x/web`.** Pin the release exactly in `package.json`, as the other family packages are.
    - *Verified by* `npm ci` and the unit tests passing.
-6. **Pixel editor.** A new component grown from `src/components/diagrams/SpriteEditor.astro`: cell grid lines, the colours with palette numbers 0–15, keyboard movement and drawing, a mask layer, and PNG export and import.
+7. **Pixel editor.** A new component grown from `src/components/diagrams/SpriteEditor.astro`, which takes its palette, cell grid and pixel shape from the machine's profile through `@build198x/web`, so other machines' courses reuse it. For the Spectrum: cell grid lines, the colours with palette numbers 0–15, keyboard movement and drawing, a mask layer, and PNG export and import.
    - *Verified by* a Playwright test that draws a shape with the keyboard, exports it and imports it again with identical pixels, and an accessibility check of the controls.
-7. **Art checks.** Checks today read a machine after a program runs (`src/lib/course-check.ts`). Art stages need a check that reads the art and the lint's findings instead. Add that input beside `StageMachine`, with the same `pass` and `fail` results and learner-worded messages.
+8. **Art checks.** Checks today read a machine after a program runs (`src/lib/course-check.ts`). Art stages need a check that reads the art and the lint's findings instead. Add that input beside `StageMachine`, with the same `pass` and `fail` results and learner-worded messages.
    - *Verified by* unit tests in `src/lib/course-check.test.ts`.
-8. **Stages 1–5.** Under `src/courses/sinclair-zx-spectrum/sprites/<stage>/`, each stage gets a `check.ts`, a start PNG, a reference, an alternative, and the wrong solutions the brief lists. A stage component shows the editor, "Check my sprite", "Show me" and "Move on", and records progress as code stages do.
+9. **Stages 1–5.** Under `src/courses/sinclair-zx-spectrum/sprites/<stage>/`, each stage gets a `check.ts`, a start PNG, a reference, an alternative, and the wrong solutions the brief lists. A stage component shows the editor, "Check my sprite", "Show me" and "Move on", and records progress as code stages do.
    - *Verified by* `src/lib/course-checks.test.ts`: every reference and alternative passes, and every wrong solution fails with its expected message.
-9. **Stage 6.** A short display program, assembled by `@asm198x/z80`, clears the backdrop where the mask is black and then draws the ink, over a striped backdrop. The learner's encoded bytes go into it, and it runs on `@emu198x/zx-spectrum` through `src/lib/course-run.ts`. The check reads the screen.
+10. **Stage 6.** A short display program, assembled by `@asm198x/z80`, clears the backdrop where the mask is black and then draws the ink, over a striped backdrop. The learner's encoded bytes go into it, and it runs on `@emu198x/zx-spectrum` through `src/lib/course-run.ts`. The check reads the screen.
    - *Verified by* the three-solution tests, run against the real emulator in CI, and a screenshot of the reference result compared with the brief's description.
-10. **Preview pages.** The six stages appear at the catalogue's course-stage preview route, as the existing border and BASIC stages do.
+11. **Preview pages.** The six stages appear at the catalogue's course-stage preview route, as the existing border and BASIC stages do.
     - *Verified by* `npm run check:release`, and screenshots of each stage at desktop and phone widths, compared by eye.
 
 ## Not in this plan
 
 - The pilot review (step 8 of the pilot plan).
 - The [animation course](../platforms/sinclair-zx-spectrum/courses/animation/brief.md), a proposal that follows this one. Only the encoder's frame support is built now. Its stages, editor frame strip and timings wait until its brief is agreed.
+- Other machines' sprite profiles and courses. Each is designed with its machine's skill tree.
 - Any game's use of the encoder. A game that needs sprites can adopt `build198x image sprite` when it's built.

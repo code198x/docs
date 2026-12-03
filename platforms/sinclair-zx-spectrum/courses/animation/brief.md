@@ -4,6 +4,7 @@
 |---|---|
 | **Status** | Proposal, 3 December 2026. The owner chose to cover sprite sheets and animation as a second course, after the [sprite course](../sprites/brief.md), and chose its four stages. Its checks and wrong solutions below are a draft for review. |
 | **Strand** | Asset |
+| **Pattern** | The [animation pattern](../../../../specifications/course.md#the-animation-pattern), shared by every machine's animation course. |
 | **Follows** | [A sprite the Spectrum can show](../sprites/brief.md). It reuses that course's editor, rules and display program. |
 | **Feeds** | Spectrum assembly games with animated sprites. No agreed game names it yet. As with the sprite course, it is designed around its techniques, not one game. |
 | **Models** | 48K. Stage 4 runs on the page's 48K Spectrum; the other stages check the art itself. |

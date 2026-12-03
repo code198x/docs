@@ -109,6 +109,41 @@ A course's brief lives at `platforms/<system>/courses/<slug>/brief.md` and recor
 
 The course is a production of kind `course` in the system's skill tree. It introduces techniques like any other production, and the games it feeds point their `after` edges at it.
 
+## Courses shared across machines
+
+Some skills exist on every machine, but with different rules on each. Sprites are the first of these. The owner decided on 3 December 2026 that such a skill is taught by a **pattern**, written once here, and a course for each machine that follows it:
+
+- **The same stages and stage ids on every machine.** A learner who takes the sprite course on a second machine meets the same ideas in the same order, and sees what changes.
+- **The machine's own facts, challenges and checks.** Each machine's course has its own brief, like any other course, and its own place in that machine's skill tree.
+- **One set of tools, driven by machine profiles.** The pixel editor, the lint and the encoder read each machine's palette, sprite sizes, colour rule and byte layout from `mediaspec198x` in Build198x. A new machine needs its profile and rule, not a new editor.
+- **Shared technique ids for shared ideas.** An idea that is the same on every machine, such as a sprite sheet, uses the same technique id in every tree. An idea that belongs to one machine, such as the Spectrum's attribute cells, keeps that tree's own id. Existing ids in other trees change only when that machine's course is designed.
+
+### The sprite pattern
+
+The Spectrum's [sprite course](../platforms/sinclair-zx-spectrum/courses/sprites/brief.md) is the first course to follow this pattern.
+
+| Stage id | Idea | What changes by machine |
+|---|---|---|
+| `pixels-and-bytes` | A sprite is bytes, with a fixed number of bits per pixel. | 1 bit per pixel on the Spectrum and for C64 hi-res sprites; 2 bits for C64 multicolour, NES and Amiga hardware sprites, in different layouts. |
+| `the-colour-rule` | Every machine limits which colours can sit together. | One ink and one paper per 8×8 cell on the Spectrum. On the C64, one colour per sprite, or in multicolour one of its own plus two shared by all sprites. On the NES, one of four sub-palettes of three colours per sprite. On the Amiga, three colours per hardware sprite. |
+| `drawing-within-the-limit` | Art fits when its detail respects that rule. | Lining detail up with cells on the Spectrum; choosing shared colours on the C64; splitting a character into tiles that share a sub-palette on the NES. |
+| `bringing-art-in` | Art from a modern editor needs its colours snapped and its edges made solid. | The machine's palette and pixel shape, such as the C64's double-wide multicolour pixels. |
+| `what-shows-through` | The machine needs to know where the background shows. | A mask on the Spectrum and for Amiga blitter objects (BOBs); colour 0 for C64, NES and Amiga hardware sprites. |
+| `on-the-machine` | The encoder turns the art into bytes, and a program shows them. | Drawn into screen memory on the Spectrum; pointed to as a hardware sprite on the C64, NES and Amiga. |
+
+A machine with two kinds of sprite, such as the Amiga's hardware sprites and BOBs, chooses one per course.
+
+### The animation pattern
+
+[Animating a sprite](../platforms/sinclair-zx-spectrum/courses/animation/brief.md) follows the sprite pattern on each machine.
+
+| Stage id | Idea | What changes by machine |
+|---|---|---|
+| `a-sheet-of-frames` | A sheet holds every frame at one size, read in order. | Frame sizes the machine allows. |
+| `keeping-frames-aligned` | Frames share an anchor, so the sprite stays put. | Nothing. Combining sprites into a bigger character stays with each machine's games. |
+| `timing-frames` | Each drawing stays up for a whole number of display frames. | 50 frames a second on PAL models, 60 on NTSC. |
+| `animated-on-the-machine` | A program plays the frames in order, each for its time. | Redrawing on the Spectrum and for BOBs; changing a sprite's data pointer on hardware sprites. |
+
 ## Accessibility
 
 - **Keyboard first.** Every challenge, check, "show me" and move-on works from the keyboard.

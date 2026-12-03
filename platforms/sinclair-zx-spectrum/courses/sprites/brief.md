@@ -4,6 +4,7 @@
 |---|---|
 | **Status** | Agreed, 3 December 2026. The owner chose its scope, editor, conversion, theme and stages one decision at a time (see [Decisions](#decisions)). |
 | **Strand** | Asset |
+| **Pattern** | The [sprite pattern](../../../../specifications/course.md#the-sprite-pattern), shared by every machine's sprite course. This is its first course; the stage ids are the pattern's. |
 | **Feeds** | Spectrum assembly games that draw sprites. Today these are Jarful (pixel sprites) and Lamplight (masked sprites), both agreed. The course is designed around its techniques, not either game, so it stands if the track's games change. |
 | **Assumes** | Nothing. A learner can take it before any assembly game. |
 | **Models** | 48K. Stage 6 runs on the page's 48K Spectrum; the other stages check the art itself, which is the same on every model. |
@@ -55,14 +56,14 @@ Stage ids are stable once published.
 - **Check:** the encoder's bytes for the learner's drawing equal the given ones. A failure names the first row that differs, with both bytes in binary.
 - **Wrong solutions:** the shape mirrored left to right (bit order reversed); the right shape shifted down a row.
 
-### 2. `one-ink-one-paper`: one ink, one paper
+### 2. `the-colour-rule`: one ink, one paper
 
 - **Idea:** every 8×8 cell shows two colours, one ink and one paper, and BRIGHT applies to both.
 - **Challenge:** colour a supplied one-colour 16×16 sprite using at least two inks.
 - **Check:** no `cell-colours` findings, and more than one ink across the sprite.
 - **Wrong solutions:** a third colour in one cell; bright yellow beside normal red in the same cell; the sprite left in one colour.
 
-### 3. `fix-the-clash`: drawing within the limit
+### 3. `drawing-within-the-limit`: drawing within the limit
 
 - **Idea:** a picture fits when its detail lines up with the cells, so moving a colour boundary to a cell edge is often the fix.
 - **Challenge:** a supplied 16×16 picture clashes in named cells. Rework it until it fits.
@@ -76,7 +77,7 @@ Stage ids are stable once published.
 - **Check:** no `off-palette` or `see-through` findings, and no `cell-colours` findings once the colours are snapped. The failure for an off-palette colour names its nearest Spectrum colour.
 - **Wrong solutions:** the PNG imported unchanged; colours snapped but the see-through edge left.
 
-### 5. `making-a-mask`: making a mask
+### 5. `what-shows-through`: making a mask
 
 - **Idea:** a mask says where the sprite covers the background (black) and where the background shows through (white).
 - **Challenge:** draw the mask for a supplied sprite.
@@ -101,4 +102,5 @@ The owner decided these on 3 December 2026:
 - **The browser uses `@build198x/web` for conversion as well as checks,** so the page shows exactly the bytes the command line would build.
 - **No theme.**
 - **Six stages,** as above.
+- **Sprites are taught the same way on every machine.** This course is the Spectrum's instance of a shared pattern in the course specification. Other machines' sprite courses use the same stage ids, and the editor, lint and encoder take their rules from machine profiles.
 - **Sprite sheets and animation are a second course,** [Animating a sprite](../animation/brief.md), which follows this one. This keeps both within the course specification's eight-stage limit.
