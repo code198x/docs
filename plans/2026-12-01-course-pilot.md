@@ -1,6 +1,6 @@
 # Pilot courses on the Spectrum
 
-Status: agreed 2026-12-01; amended 2026-12-02 for the [curriculum synthesis](2026-12-02-curriculum-synthesis.md). Step 1, the [course specification](../specifications/course.md), is drafted for the owner to review.
+Status: agreed 2026-12-01; amended 2026-12-02 for the [curriculum synthesis](2026-12-02-curriculum-synthesis.md), and on 2026-12-03 when the sprite course was agreed. Step 1, the [course specification](../specifications/course.md), is drafted for the owner to review. Step 5 is done. Step 7 has an agreed [brief](../platforms/sinclair-zx-spectrum/courses/sprites/brief.md) and a [build plan](2026-12-03-sprite-course.md).
 
 ## Why
 
@@ -85,6 +85,7 @@ Each step is one reviewable change.
    - *Verified by* the same three-solution tests as step 4.
 5. **Asset checks.**
    - Decided by the synthesis's D5 ([lesson capabilities](../../../decisions/lesson-capabilities-ship-as-family-packages.md)): many lessons will use this check, so it ships as a published Build198x package built from the same Rust as the converter. Filed as [build198x#139](https://github.com/build198x/build198x/issues/139).
+   - Done on 3 December 2026: `build198x image lint` and `@build198x/web` (build198x#141, #143), published with each Build198x release from 0.4.2.
    - The check covers:
      - the sprite's size
      - one ink and one paper per 8 × 8 cell
@@ -100,14 +101,10 @@ Each step is one reviewable change.
    - Whether it has a running theme is agreed with the owner before writing. Themes are optional; trying one pilot course with a theme and one without would let the review compare them.
    - *Verified by* every stage passing in the 128K and +2A models, and the "paging inside an interrupt" stage catching the classic fault.
 7. **Pilot course: a sprite the Spectrum can show.**
-   - Four to eight short stages:
-     - pixels and bytes
-     - one ink and one paper per cell
-     - drawing within that limit
-     - making a mask
-     - converting and seeing it on the machine
-   - It starts from supplied art, so drawing talent isn't the skill tested.
-   - *Verified by* every stage's check, and the learner's sprite appearing in a Jarful build in place of the supplied one.
+   - Agreed on 3 December 2026 in its [brief](../platforms/sinclair-zx-spectrum/courses/sprites/brief.md): six stages, from pixels and bytes through the cell rule, imported art and masks to a masked sprite on the page's Spectrum. There is no theme, so the review can compare it with the paging course.
+   - It is designed around its techniques, not one game. It feeds the assembly games that draw sprites, which are Jarful and Lamplight today; the owner noted that the track's games may still change.
+   - It starts from supplied art, so drawing talent isn't the skill tested. Learners edit in a pixel editor on the page, with PNG export and import.
+   - *Verified by* every stage's three-solution tests, and stage 6 drawing a learner's masked sprite over a backdrop on the page's Spectrum. This replaces the earlier test of the sprite appearing in a Jarful build, which can't run until Jarful exists.
 8. **Review the pilot.**
    - The owner and a few readers try both courses.
    - Record:

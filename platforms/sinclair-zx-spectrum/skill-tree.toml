@@ -387,6 +387,23 @@ track = "assembly"
 after = ["screen-bytes"]
 
 [[technique]]
+id = "sprite-bytes"
+branch = "drawing"
+track = "assembly"
+
+[[technique]]
+id = "attribute-art"
+branch = "drawing"
+track = "assembly"
+after = ["sprite-bytes"]
+
+[[technique]]
+id = "sprite-masks"
+branch = "drawing"
+track = "assembly"
+after = ["sprite-bytes"]
+
+[[technique]]
 id = "object-pools"
 branch = "data"
 track = "assembly"
@@ -432,7 +449,7 @@ after = ["pixel-sprites"]
 id = "masked-sprites"
 branch = "drawing"
 track = "assembly"
-after = ["pixel-sprites"]
+after = ["pixel-sprites", "sprite-masks"]
 
 [[technique]]
 id = "tile-maps"
@@ -1187,6 +1204,17 @@ after = [{ production = "assembly/meet-assembly", thread = "Where the data lives
 note = "Its extension, units 24 to 35, adds sound for every event, colour by place, an explosion, a voyage of harder storms, an attract screen and a loading screen. It stays the track's opening game until Jarful replaces it; the rebuild below then takes its address."
 
 [[production]]
+id = "assembly/sprites"
+name = "A sprite the Spectrum can show"
+kind = "course"
+track = "assembly"
+status = "agreed"
+proposal = "courses/sprites/brief.md"
+models = ["48k"]
+introduces = ["sprite-bytes", "attribute-art", "sprite-masks"]
+note = "Asset course, agreed on 3 December 2026 for the course pilot. Six stages take supplied art from bytes through the one-ink-one-paper cell rule, imported PNGs and masks to a masked sprite on the page's Spectrum. It is designed around its techniques, not one game, so it stands if the track's games change."
+
+[[production]]
 id = "assembly/jarful"
 name = "Jarful"
 kind = "game"
@@ -1197,6 +1225,7 @@ models = ["48k", "128k", "plus2", "plus2a", "plus3", "pentagon-128"]
 introduces = ["pixel-sprites", "object-pools", "collision", "frame-clock", "drawing-budgets", "beeper-effects", "loading-screen", "attribute-clash-handling", "decimal-scores"]
 after = [
   { production = "assembly/meet-assembly", thread = "Where the data lives", why = "build on the registers, memory, calls and frame clock Meet Assembly taught" },
+  { production = "assembly/sprites", thread = "Drawing the screen", why = "draw the movers' art as bytes within the cell rule the sprite course taught" },
 ]
 note = "Working title. Brief agreed on 1 December 2026 as the new opening game, replacing today's Meteor Storm: carry a jar through a dark meadow, catching fireflies whose glow draws moths, and bank the load at a lantern before the moon sets."
 
@@ -1208,6 +1237,7 @@ track = "assembly"
 status = "agreed"
 after = [
   { production = "assembly/jarful", thread = "Drawing the screen", why = "mask the pixel sprites Jarful drew with XOR, and profile the drawing budget it measured" },
+  { production = "assembly/sprites", thread = "Drawing the screen", why = "draw each sprite's mask the way the sprite course taught" },
   { production = "assembly/allotment", thread = "Reading a world", why = "build each rooftop screen from Allotment's tile maps, and drive its patrols with Allotment's state machines" },
 ]
 proposal = "games/lamplight/brief.md"
