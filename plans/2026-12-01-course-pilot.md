@@ -102,6 +102,7 @@ Each step is one reviewable change.
    - *Verified by* every stage passing in the 128K and +2A models, and the "paging inside an interrupt" stage catching the classic fault.
 7. **Pilot course: a sprite the Spectrum can show.**
    - Agreed on 3 December 2026 in its [brief](../platforms/sinclair-zx-spectrum/courses/sprites/brief.md): six stages, from pixels and bytes through the cell rule, imported art and masks to a masked sprite on the page's Spectrum. There is no theme, so the review can compare it with the paging course.
+   - It is the first course to follow the [sprite pattern](../specifications/course.md#the-sprite-pattern), which every machine's sprite course shares. Its tools take their rules from machine profiles, so the review can judge how well the pattern would carry to a second machine.
    - It is designed around its techniques, not one game. It feeds the assembly games that draw sprites, which are Jarful and Lamplight today; the owner noted that the track's games may still change.
    - It starts from supplied art, so drawing talent isn't the skill tested. Learners edit in a pixel editor on the page, with PNG export and import.
    - *Verified by* every stage's three-solution tests, and stage 6 drawing a learner's masked sprite over a backdrop on the page's Spectrum. This replaces the earlier test of the sprite appearing in a Jarful build, which can't run until Jarful exists.
