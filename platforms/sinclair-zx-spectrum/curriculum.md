@@ -31,7 +31,7 @@ Continuous movement, velocity, gravity, jumps, physics and steering.
 
 Characters, pixels, sprites, masks, colour limits, scrolling, layers, projection and 3D.
 
-39 techniques, 14 open.
+41 techniques, 14 open.
 
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
@@ -47,6 +47,8 @@ Characters, pixels, sprites, masks, colour limits, scrolling, layers, projection
 | Sprite bytes | Z80 assembly |  | A sprite the Spectrum can show |
 | Attribute art | Z80 assembly | Sprite bytes | A sprite the Spectrum can show |
 | Sprite masks | Z80 assembly | Sprite bytes | A sprite the Spectrum can show |
+| Sprite sheets | Z80 assembly | Sprite masks | Animating a sprite |
+| Sprite animation | Z80 assembly | Sprite sheets | Animating a sprite |
 | Attribute clash handling | Z80 assembly | Pixel sprites | Jarful |
 | Masked sprites | Z80 assembly | Pixel sprites, Sprite masks | Lamplight |
 | Tile maps | Z80 assembly | Screen bytes | Allotment |
@@ -389,6 +391,7 @@ flowchart TD
   assembly_meet_assembly["Meet Assembly"]
   assembly_meteor_storm["Meteor Storm"]
   assembly_sprites[["A sprite the Spectrum can show"]]
+  assembly_animation[["Animating a sprite"]]
   assembly_jarful["Jarful"]
   assembly_lamplight["Lamplight"]
   assembly_splash["Splash!"]
@@ -400,6 +403,7 @@ flowchart TD
   assembly_networked_card_game["Networked card game"]
   assembly_eight_by_one(["Eight by One"])
   assembly_meet_assembly --> assembly_meteor_storm
+  assembly_sprites --> assembly_animation
   assembly_meet_assembly --> assembly_jarful
   assembly_sprites --> assembly_jarful
   assembly_jarful --> assembly_lamplight
@@ -424,6 +428,7 @@ flowchart TD
 | Meet Assembly | teaching | Published | Where the data lives, Drawing the screen, Input, Time and coordination |  | Z80 registers memory, Screen bytes, Keyboard input, Frame interrupts, Debugging with evidence |
 | Meteor Storm | game | Published | Drawing the screen, Where the data lives, Moving in real time, Time and coordination, Sound, Beyond the machine | Meet Assembly | Pixel sprites, Object pools, Collision, Frame clock, Drawing budgets, Beeper effects, Loading screen |
 | A sprite the Spectrum can show | course | Agreed | Drawing the screen |  | Sprite bytes, Attribute art, Sprite masks |
+| Animating a sprite | course | Proposal | Drawing the screen | A sprite the Spectrum can show | Sprite sheets, Sprite animation |
 | Jarful | game | Agreed | Drawing the screen, Where the data lives, Moving in real time, Time and coordination, Sound, Beyond the machine, Numbers | Meet Assembly, A sprite the Spectrum can show | Pixel sprites, Object pools, Collision, Frame clock, Drawing budgets, Beeper effects, Loading screen, Attribute clash handling, Decimal scores |
 | Lamplight | game | Agreed | Drawing the screen, Time and coordination, Numbers, Moving in real time | Jarful, A sprite the Spectrum can show, Allotment | Masked sprites, Frame budget profiling, Dirty rectangles, Back buffer, Fixed point numbers, Fixed point motion |
 | Splash! | game | Agreed | Where the data lives, Sound, Numbers, The system underneath | Lamplight | 128K paging, AY music on interrupts, Fair random generator, ROM routines |
@@ -439,6 +444,7 @@ Notes:
 
 - **Meteor Storm**: Its extension, units 24 to 35, adds sound for every event, colour by place, an explosion, a voyage of harder storms, an attract screen and a loading screen. It stays the track's opening game until Jarful replaces it; the rebuild below then takes its address.
 - **A sprite the Spectrum can show**: Asset course, agreed on 3 December 2026 for the course pilot. Six stages take supplied art from bytes through the one-ink-one-paper cell rule, imported PNGs and masks to a masked sprite on the page's Spectrum. It is designed around its techniques, not one game, so it stands if the track's games change. Runs on: 48K. [Proposal](courses/sprites/brief.md).
+- **Animating a sprite**: Asset course, proposed on 3 December 2026 as the follow-on to the sprite course, in four stages: a sheet of frames, keeping frames aligned, timing frames, and an animation on the page's Spectrum. No game follows it yet. Runs on: 48K. [Proposal](courses/animation/brief.md).
 - **Jarful**: Working title. Brief agreed on 1 December 2026 as the new opening game, replacing today's Meteor Storm: carry a jar through a dark meadow, catching fireflies whose glow draws moths, and bank the load at a lantern before the moon sets. Runs on: 48K, 128K, +2, +2A, +3, Pentagon 128. [Proposal](games/jarful/brief.md).
 - **Lamplight**: Working title. Brief agreed for now on 1 December 2026, to be pushed further before building starts: a lamplighter crosses detailed rooftops at dusk, lighting every lamp on each screen, through four streets of five screens. It teaches the drawing the rebuilt Meteor Storm needs. Runs on: 48K, 128K, +2, +2A, +3, Pentagon 128. [Proposal](games/lamplight/brief.md).
 - **Splash!**: Working title. Brief agreed on 1 December 2026: quarterstaff duels on a log over a river at a summer fair, against a ladder of eight rivals or a second player. Each rival's animation fills a paged bank. Runs on: 128K, +2, +2A, +3, Pentagon 128. [Proposal](games/splash/brief.md).
@@ -499,3 +505,4 @@ Techniques a proposal needs that no production introduces yet. Each is either ta
 - **Beeper music editor** needs Two channel beeper music, On machine editor.
 - **Eight by One** needs Contended memory.
 - **Beeper music editor** waits for a game to sit beside.
+- **Animating a sprite** waits for a production to feed.

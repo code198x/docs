@@ -404,6 +404,18 @@ track = "assembly"
 after = ["sprite-bytes"]
 
 [[technique]]
+id = "sprite-sheets"
+branch = "drawing"
+track = "assembly"
+after = ["sprite-masks"]
+
+[[technique]]
+id = "sprite-animation"
+branch = "drawing"
+track = "assembly"
+after = ["sprite-sheets"]
+
+[[technique]]
 id = "object-pools"
 branch = "data"
 track = "assembly"
@@ -1213,6 +1225,20 @@ proposal = "courses/sprites/brief.md"
 models = ["48k"]
 introduces = ["sprite-bytes", "attribute-art", "sprite-masks"]
 note = "Asset course, agreed on 3 December 2026 for the course pilot. Six stages take supplied art from bytes through the one-ink-one-paper cell rule, imported PNGs and masks to a masked sprite on the page's Spectrum. It is designed around its techniques, not one game, so it stands if the track's games change."
+
+[[production]]
+id = "assembly/animation"
+name = "Animating a sprite"
+kind = "course"
+track = "assembly"
+status = "proposal"
+proposal = "courses/animation/brief.md"
+models = ["48k"]
+after = [
+  { production = "assembly/sprites", thread = "Drawing the screen", why = "lay out, align and time frames of the sprites the sprite course taught" },
+]
+introduces = ["sprite-sheets", "sprite-animation"]
+note = "Asset course, proposed on 3 December 2026 as the follow-on to the sprite course, in four stages: a sheet of frames, keeping frames aligned, timing frames, and an animation on the page's Spectrum. No game follows it yet."
 
 [[production]]
 id = "assembly/jarful"
