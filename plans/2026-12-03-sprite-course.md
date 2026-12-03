@@ -45,8 +45,8 @@ Each task is one PR, verified before the next starts.
    - *Verified by* unit tests with hand-worked bytes: an 8×8 shape, a 16×16 two-ink sprite with its attributes, a mask, a mirrored shape whose bytes reverse bit order, a two-frame sheet whose frames come out in order, a sheet that doesn't divide into its frame size and is refused, and art with a `cell-colours` finding that is refused. Clippy clean.
 3. **CLI.** `build198x image sprite --machine <id> <png> [--mask <png>] [--frame <w>x<h>] -o <name>` in `crates/build198x`, writing the blocks as decided above.
    - *Verified by* a CLI test that encodes a fixture PNG and compares the files with the bytes from task 2, plus a refused-art test that exits non-zero with the lint's findings.
-4. **Browser.** `encodeSprite` in `crates/build198x-web/src/lib.rs`, returning the same blocks, or the findings.
-   - *Verified by* `crates/build198x-web/scripts/test-npm.mjs`, extended to encode the same fixture and match task 3's bytes, so the two sides can't drift.
+4. **Browser.** `crates/build198x-web/src/lib.rs` gains `encodeSprite`, returning the same blocks or the findings, and `spriteProfile(machine)`, returning what the editor needs: the palette with its numbers, the cell grid, the pixel shape, and how the background shows through.
+   - *Verified by* `crates/build198x-web/scripts/test-npm.mjs`, extended to encode the same fixture and match task 3's bytes, so the two sides can't drift, and to read the Spectrum's profile.
 5. **Release.** Merge the release PR; `@build198x/web` publishes at the release version.
    - *Verified by* `npm view @build198x/web version` matching the release, and `encodeSprite` present in the published package.
 
@@ -54,7 +54,7 @@ Each task is one PR, verified before the next starts.
 
 6. **Depend on `@build198x/web`.** Pin the release exactly in `package.json`, as the other family packages are.
    - *Verified by* `npm ci` and the unit tests passing.
-7. **Pixel editor.** A new component grown from `src/components/diagrams/SpriteEditor.astro`, which takes its palette, cell grid and pixel shape from the machine's profile through `@build198x/web`, so other machines' courses reuse it. For the Spectrum: cell grid lines, the colours with palette numbers 0–15, keyboard movement and drawing, a mask layer, and PNG export and import.
+7. **Pixel editor.** A new component grown from `src/components/diagrams/SpriteEditor.astro`, which takes its palette, cell grid and pixel shape from the machine's profile through `@build198x/web`, so other machines' courses reuse it. It is a front end only. Under the [lesson capabilities](../../../decisions/lesson-capabilities-ship-as-family-packages.md) decision, every rule, check and conversion lives in `@build198x/web`, so Studio198x can put its own editor over the same package later. For the Spectrum: cell grid lines, the colours with palette numbers 0–15, keyboard movement and drawing, a mask layer, and PNG export and import.
    - *Verified by* a Playwright test that draws a shape with the keyboard, exports it and imports it again with identical pixels, and an accessibility check of the controls.
 8. **Art checks.** Checks today read a machine after a program runs (`src/lib/course-check.ts`). Art stages need a check that reads the art and the lint's findings instead. Add that input beside `StageMachine`, with the same `pass` and `fail` results and learner-worded messages.
    - *Verified by* unit tests in `src/lib/course-check.test.ts`.
