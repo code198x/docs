@@ -101,3 +101,4 @@ The owner decided these on 3 December 2026:
 - **The browser uses `@build198x/web` for conversion as well as checks,** so the page shows exactly the bytes the command line would build.
 - **No theme.**
 - **Six stages,** as above.
+- **Sprite sheets and animation are a second course,** [Animating a sprite](../animation/brief.md), which follows this one. This keeps both within the course specification's eight-stage limit.

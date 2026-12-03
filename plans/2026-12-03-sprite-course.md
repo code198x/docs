@@ -9,7 +9,7 @@ The brief says the page converts art with `@build198x/web`, so the page and the 
 - `build198x image` writes whole screens only (`scr`, Koala, Art Studio, IFF ILBM).
 - `@build198x/web` exposes only the lint.
 
-So the first piece of work is a **new sprite encoder** in Build198x. It goes in the shared `build198x-image-lint` crate, next to the rules it depends on, and both the CLI and `@build198x/web` call it. Everything on the website waits for its release.
+So the first piece of work is a **new sprite encoder** in Build198x. It handles sheets of frames from the start, because the follow-on [animation course](../platforms/sinclair-zx-spectrum/courses/animation/brief.md) needs them. A single sprite is a sheet of one frame, so the encoder's API won't change when that course is built. It goes in the shared `build198x-image-lint` crate, next to the rules it depends on, and both the CLI and `@build198x/web` call it. Everything on the website waits for its release.
 
 ## Decide in review
 
@@ -18,7 +18,7 @@ So the first piece of work is a **new sprite encoder** in Build198x. It goes in 
   - mask bytes in the same order, with black (cover) as 0 and white (show) as 1;
   - one attribute byte per cell, cells left to right, then top to bottom.
   
-  Interleaved mask-and-bitmap pairs are faster to draw, so a game may want them later. They'd be an option, not the default.
+  A sheet repeats the three blocks for each frame, in reading order. Interleaved mask-and-bitmap pairs are faster to draw, so a game may want them later. They'd be an option, not the default.
 - **CLI output.** I recommend a binary file per block (`<name>.bin`, `<name>.mask.bin`, `<name>.attr.bin`), which an assembler can `INCBIN`. An assembler listing of `DEFB` lines could follow if the curriculum needs one.
 
 ## Tasks
@@ -27,9 +27,9 @@ Each task is one PR, verified before the next starts.
 
 ### Build198x
 
-1. **Sprite encoder.** `crates/build198x-image-lint/src/lib.rs` (or a `sprite.rs` module beside it) gains `encode_sprite(pixels, mask, options)`, which returns the three blocks. It refuses art with any lint finding and returns the findings, so it never encodes art the Spectrum can't show. The width must be a multiple of 8, and so must the height when the sprite has attributes.
-   - *Verified by* unit tests with hand-worked bytes: an 8×8 shape, a 16×16 two-ink sprite with its attributes, a mask, a mirrored shape whose bytes reverse bit order, and art with a `cell-colours` finding that is refused. Clippy clean.
-2. **CLI.** `build198x image sprite <png> [--mask <png>] -o <name>` in `crates/build198x`, writing the blocks as decided above.
+1. **Sprite encoder.** `crates/build198x-image-lint/src/lib.rs` (or a `sprite.rs` module beside it) gains `encode_sprite(pixels, mask, options)`, which returns the three blocks for each frame. The options carry the frame size, which defaults to the whole image. It refuses art with any lint finding and returns the findings, so it never encodes art the Spectrum can't show. The width must be a multiple of 8, and so must the height when the sprite has attributes.
+   - *Verified by* unit tests with hand-worked bytes: an 8×8 shape, a 16×16 two-ink sprite with its attributes, a mask, a mirrored shape whose bytes reverse bit order, a two-frame sheet whose frames come out in order, a sheet that doesn't divide into its frame size and is refused, and art with a `cell-colours` finding that is refused. Clippy clean.
+2. **CLI.** `build198x image sprite <png> [--mask <png>] [--frame <w>x<h>] -o <name>` in `crates/build198x`, writing the blocks as decided above.
    - *Verified by* a CLI test that encodes a fixture PNG and compares the files with the bytes from task 1, plus a refused-art test that exits non-zero with the lint's findings.
 3. **Browser.** `encodeSprite` in `crates/build198x-web/src/lib.rs`, returning the same blocks, or the findings.
    - *Verified by* `crates/build198x-web/scripts/test-npm.mjs`, extended to encode the same fixture and match task 2's bytes, so the two sides can't drift.
@@ -54,4 +54,5 @@ Each task is one PR, verified before the next starts.
 ## Not in this plan
 
 - The pilot review (step 8 of the pilot plan).
+- The [animation course](../platforms/sinclair-zx-spectrum/courses/animation/brief.md), a proposal that follows this one. Only the encoder's frame support is built now. Its stages, editor frame strip and timings wait until its brief is agreed.
 - Any game's use of the encoder. A game that needs sprites can adopt `build198x image sprite` when it's built.
