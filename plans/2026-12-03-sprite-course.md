@@ -1,6 +1,6 @@
 # Build the Spectrum sprite course
 
-Status: drafted 2026-12-03 for the owner to review. It builds step 7 of the [course pilot](2026-12-01-course-pilot.md), from the agreed [brief](../platforms/sinclair-zx-spectrum/courses/sprites/brief.md).
+Status: agreed 2026-12-03, with the three choices below. It builds step 7 of the [course pilot](2026-12-01-course-pilot.md), from the agreed [brief](../platforms/sinclair-zx-spectrum/courses/sprites/brief.md).
 
 ## What has to exist first
 
@@ -11,17 +11,20 @@ The brief says the page converts art with `@build198x/web`, so the page and the 
 
 So the first piece of work is a **new sprite encoder** in Build198x. Sprites are taught by a [pattern shared across machines](../specifications/course.md#courses-shared-across-machines), so the encoder, lint and editor take their rules from a machine's sprite profile in `mediaspec198x`, not from Spectrum code. This plan builds the Spectrum's profile only. Each other machine adds its own, plus the NES, which `mediaspec198x` doesn't describe yet. It handles sheets of frames from the start, because the follow-on [animation course](../platforms/sinclair-zx-spectrum/courses/animation/brief.md) needs them. A single sprite is a sheet of one frame, so the encoder's API won't change when that course is built. It goes in the shared `build198x-image-lint` crate, next to the rules it depends on, and both the CLI and `@build198x/web` call it. Everything on the website waits for its release.
 
-## Decide in review
+## Decided
 
-- **Byte layout.** I recommend three separate blocks, because each is easiest to explain on its own:
+The owner agreed these on 3 December 2026.
+
+
+- **Byte layout.** Three separate blocks, because each is easiest to explain on its own:
   - bitmap rows top to bottom, each row's bytes left to right, with the leftmost pixel in bit 7 and ink as 1;
   - mask bytes in the same order, with black (cover) as 0 and white (show) as 1;
   - one attribute byte per cell, cells left to right, then top to bottom.
   
   A sheet repeats the three blocks for each frame, in reading order. Interleaved mask-and-bitmap pairs are faster to draw, so a game may want them later. They'd be an option, not the default.
-- **CLI output.** I recommend a binary file per block (`<name>.bin`, `<name>.mask.bin`, `<name>.attr.bin`), which an assembler can `INCBIN`. An assembler listing of `DEFB` lines could follow if the curriculum needs one.
+- **CLI output.** A binary file per block (`<name>.bin`, `<name>.mask.bin`, `<name>.attr.bin`), which an assembler can `INCBIN`. An assembler listing of `DEFB` lines could follow if the curriculum needs one.
 
-- **Sprite profile shape.** I recommend that `mediaspec198x` gain a sprite profile per machine. It would hold:
+- **Sprite profile shape.** `mediaspec198x` gains a sprite profile per machine. It holds:
   - the sizes allowed;
   - bits per pixel;
   - the colour rule, reusing the existing `ConstraintRule` where one fits;
