@@ -283,8 +283,8 @@ Tape, disks, loaders, peripherals, networks and sharing work between machines.
 | Tape save | Z80 assembly | Persistent state, ROM routines | Flooded complex |
 | Turbo loader | Z80 assembly | Loading screen, Contended memory | *open slot* |
 | Multiload | Z80 assembly | Turbo loader, Compressed levels | *open slot* |
-| Turn agreement | Z80 assembly | Persistent state | Networked card game |
-| Resuming a match | Z80 assembly | Turn agreement | Networked card game |
+| Turn agreement | Z80 assembly | Persistent state | Networked turn-based game |
+| Resuming a match | Z80 assembly | Turn agreement | Networked turn-based game |
 | NEX release | Spectrum Next: Z80N assembly | MMU paging | *open slot* |
 
 ## Tracks
@@ -400,7 +400,7 @@ flowchart TD
   assembly_flooded_complex["Flooded complex"]
   assembly_beeper_music_editor(["Beeper music editor"])
   assembly_enhanced_sound(["Enhanced sound production"])
-  assembly_networked_card_game["Networked card game"]
+  assembly_networked_turn_based_game["Networked turn-based game"]
   assembly_eight_by_one(["Eight by One"])
   assembly_meet_assembly --> assembly_meteor_storm
   assembly_sprites --> assembly_animation
@@ -419,7 +419,7 @@ flowchart TD
   assembly_splash -.-> assembly_flooded_complex
   assembly_meteor_storm -.-> assembly_flooded_complex
   assembly_splash -.-> assembly_enhanced_sound
-  assembly_flooded_complex -.-> assembly_networked_card_game
+  assembly_flooded_complex -.-> assembly_networked_turn_based_game
   assembly_jarful -.-> assembly_eight_by_one
 ```
 
@@ -437,7 +437,7 @@ flowchart TD
 | Flooded complex | game | Proposal | Reading a world, Beyond the machine, Sound | Allotment (derived), Splash! (derived), Meteor Storm (derived) | World data, Persistent state, Tape save, Beeper title tune |
 | Beeper music editor | tool | Proposal | Sound |  | Music editing |
 | Enhanced sound production | demo | Proposal | Sound | Splash! (derived) | Enhanced sound arrangement |
-| Networked card game | game | Proposal | Beyond the machine | Flooded complex (derived) | Turn agreement, Resuming a match |
+| Networked turn-based game | game | Proposal | Beyond the machine | Flooded complex (derived) | Turn agreement, Resuming a match |
 | Eight by One | demo | Proposal | Time and coordination, Drawing the screen | Jarful (derived) | Cycle exact timing, Border effects, Multicolour |
 
 Notes:
@@ -453,7 +453,7 @@ Notes:
 - **Flooded complex**: Candidate: a workboat, changing water levels and route choices that carry between recoveries. [Proposal](games/flooded-complex/brief.md).
 - **Beeper music editor**: Candidate tool: write the tunes a two-channel beeper player performs.
 - **Enhanced sound production**: Post-period: a small sound production around an original tune.
-- **Networked card game**: Rachel, Steve's own card game, is one candidate; the networking techniques can hold other productions too.
+- **Networked turn-based game**: A turn-based game played across two machines; the networking techniques can hold other productions too. Rachel is not a candidate: it joins a teaching cycle only if the lessons build it up gradually, on every machine it suits.
 - **Eight by One**: Multicolour party demo. It explains its own timing, so it can be built before the games it would otherwise follow. Runs on: 48K, 128K, +2, +2A, +3, Pentagon 128. [Proposal](demos/eight-by-one/brief.md).
 
 ### Spectrum Next: NextBASIC
