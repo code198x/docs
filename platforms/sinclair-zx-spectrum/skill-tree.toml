@@ -1434,9 +1434,10 @@ name = "Garage Door"
 kind = "game"
 track = "assembly"
 status = "agreed"
+proposal = "games/garage-door/brief.md"
 introduces = ["pixel-sprites", "collision", "frame-clock", "drawing-budgets", "decimal-scores", "loading-screen"]
-after = [{ production = "assembly/meet-assembly", thread = "Where the data lives", why = "use the registers, screen bytes, keyboard and frame interrupt Meet Assembly teaches" }, { production = "assembly/sprites", thread = "Drawing the screen", why = "draw the ball and racket from the sprite bytes the sprite course teaches" }]
-note = "On the core path. Agreed on 4 December 2026 as the first new assembly game under the [lineup plan](../../plans/2026-12-04-spectrum-lineup-replacement.md). Brief to come. A tennis ball against chalk targets on a garage door, with the house windows just above."
+after = [{ production = "assembly/meet-assembly", thread = "Where the data lives", why = "use the registers, screen bytes, keyboard and frame interrupt Meet Assembly teaches" }, { production = "assembly/sprites", thread = "Drawing the screen", why = "draw the ball, kid and cat from the sprite bytes the sprite course teaches" }, { production = "assembly/beeper-sounds", thread = "Sound", why = "play the racket, ring and window sounds the beeper course teaches" }]
+note = "On the core path. Agreed on 4 December 2026 as the first new assembly game under the [lineup plan](../../plans/2026-12-04-spectrum-lineup-replacement.md). Its brief is a proposal. A tennis ball against chalk targets on a garage door, with the house windows just above."
 
 [[production]]
 id = "assembly/numbers-without-decimals"
