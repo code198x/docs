@@ -35,12 +35,14 @@ The owner agreed these on 3 December 2026.
 
 ## Progress
 
-Tasks 1–9 are done. The owner reviewed the editor's screenshots before the stages were built on it, and chose to keep stage 4 preloaded.
+Tasks 1–11 are done. The owner reviewed the editor's screenshots before the stages were built on it, and chose to keep stage 4 preloaded.
 
 - **Tasks 1–5:** in Build198x, released as `@build198x/web` 0.4.3.
 - **Tasks 6 and 7:** website [#1477](https://github.com/code198x/website/pull/1477). The pin came with the editor, its first user. The editor is a new `PixelEditor` component, not grown from `SpriteEditor`: that diagram is a one-colour grid that a C64 lesson uses as it is.
 - **Task 8:** website [#1478](https://github.com/code198x/website/pull/1478). The tests are in `src/lib/course-art.test.ts`, beside the module they test, because they load the package's WebAssembly.
 - **Task 9:** website [#1482](https://github.com/code198x/website/pull/1482). The fixtures are text grids (`src/lib/sprite-grid.ts`), not PNGs, so they read in a diff and the tests need no PNG reader. Stage 4 opens with its PNG loaded, as the brief now says.
+- **Task 10:** website [#1483](https://github.com/code198x/website/pull/1483). The display program draws pixels only, by the owner's choice: with the colours written, the mushroom's red cap turned its whole cell red and even a right mask looked boxed. The page explains this colour clash. The reference mask has a one-pixel black edge, so the white sprite stands clear of the white stripes. The brief now describes the stage as built.
+- **Task 11:** the stages joined the course-stage preview page as each was built, so there was no separate PR. Each stage was screenshotted at desktop and phone widths and compared by eye. The full screen makes the 16×16 sprite small in stage 6, and a magnified view is a possible follow-up.
 
 ## Tasks
 
