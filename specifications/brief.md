@@ -55,4 +55,13 @@ Define observable checks for rules, boundaries, unusual or held input, reset/ret
 
 Record exact target and tool configurations, execution results, limitations and unverified claims. Include regressions for faults discovered during development. Name what would change the design recommendation.
 
-Plan packaging, instructions, credits, permissions and feedback. Identify techniques worth extracting into the Pattern Library, with links back to their complete game. Follow [the content workflow](content-creation-workflow.md) before claiming completion.
+Plan packaging, instructions, credits, permissions and feedback.
+
+## Make it yours
+
+List three to six ideas the reader can build after the finished game, on their own, with no guidance and no checks ([charter](../PROJECT.md#what-makes-a-finished-game)). For each, record:
+
+| Idea | What it adds to play | Techniques it uses | Where a missing technique is taught |
+|---|---|---|---|
+
+Prefer ideas that change play over ideas that only add content. Mix sizes, from an afternoon's change to a project of its own. Use only techniques the reader has met by the end of the game, or name the later course or game that teaches the one missing; never link to a production that isn't agreed. The course's last page presents the list. Identify techniques worth extracting into the Pattern Library, with links back to their complete game. Follow [the content workflow](content-creation-workflow.md) before claiming completion.

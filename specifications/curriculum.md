@@ -128,7 +128,7 @@ A game assumes courses before earlier games, so it can be started from anywhere 
 
 Teach a naive approach before an upgrade when experiencing its limitation makes the upgrade meaningful. Do not manufacture failure or repeat a detour solely to satisfy a formula. Restructuring can itself be a lesson when its purpose and effects are visible.
 
-Offer optional experiments after guided work. Do not introduce pass/fail gates, hints-and-restores systems or gamification without an educational need. Production verification is separate from learner assessment.
+Offer optional experiments after guided work. Every finished game ends with a "Make it yours" page of ideas to build on it ([brief](brief.md#make-it-yours)). Do not introduce pass/fail gates, hints-and-restores systems or gamification without an educational need. Production verification is separate from learner assessment.
 
 ## Checking understanding
 
