@@ -88,11 +88,12 @@ Stage ids are stable once published.
 ### 6. `on-the-machine`: on the machine
 
 - **Idea:** the encoder turns the art into bytes, and a short program draws them: it clears the background where the mask is black, then draws the ink.
-- **Challenge:** put a masked sprite, the learner's own from stage 5 or a supplied one, over a striped backdrop on the page's Spectrum with no box around it.
-- **Check:** after the display program runs, the screen shows the sprite's ink pixels, and the backdrop's stripes survive in the cells around the shape where the mask is white.
+- **Challenge:** put a supplied white mushroom over a striped backdrop on the page's Spectrum with no box around it. Its mask starts all black, so the first run shows the mushroom in a black box.
+- **Check:** after the display program runs, every pixel on the screen matches what the sprite and its mask should leave: the sprite's ink is there, and the stripes survive wherever the mask is white. Some stripes must show beside the sprite.
+- **Reference:** a mask black under the mushroom and one pixel around it. The black edge keeps the white mushroom apart from the white stripes. A mask that fits the mushroom exactly also passes.
 - **Wrong solutions:** an all-black mask (the stripes vanish around the shape); a mask with a gap (a stripe shows through the sprite).
 
-The display program is supplied and stays the same in every stage. The learner changes art, never code.
+The display program is supplied and stays the same whatever the art. The learner changes art, never code. It writes pixels only and leaves the colours alone, so the sprite takes the backdrop's white. A coloured sprite would turn its whole 8×8 cells its colour, stripes included, and look boxed even with a right mask. The page names this colour clash and says why games of the time often kept sprites one colour.
 
 ## Decisions
 
