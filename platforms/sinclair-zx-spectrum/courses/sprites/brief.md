@@ -9,7 +9,7 @@
 | **Assumes** | Nothing. A learner can take it before any assembly game. |
 | **Models** | 48K. Stage 6 runs on the page's 48K Spectrum; the other stages check the art itself, which is the same on every model. |
 | **Theme** | None. The pilot review compares this course with the themed paging course. |
-| **Capabilities** | `@build198x/web` for the lint (0.4.2 released) and a sprite encoder (not built yet); `@asm198x/z80` and `@emu198x/zx-spectrum` for stage 6 (both released). |
+| **Capabilities** | `@build198x/web` 0.4.3 for the lint, the sprite encoder and the Spectrum's sprite profile; `@asm198x/z80` and `@emu198x/zx-spectrum` for stage 6. All released. |
 
 ## What it teaches
 
@@ -36,12 +36,13 @@ Findings name the cell by column and row, never by colour alone.
 
 ## Editor
 
-Each stage has a pixel editor on the page, grown from the site's `SpriteEditor` diagram:
+Each stage has a pixel editor on the page. It takes its palette, cells and mask colours from the machine's sprite profile in `@build198x/web`, so other machines' sprite courses can reuse it. It is a new component: the site's `SpriteEditor` diagram is a one-colour grid that a C64 lesson uses as it is. The editor has:
 
 - 8×8 cell grid lines, so the cells are always visible;
 - the Spectrum's colours with their palette numbers (0–7 and BRIGHT 8–15), so a learner can work from numbers rather than colour;
 - keyboard use for moving, drawing and choosing colours;
-- PNG export and import, so a learner can move to Aseprite or another tool and bring the art back to be checked.
+- PNG export and import, so a learner can move to Aseprite or another tool and bring the art back to be checked;
+- a mask layer, which draws in black or white with the sprite outlined on top.
 
 "Check my sprite" lints what's in the editor. "Show me" and "Move on" work as the [course specification](../../../../specifications/course.md#stages) says.
 
@@ -73,9 +74,9 @@ Stage ids are stable once published.
 ### 4. `bringing-art-in`: bringing art in
 
 - **Idea:** art from a modern editor uses colours the Spectrum doesn't have, and soft edges with see-through pixels.
-- **Challenge:** import a supplied PNG, then fix what the Spectrum can't show.
-- **Check:** no `off-palette` or `see-through` findings, and no `cell-colours` findings once the colours are snapped. The failure for an off-palette colour names its nearest Spectrum colour.
-- **Wrong solutions:** the PNG imported unchanged; colours snapped but the see-through edge left.
+- **Challenge:** fix a supplied PNG so the Spectrum can show it. The PNG opens in the editor, so the learner sees the problem pixels straight away. It is also offered as a download, for a learner who wants to work on it in another editor and import it back.
+- **Check:** no `off-palette` or `see-through` findings, and no `cell-colours` findings once the colours are snapped. The failure for an off-palette colour names its nearest Spectrum colour. At least four fifths of the PNG's solid pixels are still shape, so clearing the art doesn't count.
+- **Wrong solutions:** the PNG unchanged; colours snapped but the see-through edge left; the edge fixed but the colours left.
 
 ### 5. `what-shows-through`: making a mask
 
