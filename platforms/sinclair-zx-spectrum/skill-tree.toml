@@ -1338,13 +1338,13 @@ introduces = ["enhanced-sound-arrangement"]
 note = "Post-period: a small sound production around an original tune."
 
 [[production]]
-id = "assembly/networked-card-game"
-name = "Networked card game"
+id = "assembly/networked-turn-based-game"
+name = "Networked turn-based game"
 kind = "game"
 track = "assembly"
 status = "proposal"
 introduces = ["turn-agreement", "resuming-a-match"]
-note = "Rachel, Steve's own card game, is one candidate; the networking techniques can hold other productions too."
+note = "A turn-based game played across two machines; the networking techniques can hold other productions too. Rachel is not a candidate: it joins a teaching cycle only if the lessons build it up gradually, on every machine it suits."
 
 [[production]]
 id = "assembly/eight-by-one"

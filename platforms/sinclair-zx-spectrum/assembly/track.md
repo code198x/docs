@@ -71,11 +71,12 @@ These directions sit beside the techniques in the tree. Each becomes
 productions only through a brief.
 
 - **Networking.** Interface 1's ZX Net joins Spectrums with a cable, and
-  Spectranet adds modern networking. A turn-based card game suits a first
+  Spectranet adds modern networking. A turn-based game suits a first
   networked production: little data per move, and a real reason for two
-  machines to talk. **Rachel**, the owner's card game, is one candidate. The
-  direction can hold other networked games, demos, tools and apps. Evidence:
-  Interface 1 reference.
+  machines to talk. The direction can hold other networked games, demos,
+  tools and apps. **Rachel**, the owner's card game, is not a candidate for
+  this slot: it joins a teaching cycle only if the lessons build it up
+  gradually, on every machine it suits. Evidence: Interface 1 reference.
 - **Period peripherals.** The +3 disk controller, the Kempston and AMX mice,
   Currah µSpeech and SpecDrum. Evidence: peripherals references, partly.
 - **Relatives.** The Pentagon's uncontended timing, and the Timex TC2048's
@@ -110,8 +111,8 @@ design and verify its target configuration before developing lessons.
   and a two-machine configuration is verified. Compare with the period
   Interface 1 ZX Net. Start with a complete local Spectranet match, then handle
   interruption and resuming play. Teach how two machines track whose turn it
-  is and agree on the current game state. Rachel is one candidate; the
-  networking direction can hold others.
+  is and agree on the current game state. The networking direction can hold
+  any turn-based game played across two machines.
   [Spectranet manual](https://www.bytedelight.com/wp-content/uploads/2023/03/Spectranet-Manual.pdf)
 - **Spectrum Next.** A full track of its own, alongside the classic routes,
   with two entries: NextBASIC games, and Z80N assembly starting from
