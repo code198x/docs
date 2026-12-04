@@ -1,6 +1,6 @@
 # Replace the Spectrum lineup
 
-Status: agreed 2026-12-04. Next: step 2 records the replacement across the docs.
+Status: agreed 2026-12-04. Steps 1 to 3 are done. Next: step 4, Garage Door's prototype.
 
 ## Why
 
@@ -134,24 +134,24 @@ These techniques aren't in the tree yet, and the new tracks teach them:
 
 1. **Replace the lineup.** *Agreed 2026-12-04.*
 2. **Published games stay until replaced.** Agreed already for the BASIC rewrite, and carried over.
-4. **A replaced game can come back.** *Agreed 2026-12-04.* Meteor Storm in particular may still be a good game. A replaced game can return later on its merits, judged against the four tests like any new concept, and placed where the tree allows.
 3. **The first games are Garage Door, then Hoard.** *Agreed 2026-12-04.*
    - They begin the two classic tracks, so the replacement shows first where learners arrive.
    - Garage Door is the root of the assembly tree: 17 productions build on what it teaches. Every later BASIC game builds on Hoard's loop.
    - Both are small, so a full game at the new bar can be proved quickly.
    - Garage Door goes first because the agreed sprite course already feeds it. It replaces Meteor Storm as the first assembly game, and Hoard replaces Bright Spark as the first BASIC game.
+4. **A replaced game can come back.** *Agreed 2026-12-04.* Meteor Storm in particular may still be a good game. A replaced game can return later on its merits, judged against the four tests like any new concept, and placed where the tree allows.
 
 ## Work, in order
 
 Good games first: each game's play is prototyped and played natively before its lessons are designed.
 
 1. **Agree this plan.** Done 2026-12-04.
-2. **Record the replacement.**
+2. **Record the replacement.** Done 2026-12-04 (docs#385).
    - Rewrite the Spectrum passages of `PROJECT.md`.
    - Mark the superseded plans and briefs as superseded, each with a status line pointing here.
    - Replace the tree's productions. Published ones stay published and are marked as retiring. New ones are proposals.
    - *Verify:* `scripts/skill_tree.py --write` passes, the dependency check passes for every track, and no current document still calls a replaced production agreed.
-3. **Garage Door's brief**, to the [game-brief guidance](../specifications/brief.md), then a design stress pass and the owner's agreement.
+3. **Garage Door's brief**, to the [game-brief guidance](../specifications/brief.md), then a design stress pass and the owner's agreement. Done 2026-12-04: two stress passes, and the [brief](../platforms/sinclair-zx-spectrum/games/garage-door/brief.md) agreed for now.
 4. **Garage Door's prototype**, in code-samples, built with Asm198x.
    - *Verify:* scripted Emu198x runs reach its win and loss states, and the owner accepts it after native play.
 5. **Hoard's brief, stress pass and prototype**, the same way.

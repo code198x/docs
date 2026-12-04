@@ -54,7 +54,7 @@ The owner agreed on 1 December 2026 that games are the spine of a track and shor
 
 On 4 December 2026 the owner agreed the [lineup plan](plans/2026-12-04-spectrum-lineup-replacement.md): every Spectrum game, tool and demo is replaced by four tracks designed from nothing, recorded in the [Spectrum skill tree](platforms/sinclair-zx-spectrum/curriculum.md). It supersedes the BASIC rewrite, the Meteor Storm rebuild and the briefs for Jarful, Lamplight, Splash!, Allotment, the flooded complex and Signwriter. The published games stay until the games that replace them ship.
 
-- [ ] **Garage Door,** the first assembly game: write its brief, run a design stress pass, then build a native prototype (plan steps 3 and 4).
+- [ ] **Garage Door,** the first assembly game: build a native prototype to its [brief](platforms/sinclair-zx-spectrum/games/garage-door/brief.md), agreed for now on 4 December 2026, then a stress pass against it that attacks soft and hard shots, the fixed serves and the one-week arc first (plan step 4).
 - [ ] **Hoard,** the first BASIC game: the same, once Garage Door's prototype is under way (plan step 5).
 - [ ] **Rewrite the Meet Assembly and Meet BASIC briefs** to lead into the new first games (plan step 6).
 
