@@ -1,6 +1,6 @@
 # Pilot courses on the Spectrum
 
-Status: agreed 2026-12-01; amended 2026-12-02 for the [curriculum synthesis](2026-12-02-curriculum-synthesis.md), and on 2026-12-03 when the sprite course was agreed. Step 1, the [course specification](../specifications/course.md), is drafted for the owner to review. Step 5 is done. Step 7 has an agreed [brief](../platforms/sinclair-zx-spectrum/courses/sprites/brief.md) and a [build plan](2026-12-03-sprite-course.md).
+Status: agreed 2026-12-01; amended 2026-12-02 for the [curriculum synthesis](2026-12-02-curriculum-synthesis.md), on 2026-12-03 when the sprite course was agreed, and on 2026-12-04 when the [lineup plan](2026-12-04-spectrum-lineup-replacement.md) replaced the Spectrum's games. Jarful, Lamplight, Splash! and the Meteor Storm rebuild that this plan names are superseded; the courses stand, and the [skill tree](../platforms/sinclair-zx-spectrum/curriculum.md) records what each now feeds. Step 1, the [course specification](../specifications/course.md), is drafted for the owner to review. Step 5 is done. Step 7 has an agreed [brief](../platforms/sinclair-zx-spectrum/courses/sprites/brief.md) and a [build plan](2026-12-03-sprite-course.md).
 
 ## Why
 

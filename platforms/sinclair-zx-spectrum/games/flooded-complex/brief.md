@@ -1,6 +1,6 @@
 # Flooded complex (working title)
 
-**Status:** proposal, open for a second opinion. The game and its prototypes are candidates for review; nothing is built until the brief is agreed.
+**Status:** Superseded on 4 December 2026 by the [lineup plan](../../../../plans/2026-12-04-spectrum-lineup-replacement.md), which replaces every Spectrum game, tool and demo. Kept as a record; a replaced game can return later on its merits. Before that: proposal, open for a second opinion. The game and its prototypes are candidates for review; nothing is built until the brief is agreed.
 **System / track:** ZX Spectrum 48K / Z80 assembly. The [skill tree](../../curriculum.md) holds its place.
 **Assumes:** Meet Assembly.
 

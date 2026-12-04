@@ -1,6 +1,6 @@
 # Rebuild Meteor Storm: a scrolling voyage on the 128K
 
-Status: plan agreed 2026-12-01, all ten decisions settled. Next: step 1 rewrites the brief, and step 2 files the Build198x Spectrum tile and masked-sprite target. The finished game waits for the earlier games it builds on.
+Status: superseded 2026-12-04 by the [lineup plan](2026-12-04-spectrum-lineup-replacement.md), which replaces Meteor Storm. Agreed 2026-12-01, all ten decisions settled. Meteor Storm stays published until the new assembly games replace it, and may return later on its merits.
 
 ## Why
 

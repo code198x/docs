@@ -95,9 +95,10 @@ coverage and sequence are agreed. Use a brief to settle each production's
 design and verify its target configuration before developing lessons.
 
 - **Storage and firmware.** Introduce SD storage with the first project whose
-  output is worth keeping. Signwriter is the proposed vehicle for an optional
-  DivMMC and esxDOS exercise that saves an editable sign, reopens it and
-  exports it for another program. Explain the difference between launching a
+  output is worth keeping. The closing chapter of Graph Paper, the BASIC
+  track's character and screen designer, is the proposed vehicle for an
+  optional DivMMC and esxDOS exercise that saves an editable design, reopens
+  it and exports it for another program. Explain the difference between launching a
   tape image and having a program load and save its own files. Compare the
   original +3 with the +3e to show what storage and firmware together can add.
   [DivMMC manual](https://vym.cz/download/zx/divmmc-sindikat-manual-en.pdf),

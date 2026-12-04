@@ -1,6 +1,6 @@
 # Eight by One (working title)
 
-**Status:** proposal, for the owner's approval. Nothing is built until it is agreed.
+**Status:** Superseded on 4 December 2026 by the [lineup plan](../../../../plans/2026-12-04-spectrum-lineup-replacement.md), which replaces every Spectrum game, tool and demo. Kept as a record; a replaced game can return later on its merits. Before that: proposal, for the owner's approval. Nothing is built until it is agreed.
 **Kind:** demo (see [What makes a finished demo](../../../../PROJECT.md#what-makes-a-finished-demo))
 **Target:** ZX Spectrum, assembly; runs on the 48K, 128K and +2, +2A and +3, and Pentagon 128
 **Queue:** CC-0001; its explainer is CC-0002 (multicolour, From the Metal)

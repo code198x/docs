@@ -40,7 +40,6 @@ These are proposals for owner review. None of them changes a lineup, commissions
 
 | System | Proposal | Status |
 |---|---|---|
-| ZX Spectrum | [Signwriter](sinclair-zx-spectrum/games/signwriter/brief.md) | BASIC screen and UDG designer tool; its output gives Volley, Brick Bash and Sonar loading screens and drawn titles |
 | Commodore 64 | [Bandstand](commodore-64/games/bandstand/brief.md) | Assembly music tracker tool before SID Symphony, using the tune-sequencer contract |
 | Commodore 64 | [Meet the Machine briefing](commodore-64/machine/proposal.md) | Shared `machine` track, modelled on the Spectrum's |
 | Commodore Amiga | [Copperplate](commodore-amiga/games/copperplate/brief.md) | 40K intro demo to replace the How the Copper Works interval |
