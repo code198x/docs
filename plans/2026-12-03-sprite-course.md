@@ -33,6 +33,15 @@ The owner agreed these on 3 December 2026.
   
   The Spectrum's profile is a software sprite: 1 bit per pixel, the attribute rule, a mask, and widths in whole bytes.
 
+## Progress
+
+Tasks 1–9 are done. The owner reviewed the editor's screenshots before the stages were built on it, and chose to keep stage 4 preloaded.
+
+- **Tasks 1–5:** in Build198x, released as `@build198x/web` 0.4.3.
+- **Tasks 6 and 7:** website [#1477](https://github.com/code198x/website/pull/1477). The pin came with the editor, its first user. The editor is a new `PixelEditor` component, not grown from `SpriteEditor`: that diagram is a one-colour grid that a C64 lesson uses as it is.
+- **Task 8:** website [#1478](https://github.com/code198x/website/pull/1478). The tests are in `src/lib/course-art.test.ts`, beside the module they test, because they load the package's WebAssembly.
+- **Task 9:** website [#1482](https://github.com/code198x/website/pull/1482). The fixtures are text grids (`src/lib/sprite-grid.ts`), not PNGs, so they read in a diff and the tests need no PNG reader. Stage 4 opens with its PNG loaded, as the brief now says.
+
 ## Tasks
 
 Each task is one PR, verified before the next starts.
