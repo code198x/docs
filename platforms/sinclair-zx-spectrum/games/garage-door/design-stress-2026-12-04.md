@@ -194,3 +194,27 @@ Serving left needs O held, which also walks the kid 3 pixels left that frame. *D
 **Before the brief is agreed, but not blocking the prototype:** BL1, BL4, BL5, BL6, M6, M7, M8 and M10.
 
 **Playtest:** M9 and the open questions above.
+
+## The brief's answers, and a second pass
+
+The brief was revised the same day to answer every finding. A second pass then checked the revision. It found seven findings closed, one closed apart from small gaps, and eleven only partly closed. It also found nine new holes the revision had opened:
+
+- **N1 (BREAKS):** the holiday never ended. Only smashes ended it, so a player who never played hard never lost.
+- **N2:** the racket's middle played the risky shot.
+- **N3:** the swat's odd heights broke the soft shot's turn.
+- **N4:** waiting was free late in a day.
+- **N5–N9:** blemishes. There was no cue for the soft turn, the cat guarded rings it couldn't reach, the serve wait could be held, a check couldn't fail, and the sun moved at a fractional speed.
+
+The brief was revised again. It now states a rule for every finding from both passes, in its [answers table](brief.md#answers-to-the-stress-passes). The main changes:
+
+- **Soft and hard shots.** The racket's middle plays soft shots, which never rise above y 104. Its ends play hard shots, which reach the high rings and the windows.
+- **Serves** leave from the middle of the drive, alternating right and left, and serve themselves after three seconds.
+- **The game is one week.** It ends at Sunday's sunset, or at the third smash.
+- **A smash** costs the day's bonus and a strike, not the rings already scored.
+- **Contacts:** any ring contact sends the ball down, and any contact with the cat swats it down at 4 pixels a frame.
+- **The cat** arrives on Friday and guards brickwork rings above the door frame. Sunday adds a gold star.
+- **Every clock** counts frames played. The sun steps 1 pixel every 20 frames.
+
+BL6, the same week every time, is answered by choice rather than by a rule. The owner should confirm that choice, and the playtest checks a second week.
+
+The new rules haven't been stressed against play. A pass against the prototype should attack the soft and hard shots, the fixed serves and the one-week arc first.

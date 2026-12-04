@@ -4,7 +4,7 @@ Format: [Game brief](../../../../specifications/brief.md)
 
 | | |
 |---|---|
-| **Status** | Proposal, 4 December 2026, for the owner's agreement. The owner agreed the game as the first new assembly game under the [lineup plan](../../../../plans/2026-12-04-spectrum-lineup-replacement.md); this brief works out its rules. A [design stress pass](design-stress-2026-12-04.md) followed the first draft, and this brief answers every finding (see [Answers to the stress pass](#answers-to-the-stress-pass)). |
+| **Status** | Proposal, 4 December 2026, for the owner's agreement. The owner agreed the game as the first new assembly game under the [lineup plan](../../../../plans/2026-12-04-spectrum-lineup-replacement.md); this brief works out its rules. A [design stress pass](design-stress-2026-12-04.md) attacked the first draft, and a second pass checked the revision. This brief answers every finding from both (see [Answers to the stress passes](#answers-to-the-stress-passes)). |
 | **System / track** | ZX Spectrum / Z80 assembly (PasmoNext syntax) |
 | **Position** | The first game after Meet Assembly, on the assembly track's core path. Starlings follows. The [skill tree](../../curriculum.md) sets the order. |
 | **Target** | 48K Spectrum and every later model: 128K, +2, +2A, +3 and the Pentagon. Keyboard. Loads from tape. |
@@ -12,9 +12,9 @@ Format: [Game brief](../../../../specifications/brief.md)
 
 ## Experience and scope
 
-It's the summer holidays. A kid has a tennis racket, a ball and the garage door at the front of the house. Chalk rings on the door score points. The bedroom windows are just above it. A ball through a window ends the day, and three smashes get the kid grounded for the rest of the holiday.
+It's the last week of the summer holidays. A kid has a tennis racket, a ball and the garage door at the front of the house. Chalk rings on the door score points. The bedroom windows are just above it. A ball through a window ends the day, and a third smash gets the kid grounded for the rest of the holidays.
 
-The screen is the front of the house, seen from the drive. A ball's height on the screen is how high it strikes the house. A soft shot drops back before it reaches the upper door, so it's safe but can only reach the low rings. A hard shot flies until it meets something, so it can reach the high rings and the brickwork, and the windows above them. Where the ball meets the racket decides which shot it is and which way it goes. Each day the rings climb higher, until dusk ends the day.
+The screen is the front of the house, seen from the drive. A ball's height on the screen is how high it strikes the house. A soft shot drops back before it reaches the upper door, so it's safe but can only reach the low rings. A hard shot flies until it meets something, so it can reach the high rings and the brickwork, and the windows above them. Where the ball meets the racket decides which shot it is: the middle of the racket plays soft, and a reach to either end plays hard. Each day the rings climb higher, until dusk ends the day. On Sunday the holidays are over.
 
 ### Geometry
 
@@ -26,14 +26,17 @@ The screen's cells are 8 pixels square. Rows and columns count from 0 at the top
 | Gutter | Row 1 (y 8–15) | Stops the ball. A ball's top never goes above y 16. |
 | Windows | Rows 2–4 (y 16–39), columns 2–5, 14–17 and 26–29 | Three windows, each 32 by 24 pixels. A ball that touches one smashes it. |
 | Brickwork gaps | Rows 2–4, columns 6–13 and 18–25 | Two gaps of 64 pixels between the windows. The ball passes. |
-| Brickwork | Rows 5–7 (y 40–63) | The ball passes, except where a brickwork ring is chalked on row 6. |
+| Edge strips | Rows 2–4, columns 1 and 30 | 8 pixels of brickwork between the fence and an outer window. The ball passes, but a ball there meets the outer window within about 9 frames. |
+| Brickwork | Rows 5–7 (y 40–63), and row 8 beside the door frame | The ball passes, except where a brickwork ring is chalked on row 6. |
 | Door frame | Row 8 (y 64–71), columns 8–23 | The cat walks along it. The ball passes when the cat isn't there. |
-| Garage door | Rows 9–16 (y 72–135), columns 8–23 | 128 pixels wide. The ball passes, except at rings. Door rows are numbered 1 at the bottom (screen row 16) to 8 at the top (screen row 9). |
+| Garage door | Rows 9–16 (y 72–135), columns 8–23 | 128 pixels wide. The ball passes, except at rings. Door rows are numbered 1 at the bottom (screen row 16) to 8 at the top (screen row 9). A panel line at y 104 marks how high a soft shot reaches. |
 | House wall beside the door | Rows 9–16, columns 1–7 and 24–30 | The ball passes. |
 | Fences | Columns 0 and 31 | Stop the ball. The play area is x 8 to 247. |
-| Drive | Rows 17–21 (y 136–175) | The kid stands on rows 20–21. The racket's head is the top 4 pixel rows of the kid's sprite, y 160–163. |
+| Drive | Rows 17–21 (y 136–175) | The kid stands on rows 20–21. The racket's head is the top 4 pixel rows of the kid's sprite, y 160–163. A ball waiting to be served sits with its top at y 156. |
 | Kerb | Row 22 (y 176–183) | A ball whose top passes y 176 is a miss. |
 | Status line | Row 23 | See Progress. |
+
+Every height the ball reaches is even: it starts at y 156 and moves 2 or 4 pixels at a time, and a contact puts it back where it was.
 
 ### Rules
 
@@ -41,7 +44,7 @@ The screen's cells are 8 pixels square. Rows and columns count from 0 at the top
   - Moves left and right along the drive, 3 pixels a frame, between the fences. O and P move; opposite keys together cancel.
   - Can always keep up with the ball, whose widest drift is 2 pixels a frame.
 - **The ball.**
-  - It's 4×4 pixels. It moves 2 pixels a frame up or down, and 1 or 2 pixels sideways. It never moves straight up or down, so it can't bounce in place.
+  - It's 4×4 pixels; its centre is its third pixel from the left. It moves 2 pixels a frame up or down, and 1 or 2 pixels sideways. It never moves straight up or down, so it can't bounce in place.
   - It moves on each axis separately: sideways first, checked for contact, then up or down, checked again. At a fence it turns sideways; at the gutter it turns down.
   - When it touches anything that stops it, it goes back to where it was before that step, then turns. So it never sits inside anything after a contact.
 - **The racket's four zones.**
@@ -49,86 +52,90 @@ The screen's cells are 8 pixels square. Rows and columns count from 0 at the top
 
     | Zone, left to right | Shot | Sideways | Rises to |
     |---|---|---|---|
-    | 1 (pixels 0–3) | Soft | 2 left | y 104, then falls |
-    | 2 (pixels 4–7) | Hard | 1 left | until it meets something |
-    | 3 (pixels 8–11) | Hard | 1 right | until it meets something |
-    | 4 (pixels 12–15) | Soft | 2 right | y 104, then falls |
+    | 1 (pixels 0–3) | Hard | 1 left | until it meets something |
+    | 2 (pixels 4–7) | Soft | 2 left | y 104, then falls |
+    | 3 (pixels 8–11) | Soft | 2 right | y 104, then falls |
+    | 4 (pixels 12–15) | Hard | 1 right | until it meets something |
 
-  - A soft shot turns down when its top reaches y 104, so it can reach door rows 1 to 4 and nothing above them. It's shallow, so it spreads wide.
-  - A hard shot is steep. It reaches anything above it, including the windows.
-- **Serving.** The ball waits on the racket's centre and moves with the kid. Space serves it as a soft shot, towards the side the kid last walked, or to the right at the start of a day. After three seconds it serves itself. So a serve can only reach the low rings.
-- **A miss.** A ball that passes the kerb rolls into the road. The kid fetches it, and the next serve is ready on the racket after two seconds, wherever the kid stands. The kid can walk during the fetch. The day's clock keeps running, so a miss costs time.
+  - A soft shot's top never goes above y 104. The step that would take it higher stops it at y 104 and turns it down, with a soft pat. So it can reach door rows 1 to 4 and nothing above them. It's shallow, so it spreads wide.
+  - A hard shot is steep. It reaches anything above it, including the windows. The racket makes a sharper thock for it.
+  - A kid who simply gets under the ball plays soft. A hard shot takes a deliberate reach.
+- **Serving.** At the start of each day and after a miss, the kid stands in the middle of the drive with the ball on the racket's centre, and can't walk until it's served. Space serves it as a soft shot, to the right and then to the left, alternating through the day. After three seconds it serves itself. A serve can't be aimed, so the rings need a rally.
+- **A miss.** A ball that passes the kerb rolls into the road. The kid fetches it, and two seconds later is back in the middle of the drive, ready to serve. The day's clock keeps running, so a miss costs time.
 - **Chalk rings.**
   - Each is a ring 16 pixels wide and 8 high, lined up with the cells: on a door row, or on brickwork row 6 from Thursday.
-  - A ball that touches a ring from any side scores it, and the ring is crossed out. The ball goes back to where it was before that step and falls, keeping its sideways direction. A crossed-out ring no longer stops the ball.
-  - Rings are worth more the higher they are: 10 on door rows 1–2, 20 on rows 3–4, 30 on rows 5–6, 50 on rows 7–8, and 100 on the brickwork.
+  - A ball that touches a ring from any side scores it, and the ring is crossed out. The ball goes back to where it was before that step and falls at its current speed, keeping its sideways direction. A crossed-out ring no longer stops the ball.
+  - Rings are worth more the higher they are: 10 on door rows 1–2, 20 on rows 3–4, 30 on rows 5–6, 50 on rows 7–8, and 100 on the brickwork. Sunday's gold star, on the brickwork, is worth 250.
   - Rows 5 to 8 and the brickwork can only be reached with a hard shot.
+  - Points go straight onto the score.
 - **Windows.**
-  - A ball that touches a window smashes it. The day ends at once, its points are lost, and the kid has one smash fewer left.
-  - A hard shot that rises through a brickwork gap reaches the gutter and comes back down. While any part of it is level with the windows, it drifts 27 pixels at most, so a gap of 64 pixels leaves 37 pixels of room to aim.
-  - A brickwork ring under a window is worth the most and guards that window: hit it and the ball comes back; miss it and the ball flies on into the glass.
+  - A ball that touches a window smashes it. The day ends at once, the day's bonus is lost, and the kid has one smash fewer left. The rings already scored stay scored.
+  - A hard shot that rises through a brickwork gap reaches the gutter and comes back down. While it's level with the windows it drifts 24 pixels, and its 4 pixels sweep 28, so a gap of 64 pixels leaves 36 pixels of room to aim.
+  - A brickwork ring under a window guards it: hit the ring and the ball comes back; miss it and the ball flies on into the glass.
 - **The neighbour's cat.**
-  - From Friday the cat walks along the door frame, from one side to the other, then waits out of sight and comes back, on a timetable set by the day. On Friday it walks 1 pixel every 2 frames; from Saturday, 1 pixel a frame.
-  - A ball that touches the cat from any side, or that the cat walks into, is swatted. The ball goes back to where it was before that step and falls at 3 pixels a frame and 1 pixel sideways, in the direction it was going, until it meets the racket or the kerb.
+  - From Friday the cat walks along the door frame, from one end to the other, then waits out of sight beyond the end for a time the day's timetable sets, and comes back. On Friday it walks 1 pixel every 2 frames; from Saturday, 1 pixel a frame.
+  - A ball that touches the cat from any side is swatted: it goes back to where it was before that step. If the cat's own step would overlap the ball, the cat stays where it was instead, and the ball is swatted.
+  - A swatted ball falls at 4 pixels a frame and 1 pixel sideways, in the direction it was going, until it meets the racket or the kerb. A ring it touches on the way down is scored, and it keeps falling at 4.
   - The cat yowls and runs off. It touches nothing more until its next walk.
-  - So the cat blocks hard shots at the brickwork rings, and returns them fast. A kid standing under the ball when the cat yowls can always reach it.
+  - So the cat blocks hard shots at the brickwork rings above the door frame, and returns them fast. A swatted ball falls 84 pixels from the frame in 21 frames and drifts 21; the kid can walk 63. So a kid under the ball when the cat yowls always reaches it, and so does a kid who stayed where they played the shot.
 - **The day's clock.**
-  - It counts only frames played, so a pause stops it.
-  - The sun crosses the sky above the roof. In the last fifth of the day the light fades: the house loses its BRIGHT colours, the sky turns from cyan to blue, and a two-note warning plays.
-  - When the sun sets, the day ends and its points are kept.
+  - It counts only frames played, so a pause stops it. So do the fetch wait and the serve wait.
+  - The sun crosses the sky above the roof, 1 pixel every 20 frames. It sets at the same place every day; a longer day starts it further back.
+  - In the last fifth of the day the light fades, a row at a time over 22 frames: the house loses its BRIGHT colours, the sky turns from cyan to blue, and a two-note warning plays.
+  - When the sun sets, the day ends.
   - Crossing out every ring ends the day early, with a bonus of 1 point for each second of daylight left, counted up on screen.
 - **The week.** Seven days, Monday to Sunday, each from a row of a table:
 
-  | Day | New, named on the day's card | Rings | Highest | Cat | Day length |
-  |---|---|---|---|---|---|
-  | Monday | Chalk rings on the door | 6 | door row 2 | — | 90 s |
-  | Tuesday | The rings climb | 7 | door row 4 | — | 90 s |
-  | Wednesday | High rings need a hard hit | 8 | door row 8 | — | 90 s |
-  | Thursday | Rings on the brickwork | 8 | 2 on brickwork | — | 90 s |
-  | Friday | The neighbour's cat | 8 | 2 on brickwork | 1 px every 2 frames | 90 s |
-  | Saturday | The cat's in a hurry | 9 | 3 on brickwork | 1 px a frame | 80 s |
-  | Sunday | Everything, on the shortest day | 10 | 4 on brickwork | 1 px a frame | 70 s |
+  | Day | New, named on the day's card | Rings | Where | Cat | Length | Ring points |
+  |---|---|---|---|---|---|---|
+  | Monday | Chalk rings on the door | 6 | door rows 1–2 | — | 90 s | 60 |
+  | Tuesday | The rings climb | 7 | up to door row 4 | — | 90 s | 100 |
+  | Wednesday | High rings need a hard hit | 8 | up to door row 8 | — | 90 s | 220 |
+  | Thursday | Rings on the brickwork | 8 | 2 on the brickwork | — | 90 s | 360 |
+  | Friday | The neighbour's cat | 8 | 2 on the brickwork, above the door frame | 1 px every 2 frames | 90 s | 360 |
+  | Saturday | The cat's in a hurry | 9 | 3 on the brickwork, above the door frame | 1 px a frame | 80 s | 490 |
+  | Sunday | A gold star | 10 | 3 on the brickwork and the star | 1 px a frame | 70 s | 740 |
 
-  Each day's ring positions and cat timetable are set in its own table. These numbers are a first guess; the playtest sets them.
-- **The holiday goes on.** After Sunday a new week starts, with every position mirrored left to right and each day 10 seconds shorter, down to a floor of 50 seconds. The holiday ends when the kid is grounded after the third smash.
-- **Score.** Each day's points are held apart from the score and added to it when the day ends without a smash. The score stops at 999,999 rather than wrapping.
+  Each day's ring positions and cat timetable are set in its own table. The bonus is at most a day's length in seconds, so it never outweighs the rings after Tuesday. It's earned only by crossing out the last ring, so going for the last high ring risks a strike, never points already scored. These numbers are a first guess; the playtest sets them.
+- **The end.** Sunday's sunset ends the holidays: "Back to school", with the score and the high score. The third smash ends them early: "Grounded".
+- **Score.** The score stops at 999,999 rather than wrapping; a perfect week scores under 3,000.
 - **Rules for awkward moments:**
   - **Order within a frame:** the kid moves, then the cat, then the ball's sideways step and its checks, then its up-or-down step and its checks.
-  - **Checks for each step, in order:** the fences and gutter, the racket, the cat, the rings, then the windows. The first contact decides the step. Because the ball goes back before it turns, a ball that touches a ring and a window in the same step scores the ring and falls, and the window survives, in that frame and every frame after.
+  - **Checks for each step, in order:** the fences and gutter, the racket, the cat, the rings, then the windows. The first contact decides the step.
+  - **A ring and a window in one step** can't happen: the windows end at y 39, the brickwork rings start at y 48, and the ball is 4 pixels tall.
   - **A ring and sunset in the same frame:** the ring counts, then the day ends at sunset with no bonus.
-  - **The last ring and a smash** can't happen in the same frame, because the ring sends the ball back first.
   - **A ball in flight when the day ends** is erased, and the day's card follows.
   - **H** pauses and unpauses when it's pressed, not while it's held.
-  - **A new day** resets the rings, the windows, the cat's place in its timetable and its ran-off flag, the sun, the colours, the swat speed, the fetch timer, the serve wait, any sound playing, the pause state, the kid's position at the middle of the drive, and the day's points. Each sprite has a flag that says whether it's on the screen, so nothing is erased that isn't drawn. A new game also resets the score, the day, the week and the smashes.
+  - **A new day** resets the rings, the windows, the cat's place in its timetable and its ran-off flag, the sun, the colours and the dusk warning, the ball's shot and speed, the fetch and serve waits, the serve's next direction, any sound playing, the pause state, the kid's position in the middle of the drive, and the day's points. Each sprite has a flag that says whether it's on the screen, so nothing is erased that isn't drawn. A new game also resets the score, the day and the smashes.
 - **Feedback:**
-  - The racket makes a thock, higher for a hard shot. The gutter and fences make a dull tock, and a ring a chalky tick.
+  - The racket makes a thock, sharper for a hard shot. A soft shot pats as it turns. The gutter and fences make a dull tock, and a ring a chalky tick.
   - A smash makes a crash, the window shows the crack, and the day's card says the kid is kept indoors for the rest of the day.
   - The cat yowls when it's hit.
   - The fading light has a two-note warning.
-- **Progress:** the status line shows the score (six digits), today's points (four), the day and week (`MON 1`), the rings left (two), a window for each smash left, and the high score (six digits).
+- **Progress:** the status line shows the score (six digits), today's points (four), the day (`MON`), the rings left (two), a window for each smash left, and the high score (six digits): 29 of its 32 characters with the spaces.
 - **Failure and retry:**
-  - A smash costs the day's points and one of three smashes. A miss costs time.
-  - The third smash ends the game. A key press returns to the title. The high score is kept until the machine is reset.
-- **Game flow:** a title screen with the keys and the high score, a card before each day naming what's new, the day, a card after it with the day's points, and a grounded screen at the end. Pause is H.
+  - A smash costs the day's bonus and one of three smashes. A miss costs time.
+  - A key press after "Back to school" or "Grounded" returns to the title. The high score is kept until the machine is reset.
+- **Game flow:** a title screen with the keys and the high score, a card before each day naming what's new, the day, a card after it with the day's points, and the end screen. Pause is H.
 - **Content scale:**
-  - seven days of authored rings, mirrored on alternate weeks
-  - a first week should take about ten minutes
-- **Finished-game promise:** all seven days with their rings, the brickwork and the cat; soft and hard shots; serves, misses and smashes; the clock and the bonus; later weeks; the score and high score; sound for every event; and a loading screen on a tape that loads on a fresh machine. Stage 20 of the sequence fulfils it.
+  - seven days of authored rings
+  - a week should take about ten minutes
+- **Finished-game promise:** all seven days with their rings, the brickwork, the cat and the gold star; soft and hard shots; serves, misses and smashes; the clock and the bonus; both endings; the score and high score; sound for every event; and a loading screen on a tape that loads on a fresh machine. Stage 20 of the sequence fulfils it.
 - **Deliberate exclusions:**
   - **Masked sprites and colour per sprite.** The ball, kid and cat are drawn with exclusive-or (XOR), and take the colour of the cells they cross. Outer Hull teaches masked sprites and managing colour clash.
   - **More than one ball, and object pools.** Starlings teaches object pools.
-  - **Fractional speeds.** Every speed is whole pixels a frame. Starlings teaches fixed-point motion.
-  - **Random numbers.** Serves, rings and the cat's walks come from tables. Later weeks vary by mirroring, not chance. A fair random generator comes later in the tree.
+  - **Fractional speeds.** Every speed is whole pixels a frame, and the sun steps 1 pixel every 20 frames. Starlings teaches fixed-point motion.
+  - **Random numbers.** Serves, rings and the cat's walks come from tables. A fair random generator comes later in the tree.
+  - **Endless play.** The week is the game, and every week is the same. A known week rewards mastery, as a set of puzzles does, and Make it yours suggests a day designer for more. The playtest checks that a second week still feels worth playing.
   - **Joysticks, redefinable keys and options.** Outer Hull teaches joystick interfaces and menus.
   - **Music.** Sound for every event, but no tune.
 - **Design risks:**
-  - **Safe play.** A player could take only soft shots and wait for sunset. Soft shots reach only door rows 1 to 4, worth 10 or 20. From Wednesday the rest are worth 30 to 100, and the bonus needs every ring. The playtest checks that safe play scores well below a skilled week.
-  - **Serve and drop.** A serve is aimed by where the kid stands, so a player could serve at a ring and let every return go. A serve is always soft, so it reaches only the low rings, and each drop costs two seconds of fetching. The high rings need a rally.
-  - **Unfair windows.** The windows are short and set high, so a hard shot through a gap drifts 27 pixels while it's level with them, against a gap of 64. The scripted sweep below counts the smashes from every serve and return position, and the playtest checks that a skilled player can finish a day without one.
-  - **The cat's swat.** A swatted ball falls 84 pixels from the door frame to the racket in 28 frames, drifting 28 pixels. A kid under the ball when the cat yowls has 84 pixels of reach for 28 pixels of drift.
+  - **Safe play.** A player could take only soft shots, or let serves run until sunset. Soft shots reach only door rows 1 to 4, worth 10 or 20, and from Wednesday the rest are worth 30 to 250. Waiting forfeits the bonus and every ring left. The playtest checks that safe play scores well below a skilled week.
+  - **Unfair windows.** A hard shot drifts 24 pixels while it's level with the windows, against gaps of 64. By the second pass's sums, about 31% of hard shots that reach the window band get through, so a hard shot is a real risk that aim reduces. The scripted sweep below measures it on each day's layout, and the playtest checks that a skilled player can finish a day without a smash.
   - **Readability.** XOR inverts the pixels it crosses. The brickwork's mortar is drawn sparse, and the cells around the windows, gaps and rings are kept plain, so the ball reads where aim matters. The playtest checks it there and at dusk.
-  - **The abstraction.** The ball passes over the door's paintwork, which a real door would bounce. The soft and hard shots give the convention a reason: a ball's height on the screen is how high it strikes. The art and the day's cards make the rings and windows read as the things that matter.
+  - **The abstraction.** The ball passes over the door's paintwork, which a real door would bounce. The soft and hard shots give the convention a reason: a ball's height on the screen is how high it strikes. The panel line, the art and the day's cards make the rings and windows read as the things that matter.
   - **Flicker.** XOR sprites flicker if they're redrawn while the beam passes. Drawing starts straight after the frame interrupt, from the top of the screen. The three sprites should finish before the beam reaches the picture; the 48K budget measure confirms it.
+  - **Dusk's cost.** Rewriting every attribute in one frame takes about half a 48K frame, so the light fades a row a frame instead.
 
 ### Nearest authored games
 
@@ -138,11 +145,11 @@ Inspected:
 - the lineup plan's Sinclair BASIC games, among them Gully, a street-cricket game
 
 How they compare:
-- **Brick Bash** clears a wall of bricks with a ball and paddle, with three return zones. Garage Door has no wall to clear. The rings are spread out on purpose, soft and hard shots trade safety for reach, and the windows punish an overshoot. A clock ends each day, and a week of authored days repeats mirrored.
+- **Brick Bash** clears a wall of bricks with a ball and paddle, with three return zones. Garage Door has no wall to clear. The rings are spread out on purpose, soft and hard shots trade safety for reach, and the windows punish an overshoot. A clock ends each day, and a week of authored days ends the game.
 - **Volley** returns the ball against a wall with no targets. Garage Door is about aiming.
 - **Gully** is a batting game too, in BASIC. It's about where the fielders stand, not about aiming at fixed targets.
 
-Garage Door is a bat-and-ball game. Its ancestor is Atari's [Breakout](https://code198x.com/vault/games/breakout/) (1976), where the bat's position steers the ball. Garage Door keeps that rule. The soft and hard shots, rings, windows, cat, dusk and the holiday are original.
+Garage Door is a bat-and-ball game. Its ancestor is Atari's [Breakout](https://code198x.com/vault/games/breakout/) (1976), where the bat's position steers the ball. Garage Door keeps that rule. The soft and hard shots, rings, windows, cat, dusk and the holiday week are original.
 
 ## Learning and connections
 
@@ -160,18 +167,19 @@ Garage Door is a bat-and-ball game. Its ancestor is Atari's [Breakout](https://c
   - rectangle overlap for collision, using stored positions, never pixel colours
   - a table of rectangles checked in a loop, for the rings and windows
   - a lookup table in place of arithmetic, for the racket's zones and their shots
+  - a ceiling on a moving value, for the soft shot
   - decimal digits for the score, one per byte, with a carry between them
-  - a clock that counts frames played
-  - a drawing budget: measuring a frame with the border colour
+  - a clock that counts frames played, and a slow mover stepped every so many frames
+  - a drawing budget: measuring a frame with the border colour, and spreading a big change across frames
   - beeper effects in short slices, one slice per frame, so play goes on while they sound
-  - each day as a row of a table, and mirroring a table for a later week
+  - each day as a row of a table
 - **Game design:**
   - a choice of shot that trades safety for reach
   - risk and reward by height
   - a hazard that punishes overshooting
   - a clock that makes waiting costly
-  - failure that costs a day's points, and three strikes for the game
-  - a week of authored days, each adding one thing, then repeating harder
+  - failure that costs a day's bonus, and three strikes for the game
+  - a week of authored days, each adding one thing
 
 **Skill tree:** Garage Door introduces `pixel-sprites`, `collision`, `frame-clock`, `drawing-budgets`, `decimal-scores` and `loading-screen`.
 
@@ -180,7 +188,7 @@ Garage Door is a bat-and-ball game. Its ancestor is Atari's [Breakout](https://c
 - [A sprite the Spectrum can show](../../courses/sprites/brief.md): the sprite bytes for the ball, kid and cat.
 - Beeper Sounds, a proposed asset course: the beeper and its effects. Its brief must be agreed before Garage Door's lessons are written. Garage Door adds playing them in slices during a game.
 
-**Worth making on its own?** Yes. It's a complete score-attack game that goes on until the third smash, with a high score to beat. It would be worth making if no later game used what it teaches.
+**Worth making on its own?** Yes. It's a complete score-attack game: a week with two endings and a high score to beat. It would be worth making if no later game used what it teaches.
 
 **Reinforced:** calls and the stack, counted loops, compares and branches, and debugging with evidence, all from Meet Assembly. Meet Assembly's clock borrowed the ROM's interrupt; Garage Door takes it over.
 
@@ -226,10 +234,10 @@ Garage Door is a bat-and-ball game. Its ancestor is Atari's [Breakout](https://c
 
 ## Graphics, sound and content
 
-- **Supplied assets:** the lessons supply the house front, the kid, the ball, the cat, the rings, the crossed-out ring, the cracked window, the sun, the font digits and the loading screen, with their PNG sources. The learner may replace any of them, within the budgets below.
+- **Supplied assets:** the lessons supply the house front, the kid, the ball, the cat, the rings, the crossed-out ring, the gold star, the cracked window, the sun, the font digits and the loading screen, with their PNG sources. The learner may replace any of them, within the budgets below.
 - **Look:**
   - The house fills the screen, as the geometry table lays it out.
-  - The door is green with white chalk rings. The brickwork is red with sparse mortar, the window panes cyan and the drive black.
+  - The door is green with white chalk rings and panel lines. The brickwork is red with sparse mortar, the window panes cyan and the drive black.
   - Sprites take the ink of the cells they cross, as many early Spectrum games did. The ball shows white on the door and the drive.
   - At dusk the house loses BRIGHT, and the sky turns from cyan to blue.
   - The look is bright and simple, in the style of the best single-screen Spectrum games of 1982 and 1983. The art is drawn on Garage Door's own art board, original, and checked against well-known games before it's frozen.
@@ -237,14 +245,15 @@ Garage Door is a bat-and-ball game. Its ancestor is Atari's [Breakout](https://c
 
   | Limit | Notes |
   |---|---|
-  | One frame | Erase and redraw of the ball, kid and cat, plus the game's logic and one sound slice. Measured on the 48K with a border-colour stripe. |
+  | One frame | Erase and redraw of the ball, kid and cat, plus the game's logic, one sound slice and at most one row of dusk. Measured on the 48K with a border-colour stripe. |
   | Sound | Each effect plays one short slice a frame, so play never stops for it. The crash plays after the day ends. |
   | Sprite sizes | Ball 4×4, drawn in an 8×8 cell; kid 16×16; cat 16×8. |
   | Rings | At most ten a day, so the check loop has a fixed worst case. |
-- **Sound:** soft and hard thocks, tock, ring, crash, yowl, fading-light warning, day's end and the bonus count. All on the beeper.
+- **Sound:** soft and hard thocks, the soft pat, tock, ring, crash, yowl, fading-light warning, day's end and the bonus count. All on the beeper.
 - **Accessibility:**
-  - Rings, crossed-out rings and windows differ in shape, not only colour.
+  - Rings, crossed-out rings, the star and windows differ in shape, not only colour.
   - The rings left and the smashes left are shown in the status line.
+  - The soft shot's turn is marked by a sound and by the panel line.
   - The fading light warns by sound as well as colour.
   - Nothing flashes the whole screen.
   - The ball stays readable over the brickwork, the rings and at dusk; the playtest checks it.
@@ -262,36 +271,35 @@ Every stage builds and runs. One concept per unit; the count follows from that a
 | 4 | The ball moves exactly once a frame | Interrupt mode 2, a vector table and a frame counter, taking over Meet Assembly's borrowed clock | Interrupt setup, HALT loop | Frame-counter readings match frames elapsed in Emu198x |
 | 5 | The ball bounces round the screen | Moving on each axis separately; going back on contact and reversing one axis, at the fences, the gutter and the kerb | Bounds | Scripted runs show each bounce; a ball never leaves the play area or sits in a fence |
 | 6 | The kid walks the drive | Recap: keyboard reading; opposite keys cancelling; bounds | Kid data, input | Scripted presses move the kid each way, stop them at both fences, and hold them still on opposite keys |
-| 7 | The racket returns the ball, and a miss means a new serve | Rectangle overlap from stored positions, only for a falling ball; a serve state; a two-second wait read from the frame counter | Racket check, serve | Scripted returns bounce; near misses don't; a miss serves again after 100 frames; a waiting ball serves itself after 150 |
-| 8 | Where the ball meets the racket decides the shot | A table of four zones giving direction and reach, in place of arithmetic; clamping the ball's centre to the racket | Zone table | Scripted hits in each zone and overhanging each end leave at the table's angles; soft shots turn at y 104 |
-| 9 | One ring, scored and crossed out | A rectangle on the door; any contact sends the ball down | Ring data, check | Scripted hits from below and from the side cross the ring out and send the ball down |
+| 7 | The racket returns the ball, and a miss means a new serve | Rectangle overlap from stored positions, only for a falling ball; a serve state; waits counted in frames played | Racket check, serve | Scripted returns bounce; near misses don't; a miss serves again from the middle after 100 frames; serves alternate right and left; a waiting ball serves itself after 150; the kid can't walk while holding the ball |
+| 8 | Where the ball meets the racket decides the shot | A table of four zones giving direction and reach, in place of arithmetic; clamping the ball's centre to the racket; a ceiling for the soft shot | Zone table | Scripted hits in each zone and overhanging each end leave at the table's angles; soft shots stop at y 104 and turn |
+| 9 | One ring, scored and crossed out | A rectangle on the door; any contact sends the ball down | Ring data, check | Scripted hits from below, the side and above cross the ring out and send the ball down |
 | 10 | A day's rings, from a table | A table of rectangles checked in a loop; the first contact decides | Ring table | Scripted runs cross out every ring; a crossed-out ring lets the ball pass |
-| 11 | Rings score, by height | Decimal digits with a carry; values from the ring's row; today's points held apart | Score, value table | Scripted hits add 10, 20, 30, 50 and 100; digits roll over 9, 99 and 999 correctly |
-| 12 | A ball through a window ends the day | A second table of rectangles, checked after the rings | Window table | A scripted smash ends the day and drops today's points; a ring and window in one step scores the ring, and the window survives the next frame too |
+| 11 | Rings score, by height | Decimal digits with a carry; values from the ring's row | Score, value table | Scripted hits add 10, 20, 30, 50, 100 and 250; digits roll over 9, 99 and 999 correctly |
+| 12 | A ball through a window ends the day | A second table of rectangles, checked after the rings | Window table | A scripted hard shot that misses smashes and ends the day; one that meets a brickwork ring under the window scores it and falls, and the window is whole in the frames after |
 | 13 | Every event has a sound, and play goes on | The beeper on port 254; effects in slices, one per frame | Sound tables, slice player | Audio captures hold each sound; the frame counter shows no missed frames while they play |
-| 14 | The busiest moment runs at full speed without flicker | Measuring a frame with the border colour; drawing from the top straight after the interrupt | Draw order | The border stripe stays inside the frame in the 48K model with the cat, kid, ball and a sound; captures show no torn sprites |
-| 15 | The sun crosses the sky, the light fades, and clearing every ring earns a bonus | A clock of frames played; changing attributes without touching pixels; a counted-up bonus; a pause that stops the clock | Sun, dusk, bonus, pause | Scripted days end at sunset with points kept, and on the last ring with the bonus; a ring at sunset counts with no bonus; a paused minute leaves the sun where it was |
-| 16 | The cat walks the door frame and swats the ball | A moving obstacle on a timetable; a faster fall until the next racket hit | Cat data, walk table | Scripted hits on the cat from below, the side and above all swat; the cat walking into the ball swats; the cat leaves and returns on time |
+| 14 | The busiest moment runs at full speed without flicker | Measuring a frame with the border colour; drawing from the top straight after the interrupt | Draw order | The border stripe stays inside the frame in the 48K model with the cat, kid, ball, a sound and a dusk row; captures show no torn sprites |
+| 15 | The sun crosses the sky, the light fades, and clearing every ring earns a bonus | A clock of frames played; a slow mover stepped every 20 frames; changing attributes a row a frame; a counted-up bonus; a pause that stops every clock | Sun, dusk, bonus, pause | Scripted days end at sunset, and on the last ring with the bonus; a ring at sunset counts with no bonus; a paused minute leaves the sun, the fetch and the serve wait where they were |
+| 16 | The cat walks the door frame and swats the ball | A moving obstacle on a timetable; a faster fall until the next racket hit | Cat data, walk table | Scripted hits on the cat from below, the side and above all swat; the cat walking into the ball swats; a swatted ball scores a ring on the way down and keeps falling at 4; a kid at the launch point reaches the swat; the cat leaves and returns on time |
 | 17 | A week of seven days, each from a table | Each day as a row of data; resetting everything a day changed | Day table, reset | Scripted runs start each day with its rings, cat and length; a new day after a smash, a swat or a miss matches a fresh start of that day, with no ghost sprites |
-| 18 | Three smashes and the kid is grounded; later weeks mirror the first | Mirroring a table's positions; a shorter day with a floor | Smash count, mirroring | Scripted games end on the third smash; week 2's rings mirror week 1's; days shorten to 50 seconds and no further |
-| 19 | Title, pause, day cards, the grounded screen and the high score | A state for each screen; comparing decimal numbers digit by digit | Game flow, high score | Scripted games pass every state; each card names what's new; a lower score leaves the high score, a higher one replaces it |
-| 20 | The game on tape, with a loading screen | A tape with a loading screen and the code; snapshot versus tape | Tape build, loading screen | A fresh tape load on the 48K, 128K and Pentagon models plays to grounded and starts again. **Fulfils the finished-game promise.** |
+| 18 | Back to school, or grounded | Counting smashes; two endings | Smash count, endings | Scripted games end on Sunday's sunset and on the third smash; a smash keeps the rings scored and loses the bonus |
+| 19 | Title, pause, day cards, the end screens and the high score | A state for each screen; comparing decimal numbers digit by digit | Game flow, high score | Scripted games pass every state; each card names what's new; a lower score leaves the high score, a higher one replaces it |
+| 20 | The game on tape, with a loading screen | A tape with a loading screen and the code; snapshot versus tape | Tape build, loading screen | A fresh tape load on the 48K, 128K and Pentagon models plays a week and starts again. **Fulfils the finished-game promise.** |
 
 ## Verification and finishing
 
 - **Rules:** scripted runs cover:
   - a racket hit in each zone, at each end, and with the ball overhanging each end
-  - soft shots turning at y 104 and never touching a ring above door row 4
+  - soft shots stopping at y 104, after a swat as well as after a serve, and never touching a ring above door row 4
   - a ring hit from below, from the side and from above
-  - a ring and a window in the same step, and the frame after
   - a crossed-out ring letting the ball pass
-  - a hard shot crossing a brickwork gap to the gutter and back without a smash
-  - a smash ending the day and dropping today's points, and the third smash ending the game
+  - a hard shot crossing a brickwork gap to the gutter and back without a smash, and one entering an edge strip
+  - a smash ending the day with the rings kept and the bonus lost, and the third smash ending the game
   - hits on the cat from each side, the cat walking into the ball, the swat and the cat's return
-  - a miss and the next serve, serving left and right, and the serve that serves itself
-  - the last ring with daylight left, a ring at sunset, and a pause holding the clock
-- **A sweep of every shot:** because nothing is random, a scripted sweep plays a hard shot from every racket position in each direction, on each day's ring layout, and counts the smashes. It settles whether the windows are fair, with evidence, before the playtest.
-- **Score:** every ring value, digits rolling over 9, 99, 999 and 9,999, the bonus count, and the score stopping at 999,999. The high score survives a new game; reset clears it, and the lessons say so.
+  - a miss and the next serve from the middle, alternating serves, and the serve that serves itself
+  - the last ring with daylight left, a ring at sunset, and a pause holding every clock
+- **A sweep of every hard shot:** because nothing is random, a scripted sweep plays a hard shot from every racket position in each direction, on each day's ring layout, and counts the smashes. It measures how risky hard shots are, with evidence, before the playtest.
+- **Score:** every ring value, digits rolling over 9, 99, 999 and 9,999, and the bonus count. The high score survives a new game; reset clears it, and the lessons say so.
 - **Boundaries:**
   - The kid stops at both fences.
   - The ball never leaves the play area, never sits inside anything after a contact, and never passes through a ring, the cat or the racket between frames.
@@ -299,41 +307,65 @@ Every stage builds and runs. One concept per unit; the count follows from that a
 - **Drawing budget and flicker:** the border-stripe measure on the 48K model for the busiest moment, and captures checked by eye for torn sprites.
 - **Models:** the finished tape loads and plays on the 48K, 128K, +2A and Pentagon models in Emu198x. The frame lengths differ by model, so the day's length is checked on each; a day may run slightly longer on the Pentagon, and the lessons say why.
 - **Playtests:**
-  - first with Monday to Wednesday, then the whole week, then into week 2
+  - first with Monday to Wednesday, then the whole week, then a second week
   - checking that safe play scores well below a skilled week
-  - checking that a player can aim at a chosen ring by Wednesday
+  - checking that a player can aim at a chosen ring by Wednesday, including low rings from a rally
   - checking that a skilled player can finish a day without a smash
-  - checking that a swatted ball can be returned by a kid under it
+  - checking that new players play soft by default and find the hard shot when Wednesday's card names it
   - checking that the ball is readable over the brickwork, the rings and at dusk
   - checking that 2 pixels a frame feels quick, not like BASIC
 - **Sound and timing:** checked by ear and from audio captures, not screenshots.
 - **What would change this design:**
   - If safe play still pays, soft shots reach only door rows 1 and 2.
-  - If the windows feel unfair, the windows shrink to two rows.
+  - If hard shots smash too often, the windows shrink to two rows.
   - If the swat can't be returned, the cat sends the ball down at 2 pixels a frame instead, and only blocks.
-  - If later weeks feel the same, the cat walks in the opposite direction on mirrored weeks too.
+  - If a second week feels flat, the game gains a second, harder week of authored days.
 - **Patterns to extract:** steering by where the ball meets the bat, moving on each axis separately against a table of rectangles, and beeper effects in slices.
 
-## Answers to the stress pass
+## Make it yours
+
+Ideas to build after the finished game, on your own ([charter](../../../../PROJECT.md#what-makes-a-finished-game)).
+
+| Idea | What it adds to play | Techniques it uses | Where a missing technique is taught |
+|---|---|---|---|
+| Practice | Choose any day from the title, to learn its rings | Game flow, the day table | Nothing missing |
+| Spin | A kid walking as they hit adds a pixel of sideways speed, for finer aim | The zone table, the kid's movement | Nothing missing |
+| Two players | Players take turns day by day, each with their own score and smashes | Game flow, decimal scores, resetting a day | Nothing missing |
+| A day designer | Chalk your own rings with the keys, then play the day | Keyboard reading, the ring table, drawing with XOR | An on-machine editor, taught later in the assembly track |
+| A title tune | A tune on the title screen | The beeper, effects in slices | A beeper title tune, taught in the Beeper Sounds course |
+| A joystick | Play with a Kempston joystick | Keyboard reading as a model for another input | Joystick interfaces, taught later in the assembly track |
+
+## Answers to the stress passes
+
+The first pass attacked the first draft; the second checked the revision and found new holes (N1–N9). Both are recorded in the [stress report](design-stress-2026-12-04.md).
 
 | Finding | Answer |
 |---|---|
-| B1. Every miss flies into the windows, and height doesn't set the risk | Soft and hard shots. Soft shots fall back before the upper door; only hard shots reach the windows. |
-| B2. The window band can't be crossed | Windows are three rows tall, set high, with gaps of 64 pixels. A hard shot drifts 27 pixels while level with them. The geometry table gives every size. |
-| B3. Serve, drop, serve | A serve is always soft, so it reaches only the low rings. |
-| BL1. Holding the serve until sunset | The ball serves itself after three seconds. |
+| B1. Every miss flies into the windows, and height doesn't set the risk | Soft and hard shots. A soft shot's top never goes above y 104; only hard shots reach the windows. |
+| B2. The window band can't be crossed | Windows three rows tall, set high, with gaps of 64 pixels. A hard shot drifts 24 pixels while level with them and sweeps 28. The geometry table gives every size, including the edge strips. |
+| B3. Serve, drop, serve | Serves leave from the middle of the drive, alternating right and left, as soft shots. A serve can't be aimed. |
+| BL1. Holding the serve until sunset | The ball serves itself after three seconds. Waiting forfeits the bonus and the rings left. |
 | BL2. Ring hits that keep the ball rising | Any ring contact sends the ball down. The axis rule is taught at the fences and gutter. |
-| BL3. A bounce that leaves the ball inside a window | A contact moves the ball back before it turns. Stage 12 checks the frame after. |
-| BL4. The bonus outweighs the rings | 1 point a second. |
-| BL5. A week whose curve dips | The cat arrives on Friday, after the brickwork rings it can block. Wednesday brings hard-hit rings. Sunday brings everything on the shortest day. |
-| BL6. The same week every time | The holiday goes on: later weeks mirror the first, with shorter days, until the third smash. |
+| BL3. A bounce that leaves the ball inside a window | A contact moves the ball back before it turns, and a ring and a window can't be touched in one step. |
+| BL4. The bonus outweighs the rings | 1 point a second. The week table shows each day's ring points. |
+| BL5. A week whose curve dips | Wednesday brings hard shots, the cat arrives on Friday to block brickwork rings above the door frame, and Sunday brings the gold star. |
+| BL6. The same week every time | Accepted as a choice: the week is the game, and mastery of it is the challenge. Make it yours suggests a day designer, and the playtest checks a second week. |
 | M1. Missing geometry | The geometry table. |
-| M2. The racket's ends | The zone comes from the ball's centre, clamped to the racket. |
-| M3. The serve | The rules for serving and missing say where the ball waits, how it serves, and when the kid can move. The racket acts only on a falling ball. |
-| M4. The cat's contacts and the swat | Any contact swats; the cat walking into the ball counts. Speeds are given. The reach check is restated. |
+| M2. The racket's ends | The zone comes from the ball's centre, its third pixel, clamped to the racket. |
+| M3. The serve | Serving rules: where, which way, when, and that the kid can't walk while holding the ball. The racket acts only on a falling ball. |
+| M4. The cat's contacts and the swat | Any contact swats, including the cat walking into the ball, when the cat stays put. A swat falls at 4 pixels a frame, through any ring it meets. Reach is worked out from the frame and the launch point. |
 | M5. What a new day resets | The full list, with an on-screen flag for each sprite. |
-| M6. Pause | The clock counts frames played; H acts when pressed. |
+| M6. Pause | Every clock counts frames played; H acts when pressed. |
 | M7. Sound against the frame budget | Effects play a slice each frame. |
 | M8. The brickwork's tock | The tock belongs to the gutter and fences; the brickwork never stops the ball. |
 | M9. Readability where aim matters | Sparse mortar and plain cells around the windows, gaps and rings. The playtest checks it. |
-| M10. The status line's digits | Each field's width is given. |
+| M10. The status line's digits | Each field's width is given: 29 characters. |
+| N1. The holiday never ends | One week; Sunday's sunset ends the game, or the third smash first. |
+| N2. The natural return is the risky shot | Hard shots moved to the racket's ends; the middle plays soft. |
+| N3. The soft ceiling leaks at odd heights | The swat falls at 4, so every height is even, and the soft turn is a ceiling, tested after a swat. |
+| N4. Waiting is free late in a day | A smash costs the bonus and a strike, not the rings scored. The bonus comes only with the last ring, so going for it risks a strike and nothing already won. |
+| N5. The soft turn has no cue | A soft pat, and a panel line at y 104. |
+| N6. The cat only guards rings above the door | Cat days put their brickwork rings above the door frame. Every brickwork ring is worth 100. |
+| N7. The serve wait is underspecified | The kid can't walk while holding the ball, and the wait counts frames played. |
+| N8. A check that can't fail | The impossible case is stated as impossible, and stage 12 tests a ring guarding a window instead. |
+| N9. The sun's speed | 1 pixel every 20 frames; the day's length sets where it starts. |
