@@ -556,7 +556,7 @@ Notes:
 - **Meet Assembly, rewritten**: The opening course rewritten so it sets up exactly what Garage Door needs: machine code, binary and hex, registers and memory, flags and jumps, DJNZ, the stack, addressing modes, the screen, the keyboard, HALT, ROM routines and debugging with evidence.
 - **A sprite the Spectrum can show**: Asset course, agreed on 3 December 2026 for the course pilot. Six stages take supplied art from bytes through the one-ink-one-paper cell rule, imported PNGs and masks to a masked sprite on the page's Spectrum. It is designed around its techniques, not one game. Garage Door is the first game it feeds. Runs on: 48K. [Proposal](courses/sprites/brief.md).
 - **Beeper Sounds**: Asset course: beeper effects and a title tune.
-- **Garage Door**: On the core path. Agreed on 4 December 2026 as the first new assembly game under the [lineup plan](../../plans/2026-12-04-spectrum-lineup-replacement.md). Its brief is a proposal. A tennis ball against chalk targets on a garage door, with the house windows just above. [Proposal](games/garage-door/brief.md).
+- **Garage Door**: On the core path. Agreed on 4 December 2026 as the first new assembly game under the [lineup plan](../../plans/2026-12-04-spectrum-lineup-replacement.md). Its brief is agreed for now. A tennis ball against chalk targets on a garage door, with the house windows just above. [Proposal](games/garage-door/brief.md).
 - **Numbers Without Decimals**: Machine course: fixed-point numbers, multiplying and dividing.
 - **Chance**: Machine course: a fair random generator.
 - **Starlings**: On the core path. A bird scarer drives a murmuration off a ripening field.
