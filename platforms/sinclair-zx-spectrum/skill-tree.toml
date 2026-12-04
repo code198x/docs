@@ -52,13 +52,13 @@ note = "What the Spectrum is and why it shaped everything written for it. Every 
 [[track]]
 id = "basic"
 name = "Sinclair BASIC"
-note = "Meet BASIC and fifteen published games. A second rewrite to the raised BASIC bar was agreed on 1 December 2026; the current course stays published until it lands. The [polish audit](../../audit/2026-09-basic-polish/REPORT.md) and the 1 December visual review list what the rewrite fixes, tracked in [work.md](../../work.md), and Signwriter."
+note = "Meet BASIC and fifteen published games. On 4 December 2026 the owner replaced the lineup with a track designed from nothing, under the [lineup plan](../../plans/2026-12-04-spectrum-lineup-replacement.md). The published games stay until the games that replace them ship, then retire with redirects. Hoard is the first new game, and Meet BASIC is rewritten to lead into it."
 
 [[track]]
 id = "assembly"
 name = "Z80 assembly"
 owner = "assembly/track.md"
-note = "Meet Assembly and Meteor Storm are published. Every other technique is an open slot or has a candidate. New games are chosen for being worth playing and introduce only what their play needs; supporting machinery goes to courses, and each game is agreed through a brief. Post-period enhancements join classic productions where they change what a program can do."
+note = "Meet Assembly and Meteor Storm are published. On 4 December 2026 the owner replaced the lineup with a track designed from nothing, under the [lineup plan](../../plans/2026-12-04-spectrum-lineup-replacement.md). Meteor Storm stays until Garage Door, the first new game, replaces it. The core path is Garage Door, Starlings, Outer Hull, Firedamp, Spoil, Sighting, Riposte, Pothole and Free Trade; the other games form the Physics, Speed and Minds branches, and the Metal branch holds the timing and tape courses and the Clash demo. New games are chosen for being worth playing and introduce only what their play needs; supporting machinery goes to courses, and each game is agreed through a brief. Post-period enhancements join classic productions where they change what a program can do."
 
 [[track]]
 id = "next-basic"
@@ -1028,152 +1028,167 @@ id = "basic/bright-spark"
 name = "Bright Spark"
 kind = "game"
 track = "basic"
-status = "published"
+status = "retiring"
 introduces = ["basic-strings", "basic-game-loop", "basic-beep"]
 after = [{ production = "basic/meet-basic", thread = "Where the data lives", why = "explore variables, input and shared routines in smaller programs first if useful" }]
+note = "Retiring under the [lineup plan](../../plans/2026-12-04-spectrum-lineup-replacement.md). It stays published until the game that replaces it ships, then retires with redirects."
 
 [[production]]
 id = "basic/volley"
 name = "Volley"
 kind = "game"
 track = "basic"
-status = "published"
+status = "retiring"
 introduces = ["basic-keyboard-polling", "basic-selective-redraw", "basic-score-and-retry"]
 after = [{ production = "basic/bright-spark", thread = "Moving in real time", why = "compare a game that waits for a response with one that keeps moving" }]
+note = "Retiring under the [lineup plan](../../plans/2026-12-04-spectrum-lineup-replacement.md). It stays published until the game that replaces it ships, then retires with redirects."
 
 [[production]]
 id = "basic/touchdown"
 name = "Touchdown"
 kind = "game"
 track = "basic"
-status = "published"
+status = "retiring"
 introduces = ["basic-velocity-and-gravity", "basic-custom-characters", "basic-terrain-array"]
 after = [{ production = "basic/volley", thread = "Moving in real time", why = "explore continuous movement and contact before adding acceleration" }]
+note = "Retiring under the [lineup plan](../../plans/2026-12-04-spectrum-lineup-replacement.md). It stays published until the game that replaces it ships, then retires with redirects."
 
 [[production]]
 id = "basic/sonar"
 name = "Sonar"
 kind = "game"
 track = "basic"
-status = "published"
+status = "retiring"
 introduces = ["basic-two-dimensional-board", "basic-saving-data-to-tape"]
 after = [{ production = "basic/touchdown", thread = "Reading a world", why = "compare a terrain height array with a search board addressed by row and column" }]
+note = "Retiring under the [lineup plan](../../plans/2026-12-04-spectrum-lineup-replacement.md). It stays published until the game that replaces it ships, then retires with redirects."
 
 [[production]]
 id = "basic/crates"
 name = "Crates"
 kind = "game"
 track = "basic"
-status = "published"
+status = "retiring"
 introduces = ["basic-tiles-and-overlay", "basic-safe-grid-changes"]
 after = [
   { production = "basic/sonar", thread = "Reading a world", why = "extend a remembered board into a world that changes with each accepted move" },
   { production = "basic/touchdown", thread = "Where the data lives", why = "build on custom characters and DATA to draw and describe a room" },
 ]
+note = "Retiring under the [lineup plan](../../plans/2026-12-04-spectrum-lineup-replacement.md). It stays published until the game that replaces it ships, then retires with redirects."
 
 [[production]]
 id = "basic/locksmith"
 name = "Locksmith"
 kind = "game"
 track = "basic"
-status = "published"
+status = "retiring"
 introduces = ["basic-retained-clues", "basic-editable-input"]
 after = [{ production = "basic/sonar", thread = "Reading a world", why = "combine separate clues while keeping one hidden answer fixed" }]
+note = "Retiring under the [lineup plan](../../plans/2026-12-04-spectrum-lineup-replacement.md). It stays published until the game that replaces it ships, then retires with redirects."
 
 [[production]]
 id = "basic/three-in-a-row"
 name = "Three in a Row"
 kind = "game"
 track = "basic"
-status = "published"
+status = "retiring"
 introduces = ["basic-rule-based-opponent", "basic-ordered-rules"]
 after = [{ production = "basic/sonar", thread = "Reading a world", why = "a grid can store clues or the marks that a rule examines" }]
+note = "Retiring under the [lineup plan](../../plans/2026-12-04-spectrum-lineup-replacement.md). It stays published until the game that replaces it ships, then retires with redirects."
 
 [[production]]
 id = "basic/cipher"
 name = "Cipher"
 kind = "game"
 track = "basic"
-status = "published"
+status = "retiring"
 introduces = ["basic-string-slicing"]
 after = [{ production = "basic/locksmith", thread = "Reading a world", why = "compare numeric clues about a code with revealed letters in a word" }]
+note = "Retiring under the [lineup plan](../../plans/2026-12-04-spectrum-lineup-replacement.md). It stays published until the game that replaces it ships, then retires with redirects."
 
 [[production]]
 id = "basic/tail-chase"
 name = "Tail Chase"
 kind = "game"
 track = "basic"
-status = "published"
+status = "retiring"
 introduces = ["basic-clocked-movement", "basic-circular-storage", "basic-grid-occupancy"]
 after = [
   { production = "basic/crates", thread = "Reading a world", why = "preserve safe state changes while the world keeps moving" },
   { production = "basic/volley", thread = "Moving in real time", why = "recall continuous movement before adding a following body" },
 ]
+note = "Retiring under the [lineup plan](../../plans/2026-12-04-spectrum-lineup-replacement.md). It stays published until the game that replaces it ships, then retires with redirects."
 
 [[production]]
 id = "basic/brick-bash"
 name = "Brick Bash"
 kind = "game"
 track = "basic"
-status = "published"
+status = "retiring"
 introduces = ["basic-pixel-coordinates", "basic-rectangle-contact"]
 after = [
   { production = "basic/volley", thread = "Moving in real time", why = "extend reflection and paddle contact to pixel movement" },
   { production = "basic/crates", thread = "Reading a world", why = "keep destructible state separate from its picture" },
 ]
+note = "Retiring under the [lineup plan](../../plans/2026-12-04-spectrum-lineup-replacement.md). It stays published until the game that replaces it ships, then retires with redirects."
 
 [[production]]
 id = "basic/drift"
 name = "Drift"
 kind = "game"
 track = "basic"
-status = "published"
+status = "retiring"
 introduces = ["basic-heading-and-velocity", "basic-rotating-vector-art"]
 after = [
   { production = "basic/touchdown", thread = "Moving in real time", why = "compare braking against gravity with changing a free-flight velocity" },
   { production = "basic/brick-bash", thread = "Reading a world", why = "build on pixel coordinates and geometric contact tests" },
 ]
+note = "Retiring under the [lineup plan](../../plans/2026-12-04-spectrum-lineup-replacement.md). It stays published until the game that replaces it ships, then retires with redirects."
 
 [[production]]
 id = "basic/quickstep"
 name = "Quickstep"
 kind = "game"
 track = "basic"
-status = "published"
+status = "retiring"
 introduces = ["basic-independent-countdowns", "basic-buffered-input"]
 after = [
   { production = "basic/tail-chase", thread = "Moving in real time", why = "build on clocked movement while several lanes change independently" },
   { production = "basic/crates", thread = "Reading a world", why = "keep cell occupancy separate from the picture" },
 ]
+note = "Retiring under the [lineup plan](../../plans/2026-12-04-spectrum-lineup-replacement.md). It stays published until the game that replaces it ships, then retires with redirects."
 
 [[production]]
 id = "basic/the-caverns"
 name = "The Caverns"
 kind = "game"
 track = "basic"
-status = "published"
+status = "retiring"
 introduces = ["basic-rooms-and-connections", "basic-independent-patrol", "basic-update-order"]
 after = [
   { production = "basic/sonar", thread = "Reading a world", why = "clues describe hidden state beyond the place you can see" },
   { production = "basic/three-in-a-row", thread = "Rules and their order", why = "the order of decisions changes the result of a turn" },
 ]
+note = "Retiring under the [lineup plan](../../plans/2026-12-04-spectrum-lineup-replacement.md). It stays published until the game that replaces it ships, then retires with redirects."
 
 [[production]]
 id = "basic/yearfall"
 name = "Yearfall"
 kind = "game"
 track = "basic"
-status = "published"
+status = "retiring"
 introduces = ["basic-resource-budgets", "basic-number-editing"]
 after = [{ production = "basic/the-caverns", thread = "Rules and their order", why = "compare warnings about an unseen place with a budget that limits the next turn" }]
+note = "Retiring under the [lineup plan](../../plans/2026-12-04-spectrum-lineup-replacement.md). It stays published until the game that replaces it ships, then retires with redirects."
 
 [[production]]
 id = "basic/night-patrol"
 name = "Night Patrol"
 kind = "game"
 track = "basic"
-status = "published"
+status = "retiring"
 introduces = ["basic-sightlines", "basic-map-collision"]
+note = "Retiring under the [lineup plan](../../plans/2026-12-04-spectrum-lineup-replacement.md). It stays published until the game that replaces it ships, then retires with redirects."
 
 [[production]]
 id = "basic/basic-reference"
@@ -1183,19 +1198,188 @@ track = "basic"
 status = "published"
 
 [[production]]
-id = "basic/signwriter"
-name = "Signwriter"
-kind = "tool"
+id = "basic/meet-basic-rewritten"
+name = "Meet BASIC, rewritten"
+kind = "teaching"
+track = "basic"
+status = "proposal"
+introduces = ["basic-variables-and-input", "basic-strings", "basic-selective-redraw", "basic-saving-a-program"]
+note = "The opening course rewritten so it sets up exactly what Hoard needs: keywords and modes, line numbers, PRINT AT, variables, INPUT, IF, GO TO, FOR, GO SUB, RND, editing, and saving and loading."
+
+[[production]]
+id = "basic/characters-of-your-own"
+name = "Characters of Your Own"
+kind = "course"
+track = "basic"
+status = "proposal"
+introduces = ["basic-custom-characters", "basic-drawn-titles"]
+note = "Asset course: 8×8 designs with BIN and POKE USR, figures built from several characters, and readable colour."
+
+[[production]]
+id = "basic/sound-effects"
+name = "Sound Effects"
+kind = "course"
+track = "basic"
+status = "proposal"
+introduces = ["basic-beep"]
+note = "Asset course: BEEP pitch and length, short effects that don't stall play, and knowing when to stay quiet."
+
+[[production]]
+id = "basic/hoard"
+name = "Hoard"
+kind = "game"
 track = "basic"
 status = "agreed"
-after = [
-  { production = "basic/touchdown", thread = "Drawing the screen", why = "design the user-defined graphics Touchdown typed in as bytes" },
-  { production = "basic/locksmith", thread = "Interfaces", why = "edit a picture with the single-key commands and checked input Locksmith used" },
-  { production = "basic/meet-basic", thread = "Beyond the machine", why = "save work to tape and load it back, as Meet BASIC's programs did" },
-]
-proposal = "games/signwriter/brief.md"
-introduces = ["basic-on-machine-editor", "basic-drawn-titles", "sd-storage-esxdos"]
-note = "Screen and character designer whose output gives Volley, Brick Bash and Sonar loading screens and drawn titles, with an optional DivMMC save-and-reopen exercise."
+introduces = ["basic-game-loop", "basic-keyboard-polling", "basic-map-collision", "basic-score-and-retry"]
+after = [{ production = "basic/meet-basic", thread = "Where the data lives", why = "use the variables, input and loops Meet BASIC teaches" }]
+note = "Agreed on 4 December 2026 as the first new BASIC game, after Garage Door, under the [lineup plan](../../plans/2026-12-04-spectrum-lineup-replacement.md). Brief to come. A young dragon carries its scattered gold back into the cave before the knights ride out at dawn."
+
+[[production]]
+id = "basic/keeping-data"
+name = "Keeping Data"
+kind = "course"
+track = "basic"
+status = "proposal"
+introduces = ["basic-terrain-array", "basic-two-dimensional-board", "basic-saving-data-to-tape"]
+note = "Machine course: DIM, DATA, READ and RESTORE, and saving data to tape."
+
+[[production]]
+id = "basic/two-moons"
+name = "Two Moons"
+kind = "game"
+track = "basic"
+status = "proposal"
+introduces = ["basic-clocked-movement", "basic-ordered-rules", "basic-safe-grid-changes", "basic-independent-countdowns"]
+note = "A settler gathers crystal shells on tidal flats that two moons pull at once."
+
+[[production]]
+id = "basic/reading-the-keyboard"
+name = "Reading the Keyboard"
+kind = "course"
+track = "basic"
+status = "proposal"
+introduces = ["basic-buffered-input"]
+note = "Machine course: the limits of INKEY$, keyboard rows with IN, two players at once and the Kempston joystick."
+
+[[production]]
+id = "basic/wire"
+name = "Wire"
+kind = "game"
+track = "basic"
+status = "proposal"
+introduces = ["basic-grid-occupancy", "basic-update-order"]
+after = [{ production = "basic/reading-the-keyboard", thread = "Input", why = "read two players at once" }]
+note = "Two telegraph companies race to wire up towns, for two players or one against a rival that plans routes."
+
+[[production]]
+id = "basic/graph-paper"
+name = "Graph Paper"
+kind = "tool"
+track = "basic"
+status = "proposal"
+introduces = ["basic-editable-input", "basic-on-machine-editor", "sd-storage-esxdos"]
+after = [{ production = "basic/hoard", thread = "Drawing the screen", why = "design the characters a finished game uses" }]
+note = "Designer for the 21 user-defined characters and loading screens, used for every game's art from Snow Day on. Its closing chapter saves to an SD card through esxDOS on a DivMMC or a Next."
+
+[[production]]
+id = "basic/snow-day"
+name = "Snow Day"
+kind = "game"
+track = "basic"
+status = "proposal"
+introduces = ["basic-pixel-coordinates", "basic-velocity-and-gravity", "basic-heading-and-velocity", "basic-rectangle-contact"]
+note = "A turn-based snowball battle between two school gangs, for two players."
+
+[[production]]
+id = "basic/gully"
+name = "Gully"
+kind = "game"
+track = "basic"
+status = "proposal"
+introduces = ["basic-number-editing", "basic-resource-budgets"]
+note = "Captaining a street cricket side through a Mumbai summer holiday."
+
+[[production]]
+id = "basic/stop-press"
+name = "Stop Press"
+kind = "game"
+track = "basic"
+status = "proposal"
+introduces = ["basic-string-slicing"]
+note = "A hand compositor sets falling type before the presses roll."
+
+[[production]]
+id = "basic/lamplighter"
+name = "Lamplighter"
+kind = "game"
+track = "basic"
+status = "proposal"
+introduces = ["basic-tiles-and-overlay", "basic-independent-patrol", "basic-sightlines"]
+note = "Lighting a district's gas lamps before dark, while urchins blow them out."
+
+[[production]]
+id = "basic/fete"
+name = "Fete"
+kind = "game"
+track = "basic"
+status = "proposal"
+introduces = ["basic-sound-in-play"]
+note = "A village fete for up to four players: running stalls and competing in events."
+
+[[production]]
+id = "basic/tafl"
+name = "Tafl"
+kind = "game"
+track = "basic"
+status = "proposal"
+introduces = ["basic-rule-based-opponent"]
+note = "A Norse siege board game on the 7×7 brandubh board, played through a saga against rival jarls, or by two players."
+
+[[production]]
+id = "basic/tea-race"
+name = "Tea Race"
+kind = "game"
+track = "basic"
+status = "proposal"
+introduces = ["basic-rooms-and-connections"]
+note = "A text adventure aboard a tea clipper racing home from China."
+
+[[production]]
+id = "basic/great-fire"
+name = "Great Fire"
+kind = "game"
+track = "basic"
+status = "proposal"
+introduces = ["basic-retained-clues"]
+note = "A city's fire chief, inspired by London in 1666. Needs the 128K."
+
+[[production]]
+id = "basic/changes"
+name = "Changes"
+kind = "game"
+track = "basic"
+status = "proposal"
+note = "Learning to ring church bells, on the 128K's AY chip. Its closing chapter adds a larger band on three AY chips, on a TurboSound card or a Next."
+
+[[production]]
+id = "basic/ten-lines"
+name = "Ten Lines"
+kind = "game"
+track = "basic"
+status = "proposal"
+after = [{ production = "basic/hoard", thread = "The system underneath", why = "squeeze a finished game into ten lines" }]
+note = "Hoard rebuilt in ten lines, as today's ten-line BASIC competitions require."
+
+[[production]]
+id = "basic/the-exchange"
+name = "The Exchange"
+kind = "game"
+track = "basic"
+status = "proposal"
+introduces = ["basic-circular-storage"]
+note = "Capstone: a night switchboard operator in 1952 overhears a plot. Needs the 128K."
+
+# ---------------------------------------------------------------- productions: assembly
 
 [[production]]
 id = "assembly/meet-assembly"
@@ -1210,10 +1394,19 @@ id = "assembly/meteor-storm"
 name = "Meteor Storm"
 kind = "game"
 track = "assembly"
-status = "published"
+status = "retiring"
 introduces = ["pixel-sprites", "object-pools", "collision", "frame-clock", "drawing-budgets", "beeper-effects", "loading-screen"]
 after = [{ production = "assembly/meet-assembly", thread = "Where the data lives", why = "use the registers, memory addresses, calls and branches from Meet Assembly" }]
-note = "Its extension, units 24 to 35, adds sound for every event, colour by place, an explosion, a voyage of harder storms, an attract screen and a loading screen. It stays the track's opening game until Jarful replaces it; the rebuild below then takes its address."
+note = "Retiring under the [lineup plan](../../plans/2026-12-04-spectrum-lineup-replacement.md). It stays published until the game that replaces it ships, then retires with redirects. It may return later on its merits, as the plan allows."
+
+[[production]]
+id = "assembly/meet-assembly-rewritten"
+name = "Meet Assembly, rewritten"
+kind = "teaching"
+track = "assembly"
+status = "proposal"
+introduces = ["z80-registers-memory", "screen-bytes", "keyboard-input", "frame-interrupts", "rom-routines", "debugging-with-evidence"]
+note = "The opening course rewritten so it sets up exactly what Garage Door needs: machine code, binary and hex, registers and memory, flags and jumps, DJNZ, the stack, addressing modes, the screen, the keyboard, HALT, ROM routines and debugging with evidence."
 
 [[production]]
 id = "assembly/sprites"
@@ -1224,7 +1417,53 @@ status = "agreed"
 proposal = "courses/sprites/brief.md"
 models = ["48k"]
 introduces = ["sprite-bytes", "attribute-art", "sprite-masks"]
-note = "Asset course, agreed on 3 December 2026 for the course pilot. Six stages take supplied art from bytes through the one-ink-one-paper cell rule, imported PNGs and masks to a masked sprite on the page's Spectrum. It is designed around its techniques, not one game, so it stands if the track's games change."
+note = "Asset course, agreed on 3 December 2026 for the course pilot. Six stages take supplied art from bytes through the one-ink-one-paper cell rule, imported PNGs and masks to a masked sprite on the page's Spectrum. It is designed around its techniques, not one game. Garage Door is the first game it feeds."
+
+[[production]]
+id = "assembly/beeper-sounds"
+name = "Beeper Sounds"
+kind = "course"
+track = "assembly"
+status = "proposal"
+introduces = ["beeper-effects", "beeper-title-tune"]
+note = "Asset course: beeper effects and a title tune."
+
+[[production]]
+id = "assembly/garage-door"
+name = "Garage Door"
+kind = "game"
+track = "assembly"
+status = "agreed"
+introduces = ["pixel-sprites", "collision", "frame-clock", "drawing-budgets", "decimal-scores", "loading-screen"]
+after = [{ production = "assembly/meet-assembly", thread = "Where the data lives", why = "use the registers, screen bytes, keyboard and frame interrupt Meet Assembly teaches" }, { production = "assembly/sprites", thread = "Drawing the screen", why = "draw the ball and racket from the sprite bytes the sprite course teaches" }]
+note = "On the core path. Agreed on 4 December 2026 as the first new assembly game under the [lineup plan](../../plans/2026-12-04-spectrum-lineup-replacement.md). Brief to come. A tennis ball against chalk targets on a garage door, with the house windows just above."
+
+[[production]]
+id = "assembly/numbers-without-decimals"
+name = "Numbers Without Decimals"
+kind = "course"
+track = "assembly"
+status = "proposal"
+introduces = ["fixed-point-numbers", "multiplying-and-dividing"]
+note = "Machine course: fixed-point numbers, multiplying and dividing."
+
+[[production]]
+id = "assembly/chance"
+name = "Chance"
+kind = "course"
+track = "assembly"
+status = "proposal"
+introduces = ["fair-random-generator"]
+note = "Machine course: a fair random generator."
+
+[[production]]
+id = "assembly/starlings"
+name = "Starlings"
+kind = "game"
+track = "assembly"
+status = "proposal"
+introduces = ["object-pools", "formations", "fixed-point-motion"]
+note = "On the core path. A bird scarer drives a murmuration off a ripening field."
 
 [[production]]
 id = "assembly/animation"
@@ -1238,133 +1477,275 @@ after = [
   { production = "assembly/sprites", thread = "Drawing the screen", why = "lay out, align and time frames of the sprites the sprite course taught" },
 ]
 introduces = ["sprite-sheets", "sprite-animation"]
-note = "Asset course, proposed on 3 December 2026 as the follow-on to the sprite course, in four stages: a sheet of frames, keeping frames aligned, timing frames, and an animation on the page's Spectrum. No game follows it yet."
+note = "Asset course, proposed on 3 December 2026 as the follow-on to the sprite course, in four stages: a sheet of frames, keeping frames aligned, timing frames, and an animation on the page's Spectrum. Outer Hull is the first game it feeds."
 
 [[production]]
-id = "assembly/jarful"
-name = "Jarful"
-kind = "game"
-track = "assembly"
-status = "agreed"
-proposal = "games/jarful/brief.md"
-models = ["48k", "128k", "plus2", "plus2a", "plus3", "pentagon-128"]
-introduces = ["pixel-sprites", "object-pools", "collision", "frame-clock", "drawing-budgets", "beeper-effects", "loading-screen", "attribute-clash-handling", "decimal-scores"]
-after = [
-  { production = "assembly/meet-assembly", thread = "Where the data lives", why = "build on the registers, memory, calls and frame clock Meet Assembly taught" },
-  { production = "assembly/sprites", thread = "Drawing the screen", why = "draw the movers' art as bytes within the cell rule the sprite course taught" },
-]
-note = "Working title. Brief agreed on 1 December 2026 as the new opening game, replacing today's Meteor Storm: carry a jar through a dark meadow, catching fireflies whose glow draws moths, and bank the load at a lantern before the moon sets."
-
-[[production]]
-id = "assembly/lamplight"
-name = "Lamplight"
-kind = "game"
-track = "assembly"
-status = "agreed"
-after = [
-  { production = "assembly/jarful", thread = "Drawing the screen", why = "mask the pixel sprites Jarful drew with XOR, and profile the drawing budget it measured" },
-  { production = "assembly/sprites", thread = "Drawing the screen", why = "draw each sprite's mask the way the sprite course taught" },
-  { production = "assembly/allotment", thread = "Reading a world", why = "build each rooftop screen from Allotment's tile maps, and drive its patrols with Allotment's state machines" },
-]
-proposal = "games/lamplight/brief.md"
-models = ["48k", "128k", "plus2", "plus2a", "plus3", "pentagon-128"]
-introduces = ["masked-sprites", "frame-budget-profiling", "dirty-rectangles", "back-buffer", "fixed-point-numbers", "fixed-point-motion"]
-note = "Working title. Brief agreed for now on 1 December 2026, to be pushed further before building starts: a lamplighter crosses detailed rooftops at dusk, lighting every lamp on each screen, through four streets of five screens. It teaches the drawing the rebuilt Meteor Storm needs."
-
-[[production]]
-id = "assembly/splash"
-name = "Splash!"
-kind = "game"
-track = "assembly"
-status = "agreed"
-after = [
-  { production = "assembly/lamplight", thread = "Drawing the screen", why = "draw two large masked fighters through Lamplight's back buffer and dirty rectangles" },
-]
-proposal = "games/splash/brief.md"
-models = ["128k", "plus2", "plus2a", "plus3", "pentagon-128"]
-introduces = ["128k-paging", "ay-music-on-interrupts", "fair-random-generator", "rom-routines"]
-note = "Working title. Brief agreed on 1 December 2026: quarterstaff duels on a log over a river at a summer fair, against a ladder of eight rivals or a second player. Each rival's animation fills a paged bank."
-
-[[production]]
-id = "assembly/meteor-storm-rebuild"
-name = "Meteor Storm, rebuilt"
+id = "assembly/outer-hull"
+name = "Outer Hull"
 kind = "game"
 track = "assembly"
 status = "proposal"
-introduces = ["shadow-screen-double-buffering", "software-scrolling"]
-note = "Candidate: Meteor Storm with a late-era look on the 128K, placed mid-track on 1 December 2026 after the visual review, as a vertical scrolling voyage. It introduces double buffering with the shadow screen and software scrolling. Earlier new games teach what else it uses: Jarful teaches pixel sprites, object pools, collision and the frame clock; Lamplight teaches masked sprites, dirty rectangles, the back buffer and profiling; and Splash! teaches 128K paging and AY music and effects on interrupts."
+introduces = ["tile-maps", "masked-sprites", "attribute-clash-handling", "joystick-interfaces", "menus-and-options"]
+after = [{ production = "assembly/animation", thread = "Drawing the screen", why = "animate the engineer from a sprite sheet" }]
+note = "On the core path. Spacewalk repairs on a spinning station, with tethers you place yourself."
 
 [[production]]
-id = "assembly/allotment"
-name = "Allotment"
-kind = "game"
-track = "assembly"
-status = "agreed"
-after = [
-  { production = "assembly/meet-assembly", thread = "Drawing the screen", why = "draw the plot's tiles from the screen bytes and read the keys Meet Assembly taught" },
-  { production = "assembly/jarful", thread = "Where the data lives", why = "drive every pest from Jarful's object pool" },
-]
-proposal = "games/allotment/brief.md"
-models = ["48k"]
-introduces = ["tile-maps", "grid-pathfinding", "enemy-state-machines", "joystick-interfaces", "menus-and-options"]
-note = "Working title. Pests path to a prize marrow through hedges the player plants, so the player builds the maze; a planting that seals the marrow off is refused."
-
-[[production]]
-id = "assembly/flooded-complex"
-name = "Flooded complex"
+id = "assembly/firedamp"
+name = "Firedamp"
 kind = "game"
 track = "assembly"
 status = "proposal"
-proposal = "games/flooded-complex/brief.md"
-introduces = ["world-data", "persistent-state", "tape-save", "beeper-title-tune"]
-note = "Candidate: a workboat, changing water levels and route choices that carry between recoveries."
+introduces = ["world-data", "persistent-state"]
+note = "On the core path. A mine rescue in first person, judging the gas by your lamp's flame."
 
 [[production]]
-id = "assembly/beeper-music-editor"
-name = "Beeper music editor"
+id = "assembly/frame-budget"
+name = "The Frame Budget"
+kind = "course"
+track = "assembly"
+status = "proposal"
+introduces = ["frame-budget-profiling"]
+note = "Machine course: measuring where a frame's time goes."
+
+[[production]]
+id = "assembly/spoil"
+name = "Spoil"
+kind = "game"
+track = "assembly"
+status = "proposal"
+introduces = ["dirty-rectangles", "back-buffer", "tape-save"]
+note = "On the core path. An archaeological dig against the road builders' deadline."
+
+[[production]]
+id = "assembly/two-voices"
+name = "Two Voices"
 kind = "tool"
 track = "assembly"
 status = "proposal"
-introduces = ["music-editing"]
-note = "Candidate tool: write the tunes a two-channel beeper player performs."
+introduces = ["two-channel-beeper-music", "music-editing", "on-machine-editor"]
+after = [{ production = "assembly/tilt", thread = "Sound", why = "write the jukebox tunes Tilt plays" }]
+note = "Physics branch. A two-voice beeper music editor whose tunes later games play."
 
 [[production]]
-id = "assembly/enhanced-sound"
-name = "Enhanced sound production"
-kind = "demo"
-track = "assembly"
-status = "proposal"
-introduces = ["enhanced-sound-arrangement"]
-note = "Post-period: a small sound production around an original tune."
-
-[[production]]
-id = "assembly/networked-turn-based-game"
-name = "Networked turn-based game"
+id = "assembly/salvage"
+name = "Salvage"
 kind = "game"
 track = "assembly"
 status = "proposal"
-introduces = ["turn-agreement", "resuming-a-match"]
-note = "A turn-based game played across two machines; the networking techniques can hold other productions too. Rachel is not a candidate: it joins a teaching cycle only if the lessons build it up gradually, on every machine it suits."
+introduces = ["fixed-point-angles", "rotation-tables", "friction"]
+note = "Physics branch. A salvage tug cuts wrecks into pieces it can tow."
 
 [[production]]
-id = "assembly/eight-by-one"
-name = "Eight by One"
+id = "assembly/tilt"
+name = "Tilt"
+kind = "game"
+track = "assembly"
+status = "proposal"
+introduces = ["circle-collisions"]
+note = "Physics branch. Pinball in a back-room parlour, while the game is banned in your town."
+
+[[production]]
+id = "assembly/removals"
+name = "Removals"
+kind = "game"
+track = "assembly"
+status = "proposal"
+introduces = ["isometric-projection", "depth-sorting"]
+note = "Speed branch. Furniture carried through isometric rooms and packed into a van."
+
+[[production]]
+id = "assembly/sighting"
+name = "Sighting"
+kind = "game"
+track = "assembly"
+status = "proposal"
+introduces = ["enemy-state-machines", "grid-pathfinding"]
+note = "On the core path. A naturalist sketches creatures found nowhere else, on a young volcanic island."
+
+[[production]]
+id = "assembly/riposte"
+name = "Riposte"
+kind = "game"
+track = "assembly"
+status = "proposal"
+introduces = ["compiled-sprites"]
+note = "On the core path. A seventeenth-century fencer runs a school and duels rivals."
+
+[[production]]
+id = "assembly/survey"
+name = "Survey"
+kind = "game"
+track = "assembly"
+status = "proposal"
+introduces = ["fixed-point-trigonometry", "clipping", "printing-text"]
+note = "Physics branch. A surveyor maps a wild valley by sighting summits."
+
+[[production]]
+id = "assembly/monsoon"
+name = "Monsoon"
+kind = "game"
+track = "assembly"
+status = "proposal"
+introduces = ["move-generation", "minimax", "alpha-beta-pruning", "turn-agreement", "resuming-a-match"]
+note = "Minds branch. Rival merchant houses trade by dhow on the monsoon winds, across two linked Spectrums."
+
+[[production]]
+id = "assembly/the-128k"
+name = "The 128K"
+kind = "course"
+track = "assembly"
+status = "proposal"
+introduces = ["128k-paging", "ay-music-on-interrupts"]
+note = "Machine course: 128K paging and AY music on interrupts."
+
+[[production]]
+id = "assembly/skyliner"
+name = "Skyliner"
+kind = "game"
+track = "assembly"
+status = "proposal"
+introduces = ["projectiles", "software-scrolling", "shadow-screen-double-buffering"]
+note = "Speed branch. An escort fighter guards a 1930s airship from sky pirates."
+
+[[production]]
+id = "assembly/the-gryphon"
+name = "The Gryphon"
+kind = "game"
+track = "assembly"
+status = "proposal"
+introduces = ["stack-blits"]
+note = "Speed branch. The bouncer at an adventurers' tavern."
+
+[[production]]
+id = "assembly/alpine-post"
+name = "Alpine Post"
+kind = "game"
+track = "assembly"
+status = "proposal"
+introduces = ["sprite-scaling-tables", "pseudo-3d-road", "enhanced-sound-arrangement"]
+note = "Speed branch. A postbus on Swiss mountain passes. Its closing chapter arranges the soundtrack for a TurboSound card or a Next."
+
+[[production]]
+id = "assembly/pothole"
+name = "Pothole"
+kind = "game"
+track = "assembly"
+status = "proposal"
+introduces = ["paged-large-maps", "procedural-worlds"]
+note = "On the core path. A caving club explores a cave system that is new on every trip."
+
+[[production]]
+id = "assembly/day-trippers"
+name = "Day Trippers"
+kind = "game"
+track = "assembly"
+status = "proposal"
+introduces = ["influence-maps"]
+note = "Minds branch. A guide herds alien tourists, in disguise, around Earth."
+
+[[production]]
+id = "assembly/timing-to-the-cycle"
+name = "Timing to the Cycle"
+kind = "course"
+track = "assembly"
+status = "proposal"
+introduces = ["contended-memory", "cycle-exact-timing"]
+note = "Metal branch. Machine course: contended memory and cycle-exact timing."
+
+[[production]]
+id = "assembly/clash"
+name = "Clash"
 kind = "demo"
 track = "assembly"
 status = "proposal"
-proposal = "demos/eight-by-one/brief.md"
-models = ["48k", "128k", "plus2", "plus2a", "plus3", "pentagon-128"]
-introduces = ["cycle-exact-timing", "border-effects", "multicolour"]
-note = "Multicolour party demo. It explains its own timing, so it can be built before the games it would otherwise follow."
+introduces = ["border-effects", "multicolour", "floating-bus", "ulaplus-palette"]
+after = [{ production = "assembly/garage-door", thread = "Drawing the screen", why = "push past the colour limits a first game works within" }, { production = "assembly/tape", thread = "Beyond the machine", why = "load the demo with its own turbo loader, as party releases do" }]
+note = "Metal branch. A multicolour party demo about beating the Spectrum's colour limits, which loads with its own turbo loader."
 
 [[production]]
-id = "next-basic/entry-game"
-name = "NextBASIC entry game"
+id = "assembly/packing-data"
+name = "Packing Data"
+kind = "course"
+track = "assembly"
+status = "proposal"
+introduces = ["text-compression", "compressed-levels"]
+note = "Machine course: text and level compression."
+
+[[production]]
+id = "assembly/tape"
+name = "Tape"
+kind = "course"
+track = "assembly"
+status = "proposal"
+introduces = ["turbo-loader", "multiload"]
+note = "Metal branch. Machine course: a turbo loader and multiload."
+
+[[production]]
+id = "assembly/free-trade"
+name = "Free Trade"
+kind = "game"
+track = "assembly"
+status = "proposal"
+introduces = ["fog-of-war", "location-pictures"]
+note = "On the core path. Capstone: an eighteenth-century smuggler on a coast of linked screens."
+
+# ---------------------------------------------------------------- productions: Spectrum Next
+
+[[production]]
+id = "next-basic/meet-nextbasic"
+name = "Meet NextBASIC"
+kind = "teaching"
+track = "next-basic"
+status = "proposal"
+introduces = ["nextbasic-editing"]
+note = "The NextBASIC entry: the editor and menus, integer variables, 28 MHz, and loading and saving on the SD card."
+
+[[production]]
+id = "next-basic/hoard"
+name = "Hoard (Next edition)"
 kind = "game"
 track = "next-basic"
 status = "proposal"
-introduces = ["nextbasic-editing", "hardware-sprites-basic"]
-note = "A small finished game using hardware sprites, as the post-period direction sets out."
+introduces = ["hardware-sprites-basic"]
+note = "The dragon flies and grows as its hoard does, and a rival dragon can be a second player. A complete game of its own."
+
+[[production]]
+id = "next-basic/overdue"
+name = "Overdue"
+kind = "game"
+track = "next-basic"
+status = "proposal"
+introduces = ["tilemap-basic", "procedures-basic"]
+note = "Apprentice wizards clear an enchanted library, for two to four players."
+
+[[production]]
+id = "next-basic/sketchbook"
+name = "Sketchbook"
+kind = "tool"
+track = "next-basic"
+status = "proposal"
+introduces = ["layer-2-basic", "palettes-basic", "nextzxos-calls"]
+after = [{ production = "next-basic/hoard", thread = "Drawing the screen", why = "make the art the next games use" }]
+note = "A paint, palette and sprite tool used with the mouse, whose art River and The Exchange use."
+
+[[production]]
+id = "next-basic/river"
+name = "River"
+kind = "game"
+track = "next-basic"
+status = "proposal"
+introduces = ["memory-banks-basic"]
+after = [{ production = "next-basic/sketchbook", thread = "Drawing the screen", why = "paint the valley the river shapes" }]
+note = "You are a river, in a god game driven by the mouse."
+
+[[production]]
+id = "next-basic/the-exchange"
+name = "The Exchange (Next edition)"
+kind = "game"
+track = "next-basic"
+status = "proposal"
+after = [{ production = "next-basic/river", thread = "Where the data lives", why = "hold the town and its week in memory banks" }]
+note = "Capstone: cords as sprites you plug in with the mouse, a bigger town and saves on the SD card."
 
 [[production]]
 id = "next-z80n/meet-the-next"
@@ -1373,13 +1754,58 @@ kind = "teaching"
 track = "next-z80n"
 status = "proposal"
 introduces = ["z80-registers-memory", "z80n-instructions", "next-registers"]
-note = "The Z80N track's own entry: Z80 basics on the Next, then what Z80N and the Next registers add. Readers who finished Meet Assembly already have the Z80 basics, which both modules teach."
+note = "Z80 basics on the Next for readers who start there. A reader who finished Meet Assembly starts at the Z80N instructions."
 
 [[production]]
-id = "next-z80n/route-planner"
-name = "Scrolling route-planning game"
+id = "next-z80n/thaw"
+name = "Thaw"
 kind = "game"
 track = "next-z80n"
 status = "proposal"
-introduces = ["layer-2", "hardware-scrolling", "clip-windows"]
-note = "The candidate named in the post-period direction."
+introduces = ["hardware-sprites", "tilemap"]
+note = "Racing on a frozen lake whose cracks last from lap to lap, for one or two players."
+
+[[production]]
+id = "next-z80n/rooftops"
+name = "Rooftops"
+kind = "game"
+track = "next-z80n"
+status = "proposal"
+introduces = ["layer-2", "hardware-scrolling", "clip-windows", "layer-priority"]
+note = "A messenger crossing 1900s Paris by rooftop. It fills the scrolling route-planning slot."
+
+[[production]]
+id = "next-z80n/big-memory"
+name = "Big Memory"
+kind = "course"
+track = "next-z80n"
+status = "proposal"
+introduces = ["mmu-paging", "dma"]
+note = "Machine course: memory beyond 64K and fast copies."
+
+[[production]]
+id = "next-z80n/skyliner"
+name = "Skyliner (Next edition)"
+kind = "game"
+track = "next-z80n"
+status = "proposal"
+introduces = ["copper", "turbosound"]
+note = "Cloud layers split by the copper and music on three AY chips. A complete game of its own."
+
+[[production]]
+id = "next-z80n/lost-property"
+name = "Lost Property"
+kind = "game"
+track = "next-z80n"
+status = "proposal"
+introduces = ["sampled-playback"]
+note = "A railway lost-property clerk, in a mouse-driven adventure."
+
+[[production]]
+id = "next-z80n/free-trade"
+name = "Free Trade (Next edition)"
+kind = "game"
+track = "next-z80n"
+status = "proposal"
+introduces = ["streaming-world-data", "nex-release"]
+note = "Capstone: one continuous coast streamed from memory, shipped as a NEX file."
