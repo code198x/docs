@@ -451,6 +451,7 @@ flowchart TD
   assembly_meet_assembly -.-> assembly_beeper_sounds
   assembly_meet_assembly --> assembly_garage_door
   assembly_sprites --> assembly_garage_door
+  assembly_beeper_sounds --> assembly_garage_door
   assembly_meet_assembly -.-> assembly_numbers_without_decimals
   assembly_meet_assembly -.-> assembly_chance
   assembly_meet_assembly -.-> assembly_starlings
@@ -521,7 +522,7 @@ flowchart TD
 | Meet Assembly, rewritten | teaching | Proposal | Where the data lives, Drawing the screen, Input, Time and coordination, The system underneath |  | Z80 registers memory, Screen bytes, Keyboard input, Frame interrupts, ROM routines, Debugging with evidence |
 | A sprite the Spectrum can show | course | Agreed | Drawing the screen |  | Sprite bytes, Attribute art, Sprite masks |
 | Beeper Sounds | course | Proposal | Sound | Meet Assembly (derived) | Beeper effects, Beeper title tune |
-| Garage Door | game | Agreed | Drawing the screen, Moving in real time, Time and coordination, Numbers, Beyond the machine | Meet Assembly, A sprite the Spectrum can show | Pixel sprites, Collision, Frame clock, Drawing budgets, Decimal scores, Loading screen |
+| Garage Door | game | Agreed | Drawing the screen, Moving in real time, Time and coordination, Numbers, Beyond the machine | Meet Assembly, A sprite the Spectrum can show, Beeper Sounds | Pixel sprites, Collision, Frame clock, Drawing budgets, Decimal scores, Loading screen |
 | Numbers Without Decimals | course | Proposal | Numbers | Meet Assembly (derived) | Fixed point numbers, Multiplying and dividing |
 | Chance | course | Proposal | Numbers | Meet Assembly (derived) | Fair random generator |
 | Starlings | game | Proposal | Where the data lives, Moving in real time | Meet Assembly (derived), Garage Door (derived), Numbers Without Decimals (derived) | Object pools, Formations, Fixed point motion |
@@ -555,7 +556,7 @@ Notes:
 - **Meet Assembly, rewritten**: The opening course rewritten so it sets up exactly what Garage Door needs: machine code, binary and hex, registers and memory, flags and jumps, DJNZ, the stack, addressing modes, the screen, the keyboard, HALT, ROM routines and debugging with evidence.
 - **A sprite the Spectrum can show**: Asset course, agreed on 3 December 2026 for the course pilot. Six stages take supplied art from bytes through the one-ink-one-paper cell rule, imported PNGs and masks to a masked sprite on the page's Spectrum. It is designed around its techniques, not one game. Garage Door is the first game it feeds. Runs on: 48K. [Proposal](courses/sprites/brief.md).
 - **Beeper Sounds**: Asset course: beeper effects and a title tune.
-- **Garage Door**: On the core path. Agreed on 4 December 2026 as the first new assembly game under the [lineup plan](../../plans/2026-12-04-spectrum-lineup-replacement.md). Brief to come. A tennis ball against chalk targets on a garage door, with the house windows just above.
+- **Garage Door**: On the core path. Agreed on 4 December 2026 as the first new assembly game under the [lineup plan](../../plans/2026-12-04-spectrum-lineup-replacement.md). Its brief is a proposal. A tennis ball against chalk targets on a garage door, with the house windows just above. [Proposal](games/garage-door/brief.md).
 - **Numbers Without Decimals**: Machine course: fixed-point numbers, multiplying and dividing.
 - **Chance**: Machine course: a fair random generator.
 - **Starlings**: On the core path. A bird scarer drives a murmuration off a ripening field.
