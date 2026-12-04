@@ -1,6 +1,6 @@
 # Allotment — game brief
 
-**Status:** Agreed by the owner on 30 November 2026, to teach the tile-map
+**Status:** Superseded on 4 December 2026 by the [lineup plan](../../../../plans/2026-12-04-spectrum-lineup-replacement.md), which replaces every Spectrum game, tool and demo. Kept as a record; a replaced game can return later on its merits. Before that: agreed by the owner on 30 November 2026, to teach the tile-map
 techniques in the [Spectrum skill tree](../../curriculum.md). Nothing is built
 yet; the next step is a native prototype of the central planting decision.
 "Allotment" is a working title.

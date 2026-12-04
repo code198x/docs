@@ -1,6 +1,6 @@
 # Rewrite the Spectrum BASIC course: nine fuller games
 
-Status: plan agreed 2026-12-01. Next: a brief for each kept game, starting with Locksmith, and the Meet BASIC and Signwriter briefs.
+Status: superseded 2026-12-04 by the [lineup plan](2026-12-04-spectrum-lineup-replacement.md), which replaces every Spectrum BASIC game. Agreed 2026-12-01. The published games stay until their replacements ship.
 
 ## Why
 

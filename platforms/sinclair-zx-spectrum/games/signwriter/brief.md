@@ -1,6 +1,6 @@
 # Signwriter — Spectrum BASIC screen and character designer
 
-**Status:** Agreed by the owner on 1 December 2026, with the optional SD
+**Status:** Superseded on 4 December 2026 by the [lineup plan](../../../../plans/2026-12-04-spectrum-lineup-replacement.md), which replaces every Spectrum game, tool and demo. Kept as a record; a replaced game can return later on its merits. Graph Paper takes its place in the BASIC track. Before that: agreed by the owner on 1 December 2026, with the optional SD
 storage stage below. Nothing is prototyped or executed yet. The next step is a
 native prototype, not lesson authoring. It answers the owner's request to add
 finished tools to existing tracks; it is the last production of the Spectrum
