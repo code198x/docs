@@ -1,6 +1,6 @@
 # Replace the Spectrum lineup
 
-Status: the replacement was agreed on 2026-12-04. The rest of this plan is proposed. Next: the owner agrees the first games, then step 2 records the replacement across the docs.
+Status: agreed 2026-12-04. Next: step 2 records the replacement across the docs.
 
 ## Why
 
@@ -134,7 +134,8 @@ These techniques aren't in the tree yet, and the new tracks teach them:
 
 1. **Replace the lineup.** *Agreed 2026-12-04.*
 2. **Published games stay until replaced.** Agreed already for the BASIC rewrite, and carried over.
-3. **The first games are Garage Door, then Hoard.** *Proposed.*
+4. **A replaced game can come back.** *Agreed 2026-12-04.* Meteor Storm in particular may still be a good game. A replaced game can return later on its merits, judged against the four tests like any new concept, and placed where the tree allows.
+3. **The first games are Garage Door, then Hoard.** *Agreed 2026-12-04.*
    - They begin the two classic tracks, so the replacement shows first where learners arrive.
    - Garage Door is the root of the assembly tree: 17 productions build on what it teaches. Every later BASIC game builds on Hoard's loop.
    - Both are small, so a full game at the new bar can be proved quickly.
@@ -144,7 +145,7 @@ These techniques aren't in the tree yet, and the new tracks teach them:
 
 Good games first: each game's play is prototyped and played natively before its lessons are designed.
 
-1. **Agree this plan.**
+1. **Agree this plan.** Done 2026-12-04.
 2. **Record the replacement.**
    - Rewrite the Spectrum passages of `PROJECT.md`.
    - Mark the superseded plans and briefs as superseded, each with a status line pointing here.
