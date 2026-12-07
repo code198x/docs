@@ -1,6 +1,6 @@
 # Replace the Spectrum lineup
 
-Status: agreed 2026-12-04. Steps 1 to 3 are done. Next: step 4, Garage Door's prototype.
+Status: agreed 2026-12-04; amended 2026-12-07 (decision 5). Steps 1 to 3 are done. Next: step 4, Garage Door's prototype.
 
 ## Why
 
@@ -79,7 +79,7 @@ Techniques left open: filled 3D, the two-word parser, line clears and sampled so
 
 | # | Production | Premise |
 |---|---|---|
-| 1 | Hoard | A young dragon carries its scattered gold back into the cave before the knights ride out at dawn. |
+| 1 | Jam Jar | A jam jar of firefly light, filled before dark so a little sister scared of the dark can sleep. Replaces Hoard (decision 5). |
 | 2 | Two Moons | A settler gathers crystal shells on tidal flats that two moons pull at once. |
 | 3 | Wire | Two telegraph companies race to wire up towns. For two players. |
 | — | Graph Paper | A character and loading-screen designer, used for the art from Snow Day on. |
@@ -92,7 +92,7 @@ Techniques left open: filled 3D, the two-word parser, line clears and sampled so
 | 10 | Tea Race | A text adventure aboard a tea clipper racing home from China. |
 | 11 | Great Fire | A city's fire chief, inspired by London in 1666. Needs the 128K. |
 | 12 | Changes | Learning to ring church bells. Uses the 128K's AY chip. |
-| 13 | Ten Lines | Hoard rebuilt in ten lines, as today's ten-line competitions require. |
+| 13 | Ten Lines | A first game rebuilt in ten lines, as today's ten-line competitions require. Was Hoard; which game it rebuilds is open (decision 5). |
 | 14 | The Exchange | Capstone: a night switchboard operator in 1952 overhears a plot. Needs the 128K. |
 
 Between the games are courses:
@@ -105,7 +105,7 @@ All of the tree's Sinclair BASIC techniques are taught except two: rotating vect
 ### NextBASIC and Z80N assembly
 
 **NextBASIC** has four games and a tool:
-- Hoard, a Next edition
+- Hoard, a Next edition (open: Hoard left the classic track under decision 5)
 - Overdue: apprentice wizards clearing an enchanted library, for two to four players
 - Sketchbook, a mouse paint, palette and sprite tool
 - River: you are a river, in a god game
@@ -141,6 +141,12 @@ These techniques aren't in the tree yet, and the new tracks teach them:
    - Garage Door goes first because the agreed sprite course already feeds it. It replaces Meteor Storm as the first assembly game, and Hoard replaces Bright Spark as the first BASIC game.
 4. **A replaced game can come back.** *Agreed 2026-12-04.* Meteor Storm in particular may still be a good game. A replaced game can return later on its merits, judged against the four tests like any new concept, and placed where the tree allows.
 
+5. **Jam Jar replaces Hoard as the first BASIC game.** *Decided by the owner 2026-12-07*, amending decision 3 for the BASIC track. Garage Door remains the first assembly game.
+   - Jam Jar recovers ideas from the superseded Jarful in Sinclair BASIC. Its [prototype](../platforms/sinclair-zx-spectrum/games/jam-jar/prototype.md) was revised twice after native play and accepted: "This plays well enough"; the owner reached night 6.
+   - Hoard was then [prototyped](../platforms/sinclair-zx-spectrum/games/hoard/prototype.md) to the same standard so the two could be compared by play. After native play the owner judged that it "just isn't a good game. Jam Jar is better." Hoard leaves the classic BASIC track; like any replaced game it can return on its merits.
+   - It came out of a fresh design for Meet BASIC ([proposal](../platforms/sinclair-zx-spectrum/basic/meet-basic-fresh.md), not yet agreed), which sets up Jam Jar as the first game.
+   - **Open:** where Hoard's four tree techniques go (BASIC game loop, keyboard polling, map collision, and score and retry); which game Ten Lines rebuilds; whether the NextBASIC track keeps a Hoard Next edition; and the tree's dependency check, which must be rerun once those are settled.
+
 ## Work, in order
 
 Good games first: each game's play is prototyped and played natively before its lessons are designed.
@@ -154,7 +160,7 @@ Good games first: each game's play is prototyped and played natively before its 
 3. **Garage Door's brief**, to the [game-brief guidance](../specifications/brief.md), then a design stress pass and the owner's agreement. Done 2026-12-04: two stress passes, and the [brief](../platforms/sinclair-zx-spectrum/games/garage-door/brief.md) agreed for now.
 4. **Garage Door's prototype**, in code-samples, built with Asm198x.
    - *Verify:* scripted Emu198x runs reach its win and loss states, and the owner accepts it after native play.
-5. **Hoard's brief, stress pass and prototype**, the same way.
+5. **The first BASIC game's brief, stress pass and prototype**, the same way. Prototypes of Jam Jar and Hoard were played on 2026-12-07 and Jam Jar chosen (decision 5); its brief and stress pass remain.
    - *Verify:* the listing matches what the Spectrum's `LIST` prints, round-tripped by Build198x, and contains only taught code.
 6. **Meet Assembly and Meet BASIC rewrite briefs.** Each sets up exactly what its track's first game needs.
 7. **Lessons, publication and redirects**, one game at a time.

@@ -1,6 +1,6 @@
 # Meet BASIC: a fresh design
 
-**Status: proposal, 7 December 2026, revised the same day after the user's first answers (see [Decisions so far](#decisions-so-far)). Not agreed. It sits beside the [agreed module direction](meet-basic.md), whose fifteen lessons remain published; nothing here changes them until the user chooses between the two.**
+**Status: proposal, 7 December 2026, revised the same day after the user's first answers (see [Decisions so far](#decisions-so-far)). Not agreed. Its first game, Jam Jar, has since replaced Hoard in the [lineup plan](../../../plans/2026-12-04-spectrum-lineup-replacement.md) (decision 5), so this proposal is the candidate for that plan's step 6, the Meet BASIC rewrite. It sits beside the [agreed module direction](meet-basic.md), whose fifteen lessons remain published; nothing here changes them until the user chooses between the two.**
 
 The user asked for the Spectrum BASIC route to be reconsidered from scratch, with earlier work recovered only where it earns its place. This proposal designs Meet BASIC first, because it decides what the first game may assume. Apply the [curriculum specification](../../../specifications/curriculum.md) and [unit guidance](../../../specifications/unit.md).
 
