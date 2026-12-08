@@ -146,6 +146,20 @@ track = "basic"
 after = ["basic-game-loop"]
 
 [[technique]]
+id = "basic-object-arrays"
+branch = "data"
+track = "basic"
+after = ["basic-game-loop"]
+note = "Proposed 2026-12-07 with Jam Jar: arrays as many of the same thing, each object's position and state."
+
+[[technique]]
+id = "basic-serving-in-turn"
+branch = "time"
+track = "basic"
+after = ["basic-object-arrays"]
+note = "Proposed 2026-12-07 with Jam Jar: one object updated per main-loop pass, because BASIC is too slow to update them all."
+
+[[technique]]
 id = "basic-velocity-and-gravity"
 branch = "moving"
 track = "basic"
@@ -1203,8 +1217,8 @@ name = "Meet BASIC, rewritten"
 kind = "teaching"
 track = "basic"
 status = "proposal"
-introduces = ["basic-variables-and-input", "basic-strings", "basic-selective-redraw", "basic-saving-a-program"]
-note = "The opening course rewritten so it sets up exactly what Hoard needs: keywords and modes, line numbers, PRINT AT, variables, INPUT, IF, GO TO, FOR, GO SUB, RND, editing, and saving and loading."
+introduces = ["basic-variables-and-input", "basic-strings", "basic-selective-redraw", "basic-saving-a-program", "basic-game-loop", "basic-keyboard-polling"]
+note = "The opening course rewritten so it sets up exactly what Jam Jar needs. A [fresh design](basic/meet-basic-fresh.md) is proposed: Hello, Spectrum; Postcard; Bust; and Keep Moving, which ends with the update loop and keyboard polling (taken over from Hoard on 2026-12-07)."
 
 [[production]]
 id = "basic/characters-of-your-own"
@@ -1225,14 +1239,14 @@ introduces = ["basic-beep"]
 note = "Asset course: BEEP pitch and length, short effects that don't stall play, and knowing when to stay quiet."
 
 [[production]]
-id = "basic/hoard"
-name = "Hoard"
+id = "basic/jam-jar"
+name = "Jam Jar"
 kind = "game"
 track = "basic"
 status = "agreed"
-introduces = ["basic-game-loop", "basic-keyboard-polling", "basic-map-collision", "basic-score-and-retry"]
-after = [{ production = "basic/meet-basic", thread = "Where the data lives", why = "use the variables, input and loops Meet BASIC teaches" }]
-note = "Agreed on 4 December 2026 as the first new BASIC game, after Garage Door, under the [lineup plan](../../plans/2026-12-04-spectrum-lineup-replacement.md). Brief to come. A young dragon carries its scattered gold back into the cave before the knights ride out at dawn."
+introduces = ["basic-score-and-retry", "basic-object-arrays", "basic-serving-in-turn"]
+after = [{ production = "basic/meet-basic-rewritten", thread = "Where the data lives", why = "build on the loop, keyboard polling and variables Meet BASIC ends with" }]
+note = "The first BASIC game since 7 December 2026, replacing Hoard after both were prototyped and played (lineup plan decision 5). A jam jar of firefly light, filled before dark so a little sister scared of the dark can sleep. [Brief](games/jam-jar/brief.md) drafted; [prototype](games/jam-jar/prototype.md) accepted."
 
 [[production]]
 id = "basic/keeping-data"
@@ -1249,8 +1263,8 @@ name = "Two Moons"
 kind = "game"
 track = "basic"
 status = "proposal"
-introduces = ["basic-clocked-movement", "basic-ordered-rules", "basic-safe-grid-changes", "basic-independent-countdowns"]
-note = "A settler gathers crystal shells on tidal flats that two moons pull at once."
+introduces = ["basic-clocked-movement", "basic-ordered-rules", "basic-safe-grid-changes", "basic-independent-countdowns", "basic-map-collision"]
+note = "A settler gathers crystal shells on tidal flats that two moons pull at once. Takes over map collision from Hoard (2026-12-07): the channels are a map whose walls change with the tide."
 
 [[production]]
 id = "basic/reading-the-keyboard"
@@ -1278,7 +1292,7 @@ kind = "tool"
 track = "basic"
 status = "proposal"
 introduces = ["basic-editable-input", "basic-on-machine-editor", "sd-storage-esxdos"]
-after = [{ production = "basic/hoard", thread = "Drawing the screen", why = "design the characters a finished game uses" }]
+after = [{ production = "basic/jam-jar", thread = "Drawing the screen", why = "design characters once a first game is finished" }]
 note = "Designer for the 21 user-defined characters and loading screens, used for every game's art from Snow Day on. Its closing chapter saves to an SD card through esxDOS on a DivMMC or a Next."
 
 [[production]]
@@ -1367,8 +1381,8 @@ name = "Ten Lines"
 kind = "game"
 track = "basic"
 status = "proposal"
-after = [{ production = "basic/hoard", thread = "The system underneath", why = "squeeze a finished game into ten lines" }]
-note = "Hoard rebuilt in ten lines, as today's ten-line BASIC competitions require."
+after = [{ production = "basic/jam-jar", thread = "The system underneath", why = "squeeze a finished game into ten lines" }]
+note = "A first game rebuilt in ten lines, as today's ten-line BASIC competitions require. Was Hoard; Jam Jar by default until the owner decides (lineup plan decision 5)."
 
 [[production]]
 id = "basic/the-exchange"
