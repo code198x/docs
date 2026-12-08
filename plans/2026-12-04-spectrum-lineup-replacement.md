@@ -144,6 +144,7 @@ These techniques aren't in the tree yet, and the new tracks teach them:
 5. **Jam Jar replaces Hoard as the first BASIC game.** *Decided by the owner 2026-12-07*, amending decision 3 for the BASIC track. Garage Door remains the first assembly game.
    - Jam Jar recovers ideas from the superseded Jarful in Sinclair BASIC. Its [prototype](../platforms/sinclair-zx-spectrum/games/jam-jar/prototype.md) was revised twice after native play and accepted: "This plays well enough"; the owner reached night 6.
    - Hoard was then [prototyped](../platforms/sinclair-zx-spectrum/games/hoard/prototype.md) to the same standard so the two could be compared by play. After native play the owner judged that it "just isn't a good game. Jam Jar is better." Hoard leaves the classic BASIC track; like any replaced game it can return on its merits.
+   - Its [brief](../platforms/sinclair-zx-spectrum/games/jam-jar/brief.md) was agreed by the owner on 2026-12-08, after two design stress passes and native play of prototype 3d: "Let's keep this one."
    - It came out of a fresh design for Meet BASIC ([proposal](../platforms/sinclair-zx-spectrum/basic/meet-basic-fresh.md), not yet agreed), which sets up Jam Jar as the first game.
    - **Open:** where Hoard's four tree techniques go (BASIC game loop, keyboard polling, map collision, and score and retry); which game Ten Lines rebuilds; whether the NextBASIC track keeps a Hoard Next edition; and the tree's dependency check, which must be rerun once those are settled.
 
