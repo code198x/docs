@@ -1,6 +1,6 @@
 # Jam Jar prototype record
 
-**Status: chosen as the first Sinclair BASIC game.** The owner played the second prototype natively on 7 December 2026 and judged that it "plays well enough". Hoard, the agreed first game, was then [prototyped](../hoard/prototype.md) to the same standard and judged by the owner not to be a good game: "Jam Jar is better." Decision 5 of the [lineup plan](../../../../plans/2026-12-04-spectrum-lineup-replacement.md) records the change. The [brief](brief.md) and a [design stress pass](design-stress-2026-12-07.md) followed; the third prototype, built to the brief's revised rules, was played natively by the owner on 8 December 2026: "I'm happy with this." Version 3b, which answers the rest of the stress pass, was accepted the same day: "That seems fine, go with it." An [independent stress pass](design-stress-2026-12-08.md) followed, and version 3c builds the answers the owner chose; the owner played it and accepted it: "That's fine, go with it."
+**Status: chosen as the first Sinclair BASIC game.** The owner played the second prototype natively on 7 December 2026 and judged that it "plays well enough". Hoard, the agreed first game, was then [prototyped](../hoard/prototype.md) to the same standard and judged by the owner not to be a good game: "Jam Jar is better." Decision 5 of the [lineup plan](../../../../plans/2026-12-04-spectrum-lineup-replacement.md) records the change. The [brief](brief.md) and a [design stress pass](design-stress-2026-12-07.md) followed; the third prototype, built to the brief's revised rules, was played natively by the owner on 8 December 2026: "I'm happy with this." Version 3b, which answers the rest of the stress pass, was accepted the same day: "That seems fine, go with it." An [independent stress pass](design-stress-2026-12-08.md) followed, and version 3c builds the answers the owner chose; the owner played it and accepted it: "That's fine, go with it." Version 3d restores the main loop's pace after the owner found the keys sluggish, and was accepted: "Yes, this is fine now."
 
 ## The game
 
@@ -21,6 +21,7 @@ It recovers ideas from [Jarful](../jarful/brief.md), superseded on 4 December 20
 | 3a | Targets 15 + 5 × good night (20, 25 … 50); the status line's nights left updates at the night's end. | B2's greedy-player measurement; a scripted run's screenshot. |
 | 3b | A moon in the last two dusk steps, moving east each night and waxing over the holiday; H pauses, and the clock (now `FRAMES` read as three bytes) leaves out paused time; the status line shows each catch's value; the win line says "SHE SLEPT ALL HOLIDAY!". The moon's first sequence of shapes was revised after screenshots, when two phases read as a block and a plus sign. | The stress pass's BL3, M2, M3 and M6. |
 | 3c | The night ends when the jar is full, drawing the starry sky first; the holiday ends once seven good nights are out of reach; a cornered firefly slips along the wall; glows no longer shorten; the sky and moon drawn with plain `IF` lines; `FRAMES` read twice through one subroutine; the night's-end panel clears a box first; the win line "SEVEN GOOD NIGHTS!"; `RANDOMIZE` after the story's key press. | The [independent stress pass](design-stress-2026-12-08.md) and the owner's choices. |
+| 3d | The busiest variables are made first, in one line, and the jar's key line becomes one `IF` per key: a pass with a key held drops from 19.2 to 14.5 frames. Targets scaled to 18 + 6 × good night (24 … 60). | The owner's native play of 3c ("a little sluggish"), then a frame-by-frame profile of the line being run. |
 
 ## Evidence
 
@@ -36,18 +37,26 @@ Builds used `build198x basic` for the 48K Spectrum. Scripted runs used a headles
 - **Native play of version 3b.** The owner, 8 December 2026: "That seems fine, go with it."
 - **Scripted play of version 3c.** A 30-second pause delayed the night's end by the same amount. A copy with a target of 0 reached "SEVEN GOOD NIGHTS!" after seven nights; a copy with an unreachable target ended the holiday after night 4, the first night on which seven good nights were out of reach, with "STILL AWAKE." and no "TRY AGAIN". The panel cleared its box. `ERR_NR` was 255 throughout.
 - **Scores without the glow rule, measured on version 3c.** The greedy player played full nights (the early end and the holiday's early end disabled in a measuring copy) against an unreachable target: 23 nights over three runs scored 28 to 52, median 41, the same as on version 3 with the glow rule. Two runs started on the same frame gave identical holidays, because `RANDOMIZE` takes its seed from the frame counter, so the measuring runs vary the frame of their first key press.
-- **Native play of version 3c.** The owner, 8 December 2026: "That's fine, go with it."
+- **Native play of version 3c.** The owner, 8 December 2026: "That's fine, go with it", though the keys felt a little sluggish.
+- **Pace of version 3c, measured.** A main-loop pass, counted over 1,000 frames, took 13.6 frames with no key held and 19.2 with the jar moving (about 2.6 cells a second), against version 1a's 14.1. Sampling the running line (`PPC`) once a frame over 1,600 frames with a key held put 31% of the time in moving the jar (13.5% in its one-line key expression) and 55% in serving a firefly.
+- **Speed-ups, measured.** Making the busiest variables first brought the passes to 11.4 and 15.2 frames; adding one `IF` per key gave 11.1 and 14.5 (version 3d, about 3.4 cells a second).
+- **Playing styles, measured on version 3c.** Full nights against an unreachable target: best light per cell of distance, 23 nights, 28 to 52, median 41; waiting beside a yellow firefly for its flash and chasing flashes within five moves, 16 nights, 24 to 58, median 41.5; the nearest firefly whatever its colour, 15 nights, 24 to 50, median 37. No style dominates.
+- **Scores at version 3d's pace.** The greedy player, 24 full nights over three runs: 36 to 63, median 49. The targets were scaled from 15 + 5 to 18 + 6 per good night to keep the holiday's difficulty.
+- **The frame counter.** A test program measured two consecutive `PEEK`s of `FRAMES` straddling an interrupt in 577 of 3,000 tries, so they are about 3.9 ms apart, and a single three-byte read tears about once in 1,300 reads. Version 3c's double read makes a wrong clock reading negligible.
+- **Native play of version 3d.** The owner, 8 December 2026: "Yes, this is fine now."
 
 Not established: performance on original hardware, the full listing's round trip through the Spectrum's `LIST`, and play by readers new to the game.
 
 ## Source
 
-The 95-line version 3c listing, as played. It is not yet in code-samples; it moves there if the game is adopted.
+The 100-line version 3d listing, as played. It is not yet in code-samples; it moves there if the game is adopted.
 
 ```basic
-  10 REM Jam Jar - prototype 3c
+  10 REM Jam Jar - prototype 3d
   20 BORDER 0: PAPER 0: INK 7: CLS
   30 LET n=5: DIM x(n): DIM y(n): DIM g(n): DIM s(n)
+  35 REM Make the busiest variables first: BASIC finds them in the order they were made
+  36 LET i=0: LET px=0: LET py=0: LET ox=0: LET oy=0: LET nx=0: LET ny=0: LET ax=0: LET ay=0: LET r=0: LET l=0: LET c=0: LET k$=""
   40 REM The story
   50 PRINT AT 2,9; INK 6;"J A M   J A R"
   60 PRINT AT 5,0;"It's a hot summer night and"'"your little sister can't sleep."'"She's scared of the dark."
@@ -57,7 +66,7 @@ The 95-line version 3c listing, as played. It is not yet in code-samples; it mov
   90 PRINT AT 20,0; INK 5;"Q A O P move the jar. H pauses"'"Press a key to go out": GO SUB 950
   95 RANDOMIZE : LET hl=10: LET gd=0
  100 REM A new night
- 110 CLS : LET nt=gd+1: LET tg=15+5*nt: LET sc=0: LET jf=0: LET px=13: LET py=20: LET c=1: LET w=0: LET st=-1: LET ov=0
+ 110 CLS : LET nt=gd+1: LET tg=18+6*nt: LET sc=0: LET jf=0: LET px=13: LET py=20: LET c=1: LET w=0: LET st=-1: LET ov=0
  120 FOR i=1 TO n: GO SUB 600: NEXT i
  130 FOR r=4 TO 19: PRINT AT r,28;CHR$ 133;AT r,31;CHR$ 138: NEXT r: PRINT AT 20,28;CHR$ 131;CHR$ 131;CHR$ 131;CHR$ 131
  140 PRINT AT 21,0; INK 5;"NIGHTS LEFT ";hl;AT 21,16; INK 7;"LIGHT 0/";tg;"  "
@@ -66,7 +75,10 @@ The 95-line version 3c listing, as played. It is not yet in code-samples; it mov
  200 REM Main loop: the jar, then one firefly
  210 LET k$=INKEY$: IF k$="" THEN GO TO 250
  215 IF k$="h" THEN GO SUB 980: GO TO 250
- 220 LET nx=px+(k$="p" AND px<26)-(k$="o" AND px>0): LET ny=py+(k$="a" AND py<20)-(k$="q" AND py>2)
+ 220 LET nx=px: LET ny=py: IF k$="p" THEN LET nx=px+(px<26): GO TO 230
+ 222 IF k$="o" THEN LET nx=px-(px>0): GO TO 230
+ 224 IF k$="a" THEN LET ny=py+(py<20): GO TO 230
+ 226 IF k$="q" THEN LET ny=py-(py>2)
  230 IF nx=px AND ny=py THEN GO TO 250
  240 PRINT AT py,px;" ": LET px=nx: LET py=ny: IF ATTR (py,px)<>7 THEN GO SUB 700
  245 PRINT AT py,px; INK 5;"U"
@@ -148,5 +160,5 @@ Beyond the fresh Meet BASIC's endpoint, the listing uses arrays (`DIM`) for the 
 
 ## Open
 
-- The open measurements in the [independent pass](design-stress-2026-12-08.md#open-questions-for-measurement-and-playtest): other playing policies, a pass with no key held, and the gap between `PEEK`s.
 - Play by a reader new to the game.
+- The listing and its scripted checks (the verification runs, the greedy and other players, the pace and profile measurements) move to code-samples under `sinclair-zx-spectrum/basic/jam-jar/` once lessons begin.
