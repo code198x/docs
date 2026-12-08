@@ -62,7 +62,12 @@ The owner agreed on 8 December 2026 to test showcases, small teaching games and 
 
 - [ ] Bring the specifications that still say "The Craft" into line, starting with the [coverage map](specifications/craft-coverage.md) and [curriculum design](specifications/curriculum.md).
 - [ ] Plan the website change: navigation, the `craft` addresses and their redirects.
+- [ ] **Give the shared subjects a skill tree.** The skill-tree script reads only `platforms/<system>/skill-tree.toml` and has no links between trees. It needs a home for the shared tree, edges from a system's tree into it, and the website's reader to match. Start the tree with the languages course alone; add each existing module when it next gains checked stages, not all at once.
 - [ ] Brief The Business of Games: how games were made and sold, and finishing and releasing your own.
+
+## Proposal: show what changes between systems
+
+The owner suggested on 8 December 2026 that progress record which system a technique was learned on. A learner who arrives at a technique they have passed on another system could then be shown what differs here. The course patterns already hold that comparison in their "what changes by machine" columns, and shared technique ids say which ideas are the same. It is a proposal: nothing is designed or agreed. It must keep progress in the learner's browser, and exported progress files must still load.
 
 ## Pilot courses on the Spectrum
 
