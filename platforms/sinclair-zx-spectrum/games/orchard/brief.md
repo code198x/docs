@@ -90,13 +90,13 @@ Inspected:
 - the NES [Orchard brief](../../../nintendo-entertainment-system/games/orchard/brief.md), agreed
 - the [Garage Door brief](../garage-door/brief.md), agreed for now
 - the brief for [Meteor Storm](../meteor-storm/brief.md), published and retiring
-- the lineup plan's line for Hoard, the first BASIC game, agreed with no brief yet
+- the brief for Jam Jar, which the owner has agreed as the first BASIC game in place of Hoard; it is not yet merged, so it is not linked here
 
 How they compare:
 - **NES Orchard** is the same game by design. This is a deliberate revisit for a stated teaching purpose: a small first game, and a pair of implementations to compare across systems.
 - **Garage Door** is a bat-and-ball game about aiming. Orchard has nothing to aim.
 - **Meteor Storm** shares things falling, but there they are all to be dodged.
-- **Hoard** also has the player carry what they gather to a safe place. It is in BASIC, with a dragon and scattered gold, and nothing falls. The two first games would share that idea, which a reader taking both tracks will notice.
+- **Jam Jar** has the player steer a jar to fireflies that drift about a dark garden, choosing between the near one, the bright one and the one about to go out. Both first games fill a container and ask which thing to chase next. They differ in what the choice costs: Jam Jar's is a firefly's fading light against the distance, and Orchard's is the trip to the cart and the risk of a rotten catch. A reader taking both tracks will notice the likeness.
 
 ## Learning and connections
 
