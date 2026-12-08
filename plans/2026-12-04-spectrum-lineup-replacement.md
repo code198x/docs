@@ -1,6 +1,6 @@
 # Replace the Spectrum lineup
 
-Status: agreed 2026-12-04; amended 2026-12-07 (decision 5). Steps 1 to 3 are done. Next: step 4, Garage Door's prototype.
+Status: agreed 2026-12-04; amended 2026-12-07 (decision 5). Steps 1 to 3 are done. On 8 December 2026 the owner put Orchard first on the assembly track (decision 3). Next: Orchard's brief.
 
 ## Why
 
@@ -134,11 +134,13 @@ These techniques aren't in the tree yet, and the new tracks teach them:
 
 1. **Replace the lineup.** *Agreed 2026-12-04.*
 2. **Published games stay until replaced.** Agreed already for the BASIC rewrite, and carried over.
-3. **The first games are Garage Door, then Hoard.** *Agreed 2026-12-04.*
+3. **The first games are Orchard, then Hoard.** *Agreed 2026-12-04 with Garage Door first; the owner changed the first assembly game to Orchard on 2026-12-08.*
+   - Garage Door proved too large to come first: its brief has a seven-day week, a cat and dusk, assumes a sound course that is still a proposal, and takes over the frame interrupt. It stays on the core path and follows Orchard.
+   - Orchard reuses the design the NES track agreed on 1 December 2026, cut down to what a first game needs. It needs only Meet Assembly and the sprite course, and teaches pixel sprites and collision, which Garage Door no longer introduces.
    - They begin the two classic tracks, so the replacement shows first where learners arrive.
-   - Garage Door is the root of the assembly tree: 17 productions build on what it teaches. Every later BASIC game builds on Hoard's loop.
+   - Orchard and Garage Door together are the root of the assembly tree: 17 productions build on what they teach. Every later BASIC game builds on Hoard's loop.
    - Both are small, so a full game at the new bar can be proved quickly.
-   - Garage Door goes first because the agreed sprite course already feeds it. It replaces Meteor Storm as the first assembly game, and Hoard replaces Bright Spark as the first BASIC game.
+   - The agreed sprite course feeds Orchard, which replaces Meteor Storm as the first assembly game, and Hoard replaces Bright Spark as the first BASIC game.
 4. **A replaced game can come back.** *Agreed 2026-12-04.* Meteor Storm in particular may still be a good game. A replaced game can return later on its merits, judged against the four tests like any new concept, and placed where the tree allows.
 
 5. **Jam Jar replaces Hoard as the first BASIC game.** *Decided by the owner 2026-12-07*, amending decision 3 for the BASIC track. Garage Door remains the first assembly game.
@@ -172,5 +174,5 @@ Good games first: each game's play is prototyped and played natively before its 
 
 - **Losing loved material.** Sixteen published games and their lessons, including Meteor Storm's 36 lessons, will retire. Each needs a redirect and a replacement in place before it goes.
 - **Scope.** The classic tracks hold 32 games, plus tools, a demo and courses. The core path and one game at a time keep the work bounded.
-- **The course pilot is mid-build.** The sprite course must keep feeding a game the track has. Garage Door going first keeps it fed.
+- **The course pilot is mid-build.** The sprite course must keep feeding a game the track has. Orchard going first keeps it fed.
 - **Concepts aren't proven.** Every premise still needs its central decisions playtested. A game that fails in play is reworked or cut, and the tree check is rerun.

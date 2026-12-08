@@ -19,7 +19,7 @@ Continuous movement, velocity, gravity, jumps, physics and steering.
 | BASIC velocity and gravity | Sinclair BASIC | BASIC keyboard polling | Snow Day |
 | BASIC rectangle contact | Sinclair BASIC | BASIC keyboard polling | Snow Day |
 | BASIC heading and velocity | Sinclair BASIC | BASIC velocity and gravity | Snow Day |
-| Collision | Z80 assembly | Pixel sprites, Keyboard input | Garage Door |
+| Collision | Z80 assembly | Pixel sprites, Keyboard input | Orchard |
 | Fixed point motion | Z80 assembly | Collision, Fixed point numbers | Starlings |
 | Formations | Z80 assembly | Object pools, Collision | Starlings |
 | Projectiles | Z80 assembly | Object pools, Collision | Skyliner |
@@ -43,7 +43,7 @@ Characters, pixels, sprites, masks, colour limits, scrolling, layers, projection
 | BASIC rotating vector art | Sinclair BASIC | BASIC pixel coordinates | *open slot* |
 | BASIC drawn titles | Sinclair BASIC | BASIC custom characters | Characters of Your Own |
 | Screen bytes | Z80 assembly | Z80 registers memory | Meet Assembly, Meet Assembly, rewritten |
-| Pixel sprites | Z80 assembly | Screen bytes | Garage Door |
+| Pixel sprites | Z80 assembly | Screen bytes | Orchard |
 | Sprite bytes | Z80 assembly |  | A sprite the Spectrum can show |
 | Attribute art | Z80 assembly | Sprite bytes | A sprite the Spectrum can show |
 | Sprite masks | Z80 assembly | Sprite bytes | A sprite the Spectrum can show |
@@ -411,7 +411,7 @@ Retiring: Bright Spark, Volley, Touchdown, Sonar, Crates, Locksmith, Three in a 
 
 ### Z80 assembly
 
-Meet Assembly and Meteor Storm are published. On 4 December 2026 the owner replaced the lineup with a track designed from nothing, under the [lineup plan](../../plans/2026-12-04-spectrum-lineup-replacement.md). Meteor Storm stays until Garage Door, the first new game, replaces it. The core path is Garage Door, Starlings, Outer Hull, Firedamp, Spoil, Sighting, Riposte, Pothole and Free Trade; the other games form the Physics, Speed and Minds branches, and the Metal branch holds the timing and tape courses and the Clash demo. New games are chosen for being worth playing and introduce only what their play needs; supporting machinery goes to courses, and each game is agreed through a brief. Post-period enhancements join classic productions where they change what a program can do.
+Meet Assembly and Meteor Storm are published. On 4 December 2026 the owner replaced the lineup with a track designed from nothing, under the [lineup plan](../../plans/2026-12-04-spectrum-lineup-replacement.md). Meteor Storm stays until Orchard, the first new game, replaces it. The core path is Orchard, Garage Door, Starlings, Outer Hull, Firedamp, Spoil, Sighting, Riposte, Pothole and Free Trade; the other games form the Physics, Speed and Minds branches, and the Metal branch holds the timing and tape courses and the Clash demo. New games are chosen for being worth playing and introduce only what their play needs; supporting machinery goes to courses, and each game is agreed through a brief. Post-period enhancements join classic productions where they change what a program can do.
 
 Detail: [assembly/track.md](assembly/track.md)
 
@@ -421,6 +421,7 @@ flowchart TD
   assembly_meet_assembly_rewritten["Meet Assembly, rewritten"]
   assembly_sprites[["A sprite the Spectrum can show"]]
   assembly_beeper_sounds[["Beeper Sounds"]]
+  assembly_orchard["Orchard"]
   assembly_garage_door["Garage Door"]
   assembly_numbers_without_decimals[["Numbers Without Decimals"]]
   assembly_chance[["Chance"]]
@@ -450,18 +451,21 @@ flowchart TD
   assembly_tape[["Tape"]]
   assembly_free_trade["Free Trade"]
   assembly_meet_assembly -.-> assembly_beeper_sounds
+  assembly_meet_assembly --> assembly_orchard
+  assembly_sprites --> assembly_orchard
+  assembly_orchard --> assembly_garage_door
   assembly_meet_assembly --> assembly_garage_door
   assembly_sprites --> assembly_garage_door
   assembly_beeper_sounds --> assembly_garage_door
   assembly_meet_assembly -.-> assembly_numbers_without_decimals
   assembly_meet_assembly -.-> assembly_chance
   assembly_meet_assembly -.-> assembly_starlings
-  assembly_garage_door -.-> assembly_starlings
+  assembly_orchard -.-> assembly_starlings
   assembly_numbers_without_decimals -.-> assembly_starlings
   assembly_sprites --> assembly_animation
   assembly_animation --> assembly_outer_hull
   assembly_meet_assembly -.-> assembly_outer_hull
-  assembly_garage_door -.-> assembly_outer_hull
+  assembly_orchard -.-> assembly_outer_hull
   assembly_outer_hull -.-> assembly_firedamp
   assembly_garage_door -.-> assembly_frame_budget
   assembly_outer_hull -.-> assembly_spoil
@@ -490,7 +494,7 @@ flowchart TD
   assembly_garage_door -.-> assembly_the_128k
   assembly_beeper_sounds -.-> assembly_the_128k
   assembly_starlings -.-> assembly_skyliner
-  assembly_garage_door -.-> assembly_skyliner
+  assembly_orchard -.-> assembly_skyliner
   assembly_spoil -.-> assembly_skyliner
   assembly_outer_hull -.-> assembly_skyliner
   assembly_the_128k -.-> assembly_skyliner
@@ -523,12 +527,13 @@ flowchart TD
 | Meet Assembly, rewritten | teaching | Proposal | Where the data lives, Drawing the screen, Input, Time and coordination, The system underneath |  | Z80 registers memory, Screen bytes, Keyboard input, Frame interrupts, ROM routines, Debugging with evidence |
 | A sprite the Spectrum can show | course | Agreed | Drawing the screen |  | Sprite bytes, Attribute art, Sprite masks |
 | Beeper Sounds | course | Proposal | Sound | Meet Assembly (derived) | Beeper effects, Beeper title tune |
-| Garage Door | game | Agreed | Drawing the screen, Moving in real time, Time and coordination, Numbers, Beyond the machine | Meet Assembly, A sprite the Spectrum can show, Beeper Sounds | Pixel sprites, Collision, Frame clock, Drawing budgets, Decimal scores, Loading screen |
+| Orchard | game | Agreed | Drawing the screen, Moving in real time | Meet Assembly, A sprite the Spectrum can show | Pixel sprites, Collision |
+| Garage Door | game | Agreed | Time and coordination, Numbers, Beyond the machine | Orchard, Meet Assembly, A sprite the Spectrum can show, Beeper Sounds | Frame clock, Drawing budgets, Decimal scores, Loading screen |
 | Numbers Without Decimals | course | Proposal | Numbers | Meet Assembly (derived) | Fixed point numbers, Multiplying and dividing |
 | Chance | course | Proposal | Numbers | Meet Assembly (derived) | Fair random generator |
-| Starlings | game | Proposal | Where the data lives, Moving in real time | Meet Assembly (derived), Garage Door (derived), Numbers Without Decimals (derived) | Object pools, Formations, Fixed point motion |
+| Starlings | game | Proposal | Where the data lives, Moving in real time | Meet Assembly (derived), Orchard (derived), Numbers Without Decimals (derived) | Object pools, Formations, Fixed point motion |
 | Animating a sprite | course | Proposal | Drawing the screen | A sprite the Spectrum can show | Sprite sheets, Sprite animation |
-| Outer Hull | game | Proposal | Drawing the screen, Input, Interfaces | Animating a sprite, Meet Assembly (derived), Garage Door (derived) | Tile maps, Masked sprites, Attribute clash handling, Joystick interfaces, Menus and options |
+| Outer Hull | game | Proposal | Drawing the screen, Input, Interfaces | Animating a sprite, Meet Assembly (derived), Orchard (derived) | Tile maps, Masked sprites, Attribute clash handling, Joystick interfaces, Menus and options |
 | Firedamp | game | Proposal | Reading a world | Outer Hull (derived) | World data, Persistent state |
 | The Frame Budget | course | Proposal | Time and coordination | Garage Door (derived) | Frame budget profiling |
 | Spoil | game | Proposal | Drawing the screen, Beyond the machine | Outer Hull (derived), The Frame Budget (derived), Firedamp (derived), Meet Assembly, rewritten (derived) | Dirty rectangles, Back buffer, Tape save |
@@ -541,7 +546,7 @@ flowchart TD
 | Survey | game | Proposal | Numbers, Drawing the screen, Words and text | Salvage (derived), Numbers Without Decimals (derived), Meet Assembly (derived) | Fixed point trigonometry, Clipping, Printing text |
 | Monsoon | game | Proposal | Minds, Beyond the machine | Meet Assembly (derived), Firedamp (derived) | Move generation, Minimax, Alpha beta pruning, Turn agreement, Resuming a match |
 | The 128K | course | Proposal | Where the data lives, Sound | Meet Assembly (derived), Garage Door (derived), Beeper Sounds (derived) | 128K paging, AY music on interrupts |
-| Skyliner | game | Proposal | Moving in real time, Drawing the screen | Starlings (derived), Garage Door (derived), Spoil (derived), Outer Hull (derived), The 128K (derived) | Projectiles, Software scrolling, Shadow screen double buffering |
+| Skyliner | game | Proposal | Moving in real time, Drawing the screen | Starlings (derived), Orchard (derived), Spoil (derived), Outer Hull (derived), The 128K (derived) | Projectiles, Software scrolling, Shadow screen double buffering |
 | The Gryphon | game | Proposal | Drawing the screen | Riposte (derived) | Stack blits |
 | Alpine Post | game | Proposal | Drawing the screen, Sound | Riposte (derived), Skyliner (derived), The 128K (derived) | Sprite scaling tables, Pseudo 3D road, Enhanced sound arrangement |
 | Pothole | game | Proposal | Reading a world | Firedamp (derived), The 128K (derived), Chance (derived) | Paged large maps, Procedural worlds |
@@ -557,7 +562,8 @@ Notes:
 - **Meet Assembly, rewritten**: The opening course rewritten so it sets up exactly what Garage Door needs: machine code, binary and hex, registers and memory, flags and jumps, DJNZ, the stack, addressing modes, the screen, the keyboard, HALT, ROM routines and debugging with evidence.
 - **A sprite the Spectrum can show**: Asset course, agreed on 3 December 2026 for the course pilot. Six stages take supplied art from bytes through the one-ink-one-paper cell rule, imported PNGs and masks to a masked sprite on the page's Spectrum. It is designed around its techniques, not one game. Garage Door is the first game it feeds. Runs on: 48K. [Proposal](courses/sprites/brief.md).
 - **Beeper Sounds**: Asset course: beeper effects and a title tune.
-- **Garage Door**: On the core path. Agreed on 4 December 2026 as the first new assembly game under the [lineup plan](../../plans/2026-12-04-spectrum-lineup-replacement.md). Its brief is agreed for now. A tennis ball against chalk targets on a garage door, with the house windows just above. [Proposal](games/garage-door/brief.md).
+- **Orchard**: The first new assembly game, chosen by the owner on 8 December 2026 in place of Garage Door. A small teaching game: fruit falls from a tree, and the player catches it in a basket and banks it at a cart. Its design is reused from the NES track's [Orchard](../nintendo-entertainment-system/games/orchard/brief.md), cut down to what a first game needs. Its Spectrum brief is not written yet.
+- **Garage Door**: On the core path. Agreed on 4 December 2026 under the [lineup plan](../../plans/2026-12-04-spectrum-lineup-replacement.md), then as its first game; since 8 December 2026 it follows Orchard. Its brief is agreed for now and still claims pixel sprites and collision, which Orchard now teaches. A tennis ball against chalk targets on a garage door, with the house windows just above. [Proposal](games/garage-door/brief.md).
 - **Numbers Without Decimals**: Machine course: fixed-point numbers, multiplying and dividing.
 - **Chance**: Machine course: a fair random generator.
 - **Starlings**: On the core path. A bird scarer drives a murmuration off a ripening field.
