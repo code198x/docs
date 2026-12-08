@@ -213,7 +213,7 @@ The user agreed to broaden Maths for Games around geometry, trigonometry, vector
 
 Continue shared-subject development. Each published Spectrum game's brief, lesson brief and implementation record, in the [games folder](platforms/sinclair-zx-spectrum/games/), keeps the evidence of what it is and how it was approved.
 
-The website catalogues, lesson files, sample sources and Git establish what exists. A plan is not an implementation, a catalogue entry is not execution proof, and a future subject is not an authored module. The October 2026 launch target and four initial system on-ramps remain planning context, not evidence of completion or a boundary on the curriculum's purpose.
+The website catalogues, lesson files, sample sources and Git establish what exists. A plan is not an implementation, a catalogue entry is not execution proof, and a future subject is not an authored module. The four system on-ramps Code198x launched with are where the curriculum started, not a boundary on its purpose.
 
 This charter is the current Code198x direction under the family [Principles](PRINCIPLES.md). Specifications explain how to apply it. When intent changes, edit the relevant current document and explain why in the pull request; do not maintain a competing policy or a chain of amendment banners. Git preserves prior decisions. Narrow technical specifications and game briefs must identify their status and cannot silently override this charter.
 
