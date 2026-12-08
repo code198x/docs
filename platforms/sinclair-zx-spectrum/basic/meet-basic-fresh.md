@@ -57,11 +57,13 @@ Bust honours a traditional dice game, also known as Pig, which is in the public 
 
 ## The first game
 
-The first game is **Jam Jar**: a summer evening in the garden with a jam jar. Fireflies drift at random, and each glows brighter, worth more, just before it fades, so every moment is a choice between the nearest, the brightest and the one about to go out. A week of evenings brings more fireflies, shorter glows and a jar that holds only so many.
+The first game is **Jam Jar**, whose [brief](../games/jam-jar/brief.md) the owner agreed on 8 December 2026. It's a hot summer night and the player's little sister can't sleep: the player fills a jam jar with firefly light before dark, over a ten-night holiday that needs seven good nights. Fireflies glow green, then yellow, then flash before they go out, and brighter ones are worth more, so every moment is a choice between the nearest, the brightest and the one about to go out. They shy away from the jar, the sky darkens as the clock, and a moon waxes across the holiday.
 
-It follows Meet BASIC directly and builds on Keep Moving's loop. Its one new idea is **many of the same thing**: several fireflies, each with its own position and glow timer, need arrays (`DIM`), and fireflies give arrays as natural a reason to exist as a reader could meet. The garden is dark paper and each glow is `BRIGHT` and `FLASH` on its firefly's cell, so colour is game state from the first evening.
+It follows Meet BASIC directly and builds on Keep Moving's loop. Its main new idea is **many of the same thing**: five fireflies, each with its own position and glow, need arrays (`DIM`), served one per pass because BASIC can't update them all each time. The garden is dark paper and each glow is its cell's colour, so colour is game state from the first night.
 
 Its decision is prioritisation (which one next), not push-your-luck, so it does not repeat Bust's decision. Its catalogue entry records the candidates considered (Lantern, Kite and Jam Jar) and the checks behind the choice.
+
+The [course brief](../courses/meet-basic/brief.md) turns this design into checked stages and proposes two moves from Jam Jar into Keep Moving: a comparison worth 1 or 0, and waiting for a key properly.
 
 ## Decisions so far
 

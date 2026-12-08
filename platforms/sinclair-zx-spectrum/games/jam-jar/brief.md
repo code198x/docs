@@ -60,18 +60,17 @@ Jam Jar is a deliberate revisit of Jarful's setting in Sinclair BASIC, with a di
 
 ## Learning and connections
 
-**Assumed, from Meet BASIC (fresh proposal):** keyword entry, `PRINT AT`, `INK`, `PAPER`, `BRIGHT`, `FLASH`, `LET`, `IF`, `GO TO`, `GO SUB`, `FOR…NEXT`, `RND`, `BEEP`, `INKEY$` and the update loop from Keep Moving.
+**Assumed, from Meet BASIC (fresh proposal):** keyword entry, `PRINT AT`, `INK`, `PAPER`, `BRIGHT`, `FLASH`, `LET`, `IF`, `GO TO`, `GO SUB`, `FOR…NEXT`, `RND`, `BEEP`, `INKEY$` and the update loop from Keep Moving; block graphics with `CHR$` from Postcard; and, since the owner moved them on 8 December 2026, a comparison worth 1 or 0 and waiting for a key properly, from Keep Moving's last two stages ([course brief](../../courses/meet-basic/brief.md)).
 
 **Introduced:**
 - **Arrays** (`DIM`) as many of the same thing: each firefly's position, glow and drawn stage. This is the game's main new idea.
-- **A comparison is worth 1 or 0:** `(k$="p")` is 1 when true, so `px+(k$="p")-(k$="o")` moves the jar without an `IF`. Taught once, at stage 2, where the main loop's pace needs it, and used for the firefly's stage and colour. Elsewhere, where pace doesn't matter (the sky, the moon), the listing uses plain `IF` lines.
 - **Serving in turn:** one firefly per pass, because updating all of them each pass is too slow. Learners build the naive version first and feel it crawl.
 - **A countdown per object:** each glow counts down independently.
 - **Moving away from something:** `ABS` for how far, and `SGN` for which way, to pick the direction that takes a firefly further from the jar, and the sideways slip when a wall is in the way.
 - **Colour as state:** reading `ATTR` to tell an empty cell from a firefly.
 - **Score against a target,** with failure and retry.
 
-**Briefly, with local explanation:** making the busiest variables first, in one line, because Sinclair BASIC finds a variable by searching them in the order they were made (worth a fifth of the main loop's time here; BASIC at Speed explains it fully); `CHR$` for block graphics in the jar and the moon; the `FRAMES` system variable as a clock, with `PEEK`, its three bytes and why it is read twice; a pause that leaves out the time paused; and why `PAUSE 0` must not follow `INKEY$` polling (the bug the prototype found).
+**Briefly, with local explanation:** making the busiest variables first, in one line, because Sinclair BASIC finds a variable by searching them in the order they were made (worth a fifth of the main loop's time here; BASIC at Speed explains it fully); `CHR$` for block graphics in the jar and the moon; the `FRAMES` system variable as a clock, with `PEEK`, its three bytes and why it is read twice; a pause that leaves out the time paused; and a reminder, where the night's end waits for a key, of why Meet BASIC waits for a release before a press.
 
 **Tree techniques** (in the [skill tree](../../curriculum.md) since 7 December 2026): BASIC score and retry, taken over from Hoard, and two techniques proposed with Jam Jar, BASIC object arrays and BASIC serving in turn. Of Hoard's other techniques, the game loop and keyboard polling moved to Meet BASIC, rewritten, and map collision to Two Moons, as the owner agreed. **Pedagogy note:** `DIM`, `ATTR` and `FRAMES` were taught by later courses (Keeping Data, Colour as Data, BASIC at Speed). Those courses must be reshaped so they build on Jam Jar rather than repeat it.
 
@@ -95,7 +94,7 @@ Runtime: a stock 48K Spectrum in Sinclair BASIC, keyboard only, loading from tap
 | Stage | Playable or inspectable result | New idea and local explanation | Changes to code/data/assets | How to check it |
 |---|---|---|---|---|
 | 1 | The story, then the garden at dusk with the jar's gauge | Recap: `PRINT AT` and colour; block graphics with `CHR$` | Story screen; scenery | Capture matches the layout table |
-| 2 | The jar moves round the garden | Recap: Keep Moving's loop; bounds; a comparison is worth 1 or 0 | Jar movement | Scripted keys move the jar each way and stop it at every edge |
+| 2 | The jar moves round the garden | Recap: Keep Moving's loop and bounds, and a comparison worth 1 or 0 | Jar movement | Scripted keys move the jar each way and stop it at every edge |
 | 3 | One firefly glows and goes out | A countdown; stages from the countdown | One firefly in plain variables | Scripted run shows green, yellow and flashing, then a new firefly |
 | 4 | Five fireflies, all updated every pass, and it crawls | Arrays: `DIM` for many of the same thing | Arrays; a loop over all five | Measured frames a pass with five (to measure; three cost about 25); the learner sees the jar slow |
 | 5 | Five fireflies served in turn, and the jar is lively again | Serving in turn: one per pass | Rotation index | Measured: about 14 frames a pass with five |
@@ -153,7 +152,7 @@ The [independent pass](design-stress-2026-12-08.md) of 8 December 2026. The owne
 | Finding | Answer |
 |---|---|
 | B1. A lost holiday keeps playing | The holiday ends as soon as seven good nights are out of reach, and that night's panel says "still awake" without "try again" (Rules). |
-| B2. Far more than one new idea | The owner's choice: teach "a comparison is worth 1 or 0" once at stage 2, and use plain `IF` lines where pace doesn't matter (the sky and the moon). `ABS` and `SGN` are introduced with shy fireflies. The development sequence gains stages for shyness and the pause, puts `ATTR` at stage 6 before its first use, and measures stage 4 with five fireflies (Learning; Runnable development sequence). |
+| B2. Far more than one new idea | The owner's choice: teach "a comparison is worth 1 or 0" once (at stage 2 at first; since 8 December 2026 in Meet BASIC's Keep Moving, which Jam Jar assumes), and use plain `IF` lines where pace doesn't matter (the sky and the moon). `ABS` and `SGN` are introduced with shy fireflies. The development sequence gains stages for shyness and the pause, puts `ATTR` at stage 6 before its first use, and measures stage 4 with five fireflies (Learning; Runnable development sequence). |
 | BL1. Idle full nights | The owner's choice: the night ends when the jar is full, with the stars and moon drawn before the panel (Rules). |
 | BL2. Held at a wall | The owner's choice: a cornered firefly slips sideways along the wall. A jar can still hold one in a corner, which is four cells of 513 (Rules). |
 | BL3. Shorter glows gave more light | The owner's choice: the rule is dropped, and glows start at 8 to 13 every night. Measured on prototype 3c over 23 full nights, a greedy player scored 28 to 52 (median 41), as before, so the targets stand ([prototype record](prototype.md#evidence)). |
