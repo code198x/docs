@@ -5,7 +5,7 @@
 | **Status** | Agreed, 3 December 2026. The owner chose its scope, editor, conversion, theme and stages one decision at a time (see [Decisions](#decisions)). |
 | **Strand** | Asset |
 | **Pattern** | The [sprite pattern](../../../../specifications/course.md#the-sprite-pattern), shared by every machine's sprite course. This is its first course; the stage ids are the pattern's. |
-| **Feeds** | Spectrum assembly games that draw sprites. Today these are [Garage Door](../../curriculum.md) (pixel sprites), agreed, and Outer Hull (masked sprites), a proposal, in the [new lineup](../../../../plans/2026-12-04-spectrum-lineup-replacement.md). The course is designed around its techniques, not either game, so it stands if the track's games change. |
+| **Feeds** | Spectrum assembly games that draw sprites. Today these are [Orchard](../../curriculum.md) (pixel sprites), agreed as the first game on 8 December 2026, Garage Door, agreed, and Outer Hull (masked sprites), a proposal, in the [new lineup](../../../../plans/2026-12-04-spectrum-lineup-replacement.md). The course is designed around its techniques, not either game, so it stands if the track's games change. |
 | **Assumes** | Nothing. A learner can take it before any assembly game. |
 | **Models** | 48K. Stage 6 runs on the page's 48K Spectrum; the other stages check the art itself, which is the same on every model. |
 | **Theme** | None. The pilot review compares this course with the themed paging course. |

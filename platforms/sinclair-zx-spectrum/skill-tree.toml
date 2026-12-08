@@ -58,7 +58,7 @@ note = "Meet BASIC and fifteen published games. On 4 December 2026 the owner rep
 id = "assembly"
 name = "Z80 assembly"
 owner = "assembly/track.md"
-note = "Meet Assembly and Meteor Storm are published. On 4 December 2026 the owner replaced the lineup with a track designed from nothing, under the [lineup plan](../../plans/2026-12-04-spectrum-lineup-replacement.md). Meteor Storm stays until Garage Door, the first new game, replaces it. The core path is Garage Door, Starlings, Outer Hull, Firedamp, Spoil, Sighting, Riposte, Pothole and Free Trade; the other games form the Physics, Speed and Minds branches, and the Metal branch holds the timing and tape courses and the Clash demo. New games are chosen for being worth playing and introduce only what their play needs; supporting machinery goes to courses, and each game is agreed through a brief. Post-period enhancements join classic productions where they change what a program can do."
+note = "Meet Assembly and Meteor Storm are published. On 4 December 2026 the owner replaced the lineup with a track designed from nothing, under the [lineup plan](../../plans/2026-12-04-spectrum-lineup-replacement.md). Meteor Storm stays until Orchard, the first new game, replaces it. The core path is Orchard, Garage Door, Starlings, Outer Hull, Firedamp, Spoil, Sighting, Riposte, Pothole and Free Trade; the other games form the Physics, Speed and Minds branches, and the Metal branch holds the timing and tape courses and the Clash demo. New games are chosen for being worth playing and introduce only what their play needs; supporting machinery goes to courses, and each game is agreed through a brief. Post-period enhancements join classic productions where they change what a program can do."
 
 [[track]]
 id = "next-basic"
@@ -1443,15 +1443,25 @@ introduces = ["beeper-effects", "beeper-title-tune"]
 note = "Asset course: beeper effects and a title tune."
 
 [[production]]
+id = "assembly/orchard"
+name = "Orchard"
+kind = "game"
+track = "assembly"
+status = "agreed"
+introduces = ["pixel-sprites", "collision"]
+after = [{ production = "assembly/meet-assembly", thread = "Where the data lives", why = "use the registers, screen bytes, keyboard and frame clock Meet Assembly teaches" }, { production = "assembly/sprites", thread = "Drawing the screen", why = "draw the basket and fruit from the sprite bytes the sprite course teaches" }]
+note = "The first new assembly game, chosen by the owner on 8 December 2026 in place of Garage Door. A small teaching game: fruit falls from a tree, and the player catches it in a basket and banks it at a cart. Its design is reused from the NES track's [Orchard](../nintendo-entertainment-system/games/orchard/brief.md), cut down to what a first game needs. Its Spectrum brief is not written yet."
+
+[[production]]
 id = "assembly/garage-door"
 name = "Garage Door"
 kind = "game"
 track = "assembly"
 status = "agreed"
 proposal = "games/garage-door/brief.md"
-introduces = ["pixel-sprites", "collision", "frame-clock", "drawing-budgets", "decimal-scores", "loading-screen"]
-after = [{ production = "assembly/meet-assembly", thread = "Where the data lives", why = "use the registers, screen bytes, keyboard and frame interrupt Meet Assembly teaches" }, { production = "assembly/sprites", thread = "Drawing the screen", why = "draw the ball, kid and cat from the sprite bytes the sprite course teaches" }, { production = "assembly/beeper-sounds", thread = "Sound", why = "play the racket, ring and window sounds the beeper course teaches" }]
-note = "On the core path. Agreed on 4 December 2026 as the first new assembly game under the [lineup plan](../../plans/2026-12-04-spectrum-lineup-replacement.md). Its brief is agreed for now. A tennis ball against chalk targets on a garage door, with the house windows just above."
+introduces = ["frame-clock", "drawing-budgets", "decimal-scores", "loading-screen"]
+after = [{ production = "assembly/orchard", thread = "Moving in real time", why = "build on the pixel sprites and collision Orchard teaches" }, { production = "assembly/meet-assembly", thread = "Where the data lives", why = "use the registers, screen bytes, keyboard and frame interrupt Meet Assembly teaches" }, { production = "assembly/sprites", thread = "Drawing the screen", why = "draw the ball, kid and cat from the sprite bytes the sprite course teaches" }, { production = "assembly/beeper-sounds", thread = "Sound", why = "play the racket, ring and window sounds the beeper course teaches" }]
+note = "On the core path. Agreed on 4 December 2026 under the [lineup plan](../../plans/2026-12-04-spectrum-lineup-replacement.md), then as its first game; since 8 December 2026 it follows Orchard. Its brief is agreed for now and still claims pixel sprites and collision, which Orchard now teaches. A tennis ball against chalk targets on a garage door, with the house windows just above."
 
 [[production]]
 id = "assembly/numbers-without-decimals"
