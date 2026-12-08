@@ -4,7 +4,7 @@ Format: [Game brief](../../../../specifications/brief.md)
 
 | | |
 |---|---|
-| **Status** | Proposal, 8 December 2026. The owner chose Orchard as the first new assembly game that day, and agreed the cuts from the NES version listed under [What changes from the NES game](#what-changes-from-the-nes-game). A [design stress pass](design-stress-2026-12-08.md) attacked the first draft, and this revision answers every finding it marked as gating the prototype (see [Answers to the stress pass](#answers-to-the-stress-pass)). The owner agreed the answers to its three largest findings. An independent pass is still owed, and nothing is built. |
+| **Status** | Proposal, 8 December 2026. The owner chose Orchard as the first new assembly game that day, and agreed the cuts from the NES version listed under [What changes from the NES game](#what-changes-from-the-nes-game). A [design stress pass](design-stress-2026-12-08.md) attacked the first draft, and this revision answers every finding it marked as gating the prototype (see [Answers to the stress pass](#answers-to-the-stress-pass)). The owner agreed the answers to its three largest findings. An [independent pass](design-stress-2026-12-08-independent.md) then attacked this revision and found that three of those answers don't hold. Its findings are not yet answered here, so the rules below are due another revision. Nothing is built. |
 | **System / track** | ZX Spectrum / Z80 assembly |
 | **Position** | The first game after Meet Assembly, on the assembly track's core path. Garage Door follows. The [skill tree](../../curriculum.md) sets the order. |
 | **Target** | 48K Spectrum and every later model. Keyboard. Loads from tape. |
