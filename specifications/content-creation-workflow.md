@@ -30,6 +30,8 @@ Write units to [the unit specification](unit.md). Explain both mechanism and pur
 
 Validate changes with the actual build/load path. Exercise boundaries, unusual input and regressions. Inspect pictures and motion, listen to audio, and check the design in play. Where behaviour surprises, consider code, emulator, hardware-variant and documentation faults as hypotheses.
 
+The owner's two stops are the specification and the played endpoint. After those, authoring, captures and checks proceed without waiting. The owner reads the first unit of each production for voice, and the rest only by choice.
+
 Record proposed design, source-checked facts, successful builds, execution observations and hardware observations separately. Include versions, model, initial state and input sequence sufficient to repeat a result. Neither compilation nor emulator accuracy claims guarantee original-hardware compatibility.
 
 ## 5. Integrate and finish

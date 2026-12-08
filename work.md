@@ -44,6 +44,26 @@ The owner agreed the [C64 skill tree](plans/2026-12-01-c64-skill-tree.md) on 1 D
 - [ ] **Rewrite the C64 BASIC course** to its [agreed plan](plans/2026-12-01-c64-basic-rewrite.md): a rewritten Meet C64 BASIC and eight games (Darts, Penalty shoot-out, Artillery duel, Fishing, Pipeline, Trader, Lift operator, Rhythm). Start with Rhythm's feasibility prototype; Reflex and Quizmaster retire. Give each stage of the rewritten Meet C64 BASIC a clear finish a check can test; its checked stages arrive with the BASIC checker ([course pilot](plans/2026-12-01-course-pilot.md), step 4b), and the rewrite doesn't wait for it.
 - [ ] **A Commodore 128 skill tree,** as its own system, agreed in principle on 1 December 2026.
 
+## Test the showcase shape with one Spectrum slice
+
+The owner agreed on 8 December 2026 to test showcases, small teaching games and courses with one finished slice before the rest of the Spectrum lineup or the other systems' rebuilds follow ([PROJECT.md](PROJECT.md#current-work-and-authority)). The items below under "Pilot courses" and "Replace the Spectrum lineup" that belong to the slice come first.
+
+- [ ] **Languages course** in Foundations, drawn from the first part of From Source to Silicon: machine code, assembly, BASIC, FORTH, AMOS, Blitz and C. Needs a brief.
+- [ ] **Meet Assembly,** revised to assume it and to lead into Garage Door.
+- [ ] **A sprite the Spectrum can show,** the asset course, to be re-evaluated along the way.
+- [ ] **Garage Door,** the teaching game.
+- [ ] **Animating a sprite,** the second course.
+- [ ] **Outer Hull,** the showcase: brief and art board first. A working choice.
+- [ ] **Owner playtest** of the whole slice, then decide the shape.
+
+## Rename the shared subjects
+
+"The Craft" is retired in favour of Game Design and Art and Sound, and The Business of Games is a new subject ([PROJECT.md](PROJECT.md#a-connected-curriculum)).
+
+- [ ] Bring the specifications that still say "The Craft" into line, starting with the [coverage map](specifications/craft-coverage.md) and [curriculum design](specifications/curriculum.md).
+- [ ] Plan the website change: navigation, the `craft` addresses and their redirects.
+- [ ] Brief The Business of Games: how games were made and sold, and finishing and releasing your own.
+
 ## Pilot courses on the Spectrum
 
 The owner agreed on 1 December 2026 that games are the spine of a track and short courses sit between them, in three strands: machine, asset and design. Every stage of a course ends in a challenge checked in the browser ([PROJECT.md](PROJECT.md#entry-and-progression)). The Spectrum pilots two courses before they spread.
@@ -213,4 +233,4 @@ Vault reviews keep turning up period games and tools whose original source has s
 
 ## Shared subjects
 
-The seven Craft modules are Maths for Games, Game Feel, Game AI, Game Design, Game Data and Algorithms, Graphics and Animation, and Sound and Music; the [coverage map](specifications/craft-coverage.md) owns their responsibilities. Maths for Games has eleven published lessons, and Game Feel four published lessons awaiting review (R5). After that review, Game Design then Game AI are the next shared-subject priorities. Other modules have agreed homes, not authored sequences.
+The seven modules agreed under the former Craft name are Maths for Games, Game Feel, Game AI, Game Design, Game Data and Algorithms, Graphics and Animation, and Sound and Music; the [coverage map](specifications/craft-coverage.md) owns their responsibilities. Maths for Games has eleven published lessons, and Game Feel four published lessons awaiting review (R5). After that review, Game Design then Game AI are the next shared-subject priorities. Other modules have agreed homes, not authored sequences.
