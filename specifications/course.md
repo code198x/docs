@@ -109,6 +109,19 @@ A course's brief lives at `platforms/<system>/courses/<slug>/brief.md` and recor
 
 The course is a production of kind `course` in the system's skill tree. It introduces techniques like any other production, and the games it feeds point their `after` edges at it.
 
+## Where a course lives
+
+The owner decided on 8 December 2026 how courses fit the site's **system → track → module → unit** structure:
+
+- **A course is a module of kind `course`.** It sits in the track's ordered catalogue between the games, as [PROJECT.md](../PROJECT.md#entry-and-progression) describes, not in a separate courses section. An opening module, such as Meet BASIC, is the track's first course.
+- **One page per stage.** Each stage, about five minutes of work, has its own page with one live machine. Its explanation is authored MDX, like a unit's; its check, start program and fixtures stay under the website's `src/courses/<system>/<course>/<stage>/`.
+- **Stage pages are addressed by stage id,** not by number: `/systems/{system}/{track}/{course}/{stage}/`. The id is the one progress is stored under, so a stage's address survives reordering, and like the id it never changes once published.
+- **Arcs group an opening module's stages.** Meet BASIC's four projects are arcs inside one course, not four courses, and their stages live at `/systems/{system}/{track}/{course}/{arc}/{stage}/`. A short course has no arcs.
+- **The course index** lists the arcs and stages in order, shows each stage's state from the learner's stored progress (passed, shown, skipped or not started), and links the test-out route, where a learner takes the checks without the explanations.
+- **Games keep their units.** A game's units stay `unit-NN` pages, with ungated questions ([unit specification](unit.md#questions-and-feedback)); only courses have checked stages.
+
+The dev-only course-stage preview page proves the parts until the first course's pages exist; its course sections then move to them.
+
 ## Courses shared across machines
 
 Some skills exist on every machine, but with different rules on each. Sprites are the first of these. The owner decided on 3 December 2026 that such a skill is taught by a **pattern**, written once here, and a course for each machine that follows it:
