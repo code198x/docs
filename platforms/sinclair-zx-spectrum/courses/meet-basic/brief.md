@@ -46,10 +46,11 @@ The first thing typed changes the whole machine. The arc ends with a stored prog
 
 ### 2. `stored-lines`: lines, `RUN` and `LIST`
 
-- **Idea:** a line with a number is stored, not done; `RUN` does the lines in number order; typing a line with the same number replaces it.
-- **Challenge:** a supplied program prints a three-line verse in the wrong order, and one line has a spelling mistake. Fix it by retyping lines, not by moving text about.
-- **Check:** the screen's first three lines read the verse in order, spelled right.
-- **Wrong solutions:** order fixed but the mistake left; mistake fixed but two lines still swapped.
+- **Idea:** a line with a number is stored, not done; `RUN` does the lines in number order, which is why programs count in tens: there's room to put a line between two others. On the Spectrum itself a line is changed by typing it again with the same number, and the explanation has the learner try that on the stage's own Spectrum, through its typing line, without a check.
+- **Challenge:** a supplied two-line verse is missing its middle line and has a spelling mistake. Add the line between the other two and fix the spelling.
+- **Check:** the screen's first three lines read the verse in order, spelled right. Adding line 15 and renumbering 10, 20, 30 both pass.
+- **Wrong solutions:** the middle line added after the last (line 25); the line added but the mistake left; the mistake fixed but the line not added.
+- **Why not "type the line again" as the challenge:** the stage's editor is a text box holding the whole listing. It edits a line in place, refuses a repeated line number ("line 10 appears twice; edit its existing line"), and listings stay in `LIST` order, so replacing a line by its number can't be practised there. The owner found this in the first version of the stage on 8 December 2026.
 
 ### 3. `title-card`: a title card
 
