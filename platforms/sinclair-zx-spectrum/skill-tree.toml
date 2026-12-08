@@ -1420,7 +1420,7 @@ kind = "teaching"
 track = "assembly"
 status = "proposal"
 introduces = ["z80-registers-memory", "screen-bytes", "keyboard-input", "frame-interrupts", "rom-routines", "debugging-with-evidence"]
-note = "The opening course rewritten so it sets up exactly what Garage Door needs: machine code, binary and hex, registers and memory, flags and jumps, DJNZ, the stack, addressing modes, the screen, the keyboard, HALT, ROM routines and debugging with evidence."
+note = "On 8 December 2026 the owner agreed to revise the published lessons instead of rewriting them: trim lesson 1 to a recap of the languages course, add checked stages, add a lesson on ROM routines, and lead into Orchard. The earlier intent was a rewrite that set up exactly what Garage Door needs: machine code, binary and hex, registers and memory, flags and jumps, DJNZ, the stack, addressing modes, the screen, the keyboard, HALT, ROM routines and debugging with evidence."
 
 [[production]]
 id = "assembly/sprites"
@@ -1448,9 +1448,10 @@ name = "Orchard"
 kind = "game"
 track = "assembly"
 status = "agreed"
+proposal = "games/orchard/brief.md"
 introduces = ["pixel-sprites", "collision"]
 after = [{ production = "assembly/meet-assembly", thread = "Where the data lives", why = "use the registers, screen bytes, keyboard and frame clock Meet Assembly teaches" }, { production = "assembly/sprites", thread = "Drawing the screen", why = "draw the basket and fruit from the sprite bytes the sprite course teaches" }]
-note = "The first new assembly game, chosen by the owner on 8 December 2026 in place of Garage Door. A small teaching game: fruit falls from a tree, and the player catches it in a basket and banks it at a cart. Its design is reused from the NES track's [Orchard](../nintendo-entertainment-system/games/orchard/brief.md), cut down to what a first game needs. Its Spectrum brief is not written yet."
+note = "The first new assembly game, chosen by the owner on 8 December 2026 in place of Garage Door. A small teaching game: fruit falls from a tree, and the player catches it in a basket and banks it at a cart. Its design is reused from the NES track's [Orchard](../nintendo-entertainment-system/games/orchard/brief.md), cut down to what a first game needs. Its place is agreed; its [brief](games/orchard/brief.md) is a proposal."
 
 [[production]]
 id = "assembly/garage-door"
