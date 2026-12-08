@@ -1,0 +1,227 @@
+# Course brief: Meet BASIC
+
+| | |
+|---|---|
+| **Status** | Proposal, 8 December 2026, with the owner's answers to its open questions recorded the same day (see [Decisions](#decisions)). It turns the [fresh Meet BASIC design](../../basic/meet-basic-fresh.md) into checked stages, as the [course specification](../../../../specifications/course.md#opening-modules) asks of an opening module, and is step 6 of the [lineup plan](../../../../plans/2026-12-04-spectrum-lineup-replacement.md#work-in-order). |
+| **Kind** | The BASIC track's opening module: its first course. It keeps an opening module's own length and pace, so it has four short projects rather than four to eight stages, and each stage that ends in something the learner does ends in a check. |
+| **Feeds** | [Jam Jar](../../games/jam-jar/brief.md), agreed on 8 December 2026. Meet BASIC sets up exactly what Jam Jar assumes, and no more. |
+| **Assumes** | Nothing. A learner can start here with no programming. |
+| **Models** | 48K. Every check runs on the page's 48K Spectrum. |
+| **Theme** | None across the course. Each arc is a small project of its own: a title card, a postcard, a dice game and a walker. |
+| **Capabilities** | The BASIC checker on the website (course pilot step 4b): typed `INPUT` answers, screen text, attributes, border, variables and the stop report. Three more are needed; see [Capabilities](#capabilities). |
+
+## What it teaches
+
+A learner who finishes Meet BASIC can make, run, change, save and debug a small program that **draws a scene, takes a choice, makes a sound and keeps running**. In detail, it is everything Jam Jar's brief assumes:
+
+- keyword entry and the cursor modes, stored lines, `RUN`, `LIST`, editing a line, `SAVE` and `LOAD`;
+- `PRINT AT`, `INK`, `PAPER`, `BRIGHT`, `FLASH` and `CLS`, and the screen as 32 × 24 cells of one ink and one paper each;
+- block graphics, typed in graphics mode and printed by code with `CHR$`;
+- `LET`, numeric and string variables, `INPUT`, `IF…THEN` with `AND` and `OR`, `GO TO`, `FOR…NEXT`, `GO SUB` and `RETURN`;
+- `RND`, `RANDOMIZE` and `BEEP`;
+- `INKEY$` and the update loop: polling rather than waiting, erasing and redrawing, and keeping inside the screen;
+- **a comparison is worth 1 or 0,** so `BRIGHT (x=0)` lights a cell only at the edge. This moves here from Jam Jar's stage 2, where the [agreed brief](../../games/jam-jar/brief.md#learning-and-connections) introduced it, because Keep Moving's walker is the first place it earns its keep;
+- **waiting for a key properly:** wait for any held key to be let go, then for a press, with `INKEY$`. `PAUSE 0` returns at once if a key is already down, which the Jam Jar prototype found the hard way.
+
+Debugging runs through every arc: change a value, predict, look, narrow down. Alongside the checks, units use ungated `Question` blocks for prediction and tracing, as the [unit specification](../../../../specifications/unit.md#questions-and-feedback) describes.
+
+## How a stage works
+
+Each stage follows the [course specification](../../../../specifications/course.md#stages): what we are doing and why, a short explanation, a challenge that starts from supplied code, a check that reads the outcome (never the code), "Show me", and Move on. The listing sits beside an inline Spectrum, as the BASIC checker shows it.
+
+Checks run the learner's program for a stated number of frames and read what it left behind. Any correct program passes: a learner who writes four `IF` lines where the stage shows one expression still passes, because the outcome is the same. A wrong fixture names its expected words in its first line, `   1 REM expect: <words>`.
+
+Stage ids are stable once published.
+
+## Arc 1: Hello, Spectrum (`hello-spectrum`)
+
+The first thing typed changes the whole machine. The arc ends with a stored program that shows the learner's name as a colour title card, saved and loaded back.
+
+### 1. `colours-everywhere`: border, paper and ink
+
+- **Idea:** `BORDER`, `PAPER` and `INK` set colours by number, and `CLS` fills the screen with the paper colour. Typed straight in, they act at once.
+- **Challenge:** after trying them as commands, write a one-line program that makes the border blue and the whole screen yellow.
+- **Check:** after the program, the border is blue (1) and every cell's paper is yellow (6).
+- **Wrong solutions:** `PAPER 6` without `CLS` (only new text is yellow); border and paper swapped.
+
+### 2. `stored-lines`: lines, `RUN` and `LIST`
+
+- **Idea:** a line with a number is stored, not done; `RUN` does the lines in number order; typing a line with the same number replaces it.
+- **Challenge:** a supplied program prints a three-line verse in the wrong order, and one line has a spelling mistake. Fix it by retyping lines, not by moving text about.
+- **Check:** the screen's first three lines read the verse in order, spelled right.
+- **Wrong solutions:** order fixed but the mistake left; mistake fixed but two lines still swapped.
+
+### 3. `title-card`: a title card
+
+- **Idea:** `PRINT` can carry its own `INK`, `PAPER` and `BRIGHT` for just that text, and a string goes in quotes.
+- **Challenge:** print your name on a coloured band across the top of the screen, with a different ink and paper from the rest of the screen.
+- **Check:** some text in rows 0 to 3, every cell of it with an ink and paper different from each other and from the screen's own paper. The name itself is the learner's, so the check doesn't read it.
+- **Wrong solutions:** the name in the screen's normal colours; ink the same as paper (invisible text).
+
+### 4. `keep-it`: saving and loading
+
+- **Idea:** `SAVE "card"` writes the program to tape; `LOAD ""` brings it back after a reset. A saved program is not an emulator snapshot.
+- **Challenge:** save the title card, reset the Spectrum, load it and run it.
+- **Check:** needs tape saving on the page's Spectrum ([Capabilities](#capabilities)). Until then the stage is done in the documented emulator, with the reopened program as the evidence, and counts as passed when the learner says it loaded.
+
+## Arc 2: Postcard (`postcard`)
+
+A harbour at night in characters: a moon, boats, a lit window that flashes, and a row of waves drawn by a loop. The arc ends with a postcard the learner keeps and changes.
+
+### 5. `print-at`: a place on the screen
+
+- **Idea:** the screen is 32 columns by 24 rows of cells; `PRINT AT row,column` puts text in one. Rows count down from the top.
+- **Challenge:** put a moon (`O`) at row 2, column 25 and a boat (`<=>`) starting at row 15, column 10.
+- **Check:** the cells hold those characters at those places.
+- **Wrong solutions:** row and column swapped; the boat one column out.
+
+### 6. `variables`: a number with a name
+
+- **Idea:** `LET h=12` keeps a number under a name, and a program that uses `h` changes all at once when `h` does.
+- **Challenge:** a supplied scene draws its horizon and boats at fixed rows. Make the horizon row a variable `h` and put the boats on row `h-1`, then move the whole sea by changing one number.
+- **Check:** the variable `h` exists and is not the starting row, the horizon is drawn on row `h` and the boats on row `h-1`.
+- **Wrong solutions:** `h` changed but the boats still on their old row; the horizon moved by editing its line, with no `h`.
+
+### 7. `waves`: a loop
+
+- **Idea:** `FOR c=0 TO 31` … `NEXT c` repeats a job, with `c` counting.
+- **Challenge:** draw a wave character in every column of row `h+1`.
+- **Check:** all 32 cells of that row hold the wave.
+- **Wrong solutions:** `FOR c=1 TO 31` (column 0 empty); `TO 32` (the program stops with an error report at column 32).
+
+### 8. `block-graphics`: building pictures from blocks
+
+- **Idea:** graphics mode types sixteen block characters made of quarter-squares; in code they are `CHR$ 128` to `CHR$ 143`, and the number says which quarters are filled.
+- **Challenge:** build a lighthouse two cells wide from block characters, using `CHR$` in at least one place.
+- **Check:** at least four cells hold block characters (128 to 143) in a column two wide, one above another.
+- **Wrong solutions:** the lighthouse made of letters; block characters scattered, not stacked.
+
+### 9. `light-and-flash`: one ink and one paper per cell
+
+- **Idea:** each cell has one ink, one paper, and `BRIGHT` and `FLASH` for the whole cell. That's why colours clash when two things share a cell.
+- **Challenge:** give the harbour a lit window: one cell that flashes, bright yellow on blue.
+- **Check:** a cell with `FLASH` on, ink yellow, paper blue and `BRIGHT` on.
+- **Wrong solutions:** `FLASH` on but not bright; yellow paper on blue ink (swapped).
+
+## Arc 3: Bust (`bust`)
+
+Two players take turns at one keyboard. Roll a die as often as you dare to build a turn total, then bank it; roll a one and the turn's total is lost. First to 50 wins. It honours the traditional dice game also known as Pig, which is in the public domain.
+
+### 10. `names`: asking and keeping an answer
+
+- **Idea:** `INPUT` waits for the player to type; text goes in a string variable such as `n$`.
+- **Challenge:** ask for both players' names and greet them together.
+- **Check:** typed answers `Ada` and `Alan`; both names on the screen afterwards.
+- **Wrong solutions:** one name asked twice into the same variable; a numeric variable for a name (report 2, which the check explains).
+
+### 11. `rolling`: a random roll
+
+- **Idea:** `RND` gives a number from 0 up to but not including 1, so `INT (RND*6)+1` is a die. `RANDOMIZE` starts the sequence somewhere new.
+- **Challenge:** print sixty rolls.
+- **Check:** sixty numbers on the screen, every one from 1 to 6, with at least one 1 and one 6.
+- **Wrong solutions:** `INT (RND*6)` (a 0 appears); `RND*6+1` (fractions).
+
+### 12. `bust-or-bank`: a decision
+
+- **Idea:** `IF…THEN` does the rest of the line only when the condition is true; `AND` and `OR` combine conditions.
+- **Challenge:** after each roll, add it to the turn total, or lose the total on a 1.
+- **Check:** the program prints each roll and its running total; the check types "roll" answers and confirms every total follows the rule from the rolls printed.
+- **Wrong solutions:** a 1 added to the total instead of losing it; the total lost but the 1 then added.
+
+### 13. `turns`: repeating, counting, winning
+
+- **Idea:** `GO TO` repeats; counters and two scores keep the game's state; a condition ends it.
+- **Challenge:** turn the roll into a game: roll or bank each go, swap players on bank or bust, first to 50 wins.
+- **Check:** with typed answers that bank every roll, the game alternates players, keeps both scores, and announces a winner when one reaches 50.
+- **Wrong solutions:** the turn total not reset after banking; the game going on past 50.
+
+### 14. `draw-the-die`: a job written once
+
+- **Idea:** `GO SUB` runs a group of lines and `RETURN` comes back, so a job written once can be used from anywhere.
+- **Challenge:** draw the die face for each roll with block characters, from one subroutine.
+- **Check:** after a roll, the die area shows the pips for the number printed beside it.
+- **Wrong solutions:** pips that don't match the roll; the die drawn but the program stopping with report 7 (`RETURN` without `GO SUB`) because the subroutine is fallen into.
+
+### 15. `rattle`: a sound
+
+- **Idea:** `BEEP length,pitch` plays a note, and the program waits while it sounds.
+- **Challenge:** a short rattle when the die rolls, and a low note on a bust.
+- **Check:** needs the beeper to be heard by a check ([Capabilities](#capabilities)). Until then, the check runs the program and confirms it still plays correctly, and the learner listens.
+
+## Arc 4: Keep Moving (`keep-moving`)
+
+A walker crosses a bounded field, and the program keeps going whether or not a key is pressed. It stops one step short of a game on purpose: Jam Jar adds what's at stake.
+
+### 16. `polling`: not waiting
+
+- **Idea:** `INKEY$` is the key held right now, or `""` if none; unlike `INPUT`, it doesn't wait.
+- **Challenge:** a counter that keeps counting on screen, and shows the key held while one is down.
+- **Check:** the counter rises over the run; while P is held the screen shows `p`, and after it's let go it doesn't.
+- **Wrong solutions:** `INPUT` in the loop (the counter stops); the key read once before the loop.
+
+### 17. `walker`: erase and redraw
+
+- **Idea:** the update loop: read the key, work out the new place, erase the old, draw the new, go round again.
+- **Challenge:** a walker that moves left and right with O and P.
+- **Check:** holding P moves the walker right by several cells, and no copy is left behind.
+- **Wrong solutions:** no erase (a trail); the walker moved by `INPUT` (it waits).
+
+### 18. `edges`: staying on the screen
+
+- **Idea:** a position outside the screen stops the program with a report, so the walker must check its edges.
+- **Challenge:** keep the walker inside columns 0 to 31, whatever the player holds.
+- **Check:** holding P for longer than the screen is wide leaves the walker at column 31 with no report; the same for O and column 0.
+- **Wrong solutions:** no check (report B or 5); stopping at 30.
+
+### 19. `true-is-one`: a comparison is a number
+
+- **Idea:** `(x=31)` is 1 when true and 0 when false, so it can go anywhere a number can: `BRIGHT (x=31)`, or `LET x=x+(k$="p")-(k$="o")`.
+- **Challenge:** a lamp in the corner glows bright only while the walker is at either edge, in one `PRINT`.
+- **Check:** with the walker at an edge, the lamp's cell is bright; away from both edges, it isn't.
+- **Wrong solutions:** the lamp bright at one edge only; the lamp never turned off.
+
+### 20. `ready-steady`: waiting for a key properly
+
+- **Idea:** to wait for a fresh press, first wait until no key is held, then until one is. `PAUSE 0` returns at once if a key is already down, so a held key skips the wait.
+- **Challenge:** put a "press a key" screen before the walk that holds even when the player is still holding a key as it appears.
+- **Check:** with P held as the screen appears, the program is still waiting; after P is let go and pressed again, the walk starts.
+- **Wrong solutions:** `PAUSE 0`; a loop that waits only for a press.
+
+## Capabilities
+
+| Capability | Needed by | State |
+|---|---|---|
+| Typed `INPUT` answers, screen text, attributes, border, variables, report | Stages 1–3, 5–14 | Built (course pilot step 4b). |
+| **Held keys during a check's run:** a check's `run` lists keys to hold and release at given frames, so polling programs can be driven | Stages 16–20 | To build, in the website's course runner. Small: the runner already presses keys to type answers. |
+| **The beeper heard by a check:** whether, and roughly at what pitch, the program sounded | Stage 15 | To build, the owner decided on 8 December 2026, because later courses will need it too. |
+| **Tape saving on the page's Spectrum** | Stage 4 | To build, the owner decided on 8 December 2026. Until it ships, the stage works in the documented emulator. |
+
+## The published Meet BASIC
+
+The fifteen published units map onto the new stages as follows (by their titles; each is checked against its content when its replacement is written):
+
+| Published unit | Becomes |
+|---|---|
+| 1. Make the Spectrum answer | Hello, Spectrum, stages 1–2 |
+| 2. Remember a name; keep the program | `keep-it` and `names` |
+| 3. Ask, then use the answer | `names` |
+| 4. A story worth sharing | Retired; its personalisation moves into Bust |
+| 5–8. Give a useful clue; Keep guessing; Choose a new secret; Feedback and another round | Retired with Lucky Number; `RND`, `IF` and repetition move to Bust, stages 11–13 |
+| 9–10. Choose an answer; Give the answer a rhythm | Retired with Oracle Stone; sound moves to `rattle` |
+| 11. Write the repeated job once | `draw-the-die` |
+| 12. Put it somewhere | Postcard, `print-at` |
+| 13–15. Make it move; Let the player steer; One press, one step | Keep Moving |
+
+Each retired address redirects to the stage nearest its idea, in the same change that publishes the replacement.
+
+## Before it is published
+
+As the [course specification](../../../../specifications/course.md#before-a-course-is-published) requires: the brief agreed, every check passing its three-solution tests in CI, the capabilities it relies on released and pinned, the owner and at least one new reader through it, and Jam Jar linking to it. Opening-module checks from the agreed BASIC rewrite also apply: one documented path from opening the emulator to running, editing, saving and reopening the first program; held-key checks; screens inspected and audio heard.
+
+## Decisions
+
+The owner answered the open questions on 8 December 2026:
+
+1. **Twenty stages** are about right for an opening module.
+2. **The two ideas move from Jam Jar:** "a comparison is worth 1 or 0" and "waiting for a key properly" are taught here, in stages 19 and 20, and [Jam Jar's brief](../../games/jam-jar/brief.md#learning-and-connections) assumes them.
+3. **The checker gains all three capabilities:** held keys, the beeper and tape saving, because later courses will need them too.

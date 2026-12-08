@@ -1218,7 +1218,7 @@ kind = "teaching"
 track = "basic"
 status = "proposal"
 introduces = ["basic-variables-and-input", "basic-strings", "basic-selective-redraw", "basic-saving-a-program", "basic-game-loop", "basic-keyboard-polling"]
-note = "The opening course rewritten so it sets up exactly what Jam Jar needs. A [fresh design](basic/meet-basic-fresh.md) is proposed: Hello, Spectrum; Postcard; Bust; and Keep Moving, which ends with the update loop and keyboard polling (taken over from Hoard on 2026-12-07)."
+note = "The opening course rewritten so it sets up exactly what Jam Jar needs. A [fresh design](basic/meet-basic-fresh.md) and its [course brief](courses/meet-basic/brief.md), with twenty checked stages, are proposed: Hello, Spectrum; Postcard; Bust; and Keep Moving, which ends with the update loop and keyboard polling (taken over from Hoard on 2026-12-07)."
 
 [[production]]
 id = "basic/characters-of-your-own"
@@ -1246,7 +1246,7 @@ track = "basic"
 status = "agreed"
 introduces = ["basic-score-and-retry", "basic-object-arrays", "basic-serving-in-turn"]
 after = [{ production = "basic/meet-basic-rewritten", thread = "Where the data lives", why = "build on the loop, keyboard polling and variables Meet BASIC ends with" }]
-note = "The first BASIC game since 7 December 2026, replacing Hoard after both were prototyped and played (lineup plan decision 5). A jam jar of firefly light, filled before dark so a little sister scared of the dark can sleep. [Brief](games/jam-jar/brief.md) drafted; [prototype](games/jam-jar/prototype.md) accepted."
+note = "The first BASIC game since 7 December 2026, replacing Hoard after both were prototyped and played (lineup plan decision 5). A jam jar of firefly light, filled before dark so a little sister scared of the dark can sleep. [Brief](games/jam-jar/brief.md) agreed 2026-12-08 after two stress passes; [prototype](games/jam-jar/prototype.md) 3d accepted."
 
 [[production]]
 id = "basic/keeping-data"
