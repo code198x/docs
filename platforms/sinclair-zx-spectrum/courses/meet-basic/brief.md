@@ -192,9 +192,9 @@ A walker crosses a bounded field, and the program keeps going whether or not a k
 | Capability | Needed by | State |
 |---|---|---|
 | Typed `INPUT` answers, screen text, attributes, border, variables, report | Stages 1–3, 5–14 | Built (course pilot step 4b). |
-| **Held keys during a check's run:** a check's `run` lists keys to hold and release at given frames, so polling programs can be driven | Stages 16–20 | To build, in the website's course runner. Small: the runner already presses keys to type answers. |
-| **The beeper heard by a check:** whether, and roughly at what pitch, the program sounded | Stage 15 | To build, the owner decided on 8 December 2026, because later courses will need it too. |
-| **Tape saving on the page's Spectrum** | Stage 4 | To build, the owner decided on 8 December 2026. Until it ships, the stage works in the documented emulator. |
+| **Held keys during a check's run:** a check's `run` lists keys to hold and release at given frames, so polling programs can be driven | Stages 16–20 | Built on 8 December 2026 in the website's course runner (`run.keys`), on branch `feat/course-checks-keys-and-beeper`; not yet merged. |
+| **The beeper heard by a check:** whether, and roughly at what pitch, the program sounded | Stage 15 | Built on 8 December 2026 in the same website branch (`run.listen` and `machine.sound()`, giving each note's start, length and pitch), from the browser package's audio. The owner asked for it because later courses will need it too. |
+| **Tape saving on the page's Spectrum** | Stage 4 | Asked of Emu198x as [emu198x#2608](https://github.com/emu198x/emu198x/issues/2608): its core already records a `SAVE`, and the browser package needs to hand it back as a `.tap`. The website then checks the save by loading it into a fresh machine. Until it ships, the stage works in the documented emulator. |
 
 ## The published Meet BASIC
 
