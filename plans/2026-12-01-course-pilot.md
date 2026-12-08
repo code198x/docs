@@ -81,7 +81,8 @@ Each step is one reviewable change.
 
 4b. **Checked challenges for BASIC.**
    - The same challenge component, on today's "BASIC and run" editor (`BasicAndRun.astro`). A BASIC check reads the same machine state as an assembly one, after the learner's program runs.
-   - Runs in parallel with step 4 and the BASIC rewrite; neither waits for it. Meet BASIC gains checked stages when it is ready.
+   - Runs in parallel with step 4 and the BASIC rewrite; neither waits for it.
+   - Built on 2 December 2026: the website's `BasicStage` component runs a BASIC listing on an inline Spectrum inside `CourseStage`, with a preview stage and its three-solution tests. The website's own plan, `docs/plans/2026-12-02-basic-course-checks.md`, records what changed from the design. Meet BASIC's lessons do not use it yet.
    - *Verified by* the same three-solution tests as step 4.
 5. **Asset checks.**
    - Decided by the synthesis's D5 ([lesson capabilities](../../../decisions/lesson-capabilities-ship-as-family-packages.md)): many lessons will use this check, so it ships as a published Build198x package built from the same Rust as the converter. Filed as [build198x#139](https://github.com/build198x/build198x/issues/139).
@@ -122,7 +123,7 @@ Steps 1, 2, 3, 4b and 5 can run in parallel: the specification here, the tree in
 
 ## Follow-ups that wait for the pilot
 
-- **Checked stages in opening modules.** Meet Assembly, Meet the Machine and the other opening modules gain checks once the challenge component is proved. Meet BASIC gains them when the BASIC checker (step 4b) is ready; the BASIC rewrite doesn't wait for it ([course specification](../specifications/course.md#opening-modules)).
+- **Checked stages in opening modules.** Meet Assembly, Meet the Machine and the other opening modules gain checks once the challenge component is proved. The BASIC checker (step 4b) is built, so Meet BASIC gains them when its stages are written; the BASIC rewrite doesn't wait for that ([course specification](../specifications/course.md#opening-modules)).
 - **Splash! as a 48K game with 128K extras:** AY music and more animation when a 128K is found, with paging and AY taught by courses. The rebuilt Meteor Storm then moves later in the track. The owner raised this on 1 December 2026; it needs its own decision once the paging course exists.
 - **Moving machinery out of agreed briefs:**
   - Lamplight's profiling and fixed-point numbers
