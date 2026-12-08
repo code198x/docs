@@ -48,7 +48,7 @@ The owner agreed the [C64 skill tree](plans/2026-12-01-c64-skill-tree.md) on 1 D
 
 The owner agreed on 8 December 2026 to test showcases, small teaching games and courses with one finished slice before the rest of the Spectrum lineup or the other systems' rebuilds follow ([PROJECT.md](PROJECT.md#current-work-and-authority)). The items below under "Pilot courses" and "Replace the Spectrum lineup" that belong to the slice come first.
 
-- [ ] **Languages course** in Foundations, drawn from the first part of From Source to Silicon: machine code, assembly, BASIC, FORTH, AMOS, Blitz and C. Needs a brief.
+- [ ] **Languages course** in Foundations, One Job, Four Ways: machine code, assembly, BASIC, FORTH, AMOS, Blitz and C. The [brief](foundations/courses/languages/brief.md) is a proposal awaiting agreement; one course serves every system, shown on the Spectrum. From Source to Silicon stays as the longer explanation it links to.
 - [ ] **Meet Assembly,** revised to assume it and to lead into Garage Door.
 - [ ] **A sprite the Spectrum can show,** the asset course, to be re-evaluated along the way.
 - [ ] **Garage Door,** the teaching game.
