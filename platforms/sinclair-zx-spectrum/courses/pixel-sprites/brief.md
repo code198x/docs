@@ -48,13 +48,14 @@ Stage ids are stable once published. Each stage starts from a supplied program t
 
 ### 3. `screen-address`: find a row in memory
 
-- **Idea:** the screen's rows are not stored in order. A row number splits into three parts: the third of the screen, the line of characters within it, and the row within the character. The address puts them in a different order and adds the column's byte.
+- **Idea:** the screen's rows are not stored in order. From the top-left byte there are four steps: down a third of the screen (2048 bytes), down a line of characters (32), down a row inside a character (256) and along a byte (1). Any byte's address is a sum of those. `pixel_address` works the sum out by sliding groups of the row's bits into place.
+- **How it is told:** in those four steps and one worked sum, not as a diagram of lettered bit fields. The owner found the first telling far too complex.
 - **Why it is a stage:** the first version handed the learner `pixel_address` as a finished routine. The owner said on 9 December 2026 that the course must teach it: it is essential, and a Pattern Library link is not enough.
 - **Opens with a question:** "Row 7 of the screen is at one address. Where is row 8?" The choices are one byte further on, 32 bytes further on, 256 bytes further on, and the right one: back near the start, 32 bytes after row 0. It does not count towards passing.
-- **Sees early:** a sloping line meant to cross the whole screen, broken into three short lines in the top third.
-- **Challenge:** the supplied `pixel_address` builds every part of the address but the third. Add it: the row's top two bits, moved three places right into the high byte.
+- **Sees early:** a sloping line meant to cross the whole screen, broken: its middle part drawn at the bottom and its last part missing.
+- **Challenge:** the supplied `pixel_address` is complete, but slides the third's bits two places right where they belong three. Add the missing move: one line. The first version had the learner write the whole part, about seven lines, which the owner found far too complex.
 - **Check:** one pixel is lit on each of the 192 rows, at the column with the same number, and nothing else. A failure names the rows that are out of place.
-- **Wrong solutions:** the bits moved two places, not three, so the bottom two thirds miss the screen; only the top bit kept, so the middle third stays in the top.
+- **Wrong solutions:** two moves added, so the bits go four places; the added move going left, which undoes one already there.
 
 ### 4. `find-a-pixel`: light a pixel
 
