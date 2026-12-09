@@ -48,6 +48,16 @@ A stage may later gain a short video. The written explanation stays complete wit
 
 A stage has a stable id, written in the course's brief. The id never changes once the stage is published, even if the stage is rewritten.
 
+### How a stage page is laid out
+
+Every stage is the same kind of page, whichever course it belongs to. The owner agreed this on 9 December 2026, and the site's tests hold each lesson to it.
+
+- **Sections carry fixed names, in a fixed order.** The page opens with why the stage matters. A prediction, if there is one, comes first under "First, a guess". The explanation's sections are named for their subject. Practice by hand sits under "Try it by hand". The stage ends on "Your turn".
+- **Reading and doing look different.** "Your turn" sits on a full-width bench of its own. A prediction sits in a quieter panel. Everything else is reading.
+- **One action leads each row of controls.** Before a pass it is the check. After a pass it is the way on: "Move on" becomes "Next stage", and a passed stage with nowhere to go on to offers nothing to skip.
+- **One of each thing.** Code has one look, whether it is the editor, a file beside it or a worked sum. Results share one panel. Things that open share one disclosure. Labels use the reading face; the code face is for code.
+- **A demonstration is a picture.** A machine that only shows something runs on arrival, with no run button and no source to edit.
+
 ## Checks
 
 A check looks at the outcome, never at the learner's code. Any correct answer passes, not only the reference one.
