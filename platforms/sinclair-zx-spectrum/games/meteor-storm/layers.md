@@ -45,7 +45,8 @@ So the work is regrouping, not rewriting.
 - **An ending for each layer.** Today's units run on without a pause. Each layer needs a close that makes its game feel finished: a result, a way to play again and its "Make it yours" ideas. I have not checked each stage's program against that, and some may already have it.
 - **An opening for each layer** that says what the reader has and what comes next, so a reader can arrive at a layer directly.
 - **Layer 1 on the ROM's clock.** The owner agreed on 9 December 2026 to teach the frame clock after layer 1. The three programs for units 9 to 11 are reworked to pace themselves with the clock Meet Assembly teaches, and the clock course then gives the reader's own game its own interrupt.
-- **Meteors in three sizes,** each with its own hit box, as the owner decided on 9 December 2026. The course is laid out and checked again. Which layer first shows more than one size is still to be placed.
+- **Meteors in three sizes,** each with its own hit box, as the owner decided on 9 December 2026. The prototype deals a size to each rock of the existing course, and the owner approved it by play. Which layer first shows more than one size is still to be placed.
+- **Points for progress.** Every rock that falls past the ship scores 10, so a lost flight scores for how far it got. The owner agreed this on 9 December 2026 and approved it by play. Rock points stay flat under boost: the layer-4 score is one byte, and a boosted flight already reaches 2,000 of its 2,550.
 - **The two courses' frames.** Units 1 to 5 and 6 to 8 become courses under the [course specification](../../../../specifications/course.md), with checked stages.
 - **Addresses.** Every published unit address must still resolve after the regrouping.
 - **The tree.** One production becomes two courses and seven layers.
@@ -65,7 +66,7 @@ This is my reading. The judgement is the owner's.
 
 ## Open questions
 
-- **The look.** A visual review on 1 December 2026 found an empty black playfield, an unframed status area, a plain font and one small meteor shape. The owner chose on 9 December 2026 to give the 48K game an art pass. A first [art board](art-board/README.md) is drawn and awaits the owner's judgement; it lists what the new look would cost.
+- **The look.** A visual review on 1 December 2026 found an empty black playfield, an unframed status area, a plain font and one small meteor shape. The owner chose on 9 December 2026 to give the 48K game an art pass. The owner approved the [art board](art-board/README.md), and then a playable prototype of it, on 9 December 2026. The layers now have to teach that look: the starfield, the panel and its track, our own font and its print routine, and the title's large name each need a place in the map.
 - **Sound.** Layer 5 teaches beeper effects inside the game. The tree also has a proposed Beeper Sounds course. Which teaches effects?
 - **How far the first slice goes.** The slice the owner will play as a reader could stop at layer 4, the accepted game.
 - **Garage Door.** It followed the first game and claimed the frame clock, drawing budgets and a loading screen, which Meteor Storm teaches. The owner said on 9 December 2026 that it has not yet proven its worth. Its place waits on a played prototype.
