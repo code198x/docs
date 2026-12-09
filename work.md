@@ -49,9 +49,9 @@ The owner agreed the [C64 skill tree](plans/2026-12-01-c64-skill-tree.md) on 1 D
 The owner agreed on 8 December 2026 to test showcases, small teaching games and courses with one finished slice before the rest of the Spectrum lineup or the other systems' rebuilds follow ([PROJECT.md](PROJECT.md#current-work-and-authority)). The items below under "Pilot courses" and "Replace the Spectrum lineup" that belong to the slice come first.
 
 - [ ] **Languages course** in Foundations, One Job, Four Ways: machine code, assembly, BASIC, FORTH, AMOS, Blitz and C. The [brief](foundations/courses/languages/brief.md) is a proposal awaiting agreement; one course serves every system, shown on the Spectrum. From Source to Silicon stays as the longer explanation it links to.
-- [ ] **Meet Assembly,** revised, not rewritten (agreed 8 December 2026): add a lesson on ROM routines, trim lesson 1 to a recap of the languages course, add checked stages, and lead into Orchard.
+- [ ] **Meet Assembly,** revised, not rewritten (agreed 8 December 2026): add a lesson on ROM routines, trim lesson 1 to a recap of the languages course, add checked stages, and lead into Meteor Storm.
 - [ ] **A sprite the Spectrum can show,** the asset course, to be re-evaluated along the way.
-- [ ] **Orchard,** the teaching game: its [brief](platforms/sinclair-zx-spectrum/games/orchard/brief.md) is a proposal. Next: a design stress pass, the owner's agreement, an art board, then a prototype of rounds 1 and 2.
+- [ ] **Meteor Storm in layers,** in place of Orchard, which the owner dropped after play on 9 December 2026. The [layer map](platforms/sinclair-zx-spectrum/games/meteor-storm/layers.md) is a proposal awaiting the owner's check. Next: agree it, then split the tree's one production into its courses and layers.
 - [ ] **Animating a sprite,** the second course.
 - [ ] **Outer Hull,** the showcase: brief and art board first. A working choice.
 - [ ] **Owner playtest** of the whole slice, then decide the shape.
@@ -79,7 +79,7 @@ The owner agreed on 1 December 2026 that games are the spine of a track and shor
 
 On 4 December 2026 the owner agreed the [lineup plan](plans/2026-12-04-spectrum-lineup-replacement.md): every Spectrum game, tool and demo is replaced by four tracks designed from nothing, recorded in the [Spectrum skill tree](platforms/sinclair-zx-spectrum/curriculum.md). It supersedes the BASIC rewrite, the Meteor Storm rebuild and the briefs for Jarful, Lamplight, Splash!, Allotment, the flooded complex and Signwriter. The published games stay until the games that replace them ship.
 
-- [ ] **Garage Door,** now the second assembly game, after Orchard: revise its brief to assume Orchard's pixel sprites and collision, then build a native prototype to its [brief](platforms/sinclair-zx-spectrum/games/garage-door/brief.md), agreed for now on 4 December 2026, then a stress pass against it that attacks soft and hard shots, the fixed serves and the one-week arc first (plan step 4).
+- [ ] **Garage Door,** unproven (the owner, 9 December 2026): it keeps its place after Meteor Storm only if a prototype is played and liked. Build a rough native prototype before any more work on its brief to its [brief](platforms/sinclair-zx-spectrum/games/garage-door/brief.md), agreed for now on 4 December 2026, then a stress pass against it that attacks soft and hard shots, the fixed serves and the one-week arc first (plan step 4).
 - [ ] **Hoard,** the first BASIC game: the same, once Garage Door's prototype is under way (plan step 5).
 - [ ] **Rewrite the Meet Assembly and Meet BASIC briefs** to lead into the new first games (plan step 6).
 

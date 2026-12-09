@@ -58,7 +58,7 @@ note = "Meet BASIC and fifteen published games. On 4 December 2026 the owner rep
 id = "assembly"
 name = "Z80 assembly"
 owner = "assembly/track.md"
-note = "Meet Assembly and Meteor Storm are published. On 4 December 2026 the owner replaced the lineup with a track designed from nothing, under the [lineup plan](../../plans/2026-12-04-spectrum-lineup-replacement.md). Meteor Storm stays until Orchard, the first new game, replaces it. The core path is Orchard, Garage Door, Starlings, Outer Hull, Firedamp, Spoil, Sighting, Riposte, Pothole and Free Trade; the other games form the Physics, Speed and Minds branches, and the Metal branch holds the timing and tape courses and the Clash demo. New games are chosen for being worth playing and introduce only what their play needs; supporting machinery goes to courses, and each game is agreed through a brief. Post-period enhancements join classic productions where they change what a program can do."
+note = "Meet Assembly and Meteor Storm are published. On 4 December 2026 the owner replaced the lineup with a track designed from nothing, under the [lineup plan](../../plans/2026-12-04-spectrum-lineup-replacement.md). On 9 December 2026 the owner brought Meteor Storm back as the first game, to be built in layers, and dropped Orchard after playing its prototype. The core path is Meteor Storm, Garage Door, Starlings, Outer Hull, Firedamp, Spoil, Sighting, Riposte, Pothole and Free Trade; the other games form the Physics, Speed and Minds branches, and the Metal branch holds the timing and tape courses and the Clash demo. New games are chosen for being worth playing and introduce only what their play needs; supporting machinery goes to courses, and each game is agreed through a brief. Post-period enhancements join classic productions where they change what a program can do."
 
 [[track]]
 id = "next-basic"
@@ -1408,10 +1408,10 @@ id = "assembly/meteor-storm"
 name = "Meteor Storm"
 kind = "game"
 track = "assembly"
-status = "retiring"
+status = "published"
 introduces = ["pixel-sprites", "object-pools", "collision", "frame-clock", "drawing-budgets", "beeper-effects", "loading-screen"]
 after = [{ production = "assembly/meet-assembly", thread = "Where the data lives", why = "use the registers, memory addresses, calls and branches from Meet Assembly" }]
-note = "Retiring under the [lineup plan](../../plans/2026-12-04-spectrum-lineup-replacement.md). It stays published until the game that replaces it ships, then retires with redirects. It may return later on its merits, as the plan allows."
+note = "The first assembly game. It was set to retire under the [lineup plan](../../plans/2026-12-04-spectrum-lineup-replacement.md); on 9 December 2026 the owner brought it back (decision 7), to be built in layers so that something to dodge arrives early. The [layer map](games/meteor-storm/layers.md) is a proposal. Until it is agreed, this one production stands for the whole published game and every technique it teaches today."
 
 [[production]]
 id = "assembly/meet-assembly-rewritten"
@@ -1420,7 +1420,7 @@ kind = "teaching"
 track = "assembly"
 status = "proposal"
 introduces = ["z80-registers-memory", "screen-bytes", "keyboard-input", "frame-interrupts", "rom-routines", "debugging-with-evidence"]
-note = "On 8 December 2026 the owner agreed to revise the published lessons instead of rewriting them: trim lesson 1 to a recap of the languages course, add checked stages, add a lesson on ROM routines, and lead into Orchard. The earlier intent was a rewrite that set up exactly what Garage Door needs: machine code, binary and hex, registers and memory, flags and jumps, DJNZ, the stack, addressing modes, the screen, the keyboard, HALT, ROM routines and debugging with evidence."
+note = "On 8 December 2026 the owner agreed to revise the published lessons instead of rewriting them: trim lesson 1 to a recap of the languages course, add checked stages, add a lesson on ROM routines, and lead into Meteor Storm. The earlier intent was a rewrite that set up exactly what Garage Door needs: machine code, binary and hex, registers and memory, flags and jumps, DJNZ, the stack, addressing modes, the screen, the keyboard, HALT, ROM routines and debugging with evidence."
 
 [[production]]
 id = "assembly/sprites"
@@ -1439,19 +1439,8 @@ name = "Beeper Sounds"
 kind = "course"
 track = "assembly"
 status = "proposal"
-introduces = ["beeper-effects", "beeper-title-tune"]
-note = "Asset course: beeper effects and a title tune."
-
-[[production]]
-id = "assembly/orchard"
-name = "Orchard"
-kind = "game"
-track = "assembly"
-status = "agreed"
-proposal = "games/orchard/brief.md"
-introduces = ["pixel-sprites", "collision"]
-after = [{ production = "assembly/meet-assembly", thread = "Where the data lives", why = "use the registers, screen bytes, keyboard and frame clock Meet Assembly teaches" }, { production = "assembly/sprites", thread = "Drawing the screen", why = "draw the basket and fruit from the sprite bytes the sprite course teaches" }]
-note = "The first new assembly game, chosen by the owner on 8 December 2026 in place of Garage Door. A small teaching game: fruit falls from a tree, and the player catches it in a basket and banks it at a cart. Its design is reused from the NES track's [Orchard](../nintendo-entertainment-system/games/orchard/brief.md), cut down to what a first game needs. Its place is agreed; its [brief](games/orchard/brief.md) is a proposal."
+introduces = ["beeper-title-tune"]
+note = "Asset course: a beeper title tune. Beeper effects are taught by Meteor Storm today; where they sit once it is layered is open."
 
 [[production]]
 id = "assembly/garage-door"
@@ -1460,9 +1449,9 @@ kind = "game"
 track = "assembly"
 status = "agreed"
 proposal = "games/garage-door/brief.md"
-introduces = ["frame-clock", "drawing-budgets", "decimal-scores", "loading-screen"]
-after = [{ production = "assembly/orchard", thread = "Moving in real time", why = "build on the pixel sprites and collision Orchard teaches" }, { production = "assembly/meet-assembly", thread = "Where the data lives", why = "use the registers, screen bytes, keyboard and frame interrupt Meet Assembly teaches" }, { production = "assembly/sprites", thread = "Drawing the screen", why = "draw the ball, kid and cat from the sprite bytes the sprite course teaches" }, { production = "assembly/beeper-sounds", thread = "Sound", why = "play the racket, ring and window sounds the beeper course teaches" }]
-note = "On the core path. Agreed on 4 December 2026 under the [lineup plan](../../plans/2026-12-04-spectrum-lineup-replacement.md), then as its first game; since 8 December 2026 it follows Orchard. Its brief is agreed for now and still claims pixel sprites and collision, which Orchard now teaches. A tennis ball against chalk targets on a garage door, with the house windows just above."
+introduces = ["decimal-scores"]
+after = [{ production = "assembly/meteor-storm", thread = "Moving in real time", why = "build on the pixel sprites, collision and frame clock Meteor Storm teaches" }, { production = "assembly/meet-assembly", thread = "Where the data lives", why = "use the registers, screen bytes, keyboard and frame interrupt Meet Assembly teaches" }, { production = "assembly/sprites", thread = "Drawing the screen", why = "draw the ball, kid and cat from the sprite bytes the sprite course teaches" }, { production = "assembly/beeper-sounds", thread = "Sound", why = "play the racket, ring and window sounds the beeper course teaches" }]
+note = "On the core path. Agreed on 4 December 2026 under the [lineup plan](../../plans/2026-12-04-spectrum-lineup-replacement.md), then as its first game; since 9 December 2026 it follows Meteor Storm. The owner said that day that it has not yet proven its worth: it keeps its place only if a prototype is played and liked. Its brief is agreed for now and still claims pixel sprites, collision, the frame clock, drawing budgets and a loading screen, which Meteor Storm teaches. A tennis ball against chalk targets on a garage door, with the house windows just above."
 
 [[production]]
 id = "assembly/numbers-without-decimals"
@@ -1488,7 +1477,7 @@ name = "Starlings"
 kind = "game"
 track = "assembly"
 status = "proposal"
-introduces = ["object-pools", "formations", "fixed-point-motion"]
+introduces = ["formations", "fixed-point-motion"]
 note = "On the core path. A bird scarer drives a murmuration off a ripening field."
 
 [[production]]

@@ -4,12 +4,12 @@ Format: [Game brief](../../../../specifications/brief.md)
 
 | | |
 |---|---|
-| **Status** | Proposal, 9 December 2026. The owner chose Orchard as the first new assembly game on 8 December and agreed the cuts from the NES version. Two stress passes followed: [mine](design-stress-2026-12-08.md) on the first draft, and an [independent one](design-stress-2026-12-08-independent.md) on the second. The independent pass showed that table rules alone don't make banking a decision, so on 9 December the owner chose to bring the magpie back. This third draft answers both passes (see [Answers to the stress passes](#answers-to-the-stress-passes)). It has not been attacked yet. Nothing is built. |
+| **Status** | Dropped, 9 December 2026. The owner played a prototype of round 2 and found the game uninteresting; the [prototype record](prototype.md) and decision 7 of the [lineup plan](../../../../plans/2026-12-04-spectrum-lineup-replacement.md) say why. Meteor Storm returns as the first assembly game. This third draft is kept as it stood, with its three stress passes: [the first](design-stress-2026-12-08.md), [an independent second](design-stress-2026-12-08-independent.md) and [a third](design-stress-2026-12-09.md) on this draft, which the brief does not answer. |
 | **System / track** | ZX Spectrum / Z80 assembly |
-| **Position** | The first game after Meet Assembly, on the assembly track's core path. Garage Door follows. The [skill tree](../../curriculum.md) sets the order. |
+| **Position** | None. It was to be the first game after Meet Assembly. |
 | **Target** | 48K Spectrum and every later model. Keyboard. Loads from tape. |
 | **Reuses** | The design of the NES track's [Orchard](../../../nintendo-entertainment-system/games/orchard/brief.md), agreed on 1 December 2026. The [charter](../../../../PROJECT.md#what-makes-a-finished-game) allows a teaching game's design to be reused across systems with new code. |
-| **Implementation state** | Nothing built. |
+| **Implementation state** | A prototype of round 2, played and not chosen. |
 
 ## Experience and scope
 

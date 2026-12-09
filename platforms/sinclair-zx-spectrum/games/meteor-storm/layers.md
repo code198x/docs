@@ -1,0 +1,71 @@
+# Meteor Storm — layer map
+
+**Status:** Proposal, 9 December 2026, for the owner to check. Under decision 7 of the [lineup plan](../../../../plans/2026-12-04-spectrum-lineup-replacement.md) Meteor Storm returns as the first Spectrum assembly game, built in layers. This page says what the layers are. Nothing here is built or rewritten yet.
+
+## The problem it answers
+
+Meteor Storm is published, with 36 units, and the owner accepted the game after native play. The owner leaned towards retiring it "only because there was a lot to learn before it became practical". The unit list bears that out:
+
+- Units 1 to 8 are groundwork: byte shifts, pixel addresses, an interrupt and a frame clock.
+- The first meteor arrives in unit 9, and the first hit in unit 10.
+- One production introduces seven techniques.
+
+## The shape
+
+Move the groundwork into two short courses that each end with something on screen. Then build the game in layers. Each layer ends with a small finished game, so a reader can stop after any of them.
+
+This follows the [charter](../../../../PROJECT.md#what-makes-a-finished-game): courses teach machinery, and a showcase game is built gradually.
+
+| Step | Kind | Today's units | Technique | Ends with |
+|---|---|---|---|---|
+| [Meet Assembly](../../assembly/meet-assembly.md), revised | Teaching | — | Registers, screen bytes, keys, the ROM's frame clock | A shape moving on O and P |
+| [A sprite the Spectrum can show](../../courses/sprites/brief.md) | Asset course | — | Sprite bytes | The ship's bytes |
+| A sprite at any pixel | New course | 1–5 | `pixel-sprites` | The ship gliding a pixel at a time |
+| Your own frame clock | New course | 6–8 | `frame-clock` | Steering at a steady pace |
+| **Layer 1: Dodge** | Game | 9–11 | `collision` | One meteor to dodge, with a win and a loss |
+| **Layer 2: Storm** | Game | 12–15 | `object-pools` | A storm with an end: the accepted play, without scoring |
+| **Layer 3: Stars and the clock** | Game | 16–19 | Scores in digits | Something to collect and a time to beat |
+| **Layer 4: Boost and records** | Game | 20–23 | `drawing-budgets` | The game the owner accepted |
+| **Layer 5: Sound** | Game | 24–27 | `beeper-effects` | Every event heard, and the ship breaking apart |
+| **Layer 6: Voyage** | Game | 28–33 | — | Storms chained into a journey that gets harder |
+| **Layer 7: Finish** | Game | 34–36 | `loading-screen` | A title that plays itself, a loading screen, a tape to share |
+
+A reader meets something to dodge in the first unit of layer 1. Layers 1 to 4 rebuild the accepted prototype. Layers 5 to 7 are today's later units, in their present order.
+
+## What already exists
+
+- All 36 units are published.
+- Twenty-three checked programs cover units 1 to 23, one for each stage, each a complete program holding only the systems taught so far. The [checkpoint record](checkpoints.md) lists them.
+- The accepted [prototype](prototype.md) is the end of layer 4.
+
+So the work is regrouping, not rewriting.
+
+## What is new work
+
+- **An ending for each layer.** Today's units run on without a pause. Each layer needs a close that makes its game feel finished: a result, a way to play again and its "Make it yours" ideas. I have not checked each stage's program against that, and some may already have it.
+- **An opening for each layer** that says what the reader has and what comes next, so a reader can arrive at a layer directly.
+- **The two courses' frames.** Units 1 to 5 and 6 to 8 become courses under the [course specification](../../../../specifications/course.md), with checked stages.
+- **Addresses.** Every published unit address must still resolve after the regrouping.
+- **The tree.** One production becomes two courses and seven layers.
+
+## The four tests
+
+Decision 4 of the lineup plan says a returning game is judged against the four tests like any new concept. The case:
+
+| Test | Meteor Storm |
+|---|---|
+| A premise, described without naming another game | Pilot a small ship through a meteor storm to clear space |
+| Two systems compete for the player's attention | Dodging against collecting stars, and boost, which trades reaction time for score |
+| Something changes over a session | The storm builds to a final passage; from layer 6 the storms chain and harden |
+| The Spectrum does something the game needs | Pixel movement, which the machine has no hardware for and the program must do itself |
+
+This is my reading. The judgement is the owner's.
+
+## Open questions
+
+- **The look.** A visual review on 1 December 2026 found an empty black playfield, an unframed status area, a plain font and one small meteor shape. Layering changes the teaching and leaves the look alone. Does the 48K game get an art pass, and before or after the regrouping?
+- **The frame clock.** Units 6 to 8 build a private interrupt. Meet Assembly's revision borrows the ROM's clock. Is "Your own frame clock" a course of its own, the opening of layer 1, or unnecessary until a later layer?
+- **Sound.** Layer 5 teaches beeper effects inside the game. The tree also has a proposed Beeper Sounds course. Which teaches effects?
+- **How far the first slice goes.** The slice the owner will play as a reader could stop at layer 4, the accepted game.
+- **Garage Door.** It followed the first game and claimed the frame clock, drawing budgets and a loading screen, which Meteor Storm teaches. The owner said on 9 December 2026 that it has not yet proven its worth. Its place waits on a played prototype.
+- **Starlings.** It was to introduce object pools, which layer 2 teaches. It keeps formations and fixed-point motion.

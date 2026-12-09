@@ -19,7 +19,7 @@ Continuous movement, velocity, gravity, jumps, physics and steering.
 | BASIC velocity and gravity | Sinclair BASIC | BASIC keyboard polling | Snow Day |
 | BASIC rectangle contact | Sinclair BASIC | BASIC keyboard polling | Snow Day |
 | BASIC heading and velocity | Sinclair BASIC | BASIC velocity and gravity | Snow Day |
-| Collision | Z80 assembly | Pixel sprites, Keyboard input | Orchard |
+| Collision | Z80 assembly | Pixel sprites, Keyboard input | Meteor Storm |
 | Fixed point motion | Z80 assembly | Collision, Fixed point numbers | Starlings |
 | Formations | Z80 assembly | Object pools, Collision | Starlings |
 | Projectiles | Z80 assembly | Object pools, Collision | Skyliner |
@@ -43,7 +43,7 @@ Characters, pixels, sprites, masks, colour limits, scrolling, layers, projection
 | BASIC rotating vector art | Sinclair BASIC | BASIC pixel coordinates | *open slot* |
 | BASIC drawn titles | Sinclair BASIC | BASIC custom characters | Characters of Your Own |
 | Screen bytes | Z80 assembly | Z80 registers memory | Meet Assembly, Meet Assembly, rewritten |
-| Pixel sprites | Z80 assembly | Screen bytes | Orchard |
+| Pixel sprites | Z80 assembly | Screen bytes | Meteor Storm |
 | Sprite bytes | Z80 assembly |  | A sprite the Spectrum can show |
 | Attribute art | Z80 assembly | Sprite bytes | A sprite the Spectrum can show |
 | Sprite masks | Z80 assembly | Sprite bytes | A sprite the Spectrum can show |
@@ -116,7 +116,7 @@ Variables, arrays, records, pools, memory layout, encoding, compression and pagi
 | BASIC circular storage | Sinclair BASIC |  | The Exchange |
 | Z80 registers memory | Z80 assembly, Spectrum Next: Z80N assembly |  | Meet Assembly, Meet Assembly, rewritten, Meet the Next |
 | Debugging with evidence | Z80 assembly | Z80 registers memory | Meet Assembly, Meet Assembly, rewritten |
-| Object pools | Z80 assembly | Z80 registers memory | Starlings |
+| Object pools | Z80 assembly | Z80 registers memory | Meteor Storm |
 | Rotation tables | Z80 assembly | Z80 registers memory | Salvage |
 | 128K paging | Z80 assembly | Z80 registers memory | The 128K |
 | Compressed levels (needs source) | Z80 assembly | Text compression, World data | Packing Data |
@@ -211,7 +211,7 @@ Effects, tunes, several voices, sound chips, samples and composing for them.
 | One bit sound | Machine briefing |  | Meet the Machine |
 | BASIC beep | Sinclair BASIC |  | Sound Effects |
 | BASIC sound in play | Sinclair BASIC | BASIC beep, BASIC game loop | Fete |
-| Beeper effects | Z80 assembly | Z80 registers memory | Beeper Sounds |
+| Beeper effects | Z80 assembly | Z80 registers memory | Meteor Storm |
 | Beeper title tune | Z80 assembly | Beeper effects | Beeper Sounds |
 | Two channel beeper music | Z80 assembly | Beeper title tune, Frame budget profiling | Two Voices |
 | AY music on interrupts | Z80 assembly | Frame clock, Beeper effects | The 128K |
@@ -233,8 +233,8 @@ Frame clocks, interrupts, budgets, contention, beam timing, and processors that 
 | BASIC clocked movement | Sinclair BASIC | BASIC keyboard polling | Two Moons |
 | BASIC independent countdowns | Sinclair BASIC | BASIC clocked movement | Two Moons |
 | Frame interrupts | Z80 assembly | Z80 registers memory | Meet Assembly, Meet Assembly, rewritten |
-| Frame clock | Z80 assembly | Frame interrupts | Garage Door |
-| Drawing budgets | Z80 assembly | Frame clock, Pixel sprites | Garage Door |
+| Frame clock | Z80 assembly | Frame interrupts | Meteor Storm |
+| Drawing budgets | Z80 assembly | Frame clock, Pixel sprites | Meteor Storm |
 | Frame budget profiling | Z80 assembly | Drawing budgets | The Frame Budget |
 | Contended memory | Z80 assembly | Frame budget profiling | Timing to the Cycle |
 | Cycle exact timing | Z80 assembly | Contended memory | Timing to the Cycle |
@@ -281,7 +281,7 @@ Tape, disks, loaders, peripherals, networks and sharing work between machines.
 | BASIC saving a program | Sinclair BASIC |  | Meet BASIC, Meet BASIC, rewritten |
 | BASIC saving data to tape | Sinclair BASIC | BASIC saving a program | Keeping Data |
 | SD storage esxDOS | Sinclair BASIC | BASIC saving a program | Graph Paper |
-| Loading screen | Z80 assembly | Screen bytes | Garage Door |
+| Loading screen | Z80 assembly | Screen bytes | Meteor Storm |
 | Tape save | Z80 assembly | Persistent state, ROM routines | Spoil |
 | Turbo loader | Z80 assembly | Loading screen, Contended memory | Tape |
 | Multiload | Z80 assembly | Turbo loader, Compressed levels | Tape |
@@ -411,17 +411,17 @@ Retiring: Bright Spark, Volley, Touchdown, Sonar, Crates, Locksmith, Three in a 
 
 ### Z80 assembly
 
-Meet Assembly and Meteor Storm are published. On 4 December 2026 the owner replaced the lineup with a track designed from nothing, under the [lineup plan](../../plans/2026-12-04-spectrum-lineup-replacement.md). Meteor Storm stays until Orchard, the first new game, replaces it. The core path is Orchard, Garage Door, Starlings, Outer Hull, Firedamp, Spoil, Sighting, Riposte, Pothole and Free Trade; the other games form the Physics, Speed and Minds branches, and the Metal branch holds the timing and tape courses and the Clash demo. New games are chosen for being worth playing and introduce only what their play needs; supporting machinery goes to courses, and each game is agreed through a brief. Post-period enhancements join classic productions where they change what a program can do.
+Meet Assembly and Meteor Storm are published. On 4 December 2026 the owner replaced the lineup with a track designed from nothing, under the [lineup plan](../../plans/2026-12-04-spectrum-lineup-replacement.md). On 9 December 2026 the owner brought Meteor Storm back as the first game, to be built in layers, and dropped Orchard after playing its prototype. The core path is Meteor Storm, Garage Door, Starlings, Outer Hull, Firedamp, Spoil, Sighting, Riposte, Pothole and Free Trade; the other games form the Physics, Speed and Minds branches, and the Metal branch holds the timing and tape courses and the Clash demo. New games are chosen for being worth playing and introduce only what their play needs; supporting machinery goes to courses, and each game is agreed through a brief. Post-period enhancements join classic productions where they change what a program can do.
 
 Detail: [assembly/track.md](assembly/track.md)
 
 ```mermaid
 flowchart TD
   assembly_meet_assembly["Meet Assembly"]
+  assembly_meteor_storm["Meteor Storm"]
   assembly_meet_assembly_rewritten["Meet Assembly, rewritten"]
   assembly_sprites[["A sprite the Spectrum can show"]]
   assembly_beeper_sounds[["Beeper Sounds"]]
-  assembly_orchard["Orchard"]
   assembly_garage_door["Garage Door"]
   assembly_numbers_without_decimals[["Numbers Without Decimals"]]
   assembly_chance[["Chance"]]
@@ -450,24 +450,22 @@ flowchart TD
   assembly_packing_data[["Packing Data"]]
   assembly_tape[["Tape"]]
   assembly_free_trade["Free Trade"]
-  assembly_meet_assembly -.-> assembly_beeper_sounds
-  assembly_meet_assembly --> assembly_orchard
-  assembly_sprites --> assembly_orchard
-  assembly_orchard --> assembly_garage_door
+  assembly_meet_assembly --> assembly_meteor_storm
+  assembly_meteor_storm -.-> assembly_beeper_sounds
+  assembly_meteor_storm --> assembly_garage_door
   assembly_meet_assembly --> assembly_garage_door
   assembly_sprites --> assembly_garage_door
   assembly_beeper_sounds --> assembly_garage_door
   assembly_meet_assembly -.-> assembly_numbers_without_decimals
   assembly_meet_assembly -.-> assembly_chance
-  assembly_meet_assembly -.-> assembly_starlings
-  assembly_orchard -.-> assembly_starlings
+  assembly_meteor_storm -.-> assembly_starlings
   assembly_numbers_without_decimals -.-> assembly_starlings
   assembly_sprites --> assembly_animation
   assembly_animation --> assembly_outer_hull
   assembly_meet_assembly -.-> assembly_outer_hull
-  assembly_orchard -.-> assembly_outer_hull
+  assembly_meteor_storm -.-> assembly_outer_hull
   assembly_outer_hull -.-> assembly_firedamp
-  assembly_garage_door -.-> assembly_frame_budget
+  assembly_meteor_storm -.-> assembly_frame_budget
   assembly_outer_hull -.-> assembly_spoil
   assembly_frame_budget -.-> assembly_spoil
   assembly_firedamp -.-> assembly_spoil
@@ -481,7 +479,7 @@ flowchart TD
   assembly_starlings -.-> assembly_tilt
   assembly_outer_hull -.-> assembly_removals
   assembly_firedamp -.-> assembly_removals
-  assembly_starlings -.-> assembly_sighting
+  assembly_meteor_storm -.-> assembly_sighting
   assembly_outer_hull -.-> assembly_sighting
   assembly_outer_hull -.-> assembly_riposte
   assembly_frame_budget -.-> assembly_riposte
@@ -491,10 +489,8 @@ flowchart TD
   assembly_meet_assembly -.-> assembly_monsoon
   assembly_firedamp -.-> assembly_monsoon
   assembly_meet_assembly -.-> assembly_the_128k
-  assembly_garage_door -.-> assembly_the_128k
-  assembly_beeper_sounds -.-> assembly_the_128k
-  assembly_starlings -.-> assembly_skyliner
-  assembly_orchard -.-> assembly_skyliner
+  assembly_meteor_storm -.-> assembly_the_128k
+  assembly_meteor_storm -.-> assembly_skyliner
   assembly_spoil -.-> assembly_skyliner
   assembly_outer_hull -.-> assembly_skyliner
   assembly_the_128k -.-> assembly_skyliner
@@ -514,7 +510,7 @@ flowchart TD
   assembly_outer_hull -.-> assembly_clash
   assembly_meet_assembly -.-> assembly_packing_data
   assembly_firedamp -.-> assembly_packing_data
-  assembly_garage_door -.-> assembly_tape
+  assembly_meteor_storm -.-> assembly_tape
   assembly_timing_to_the_cycle -.-> assembly_tape
   assembly_packing_data -.-> assembly_tape
   assembly_pothole -.-> assembly_free_trade
@@ -524,29 +520,29 @@ flowchart TD
 | Production | Kind | Status | Branches | Follows | Introduces |
 |---|---|---|---|---|---|
 | Meet Assembly | teaching | Published | Where the data lives, Drawing the screen, Input, Time and coordination |  | Z80 registers memory, Screen bytes, Keyboard input, Frame interrupts, Debugging with evidence |
+| Meteor Storm | game | Published | Drawing the screen, Where the data lives, Moving in real time, Time and coordination, Sound, Beyond the machine | Meet Assembly | Pixel sprites, Object pools, Collision, Frame clock, Drawing budgets, Beeper effects, Loading screen |
 | Meet Assembly, rewritten | teaching | Proposal | Where the data lives, Drawing the screen, Input, Time and coordination, The system underneath |  | Z80 registers memory, Screen bytes, Keyboard input, Frame interrupts, ROM routines, Debugging with evidence |
 | A sprite the Spectrum can show | course | Agreed | Drawing the screen |  | Sprite bytes, Attribute art, Sprite masks |
-| Beeper Sounds | course | Proposal | Sound | Meet Assembly (derived) | Beeper effects, Beeper title tune |
-| Orchard | game | Agreed | Drawing the screen, Moving in real time | Meet Assembly, A sprite the Spectrum can show | Pixel sprites, Collision |
-| Garage Door | game | Agreed | Time and coordination, Numbers, Beyond the machine | Orchard, Meet Assembly, A sprite the Spectrum can show, Beeper Sounds | Frame clock, Drawing budgets, Decimal scores, Loading screen |
+| Beeper Sounds | course | Proposal | Sound | Meteor Storm (derived) | Beeper title tune |
+| Garage Door | game | Agreed | Numbers | Meteor Storm, Meet Assembly, A sprite the Spectrum can show, Beeper Sounds | Decimal scores |
 | Numbers Without Decimals | course | Proposal | Numbers | Meet Assembly (derived) | Fixed point numbers, Multiplying and dividing |
 | Chance | course | Proposal | Numbers | Meet Assembly (derived) | Fair random generator |
-| Starlings | game | Proposal | Where the data lives, Moving in real time | Meet Assembly (derived), Orchard (derived), Numbers Without Decimals (derived) | Object pools, Formations, Fixed point motion |
+| Starlings | game | Proposal | Moving in real time | Meteor Storm (derived), Numbers Without Decimals (derived) | Formations, Fixed point motion |
 | Animating a sprite | course | Proposal | Drawing the screen | A sprite the Spectrum can show | Sprite sheets, Sprite animation |
-| Outer Hull | game | Proposal | Drawing the screen, Input, Interfaces | Animating a sprite, Meet Assembly (derived), Orchard (derived) | Tile maps, Masked sprites, Attribute clash handling, Joystick interfaces, Menus and options |
+| Outer Hull | game | Proposal | Drawing the screen, Input, Interfaces | Animating a sprite, Meet Assembly (derived), Meteor Storm (derived) | Tile maps, Masked sprites, Attribute clash handling, Joystick interfaces, Menus and options |
 | Firedamp | game | Proposal | Reading a world | Outer Hull (derived) | World data, Persistent state |
-| The Frame Budget | course | Proposal | Time and coordination | Garage Door (derived) | Frame budget profiling |
+| The Frame Budget | course | Proposal | Time and coordination | Meteor Storm (derived) | Frame budget profiling |
 | Spoil | game | Proposal | Drawing the screen, Beyond the machine | Outer Hull (derived), The Frame Budget (derived), Firedamp (derived), Meet Assembly, rewritten (derived) | Dirty rectangles, Back buffer, Tape save |
 | Two Voices | tool | Proposal | Sound, Interfaces | Tilt, Beeper Sounds (derived), The Frame Budget (derived), Outer Hull (derived) | Two channel beeper music, Music editing, On machine editor |
 | Salvage | game | Proposal | Moving in real time, Where the data lives | Starlings (derived), Meet Assembly (derived) | Fixed point angles, Rotation tables, Friction |
 | Tilt | game | Proposal | Moving in real time | Starlings (derived) | Circle collisions |
 | Removals | game | Proposal | Drawing the screen | Outer Hull (derived), Firedamp (derived) | Isometric projection, Depth sorting |
-| Sighting | game | Proposal | Minds | Starlings (derived), Outer Hull (derived) | Enemy state machines, Grid pathfinding |
+| Sighting | game | Proposal | Minds | Meteor Storm (derived), Outer Hull (derived) | Enemy state machines, Grid pathfinding |
 | Riposte | game | Proposal | Drawing the screen | Outer Hull (derived), The Frame Budget (derived) | Compiled sprites |
 | Survey | game | Proposal | Numbers, Drawing the screen, Words and text | Salvage (derived), Numbers Without Decimals (derived), Meet Assembly (derived) | Fixed point trigonometry, Clipping, Printing text |
 | Monsoon | game | Proposal | Minds, Beyond the machine | Meet Assembly (derived), Firedamp (derived) | Move generation, Minimax, Alpha beta pruning, Turn agreement, Resuming a match |
-| The 128K | course | Proposal | Where the data lives, Sound | Meet Assembly (derived), Garage Door (derived), Beeper Sounds (derived) | 128K paging, AY music on interrupts |
-| Skyliner | game | Proposal | Moving in real time, Drawing the screen | Starlings (derived), Orchard (derived), Spoil (derived), Outer Hull (derived), The 128K (derived) | Projectiles, Software scrolling, Shadow screen double buffering |
+| The 128K | course | Proposal | Where the data lives, Sound | Meet Assembly (derived), Meteor Storm (derived) | 128K paging, AY music on interrupts |
+| Skyliner | game | Proposal | Moving in real time, Drawing the screen | Meteor Storm (derived), Spoil (derived), Outer Hull (derived), The 128K (derived) | Projectiles, Software scrolling, Shadow screen double buffering |
 | The Gryphon | game | Proposal | Drawing the screen | Riposte (derived) | Stack blits |
 | Alpine Post | game | Proposal | Drawing the screen, Sound | Riposte (derived), Skyliner (derived), The 128K (derived) | Sprite scaling tables, Pseudo 3D road, Enhanced sound arrangement |
 | Pothole | game | Proposal | Reading a world | Firedamp (derived), The 128K (derived), Chance (derived) | Paged large maps, Procedural worlds |
@@ -554,16 +550,16 @@ flowchart TD
 | Timing to the Cycle | course | Proposal | Time and coordination | The Frame Budget (derived) | Contended memory, Cycle exact timing |
 | Clash | demo | Proposal | Drawing the screen, Time and coordination | Garage Door, Tape, Timing to the Cycle (derived), Outer Hull (derived) | Border effects, Multicolour, Floating bus, ULAplus palette |
 | Packing Data | course | Proposal | Words and text, Where the data lives | Meet Assembly (derived), Firedamp (derived) | Text compression, Compressed levels |
-| Tape | course | Proposal | Beyond the machine | Garage Door (derived), Timing to the Cycle (derived), Packing Data (derived) | Turbo loader, Multiload |
+| Tape | course | Proposal | Beyond the machine | Meteor Storm (derived), Timing to the Cycle (derived), Packing Data (derived) | Turbo loader, Multiload |
 | Free Trade | game | Proposal | Reading a world, Drawing the screen | Pothole (derived), Meet Assembly (derived) | Fog of war, Location pictures |
 
 Notes:
 
-- **Meet Assembly, rewritten**: On 8 December 2026 the owner agreed to revise the published lessons instead of rewriting them: trim lesson 1 to a recap of the languages course, add checked stages, add a lesson on ROM routines, and lead into Orchard. The earlier intent was a rewrite that set up exactly what Garage Door needs: machine code, binary and hex, registers and memory, flags and jumps, DJNZ, the stack, addressing modes, the screen, the keyboard, HALT, ROM routines and debugging with evidence.
+- **Meteor Storm**: The first assembly game. It was set to retire under the [lineup plan](../../plans/2026-12-04-spectrum-lineup-replacement.md); on 9 December 2026 the owner brought it back (decision 7), to be built in layers so that something to dodge arrives early. The [layer map](games/meteor-storm/layers.md) is a proposal. Until it is agreed, this one production stands for the whole published game and every technique it teaches today.
+- **Meet Assembly, rewritten**: On 8 December 2026 the owner agreed to revise the published lessons instead of rewriting them: trim lesson 1 to a recap of the languages course, add checked stages, add a lesson on ROM routines, and lead into Meteor Storm. The earlier intent was a rewrite that set up exactly what Garage Door needs: machine code, binary and hex, registers and memory, flags and jumps, DJNZ, the stack, addressing modes, the screen, the keyboard, HALT, ROM routines and debugging with evidence.
 - **A sprite the Spectrum can show**: Asset course, agreed on 3 December 2026 for the course pilot. Six stages take supplied art from bytes through the one-ink-one-paper cell rule, imported PNGs and masks to a masked sprite on the page's Spectrum. It is designed around its techniques, not one game. Garage Door is the first game it feeds. Runs on: 48K. [Proposal](courses/sprites/brief.md).
-- **Beeper Sounds**: Asset course: beeper effects and a title tune.
-- **Orchard**: The first new assembly game, chosen by the owner on 8 December 2026 in place of Garage Door. A small teaching game: fruit falls from a tree, and the player catches it in a basket and banks it at a cart. Its design is reused from the NES track's [Orchard](../nintendo-entertainment-system/games/orchard/brief.md), cut down to what a first game needs. Its place is agreed; its [brief](games/orchard/brief.md) is a proposal. [Proposal](games/orchard/brief.md).
-- **Garage Door**: On the core path. Agreed on 4 December 2026 under the [lineup plan](../../plans/2026-12-04-spectrum-lineup-replacement.md), then as its first game; since 8 December 2026 it follows Orchard. Its brief is agreed for now and still claims pixel sprites and collision, which Orchard now teaches. A tennis ball against chalk targets on a garage door, with the house windows just above. [Proposal](games/garage-door/brief.md).
+- **Beeper Sounds**: Asset course: a beeper title tune. Beeper effects are taught by Meteor Storm today; where they sit once it is layered is open.
+- **Garage Door**: On the core path. Agreed on 4 December 2026 under the [lineup plan](../../plans/2026-12-04-spectrum-lineup-replacement.md), then as its first game; since 9 December 2026 it follows Meteor Storm. The owner said that day that it has not yet proven its worth: it keeps its place only if a prototype is played and liked. Its brief is agreed for now and still claims pixel sprites, collision, the frame clock, drawing budgets and a loading screen, which Meteor Storm teaches. A tennis ball against chalk targets on a garage door, with the house windows just above. [Proposal](games/garage-door/brief.md).
 - **Numbers Without Decimals**: Machine course: fixed-point numbers, multiplying and dividing.
 - **Chance**: Machine course: a fair random generator.
 - **Starlings**: On the core path. A bird scarer drives a murmuration off a ripening field.
@@ -591,8 +587,6 @@ Notes:
 - **Packing Data**: Machine course: text and level compression.
 - **Tape**: Metal branch. Machine course: a turbo loader and multiload.
 - **Free Trade**: On the core path. Capstone: an eighteenth-century smuggler on a coast of linked screens.
-
-Retiring: Meteor Storm.
 
 ### Spectrum Next: NextBASIC
 
