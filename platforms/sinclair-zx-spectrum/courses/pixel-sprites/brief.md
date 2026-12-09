@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Agreed, 9 December 2026. The owner agreed the five stages, the stage 5 check and the move in the skill tree (see [Decisions](#decisions)). It is the first piece of the Meteor Storm slice in the [layer map](../../games/meteor-storm/layers.md). Nothing here is built yet. |
+| **Status** | Agreed, 9 December 2026. The owner agreed the five stages, the stage 5 check and the move in the skill tree (see [Decisions](#decisions)). It is the first piece of the Meteor Storm slice in the [layer map](../../games/meteor-storm/layers.md). The 25 stage programs and their native checks are built ([code-samples#498](https://github.com/code198x/code-samples/pull/498)); the pages and the browser checks are not. |
 | **Strand** | Machine |
 | **Feeds** | [Meteor Storm](../../games/meteor-storm/layers.md), layer 1, and every later Spectrum assembly game that moves a sprite by pixels. |
 | **Assumes** | [Meet Assembly](../../assembly/meet-assembly.md), revised: registers, writing bytes to the screen, reading keys and waiting for the frame with `HALT`. It uses the ship's bytes from [A sprite the Spectrum can show](../sprites/brief.md) and recaps what a sprite's bytes are, so that course is not required. |
@@ -65,7 +65,7 @@ Stage ids are stable once published. Each stage starts from a supplied program t
 
 - **Idea:** write a sprite by flipping pixels, and writing it again in the same place removes it exactly, leaving what was underneath. Flip at the old place, move, flip at the new place.
 - **Sees early:** the ship moving on O and P, erasing the stars it crosses.
-- **Challenge:** the supplied program writes the ship's bytes over the screen, so it wipes out stars and leaves a trail. Change it to flip pixels, and remove the ship before each move.
+- **Challenge:** the supplied program writes the ship's bytes over the screen, so it wipes out every star it crosses. Change it to flip pixels, and remove the ship before each move.
 - **Check:** the page presses P for a stated number of frames, then O. Afterwards the ship is at the expected column, every star is still there and no other pixel is set. A failure says which of the three went wrong.
 - **Wrong solutions:** flipping without removing first, so the ship leaves a trail; removing by clearing the bytes, so the stars under the ship are lost.
 
