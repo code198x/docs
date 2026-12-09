@@ -1,6 +1,7 @@
 # Meteor Storm — first assembly game brief
 
-**Status:** The user selected Meteor Storm as the first replacement assembly
+**Status:** On 9 December 2026 the owner brought Meteor Storm back as the first assembly game, to be built in layers; the [layer map](layers.md) is a proposal. It had been set to retire on 4 December 2026. The rest of this status is as it stood on publication.
+The user selected Meteor Storm as the first replacement assembly
 project. The [implemented prototype](prototype.md) is accepted after native play. Its
 [teaching progression](lesson-brief.md) has twenty-three [executed checkpoints](checkpoints.md)
 and twenty-four [authored lessons](lessons.md), approved by the user and published.

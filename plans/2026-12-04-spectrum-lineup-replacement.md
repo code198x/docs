@@ -1,6 +1,6 @@
 # Replace the Spectrum lineup
 
-Status: agreed 2026-12-04; amended 2026-12-07 (decision 5) and 2026-12-08 (decision 6). Steps 1 to 3 are done. Next: Orchard's brief and prototype, then step 4, Garage Door's prototype.
+Status: agreed 2026-12-04; amended 2026-12-07 (decision 5), 2026-12-08 (decision 6) and 2026-12-09 (decision 7, which replaces decision 6). Steps 1 to 3 are done. Next: the owner's check of Meteor Storm's [layer map](../platforms/sinclair-zx-spectrum/games/meteor-storm/layers.md), then step 4, a rough prototype of Garage Door.
 
 ## Why
 
@@ -148,11 +148,20 @@ These techniques aren't in the tree yet, and the new tracks teach them:
    - It came out of a fresh design for Meet BASIC ([proposal](../platforms/sinclair-zx-spectrum/basic/meet-basic-fresh.md), not yet agreed), which sets up Jam Jar as the first game.
    - **Open:** where Hoard's four tree techniques go (BASIC game loop, keyboard polling, map collision, and score and retry); which game Ten Lines rebuilds; whether the NextBASIC track keeps a Hoard Next edition; and the tree's dependency check, which must be rerun once those are settled.
 
-6. **Orchard replaces Garage Door as the first assembly game.** *Decided by the owner 2026-12-08*, amending decision 3 for the assembly track. Decision 5, on the BASIC track's first game, is recorded separately.
+6. **Orchard replaces Garage Door as the first assembly game.** *Replaced by decision 7 on 2026-12-09.* *Decided by the owner 2026-12-08*, amending decision 3 for the assembly track. Decision 5, on the BASIC track's first game, is recorded separately.
    - Garage Door proved too large to come first: its brief has a seven-day week, a cat and dusk, assumes a sound course that is still a proposal, and takes over the frame interrupt. It stays on the core path and follows Orchard.
    - Orchard reuses the design the NES track agreed on 1 December 2026, cut down to what a first game needs. Its [brief](../platforms/sinclair-zx-spectrum/games/orchard/brief.md) is a proposal.
    - Orchard needs only Meet Assembly and the sprite course, and teaches pixel sprites and collision, which Garage Door no longer introduces. Between them they are the root of the assembly tree.
    - Meet Assembly is revised to lead into Orchard, not rewritten.
+
+7. **Meteor Storm returns as the first assembly game, built in layers. Orchard is dropped.** *Decided by the owner 2026-12-09*, replacing decision 6 and using decision 4.
+   - Orchard's brief went through three drafts and three stress passes without making "when to bank" a real choice. The owner then played a [prototype](../platforms/sinclair-zx-spectrum/games/orchard/prototype.md) of its second round: "the bigger problem here is that the game just isn't very interesting". It leaves the Spectrum track. The NES track's Orchard is a different, fuller design and is not affected.
+   - Meteor Storm was accepted after native play and is still published. The owner had leaned towards retiring it "only because there was a lot to learn before it became practical": its first meteor arrives in the ninth lesson.
+   - The answer is to layer it. The groundwork moves into short courses that each end with something on screen, and the game is built in layers that are each a small finished game. The [layer map](../platforms/sinclair-zx-spectrum/games/meteor-storm/layers.md) is a proposal for the owner to check.
+   - Decision 4 says a returning game is judged against the four tests. The layer map sets out the case; the owner's check of it is that judgement.
+   - **Garage Door is unproven.** The owner, 2026-12-09: it "has not yet proven its worth". Its brief stays agreed for now, but it keeps its place only if a prototype is played and liked.
+   - **A rough prototype comes before a brief.** An hour's play of Orchard settled what three stress passes could not. Step 4 below changes to match.
+   - **Open:** the look of the 48K game, which a review on 2026-12-01 found short of the bar; and how the tree splits Meteor Storm's one production into courses and layers, with which techniques.
 
 ## Work, in order
 
@@ -165,7 +174,7 @@ Good games first: each game's play is prototyped and played natively before its 
    - Replace the tree's productions. Published ones stay published and are marked as retiring. New ones are proposals.
    - *Verify:* `scripts/skill_tree.py --write` passes, the dependency check passes for every track, and no current document still calls a replaced production agreed.
 3. **Garage Door's brief**, to the [game-brief guidance](../specifications/brief.md), then a design stress pass and the owner's agreement. Done 2026-12-04: two stress passes, and the [brief](../platforms/sinclair-zx-spectrum/games/garage-door/brief.md) agreed for now.
-4. **Garage Door's prototype**, in code-samples, built with Asm198x.
+4. **Garage Door's prototype**, in code-samples, built with Asm198x. Since decision 7 this is a rough prototype to judge the play, and it comes before any more work on the brief.
    - *Verify:* scripted Emu198x runs reach its win and loss states, and the owner accepts it after native play.
 5. **The first BASIC game's brief, stress pass and prototype**, the same way. Prototypes of Jam Jar and Hoard were played on 2026-12-07 and Jam Jar chosen (decision 5); its brief and stress pass remain.
    - *Verify:* the listing matches what the Spectrum's `LIST` prints, round-tripped by Build198x, and contains only taught code.
