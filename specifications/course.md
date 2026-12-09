@@ -131,7 +131,9 @@ Progress follows [curriculum.md](curriculum.md#progress-and-checks): it lives in
 - **Export and import.** Learners can save their progress to a file and load it on another device, or show it to a teacher. The file has a version number, so later formats can still read it.
 - **Passing stays passed.** If a check is later rewritten, a stage passed under the old check stays passed.
 - **One progress page.** The owner decided on 9 December 2026 that progress has a page of its own. It lists every course the learner has started, each stage's state, how many are passed and where to carry on. Saving to a file and loading back live there, not on each course's page. A course's own page still marks each stage and links to the progress page.
-- **Starting again is the learner's choice.** The progress page can forget one course. It asks once, in the page, before it forgets anything. Nothing else ever removes a pass.
+- **Starting again is the learner's choice.** The progress page can forget one course, or everything. It asks once, in the page, before it forgets anything. Nothing else ever removes a pass.
+- **A reset takes the drafts too.** The owner decided this on 9 December 2026. Work left in a course's editors is removed with its progress, so a course started again opens on its starting programs. Forgetting everything removes every draft on the site.
+- **The page covers all lessons.** It counts the older lessons' hand-made ticks by game until those lessons are reworked, when they join the same record.
 
 ## What a course names
 
