@@ -64,6 +64,31 @@ Some skills are better checked without running anything ([curriculum.md](curricu
 
 Check these by script where an answer is right or wrong. Where several answers are defensible, the learner compares theirs with a worked answer and its criteria, and the stage counts as passed once they have done so.
 
+### Questions
+
+Not every challenge is answered with code. The owner said so on 9 December 2026. For each stage, ask whether doing is the skill or understanding is. Where doing is the skill, the learner changes a program or a picture. Where understanding is, a question is quicker and checks as much.
+
+A stage has one challenge that decides whether it is passed. That challenge may be a question. A stage with a coded challenge may also open with a question that asks the learner to predict what they are about to see; it does not count towards passing.
+
+One kind of question is agreed:
+
+- **Multiple choice.** A prompt and a few choices, one of them right. Each wrong choice is a mistake a learner might plausibly make, as a wrong solution is for a coded check, and each has its own explanation of why it is wrong. A choice that nobody would pick is not a choice. [Curriculum design](curriculum.md#checking-understanding) warns that recognising an answer is not the whole of understanding, so a course is never questions alone.
+
+These kinds are proposals. Each is built when a course's brief first needs it:
+
+| Kind | The learner | Suits |
+|---|---|---|
+| Typed value | Types a number, in decimal, hex or binary | "What is in A afterwards?" An answer the learner must produce, not recognise |
+| Put in order | Arranges the shuffled lines of a short routine | A sequence that matters, such as remove, move, draw. The check runs the result |
+| Fill the gap | Types the one instruction or number missing from a program | The step before writing a routine unaided. The check runs the result |
+| Find the fault | Picks the line of a short listing that is wrong | Reading code, and the mistakes a technique invites |
+| Point at the screen | Clicks a pixel, a byte or a cell on the machine's picture | "Which cells will clash?" "Which byte holds this pixel?" Answers that are places |
+| Trace | Fills in the registers after each instruction of a few lines | Following a program by hand. The machine steps the same lines and supplies the true values |
+| Match | Pairs items from two lists, such as bytes with the pictures they make | Seeing one thing in two forms |
+| Estimate | Gives a figure with a stated margin | Budgets: will this fit in a frame, or in the memory left? |
+
+Every question says, in plain words, why the right answer is right, including when the learner gets it right first time. "Show me" and "Move on" work for a question as they do for any stage.
+
 ### Writing a good check
 
 - **Run with limits.** A machine check runs for a stated number of frames, or until the program reaches a stated address. If the program never gets there, say so: "your program was still running after 200 frames; is the loop waiting for something that never happens?"

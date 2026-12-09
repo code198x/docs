@@ -40,15 +40,16 @@ Stage ids are stable once published. Each stage starts from a supplied program t
 ### 2. `eight-positions`: prepare eight positions
 
 - **Idea:** shifting takes time, and a game draws its sprites every frame. Shift once, ahead of time, into a table of eight copies, and drawing becomes a lookup.
-- **Sees early:** the eight copies of the row, stacked, each a pixel further right.
-- **Challenge:** the supplied table has copies 0 to 3. Complete it to 7.
-- **Check:** all eight table rows equal the row shifted by 0 to 7. A failure names the first wrong copy.
-- **Wrong solutions:** copy 4 repeated four times; every copy shifted one too many.
+- **Sees early:** the eight copies of the row, stacked, each a pixel further right, drawn by a program that holds them in a table.
+- **Challenge:** a question. The table's copy 5 is hidden: "Which pair of bytes is the wing moved right five pixels?"
+- **Choices:** the right pair; copy 4 again (the table stopped changing); copy 6 (one pixel too far); the right first byte with an empty second (the carried pixels lost, stage 1's mistake).
+- **Why a question:** the skill is understanding the table. Typing four rows of binary by hand is labour, not learning. The owner agreed this on 9 December 2026.
 
 ### 3. `find-a-pixel`: find a pixel in memory
 
 - **Idea:** the screen's rows are not stored in order. A routine turns a row and a column into an address and a bit.
 - **Sees early:** one star, plotted by the supplied routine at a position the learner can change.
+- **Opens with a question:** "Row 7 of the screen is at one address. Where is row 8?" The choices are one byte further on, 32 bytes further on, 256 bytes further on, and the right one: back near the start, 32 bytes after row 0. It does not count towards passing.
 - **Challenge:** the supplied program plots one star. Plot the whole field from the table of positions that follows it.
 - **Check:** every position in the table has its pixel set, and no other pixel on the screen is set. A failure names the first star that is missing or the first stray pixel, by row and column.
 - **Wrong solutions:** every star in the top third only (the row's high bits ignored); each star a whole byte wide (the bit within the byte ignored).
@@ -65,6 +66,7 @@ Stage ids are stable once published. Each stage starts from a supplied program t
 
 - **Idea:** write a sprite by flipping pixels, and writing it again in the same place removes it exactly, leaving what was underneath. Flip at the old place, move, flip at the new place.
 - **Sees early:** the ship moving on O and P, erasing the stars it crosses.
+- **Opens with a question:** "The ship is flipped on over a star, then flipped off again. What is left?" The choices are the star, a gap where the star was, and the ship. It does not count towards passing.
 - **Challenge:** the supplied program writes the ship's bytes over the screen, so it wipes out every star it crosses. Change it to flip pixels, and remove the ship before each move.
 - **Check:** the page presses P for a stated number of frames, then O. Afterwards the ship is at the expected column, every star is still there and no other pixel is set. A failure says which of the three went wrong.
 - **Wrong solutions:** flipping without removing first, so the ship leaves a trail; removing by clearing the bytes, so the stars under the ship are lost.
@@ -79,12 +81,13 @@ The course ends there: the ship glides a pixel at a time across a field of stars
 
 ## What already exists
 
-Five checked programs cover the published units 1 to 5: `one-row-shift`, `eight-shifts`, `pixel-address`, `draw-ship` and `pixel-motion`. The stages start from them. The changes are the ship's new picture, the stars in stages 3 to 5, a `HALT` in place of stage 5's delay loop, and a starting program and wrong solutions for each stage.
+Five checked programs cover the published units 1 to 5: `one-row-shift`, `eight-shifts`, `pixel-address`, `draw-ship` and `pixel-motion`. The stages start from them. The changes are the ship's new picture, the stars in stages 3 to 5, a `HALT` in place of stage 5's delay loop, and a starting program and wrong solutions for each stage. Stage 2 was first built as a coded challenge; its program stays as the thing the learner sees, and its wrong solutions become the question's wrong choices.
 
 ## Decisions
 
 The owner settled these on 9 December 2026:
 
 - **Five stages.** Stages 1 and 2 stay separate.
+- **Stage 2's challenge is a multiple-choice question,** and stages 3 and 5 open with one, under the [course specification](../../../../specifications/course.md#questions).
 - **Stage 5's check presses the keys** and then reads the result.
 - **The skill tree moves `pixel-sprites` to this course.** The tree's checks do not let a published game build on a course that is not yet published, so the move is made beside the published game: the tree gains this course and an agreed entry, "Meteor Storm, in layers", that builds on it. The published Meteor Storm keeps its entry, and the technique, until the slice replaces it.
