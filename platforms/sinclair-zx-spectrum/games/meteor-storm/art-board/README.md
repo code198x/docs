@@ -1,6 +1,8 @@
 # Meteor Storm art board
 
-A first proposal for the look of the 48K game, drawn on 9 December 2026 for the owner to judge. It answers the visual review of 1 December 2026, which found an empty black playfield, an unframed status area, a plain font and one small meteor shape. It is three still screens, not the game: nothing moves, and no game code has changed.
+A first proposal for the look of the 48K game, drawn on 9 December 2026 for the owner to judge. It answers the visual review of 1 December 2026, which found an empty black playfield, an unframed status area, a plain font and one small meteor shape. It is three still screens, not the game.
+
+**Accepted by play on 9 December 2026.** The look was built into a prototype of the finished layer-4 game ([code-samples#496](https://github.com/code198x/code-samples/pull/496)), with three rock sizes and 10 points for each rock passed. The owner played it and approved it. The teaching checkpoints have not changed yet.
 
 | Today | Proposed |
 |---|---|
