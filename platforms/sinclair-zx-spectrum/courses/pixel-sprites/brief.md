@@ -18,7 +18,7 @@ The Spectrum has no hardware sprites. A learner who finishes the course can put 
 - a pixel that moves right leaves one byte and enters the next;
 - eight shifted copies, made ahead of time, save the machine from shifting while it draws;
 - a pixel's place in memory comes from its row and column, and the rows are not in order;
-- a sprite is drawn a row at a time, three bytes wide for a picture sixteen pixels wide;
+- a sprite is drawn a row at a time, and a picture shifted by up to seven pixels needs one byte more than its own width;
 - flipping pixels draws a sprite, and flipping them again removes it and puts back whatever was underneath.
 
 ## Why the starfield is here
@@ -55,9 +55,9 @@ Stage ids are stable once published. Each stage starts from a supplied program t
 
 ### 4. `draw-the-ship`: draw the whole ship
 
-- **Idea:** to draw a sprite, find the address of its top-left pixel, pick the shifted copy that matches the column, and write each row three bytes wide, moving down a row each time.
+- **Idea:** to draw a sprite, find the address of its top-left pixel, pick the shifted copy that matches the column, and write each row, moving down a row each time. The ship's picture sits in a frame 24 pixels wide, as the game's does, so a shifted row is four bytes.
 - **Sees early:** the ship drawn at the left edge.
-- **Challenge:** the supplied program draws the ship at column 0. Draw it at column 117, in the middle of the bottom of the screen.
+- **Challenge:** the supplied program draws the ship at column 0. Draw it at column 116, in the middle of the bottom of the screen, where the game starts it.
 - **Check:** the screen holds the ship's pixels at that position and nothing else but the stars. A failure shows which rows differ.
 - **Wrong solutions:** the ship drawn at column 112 (the column's low three bits ignored, so always copy 0); the rows drawn without moving down, so the ship is one row tall.
 
