@@ -73,13 +73,15 @@ class Screen:
                     self.plot(x + dx, y + dy)
 
     def text(self, row, col, words):
-        """A chunky font of our own: five-by-seven letters, drawn two pixels thick."""
+        """A font of our own: five-by-seven letters with one-pixel strokes, widened
+        to six pixels by stretching each horizontal stroke through the middle. Thin strokes suit the Spectrum."""
         for i, ch in enumerate(words):
             for dy, line in enumerate(FONT[ch].split()):
-                for dx, bit in enumerate(line):
+                bridge = '1' if line[2] == '1' and line[3] == '1' else '0'
+                wide = line[:3] + bridge + line[3:]
+                for dx, bit in enumerate(wide):
                     if bit == '1':
                         self.plot((col + i) * 8 + 1 + dx, row * 8 + dy)
-                        self.plot((col + i) * 8 + 2 + dx, row * 8 + dy)
 
     def hline(self, y, x0, x1):
         for x in range(x0, x1 + 1):

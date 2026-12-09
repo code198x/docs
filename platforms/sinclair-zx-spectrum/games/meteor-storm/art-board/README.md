@@ -15,7 +15,7 @@ A first proposal for the look of the 48K game, drawn on 9 December 2026 for the 
 - **Meteors in three sizes,** each a lumpy rock with craters and a dithered shadow side.
 - **A ship with more shape,** and a flame while boosting.
 - **A status panel** on blue: time, score and speed on one line; below them a track with a mark that shows how far through the storm the ship is, and the storm's number.
-- **A font of our own:** five-by-seven letters drawn two pixels thick.
+- **A font of our own:** thin, wide letters with one-pixel strokes. The first version drew each stroke two pixels thick; the owner found that it looked like a Commodore 64's, so it was redrawn.
 - **A title** with the name in large letters built from the same font, and a launch bar.
 - **A key strip** along the bottom, matching the panel.
 
