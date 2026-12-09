@@ -58,6 +58,13 @@ Every stage is the same kind of page, whichever course it belongs to. The owner 
 - **One of each thing.** Code has one look, whether it is the editor, a file beside it or a worked sum. Results share one panel. Things that open share one disclosure. Labels use the reading face; the code face is for code.
 - **A pass is green, on every machine.** It is the one mark that does not take the machine's colour: the Spectrum's is red, and red does not say "right". A pass is told by its words first, then by a tick, a green frame and a tint.
 - **A demonstration is a picture.** A machine that only shows something runs on arrival, with no run button and no source to edit.
+- **Show the idea, then say it.** A byte is drawn as its eight pixels, with its digits beneath. A layout in memory is drawn as a map, with what each step adds. The words stay: a drawing is hidden from a screen reader unless it carries a description of its own.
+- **The editor points at the work.** It numbers its lines, opens on the line the challenge is about and marks it. The stage names that line by a phrase in it, so the mark follows the line as the learner edits and goes when the line does.
+- **The editor gets the room.** It takes about three fifths of the bench and the screen the rest.
+- **A pass shows what changed.** The screen the learner started with is kept and shown beside the result.
+- **The contents picture each stage.** Each row shows the screen that stage ends on, captured from the stage's own finished program and looked at before it is used.
+- **A course has an end.** Once every stage is passed, the last stage's page says so: what the learner can now do, and where it leads.
+- **Motion is spent once.** A pass arriving is the page's one animation. A reader who asks for less motion sees it arrive still.
 
 ## Checks
 
