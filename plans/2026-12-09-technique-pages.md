@@ -1,6 +1,6 @@
 # Technique pages that show their workings
 
-**Status:** Proposal, 9 December 2026. The owner agreed to the direction and asked for this brief. Nothing here is built.
+**Status:** Agreed by the owner on 9 December 2026: the three pieces, the collision scene as an extension of the Vault entry, and starting the pilot now from the prototype's code. Nothing here is built yet.
 
 ## Bottom line
 
@@ -28,7 +28,7 @@ The skill tree already maps techniques to productions, so the links can be gener
 
 The owner said on 9 December 2026 that this is either a Pattern Library technique or an extension of the Vault's [collision detection](https://code198x.com/vault/techniques/collision-detection/) entry, which links on to a deeper explanation of each approach. It is not a new kind of page.
 
-I propose the second: the live scene goes into the Vault entry, beside the survey it illustrates, and each approach links to its own Pattern Library entry for the implementation. That keeps the Vault as the place to compare and the Pattern Library as the place to adapt. The layer that teaches a hit links to both.
+The owner agreed the second: the live scene goes into the Vault entry, beside the survey it illustrates, and each approach links to its own Pattern Library entry for the implementation. That keeps the Vault as the place to compare and the Pattern Library as the place to adapt. The layer that teaches a hit links to both.
 
 **What the reader does.** A ship and a rock from Meteor Storm sit on a real Spectrum screen. The reader drags the rock, or steers the ship, and chooses the test:
 
@@ -73,9 +73,8 @@ The owner asked whether the site covers custom fonts, since so many games had on
 
 So there are two gaps: a Vault entry on custom character sets and why games had them, and a Spectrum pattern for printing from your own font. Meteor Storm's layer 3 will have the checked code for the second.
 
-**Font packs.** The owner suggested offering them. The owner's thinking on 9 December 2026 is that they belong in a separate resources section, still to be confirmed. The site has no such section today, so it is a new part of the site and needs its own short proposal: what counts as a resource, and what else would live there. I would offer packs of our own design: a handful of complete 8×8 sets in distinct styles, each a file a reader includes, with the editor the lessons already give for artwork. Fonts taken from published games are their owners' work, so those are described and cited in the Vault, not shipped. A pack is an asset, so it would follow the asset courses' rules.
+**Font packs.** The owner suggested offering them. The owner's thinking on 9 December 2026 is that they belong in a separate resources section, still to be confirmed. The site has no such section today, so it has its own [proposal](2026-12-09-resources-section.md). I would offer packs of our own design: a handful of complete 8×8 sets in distinct styles, each a file a reader includes, with the editor the lessons already give for artwork. Fonts taken from published games are their owners' work, so those are described and cited in the Vault, not shipped. A pack is an asset, so it would follow the asset courses' rules.
 
-## Open questions for the owner
+## Settled
 
-- **Which code does the pilot start from?** The collision scene needs working routines for the ship, the rocks and each test. Today those exist only in the approved prototype. The slice will produce checked versions when it reaches layer 2. Starting now from the prototype is sooner and what it finds can shape the lessons, but some of it would be redone. Waiting avoids that. I recommend starting now, because the three tests are small routines that stand apart from the game.
-- **The resources section:** what it is, and what besides font packs belongs in it.
+- **The pilot starts now,** from the approved prototype's code. The owner chose this on 9 December 2026. The three tests are small routines that stand apart from the game, and the slice's checked versions replace them when it reaches layer 2.
