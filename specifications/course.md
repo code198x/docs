@@ -56,6 +56,7 @@ Every stage is the same kind of page, whichever course it belongs to. The owner 
 - **Reading and doing look different.** "Your turn" sits on a full-width bench of its own. A prediction sits in a quieter panel. Everything else is reading.
 - **One action leads each row of controls.** Before a pass it is the check. After a pass it is the way on: "Move on" becomes "Next stage", and a passed stage with nowhere to go on to offers nothing to skip.
 - **One of each thing.** Code has one look, whether it is the editor, a file beside it or a worked sum. Results share one panel. Things that open share one disclosure. Labels use the reading face; the code face is for code.
+- **A pass is green, on every machine.** It is the one mark that does not take the machine's colour: the Spectrum's is red, and red does not say "right". A pass is told by its words first, then by a tick, a green frame and a tint.
 - **A demonstration is a picture.** A machine that only shows something runs on arrival, with no run button and no source to edit.
 
 ## Checks
