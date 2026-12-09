@@ -148,6 +148,10 @@ The Spectrum Next tracks stay as a map in the tree: NextBASIC, and Z80N assembly
 
 Later, render the tree on the site from published productions only.
 
+## Proposal: technique pages that show their workings
+
+The owner agreed on 9 December 2026 to pilot three things alongside the Spectrum slice: generated links between technique pages and the lessons that teach them, a collision page that runs several tests on one live scene, and a switch that draws a running game's workings. The [brief](plans/2026-12-09-technique-pages.md) says what each is, what is checked and what is not. It also records two gaps on custom fonts and a proposal for font packs. Nothing is built.
+
 ## Website components
 
 Component names refer to the website's `src/components/`; their props and tests are authoritative. Use existing components before proposing new interfaces.
