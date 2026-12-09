@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Proposal, 9 December 2026, for the owner to check. It is the first piece of the Meteor Storm slice in the [layer map](../../games/meteor-storm/layers.md). Nothing here is built. |
+| **Status** | Agreed, 9 December 2026. The owner agreed the five stages, the stage 5 check and the move in the skill tree (see [Decisions](#decisions)). It is the first piece of the Meteor Storm slice in the [layer map](../../games/meteor-storm/layers.md). Nothing here is built yet. |
 | **Strand** | Machine |
 | **Feeds** | [Meteor Storm](../../games/meteor-storm/layers.md), layer 1, and every later Spectrum assembly game that moves a sprite by pixels. |
 | **Assumes** | [Meet Assembly](../../assembly/meet-assembly.md), revised: registers, writing bytes to the screen, reading keys and waiting for the frame with `HALT`. It uses the ship's bytes from [A sprite the Spectrum can show](../sprites/brief.md) and recaps what a sprite's bytes are, so that course is not required. |
@@ -81,8 +81,10 @@ The course ends there: the ship glides a pixel at a time across a field of stars
 
 Five checked programs cover the published units 1 to 5: `one-row-shift`, `eight-shifts`, `pixel-address`, `draw-ship` and `pixel-motion`. The stages start from them. The changes are the ship's new picture, the stars in stages 3 to 5, a `HALT` in place of stage 5's delay loop, and a starting program and wrong solutions for each stage.
 
-## Questions for the owner
+## Decisions
 
-- Are five stages the right cut? Stages 1 and 2 could join into one if two feels slow for an idea this small.
-- Stage 5's check presses keys for the learner. Is that acceptable in a course, or should the learner steer and the check only read the result?
-- The skill tree has `pixel-sprites` introduced by Meteor Storm's one production. It moves to this course when the tree is split, which the layer map still lists as open.
+The owner settled these on 9 December 2026:
+
+- **Five stages.** Stages 1 and 2 stay separate.
+- **Stage 5's check presses the keys** and then reads the result.
+- **The skill tree moves `pixel-sprites` to this course.** The tree's checks do not let a published game build on a course that is not yet published, so the move is made beside the published game: the tree gains this course and an agreed entry, "Meteor Storm, in layers", that builds on it. The published Meteor Storm keeps its entry, and the technique, until the slice replaces it.

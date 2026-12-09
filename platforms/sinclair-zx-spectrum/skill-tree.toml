@@ -1423,6 +1423,29 @@ introduces = ["z80-registers-memory", "screen-bytes", "keyboard-input", "frame-i
 note = "On 8 December 2026 the owner agreed to revise the published lessons instead of rewriting them: trim lesson 1 to a recap of the languages course, add checked stages, add a lesson on ROM routines, and lead into Meteor Storm. The earlier intent was a rewrite that set up exactly what Garage Door needs: machine code, binary and hex, registers and memory, flags and jumps, DJNZ, the stack, addressing modes, the screen, the keyboard, HALT, ROM routines and debugging with evidence."
 
 [[production]]
+id = "assembly/pixel-sprites"
+name = "A sprite at any pixel"
+kind = "course"
+track = "assembly"
+status = "agreed"
+proposal = "courses/pixel-sprites/brief.md"
+models = ["48k"]
+introduces = ["pixel-sprites"]
+after = [{ production = "assembly/meet-assembly", thread = "Drawing the screen", why = "use the screen bytes, keys and frame wait from Meet Assembly" }]
+note = "Machine course, agreed on 9 December 2026 as the first piece of the Meteor Storm slice. Five stages take one row of the ship from a shift to a sprite that moves a pixel at a time across a field of stars. The published Meteor Storm still teaches pixel sprites in its first five units, and keeps the technique in the tree until the slice replaces it; the tree's checks do not let a published game build on a course that is not yet published."
+
+[[production]]
+id = "assembly/meteor-storm-layers"
+name = "Meteor Storm, in layers"
+kind = "game"
+track = "assembly"
+status = "agreed"
+proposal = "games/meteor-storm/layers.md"
+introduces = ["collision", "frame-clock", "object-pools", "drawing-budgets"]
+after = [{ production = "assembly/pixel-sprites", thread = "Drawing the screen", why = "start from the ship the pixel sprite course leaves gliding across its stars" }]
+note = "The first slice of the layered game, agreed on 9 December 2026: layers 1 to 4 of the [layer map](games/meteor-storm/layers.md), ending with the game the owner approved by play. It is built beside the published Meteor Storm and replaces it once it is done, so both are in the tree until then and both name these techniques. The frame clock is taught by a course of its own after layer 1; until the tree splits the slice into its courses and layers, this entry carries it."
+
+[[production]]
 id = "assembly/sprites"
 name = "A sprite the Spectrum can show"
 kind = "course"
