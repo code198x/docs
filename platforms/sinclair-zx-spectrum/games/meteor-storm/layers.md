@@ -21,10 +21,10 @@ This follows the [charter](../../../../PROJECT.md#what-makes-a-finished-game): c
 | [Meet Assembly](../../assembly/meet-assembly.md), revised | Teaching | — | Registers, screen bytes, keys, the ROM's frame clock | A shape moving on O and P |
 | [A sprite the Spectrum can show](../../courses/sprites/brief.md) | Asset course | — | Sprite bytes | The ship's bytes |
 | A sprite at any pixel | New course | 1–5 | `pixel-sprites` | The ship gliding a pixel at a time across a field of stars |
-| **Layer 1: Dodge** | Game | 9–11, reworked | `collision` | One rock to dodge, with a win and a loss, in our own letters |
+| **Layer 1: Dodge** | Game | 9–11, reworked | `collision` | One rock to dodge, with a win and a loss |
 | Your own frame clock | New course | 6–8 | `frame-clock` | The same game, paced by its own clock |
 | **Layer 2: Storm** | Game | 12–15, and two more | `object-pools` | A storm of rocks in three sizes, a track that shows how far you are, and no score yet |
-| **Layer 3: Score and the clock** | Game | 16–19, and one more | Scores in digits | Points for every rock passed, stars to collect and a time to beat, in a framed panel |
+| **Layer 3: Score and the clock** | Game | 16–19, and two more | Scores in digits | Points for every rock passed, stars to collect and a time to beat, in our own letters and a framed panel |
 | **Layer 4: Boost and records** | Game | 20–23 | `drawing-budgets` | The game the owner approved by play |
 | **Layer 5: Sound** | Game | 24–27 | `beeper-effects` | Every event heard, and the ship breaking apart |
 | **Layer 6: Voyage** | Game | 28–33 | — | Storms chained into a journey that gets harder |
@@ -34,27 +34,55 @@ A reader meets something to dodge after five groundwork units, where today it ta
 
 ## Where the new look is taught
 
-The approved prototype added nine things to the finished layer-4 game. Each goes where the reader first has what it needs, so most fold into a unit that exists. Three need a unit of their own.
+The approved prototype added nine things to the finished layer-4 game. Each goes where the reader first has what it needs, so most fold into a unit that exists. Four need a unit of their own.
 
 | Piece | Where | Why there | Cost |
 |---|---|---|---|
 | Starfield | Sprite course, units 3 and 5 | Unit 3 finds a pixel's address, and a star is the first use of it. Unit 5 draws by flipping pixels, and a star that survives the ship passing shows why. | Folds in |
-| Our own font | Layer 1, unit 11 | The title is the first text the game prints. The print routine already reads letters from a table, so our font is a new table and one address. | Folds in; drawing a letter becomes a "Make it yours" |
 | Rocks in three sizes, each with its own hit box | Layer 2, new unit after 14 | Sizes need a kind in each object's record (unit 12) and in the course table (unit 14). | **New unit** |
 | The progress track | Layer 2, unit 14 | A storm with an end needs a way to see the end coming. It also gives layer 2 something on screen besides rocks. | Folds in |
 | Colour bands | Layer 2, new closing unit | Bands are attribute painting, which Meet Assembly teaches. Today they arrive in layer 6. | **Moved forward** from layer 6 |
 | Points for each rock passed | Layer 3, unit 16 | The simplest scoring event is a rock leaving the screen. It comes before stars, so the score exists before there is something to collect. | Reworks units 16 and 17 |
+| Our own font | Layer 3, new unit opening the layer | Layer 3 is where the screen fills with readings, so the letters start to matter. Layer 1 stays three units. The owner said on 9 December 2026 that the font could move or take its own unit. | **New unit** |
 | The framed panel | Layer 3, new unit after 19 | Its three readings are score, time and, from layer 4, speed. It is attribute colour and ruled lines. | **New unit** |
 | The boost flame | Layer 4, unit 20 | A second ship picture, and the rule that you erase with the picture you drew. | Folds in |
 | The title's large name, and no key strip | Layer 4, unit 23 | Unit 23 already lays out the title's instructions. | Folds in |
 
-That makes the first slice 26 units, where today the same ground takes 23: eight in the two courses, three in layer 1, six in layer 2, five in layer 3 and four in layer 4.
+That makes the first slice 27 units, where today the same ground takes 23: eight in the two courses, three in layer 1, six in layer 2, six in layer 3 and four in layer 4.
 
 Three consequences:
 
-- **Every checked program changes.** The look starts in the sprite course, so all 23 programs for the slice are rebuilt and checked again, and three are new.
+- **Every checked program changes.** The look starts in the sprite course, so all 23 programs for the slice are rebuilt and checked again, and four are new.
 - **The course is dealt again.** Each rock gets a size from a fixed seed, as the prototype does, and the safe route is found again with each size's hit box.
-- **Layers 5 to 7 would show the old look.** A reader moving from the new layer 4 to today's layer 5 would see the game change back. I propose building the slice beside the published units, which stay live and untouched, and carrying the look through layers 5 to 7 once the slice is accepted.
+- **The slice is built beside the published units.** The owner decided on 9 December 2026 to build beside and replace once we are done. The 36 published units stay live and untouched until then, so no reader sees the game change look between layers. Layers 5 to 7 take the new look before the replacement.
+
+## What the slice feeds
+
+The owner asked on 9 December 2026 that the techniques the slice teaches also reach the Vault and the Pattern Library, and anywhere else on the site they belong. The charter gives each a job: a lesson is where a reader first learns a technique, a Pattern Library entry is where they look up an implementation to adapt, and a Vault entry surveys the approaches and their history.
+
+Much of it exists. The Vault's [collision detection](https://code198x.com/vault/techniques/collision-detection) entry already compares bounding boxes, circles, pixel-perfect tests and each machine's hardware collision. So the work is three things: link each unit to its entries, link the entries back to the unit, and fill the gaps.
+
+This table matches by entry name only. I have not yet read each entry against the game's code.
+
+| The slice teaches | Vault | Pattern Library (Spectrum assembly) | Gap |
+|---|---|---|---|
+| Pixel addresses | Screen memory | Bitmap addressing | — |
+| Pre-shifted sprites, drawn by flipping pixels | Sprites | Pre-shifted sprites; Sprite lifecycle; Masked sprites | Whether flip-drawing has its own entry, set against masking |
+| A private interrupt and frame clock | Vsync; Game loop | Game loop on HALT | **Your own interrupt on the Spectrum** |
+| A hit against a near miss | Collision detection; Hitboxes | Rectangle overlap; Pixel-mask collision | **A hit box for each kind of object, from a table** |
+| Object records and a pool | Object pooling | Object pool; Sprite lifecycle | — |
+| A course as data | — | Spawn timeline | — |
+| Score and time in digits | — | Decimal format; Score counter; Numeric display | Elapsed time in seconds and hundredths |
+| Draw once, update twice | Frameskipping and interpolation | Profile a routine | **A fixed update rate with one draw** |
+| Best time and score | — | High-score insertion | — |
+| A starfield | — | — | **Starfield** |
+| Colour bands | Attribute-aware design; Colour clash | Attribute writing; Attribute clash | **Colour by position** |
+| Our own font, and a large name | UDG | Bitmap text; Character printing; Custom glyphs (cross-platform) | — |
+| A panel and a progress track | — | — | **Status panel and progress bar** |
+
+Each gap is a candidate, not a commitment. A Pattern Library entry needs the evidence its [specification](../../../../specifications/pattern-library.md) asks for.
+
+For "elsewhere on the site", I see two places. Each unit's close should link to its Vault and Pattern Library entries. And a technique with several approaches, as collision has, should have one page a reader reaches from any of them. The Vault's entry is that page for collision today. Whether the site needs something more than the Vault entry for this is the owner's call.
 
 ## What already exists
 
