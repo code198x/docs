@@ -39,7 +39,7 @@ Each stage has:
 3. **The challenge.** A task with a clear finish: "make the border flash red when bank 3 is paged in", not "experiment with paging". It starts from supplied code or art, so the learner changes one thing rather than building from nothing.
 4. **The check.** It runs when the learner asks, and says in plain words what passed, what didn't, and where to look.
 5. **Hints.** The owner asked for these on 9 December 2026. A stage offers two to four, given one at a time, each saying a little more than the last and stopping short of the answer. A hint points at the next step: where to look, which instruction, what is still missing. Taking hints costs nothing and is not recorded: the learner still does the work, so a pass after hints is a pass. A question's hints must hold for every version of it.
-6. **"Show me".** Always available. It reveals a working answer with a short explanation of why it works. Checking that answer unchanged says it works but doesn't pass the stage: it stays shown until the learner changes the answer or writes their own.
+6. **"Show me".** The last rung of the hints: on a coded stage it appears once the final hint has been taken, not beside the check from the start. The owner agreed this on 9 December 2026; before then it was always on show, which invited a tired learner to skip the thinking. A question has no "Show me", because a wrong answer already explains itself. It reveals a working answer with a short explanation of why it works. Checking that answer unchanged says it works but doesn't pass the stage: it stays shown until the learner changes the answer or writes their own.
 7. **Move on.** The learner can always go to the next stage without passing. The stage is then marked as shown or skipped, not passed.
 
 A stage may later gain a short video. The written explanation stays complete without it, and every video has captions and a transcript.
@@ -80,7 +80,7 @@ One kind of question is agreed:
 - A wrong answer locks the question, says why it is wrong, and offers a fresh version to pass on. One slip does not close the stage.
 - So a deciding question has at least two versions, and preferably three. Each asks for the same understanding with different particulars, and a later version must not be answerable from something the page shows.
 - The version a learner is due is remembered, so reloading does not bring back one they have seen answered.
-- "Show me" marks the answer and records the stage as shown. A fresh version can still be passed, as a coded stage can after its answer is changed.
+- A question has no "Show me". A wrong answer already explains itself and gives a fresh version, so revealing the answer would only mean giving up on that version.
 - A question that opens a coded stage records nothing, so it may be answered as often as the learner likes.
 
 These kinds are proposals. Each is built when a course's brief first needs it:
@@ -96,7 +96,7 @@ These kinds are proposals. Each is built when a course's brief first needs it:
 | Match | Pairs items from two lists, such as bytes with the pictures they make | Seeing one thing in two forms |
 | Estimate | Gives a figure with a stated margin | Budgets: will this fit in a frame, or in the memory left? |
 
-Every question says, in plain words, why the right answer is right, including when the learner gets it right first time. "Show me" and "Move on" work for a question as they do for any stage.
+Every question says, in plain words, why the right answer is right, including when the learner gets it right first time. "Move on" works for a question as it does for any stage.
 
 ### Writing a good check
 
