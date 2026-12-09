@@ -130,6 +130,8 @@ Progress follows [curriculum.md](curriculum.md#progress-and-checks): it lives in
 - **Test out.** A learner who already has the skill can take the course's checks directly, without the explanations. Passing them all marks the course passed.
 - **Export and import.** Learners can save their progress to a file and load it on another device, or show it to a teacher. The file has a version number, so later formats can still read it.
 - **Passing stays passed.** If a check is later rewritten, a stage passed under the old check stays passed.
+- **One progress page.** The owner decided on 9 December 2026 that progress has a page of its own. It lists every course the learner has started, each stage's state, how many are passed and where to carry on. Saving to a file and loading back live there, not on each course's page. A course's own page still marks each stage and links to the progress page.
+- **Starting again is the learner's choice.** The progress page can forget one course. It asks once, in the page, before it forgets anything. Nothing else ever removes a pass.
 
 ## What a course names
 
