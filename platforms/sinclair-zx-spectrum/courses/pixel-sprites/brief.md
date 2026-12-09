@@ -59,10 +59,10 @@ Stage ids are stable once published. Each stage starts from a supplied program t
 ### 4. `find-a-pixel`: light a pixel
 
 - **Idea:** the column's last three bits pick one pixel of the byte's eight. `plot` starts with the leftmost pixel, moves it right that many places, and joins it to the byte with OR so its neighbours stay lit.
-- **Sees early:** one star, plotted by the supplied routine.
-- **Challenge:** the supplied program plots one star. Plot the whole field from the table of positions that follows it.
+- **Sees early:** one pixel in the top corner, where every star has been drawn.
+- **Challenge:** the supplied loop steps through the table and calls `plot` for each star, but never loads the star's place. Load its column and row inside the loop. The first version had the learner write the whole loop, which was too much.
 - **Check:** every position in the table has its pixel set, and no other pixel on the screen is set. A failure names the first star that is missing or the first stray pixel, by row and column.
-- **Wrong solutions:** every star in the top third only (the row's high bits ignored); each star a whole byte wide (the bit within the byte ignored).
+- **Wrong solutions:** the column and row swapped; the first star loaded every time round.
 
 ### 5. `draw-the-ship`: draw the whole ship
 
@@ -78,11 +78,12 @@ Stage ids are stable once published. Each stage starts from a supplied program t
 ### 6. `flip-to-move`: flip pixels to move
 
 - **Idea:** write a sprite by flipping pixels, and writing it again in the same place removes it exactly, leaving what was underneath. Flip at the old place, move, flip at the new place.
-- **Sees early:** the ship moving on O and P, erasing the stars it crosses.
+- **Sees early:** the ship smearing across the screen on O and P, because it is flipped on at each new place and never off.
 - **Opens with a question:** "The ship is flipped on over a star, then flipped off again. What is left?" The choices are the star, a gap where the star was, and the ship. It does not count towards passing.
-- **Challenge:** the supplied program writes the ship's bytes over the screen, so it wipes out every star it crosses. Change it to flip pixels, and remove the ship before each move.
+- **Challenge:** the supplied `draw_ship` already flips pixels, and the lesson shows the three lines that do it. Add the flip before the move, in one marked place. The first version also had the learner change `draw_ship` to flip, which meant ten lines in two places.
+- **What that costs:** the learner no longer sees the stars wiped by a ship that writes its bytes. The lesson says so and the opening question asks about it, but it is told, not done.
 - **Check:** the page presses P for a stated number of frames, then O. Afterwards the ship is at the expected column, every star is still there and no other pixel is set. A failure says which of the three went wrong.
-- **Wrong solutions:** flipping without removing first, so the ship leaves a trail; removing by clearing the bytes, so the stars under the ship are lost.
+- **Wrong solutions:** the flip off placed after the move, so it lands on the new place and the old ship stays; the flip off always at the starting column.
 
 The course ends there: the ship glides a pixel at a time across a field of stars, and layer 1 gives it something to dodge.
 
@@ -103,6 +104,7 @@ The owner settled these on 9 December 2026:
 - **Six stages.** Five were agreed first; the sixth, `screen-address`, was added so the course teaches the address routine. Stages 1 and 2 stay separate.
 - **Stage 2's challenge is a multiple-choice question,** and stages 3, 5 and 6 open with one, under the [course specification](../../../../specifications/course.md#questions).
 - **The last stage's check presses the keys** and then reads the result.
+- **The editor shows only the part being worked on.** The owner found the coded stages too complex: each opened its whole program, up to 378 lines, for a change of a few lines. Finished routines and data are in companion files the learner can open, and every editor is now 25 to 71 lines. Two challenges were also cut down to a few lines in one marked place. The owner thinks they may still be too complex, and will judge by playing.
 - **Every stage has hints,** under the [course specification](../../../../specifications/course.md#stages).
 - **The course teaches its routines.** `pixel_address`, `plot` and `draw_ship` are each explained where they are first used, not handed over as finished code. The Pattern Library links are for depth.
 - **The sprite stage asks the learner to make the routine pick the right copy.** Changing one column number was too easy.
