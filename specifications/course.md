@@ -62,7 +62,7 @@ Every stage is the same kind of page, whichever course it belongs to. The owner 
 - **The editor points at the work.** It numbers its lines, opens on the line the challenge is about and marks it. The stage names that line by a phrase in it, so the mark follows the line as the learner edits and goes when the line does.
 - **The editor gets the room.** It takes about three fifths of the bench and the screen the rest.
 - **A pass shows what changed.** The screen the learner started with is kept and shown beside the result.
-- **The contents picture each stage.** Each row shows the screen that stage ends on, captured from the stage's own finished program and looked at before it is used.
+- **The contents picture each stage.** Each row shows the screen that stage ends on, captured from the stage's own finished program and looked at before it is used. A site test compares every picture with its program's screen and names the stale ones; `npm run course:pictures` remakes them.
 - **A course has an end.** Once every stage is passed, the last stage's page says so: what the learner can now do, and where it leads.
 - **Motion is spent once.** A pass arriving is the page's one animation. A reader who asks for less motion sees it arrive still.
 
