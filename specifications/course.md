@@ -190,7 +190,17 @@ The owner tried a prototype of these pages on 9 December 2026, built for the pix
 - **Something to see on arrival.** A machine on a stage page runs its program as the page opens. A machine that only shows something is small: it is a figure, not a workspace.
 - **A stage page stays short.** The owner's first reaction was that pages might still be too long. Cut the explanation before adding to it.
 
-How a course looks in its track's catalogue, beside the games, is not yet designed.
+### How a track lists its courses and games
+
+The owner agreed the approach on 9 December 2026, from a prototype of the Spectrum's assembly track ([website#1520](https://github.com/code198x/website/pull/1520)). The look may still change once it is in place.
+
+- **A track is one ordered list.** Its opening course, courses and games are rows in one list, in the recommended order. Courses are not grouped under the game they feed: a course can feed more than one game, and nesting hides the order.
+- **Games are the spine.** A game's row is the large one, with a large picture and what the learner comes away able to do. A course's row is compact and names the game it is for.
+- **Every row says what it is and how big,** in words: "Game · 36 units", "Course · 6 stages · about 38 minutes", "Opening course · 8 lessons".
+- **Every row shows the learner's progress,** from the browser: not started, how far, or finished. One button at the top carries on from the first row not yet finished.
+- **Progress is counted two ways for now.** A course counts stages passed. A game or an opening course counts its lessons ticked by hand, until the lessons are reworked into the same record.
+
+Not yet done: the order lives in the prototype's page and belongs in the track's catalogue; the progress page should show the same list for every track a learner has started.
 
 The dev-only course-stage preview page proves the parts until the first course's pages exist; its course sections then move to them.
 
