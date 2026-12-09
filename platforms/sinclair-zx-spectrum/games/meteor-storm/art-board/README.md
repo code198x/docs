@@ -17,7 +17,7 @@ A first proposal for the look of the 48K game, drawn on 9 December 2026 for the 
 - **A status panel** on blue: time, score and speed on one line; below them a track with a mark that shows how far through the storm the ship is, and the storm's number.
 - **A font of our own:** thin, wide letters with one-pixel strokes. The first version drew each stroke two pixels thick; the owner found that it looked like a Commodore 64's, so it was redrawn.
 - **A title** with the name in large letters built from the same font, and a launch bar.
-- **A key strip** along the bottom, matching the panel.
+- **No key strip.** The first version kept the keys along the bottom; the owner chose to drop it. The title already gives the keys.
 
 ## What stays
 
@@ -26,7 +26,7 @@ A first proposal for the look of the 48K game, drawn on 9 December 2026 for the 
 
 ## What it would cost, and what is not yet known
 
-- **Meteor sizes change play.** Today every meteor has one shape and one hit box. Three sizes either share today's hit box, which would look wrong on the large and small rocks, or get their own, which changes the course and means checking it again. This needs the owner's decision.
+- **Meteor sizes change play.** Today every meteor has one shape and one hit box. The owner decided on 9 December 2026 that each size gets its own hit box, so the course changes and must be checked again.
 - **The starfield and the sprites share pixels.** The game draws by flipping pixels, so a star under a rock flickers as the rock passes. Whether that reads as sparkle or as a fault needs to be seen moving.
 - **Drawing time is unmeasured.** Larger rocks take longer to draw, and unit 21 teaches the drawing budget. The board proves nothing about it.
 - **The font costs memory and a routine.** About forty letters of eight bytes each, and a print routine that no longer leans on the ROM's letters. That is new teaching, and the layer map would need to say where it goes.
