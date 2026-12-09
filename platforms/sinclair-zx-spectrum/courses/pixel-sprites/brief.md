@@ -57,10 +57,11 @@ Stage ids are stable once published. Each stage starts from a supplied program t
 ### 4. `draw-the-ship`: draw the whole ship
 
 - **Idea:** to draw a sprite, find the address of its top-left pixel, pick the shifted copy that matches the column, and write each row, moving down a row each time. The ship's picture sits in a frame 24 pixels wide, as the game's does, so a shifted row is four bytes.
-- **Sees early:** the ship drawn at the left edge.
-- **Challenge:** the supplied program draws the ship at column 0. Draw it at column 116, in the middle of the bottom of the screen, where the game starts it.
-- **Check:** the screen holds the ship's pixels at that position and nothing else but the stars. A failure shows which rows differ.
-- **Wrong solutions:** the ship drawn at column 112 (the column's low three bits ignored, so always copy 0); the rows drawn without moving down, so the ship is one row tall.
+- **Sees early:** three ships along the bottom of the screen, each snapped left to the nearest byte.
+- **Challenge:** the supplied program draws ships at columns 77, 116 and 187, but its routine always uses copy 0, so they land at 72, 112 and 184. Make the routine pick the copy that fits each column: the column's last three bits.
+- **Check:** the screen holds all three ships at their columns and nothing else but the stars. The three columns need copies 5, 4 and 3, so a routine that picks one fixed copy cannot pass. A failure names the first ship out of place, where it landed and which copy it needed.
+- **Wrong solutions:** the whole column used as the copy number, so the copy is read from past the table's end; only two bits kept, so the copy number never passes 3.
+- **Why it changed:** the first version asked the learner to change the column from 0 to 116. The owner tried it on the prototype course page on 9 December 2026 and agreed it was too easy.
 
 ### 5. `flip-to-move`: flip pixels to move
 
@@ -90,4 +91,5 @@ The owner settled these on 9 December 2026:
 - **Five stages.** Stages 1 and 2 stay separate.
 - **Stage 2's challenge is a multiple-choice question,** and stages 3 and 5 open with one, under the [course specification](../../../../specifications/course.md#questions).
 - **Stage 5's check presses the keys** and then reads the result.
+- **Stage 4 asks the learner to make the routine pick the right copy.** Changing one column number was too easy.
 - **The skill tree moves `pixel-sprites` to this course.** The tree's checks do not let a published game build on a course that is not yet published, so the move is made beside the published game: the tree gains this course and an agreed entry, "Meteor Storm, in layers", that builds on it. The published Meteor Storm keeps its entry, and the technique, until the slice replaces it.
