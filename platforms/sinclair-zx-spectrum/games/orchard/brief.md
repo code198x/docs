@@ -141,7 +141,7 @@ Inspected:
 - the NES [Orchard brief](../../../nintendo-entertainment-system/games/orchard/brief.md), agreed
 - the [Garage Door brief](../garage-door/brief.md), agreed for now
 - the brief for [Meteor Storm](../meteor-storm/brief.md), published and retiring
-- the brief for Jam Jar, which the owner has agreed as the first BASIC game in place of Hoard; it is not yet merged, so it is not linked here
+- the [Jam Jar brief](../jam-jar/brief.md), agreed as the first BASIC game in place of Hoard
 
 How they compare:
 - **NES Orchard** is the same game by design. This is a deliberate revisit for a stated teaching purpose: a small first game, and a pair of implementations to compare across systems.
