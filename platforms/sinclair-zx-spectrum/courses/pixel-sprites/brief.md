@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Agreed, 9 December 2026. The owner agreed the five stages, the stage 5 check and the move in the skill tree (see [Decisions](#decisions)). It is the first piece of the Meteor Storm slice in the [layer map](../../games/meteor-storm/layers.md). The 25 stage programs and their native checks are built ([code-samples#498](https://github.com/code198x/code-samples/pull/498)); the pages and the browser checks are not. |
+| **Status** | Agreed, 9 December 2026. The owner agreed the stages, now six, the last stage's check and the move in the skill tree (see [Decisions](#decisions)). It is the first piece of the Meteor Storm slice in the [layer map](../../games/meteor-storm/layers.md). The 30 stage programs and their native checks are built ([code-samples#498](https://github.com/code198x/code-samples/pull/498)); the pages and the browser checks are not. |
 | **Strand** | Machine |
 | **Feeds** | [Meteor Storm](../../games/meteor-storm/layers.md), layer 1, and every later Spectrum assembly game that moves a sprite by pixels. |
 | **Assumes** | [Meet Assembly](../../assembly/meet-assembly.md), revised: registers, writing bytes to the screen, reading keys and waiting for the frame with `HALT`. It uses the ship's bytes from [A sprite the Spectrum can show](../sprites/brief.md) and recaps what a sprite's bytes are, so that course is not required. |
@@ -23,7 +23,7 @@ The Spectrum has no hardware sprites. A learner who finishes the course can put 
 
 ## Why the starfield is here
 
-Meteor Storm's approved look has a field of stars behind the storm. A star is one pixel, so it is the first real use of finding a pixel's address, in stage 3. In stage 5 the ship flies over the stars and they survive, which shows why flipping pixels works better than clearing them. The starfield costs no stage of its own.
+Meteor Storm's approved look has a field of stars behind the storm. A star is one pixel, so it is the first real use of finding a pixel's address, in stage 4. In stage 6 the ship flies over the stars and they survive, which shows why flipping pixels works better than clearing them. The starfield costs no stage of its own.
 
 ## Stages
 
@@ -46,25 +46,36 @@ Stage ids are stable once published. Each stage starts from a supplied program t
 - **Fresh versions:** a learner who answers wrongly gets a different picture moved a different distance: `10110011` right three, then `11000111` right six. The page shows neither, so each must be worked out.
 - **Why a question:** the skill is understanding the table. Typing four rows of binary by hand is labour, not learning. The owner agreed this on 9 December 2026.
 
-### 3. `find-a-pixel`: find a pixel in memory
+### 3. `screen-address`: find a row in memory
 
-- **Idea:** the screen's rows are not stored in order. A routine turns a row and a column into an address and a bit.
-- **Sees early:** one star, plotted by the supplied routine at a position the learner can change.
+- **Idea:** the screen's rows are not stored in order. A row number splits into three parts: the third of the screen, the line of characters within it, and the row within the character. The address puts them in a different order and adds the column's byte.
+- **Why it is a stage:** the first version handed the learner `pixel_address` as a finished routine. The owner said on 9 December 2026 that the course must teach it: it is essential, and a Pattern Library link is not enough.
 - **Opens with a question:** "Row 7 of the screen is at one address. Where is row 8?" The choices are one byte further on, 32 bytes further on, 256 bytes further on, and the right one: back near the start, 32 bytes after row 0. It does not count towards passing.
+- **Sees early:** a sloping line meant to cross the whole screen, broken into three short lines in the top third.
+- **Challenge:** the supplied `pixel_address` builds every part of the address but the third. Add it: the row's top two bits, moved three places right into the high byte.
+- **Check:** one pixel is lit on each of the 192 rows, at the column with the same number, and nothing else. A failure names the rows that are out of place.
+- **Wrong solutions:** the bits moved two places, not three, so the bottom two thirds miss the screen; only the top bit kept, so the middle third stays in the top.
+
+### 4. `find-a-pixel`: light a pixel
+
+- **Idea:** the column's last three bits pick one pixel of the byte's eight. `plot` starts with the leftmost pixel, moves it right that many places, and joins it to the byte with OR so its neighbours stay lit.
+- **Sees early:** one star, plotted by the supplied routine.
 - **Challenge:** the supplied program plots one star. Plot the whole field from the table of positions that follows it.
 - **Check:** every position in the table has its pixel set, and no other pixel on the screen is set. A failure names the first star that is missing or the first stray pixel, by row and column.
 - **Wrong solutions:** every star in the top third only (the row's high bits ignored); each star a whole byte wide (the bit within the byte ignored).
 
-### 4. `draw-the-ship`: draw the whole ship
+### 5. `draw-the-ship`: draw the whole ship
 
 - **Idea:** to draw a sprite, find the address of its top-left pixel, pick the shifted copy that matches the column, and write each row, moving down a row each time. The ship's picture sits in a frame 24 pixels wide, as the game's does, so a shifted row is four bytes.
+- **Teaches the routine:** the lesson walks through `draw_ship`'s three jobs (pick the copy, find the first byte, draw sixteen rows) and shows `next_row` line by line.
+- **Opens with a question:** "A routine has just drawn row 15, starting at $4720. Where does row 16 start?" It uses what stage 3 taught, and does not count towards passing.
 - **Sees early:** three ships along the bottom of the screen, each snapped left to the nearest byte.
 - **Challenge:** the supplied program draws ships at columns 77, 116 and 187, but its routine always uses copy 0, so they land at 72, 112 and 184. Make the routine pick the copy that fits each column: the column's last three bits.
 - **Check:** the screen holds all three ships at their columns and nothing else but the stars. The three columns need copies 5, 4 and 3, so a routine that picks one fixed copy cannot pass. A failure names the first ship out of place, where it landed and which copy it needed.
 - **Wrong solutions:** the whole column used as the copy number, so the copy is read from past the table's end; only two bits kept, so the copy number never passes 3.
 - **Why it changed:** the first version asked the learner to change the column from 0 to 116. The owner tried it on the prototype course page on 9 December 2026 and agreed it was too easy.
 
-### 5. `flip-to-move`: flip pixels to move
+### 6. `flip-to-move`: flip pixels to move
 
 - **Idea:** write a sprite by flipping pixels, and writing it again in the same place removes it exactly, leaving what was underneath. Flip at the old place, move, flip at the new place.
 - **Sees early:** the ship moving on O and P, erasing the stars it crosses.
@@ -89,8 +100,9 @@ Five checked programs cover the published units 1 to 5: `one-row-shift`, `eight-
 
 The owner settled these on 9 December 2026:
 
-- **Five stages.** Stages 1 and 2 stay separate.
-- **Stage 2's challenge is a multiple-choice question,** and stages 3 and 5 open with one, under the [course specification](../../../../specifications/course.md#questions).
-- **Stage 5's check presses the keys** and then reads the result.
-- **Stage 4 asks the learner to make the routine pick the right copy.** Changing one column number was too easy.
+- **Six stages.** Five were agreed first; the sixth, `screen-address`, was added so the course teaches the address routine. Stages 1 and 2 stay separate.
+- **Stage 2's challenge is a multiple-choice question,** and stages 3, 5 and 6 open with one, under the [course specification](../../../../specifications/course.md#questions).
+- **The last stage's check presses the keys** and then reads the result.
+- **The course teaches its routines.** `pixel_address`, `plot` and `draw_ship` are each explained where they are first used, not handed over as finished code. The Pattern Library links are for depth.
+- **The sprite stage asks the learner to make the routine pick the right copy.** Changing one column number was too easy.
 - **The skill tree moves `pixel-sprites` to this course.** The tree's checks do not let a published game build on a course that is not yet published, so the move is made beside the published game: the tree gains this course and an agreed entry, "Meteor Storm, in layers", that builds on it. The published Meteor Storm keeps its entry, and the technique, until the slice replaces it.
