@@ -83,7 +83,7 @@ Two kinds of question are built:
 - A question has no "Show me". A wrong answer already explains itself and gives a fresh version, so revealing the answer would only mean giving up on that version.
 - A question that opens a coded stage records nothing, so it may be answered as often as the learner likes.
 
-- **Typed value.** The learner works a number out and types it, in decimal or in hex with a `$`. The answer has to be produced, not recognised. Each mistake worth expecting is a wrong number with its own explanation; any other wrong number gets a nudge that does not give the answer away. So far these are practice only: a few sit in a lesson before its challenge, so a sum is done by hand before the code does it. They record nothing and can be tried freely. The owner agreed them on 9 December 2026 for the pixel sprite course's address stage.
+- **Typed value.** The learner works a number out and types it, in decimal or in hex with a `$`. The answer has to be produced, not recognised. Ask for a number the learner can work out in decimal: nobody should have to add in hex in their head. Each mistake worth expecting is a wrong number with its own explanation; any other wrong number gets a nudge that does not give the answer away. So far these are practice only: a few sit in a lesson before its challenge, so a sum is done by hand before the code does it. They record nothing and can be tried freely. The owner agreed them on 9 December 2026 for the pixel sprite course's address stage.
 
 These kinds are proposals. Each is built when a course's brief first needs it:
 
