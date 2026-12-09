@@ -43,6 +43,7 @@ Stage ids are stable once published. Each stage starts from a supplied program t
 - **Sees early:** the eight copies of the row, stacked, each a pixel further right, drawn by a program that holds them in a table.
 - **Challenge:** a question. The table's copy 5 is hidden: "Which pair of bytes is the wing moved right five pixels?"
 - **Choices:** the right pair; copy 4 again (the table stopped changing); copy 6 (one pixel too far); the right first byte with an empty second (the carried pixels lost, stage 1's mistake).
+- **Fresh versions:** a learner who answers wrongly gets a different picture moved a different distance: `10110011` right three, then `11000111` right six. The page shows neither, so each must be worked out.
 - **Why a question:** the skill is understanding the table. Typing four rows of binary by hand is labour, not learning. The owner agreed this on 9 December 2026.
 
 ### 3. `find-a-pixel`: find a pixel in memory

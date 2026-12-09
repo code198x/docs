@@ -74,6 +74,14 @@ One kind of question is agreed:
 
 - **Multiple choice.** A prompt and a few choices, one of them right. Each wrong choice is a mistake a learner might plausibly make, as a wrong solution is for a coded check, and each has its own explanation of why it is wrong. A choice that nobody would pick is not a choice. [Curriculum design](curriculum.md#checking-understanding) warns that recognising an answer is not the whole of understanding, so a course is never questions alone.
 
+**A question is passed only by the right answer first time.** The owner decided this on 9 December 2026. With a handful of choices, trying each in turn would otherwise always pass, and the progress file a teacher may be shown would say "passed" either way. This applies to every kind of question below.
+
+- A wrong answer locks the question, says why it is wrong, and offers a fresh version to pass on. One slip does not close the stage.
+- So a deciding question has at least two versions, and preferably three. Each asks for the same understanding with different particulars, and a later version must not be answerable from something the page shows.
+- The version a learner is due is remembered, so reloading does not bring back one they have seen answered.
+- "Show me" marks the answer and records the stage as shown. A fresh version can still be passed, as a coded stage can after its answer is changed.
+- A question that opens a coded stage records nothing, so it may be answered as often as the learner likes.
+
 These kinds are proposals. Each is built when a course's brief first needs it:
 
 | Kind | The learner | Suits |
