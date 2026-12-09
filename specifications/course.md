@@ -200,7 +200,9 @@ The owner agreed the approach on 9 December 2026, from a prototype of the Spectr
 - **Every row shows the learner's progress,** from the browser: not started, how far, or finished. One button at the top carries on from the first row not yet finished.
 - **Progress is counted two ways for now.** A course counts stages passed. A game or an opening course counts its lessons ticked by hand, until the lessons are reworked into the same record.
 
-Not yet done: the order lives in the prototype's page and belongs in the track's catalogue; the progress page should show the same list for every track a learner has started.
+The order lives in the track's catalogue on the website, where a course is an entry of kind `course` between the modules it sits between. The course's stages stay in the course's own files. The Spectrum assembly track shows the list; other tracks keep their older pages until they have a course. The progress page is at `/progress/`.
+
+Not yet done: the progress page lists courses only, and should show the same list for every track a learner has started.
 
 The dev-only course-stage preview page proves the parts until the first course's pages exist; its course sections then move to them.
 
