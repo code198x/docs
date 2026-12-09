@@ -103,6 +103,7 @@ The owner settled these on 9 December 2026:
 - **Six stages.** Five were agreed first; the sixth, `screen-address`, was added so the course teaches the address routine. Stages 1 and 2 stay separate.
 - **Stage 2's challenge is a multiple-choice question,** and stages 3, 5 and 6 open with one, under the [course specification](../../../../specifications/course.md#questions).
 - **The last stage's check presses the keys** and then reads the result.
+- **Every stage has hints,** under the [course specification](../../../../specifications/course.md#stages).
 - **The course teaches its routines.** `pixel_address`, `plot` and `draw_ship` are each explained where they are first used, not handed over as finished code. The Pattern Library links are for depth.
 - **The sprite stage asks the learner to make the routine pick the right copy.** Changing one column number was too easy.
 - **The skill tree moves `pixel-sprites` to this course.** The tree's checks do not let a published game build on a course that is not yet published, so the move is made beside the published game: the tree gains this course and an agreed entry, "Meteor Storm, in layers", that builds on it. The published Meteor Storm keeps its entry, and the technique, until the slice replaces it.

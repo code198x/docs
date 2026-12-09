@@ -38,8 +38,9 @@ Each stage has:
 2. **The explanation.** Short, concrete and visual where it can be, in the Usborne-style approach of the [writing voice](writing-voice.md). It links to the Vault or Pattern Library for depth, never for something the challenge needs.
 3. **The challenge.** A task with a clear finish: "make the border flash red when bank 3 is paged in", not "experiment with paging". It starts from supplied code or art, so the learner changes one thing rather than building from nothing.
 4. **The check.** It runs when the learner asks, and says in plain words what passed, what didn't, and where to look.
-5. **"Show me".** Always available. It reveals a working answer with a short explanation of why it works. Checking that answer unchanged says it works but doesn't pass the stage: it stays shown until the learner changes the answer or writes their own.
-6. **Move on.** The learner can always go to the next stage without passing. The stage is then marked as shown or skipped, not passed.
+5. **Hints.** The owner asked for these on 9 December 2026. A stage offers two to four, given one at a time, each saying a little more than the last and stopping short of the answer. A hint points at the next step: where to look, which instruction, what is still missing. Taking hints costs nothing and is not recorded: the learner still does the work, so a pass after hints is a pass. A question's hints must hold for every version of it.
+6. **"Show me".** Always available. It reveals a working answer with a short explanation of why it works. Checking that answer unchanged says it works but doesn't pass the stage: it stays shown until the learner changes the answer or writes their own.
+7. **Move on.** The learner can always go to the next stage without passing. The stage is then marked as shown or skipped, not passed.
 
 A stage may later gain a short video. The written explanation stays complete without it, and every video has captions and a transcript.
 
