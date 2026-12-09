@@ -109,17 +109,6 @@ Every check is tested in CI with:
 
 Capabilities the checks need are built where the [lesson capabilities](../../../decisions/lesson-capabilities-ship-as-family-packages.md) decision puts them: machine state comes from Emu198x's published browser packages, and asset limits from a published Build198x package ([build198x#139](https://github.com/build198x/build198x/issues/139)). A small check used by one stage only can live in the website.
 
-## The course's pages
-
-The owner agreed these on 9 December 2026, after trying a prototype of the pixel sprite course ([website#1516](https://github.com/code198x/website/pull/1516)):
-
-- **One page per stage,** each with its own address, and a contents page for the course. Only one stage's machine runs at a time.
-- **The contents page** shows what the course teaches, what it assumes, where it leads, each stage with its kind of challenge and rough time, and the learner's progress. Its button starts the course, or carries on from the first stage not yet passed.
-- **A stage page** shows every stage of the course across the top, with where the learner is and what they have passed, then the lesson, then the challenge, then links to the stages either side.
-- **Something to see on arrival.** A machine on a stage page runs its program as the page opens. A machine that only shows something is small: it is a figure, not a workspace.
-- **A stage page stays short.** The owner's first reaction was that pages might still be too long. Cut the explanation before adding to it.
-- **Courses live under their system's pages, beside its games.** How that looks is not yet designed.
-
 ## Progress
 
 Progress follows [curriculum.md](curriculum.md#progress-and-checks): it lives in the learner's browser, with no accounts and no server.
@@ -155,6 +144,15 @@ The owner decided on 8 December 2026 how courses fit the site's **system → tra
 - **Arcs group an opening module's stages.** Meet BASIC's four projects are arcs inside one course, not four courses, and their stages live at `/systems/{system}/{track}/{course}/{arc}/{stage}/`. A short course has no arcs.
 - **The course index** lists the arcs and stages in order, shows each stage's state from the learner's stored progress (passed, shown, skipped or not started), and links the test-out route, where a learner takes the checks without the explanations.
 - **Games keep their units.** A game's units stay `unit-NN` pages, with ungated questions ([unit specification](unit.md#questions-and-feedback)); only courses have checked stages.
+
+The owner tried a prototype of these pages on 9 December 2026, built for the pixel sprite course ([website#1516](https://github.com/code198x/website/pull/1516)), and agreed:
+
+- **A stage page shows every stage of the course across the top,** with where the learner is and what they have passed, then the lesson, the challenge, and links to the stages either side.
+- **The course index also says** what the course teaches, what it assumes, where it leads, and each stage's kind of challenge and rough time. Its button starts the course, or carries on from the first stage not yet passed.
+- **Something to see on arrival.** A machine on a stage page runs its program as the page opens. A machine that only shows something is small: it is a figure, not a workspace.
+- **A stage page stays short.** The owner's first reaction was that pages might still be too long. Cut the explanation before adding to it.
+
+How a course looks in its track's catalogue, beside the games, is not yet designed.
 
 The dev-only course-stage preview page proves the parts until the first course's pages exist; its course sections then move to them.
 
