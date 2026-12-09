@@ -190,20 +190,13 @@ def panel(screen, storm, time, score, progress, boost):
     screen.hline(18, 0, 255)
 
 
-def legend(screen):
-    screen.colour(23, 0, CYAN, BLUE, 0, cols=COLS)
-    screen.text(23, 1, 'O P STEER')
-    screen.text(23, 12, 'SPACE BOOST')
-    screen.text(23, 25, 'Q QUIT')
-
-
 def play(boost):
     s = Screen()
     # colour bands, as today: what falls takes the band's ink
     for row, ink in ((3, CYAN), (8, GREEN), (13, YELLOW), (18, RED)):
         s.colour(row, 0, ink, BLACK, 1, rows=5 if row < 18 else 3, cols=COLS)
-    s.colour(21, 0, WHITE, BLACK, 1, rows=2, cols=COLS)
-    starfield(s, 3, 23, 7)
+    s.colour(21, 0, WHITE, BLACK, 1, rows=3, cols=COLS)
+    starfield(s, 3, 24, 7)
     panel(s, '2/5', '014.36', '00120', 0.42, boost)
     rocks = [(24, 18, 1, 20, 34), (16, 12, 2, 96, 40), (10, 8, 3, 180, 30), (24, 18, 4, 150, 72),
              (16, 12, 5, 44, 84), (10, 8, 6, 220, 96), (16, 12, 7, 108, 118), (24, 18, 8, 196, 128),
@@ -215,7 +208,6 @@ def play(boost):
     s.stamp(SHIP, 120, 168)
     if boost:
         s.stamp(FLAME, 120, 182)
-    legend(s)
     return s
 
 

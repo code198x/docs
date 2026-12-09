@@ -21,8 +21,8 @@ This follows the [charter](../../../../PROJECT.md#what-makes-a-finished-game): c
 | [Meet Assembly](../../assembly/meet-assembly.md), revised | Teaching | — | Registers, screen bytes, keys, the ROM's frame clock | A shape moving on O and P |
 | [A sprite the Spectrum can show](../../courses/sprites/brief.md) | Asset course | — | Sprite bytes | The ship's bytes |
 | A sprite at any pixel | New course | 1–5 | `pixel-sprites` | The ship gliding a pixel at a time |
-| Your own frame clock | New course | 6–8 | `frame-clock` | Steering at a steady pace |
-| **Layer 1: Dodge** | Game | 9–11 | `collision` | One meteor to dodge, with a win and a loss |
+| **Layer 1: Dodge** | Game | 9–11, reworked | `collision` | One meteor to dodge, with a win and a loss |
+| Your own frame clock | New course | 6–8 | `frame-clock` | The same game, paced by its own clock |
 | **Layer 2: Storm** | Game | 12–15 | `object-pools` | A storm with an end: the accepted play, without scoring |
 | **Layer 3: Stars and the clock** | Game | 16–19 | Scores in digits | Something to collect and a time to beat |
 | **Layer 4: Boost and records** | Game | 20–23 | `drawing-budgets` | The game the owner accepted |
@@ -30,7 +30,7 @@ This follows the [charter](../../../../PROJECT.md#what-makes-a-finished-game): c
 | **Layer 6: Voyage** | Game | 28–33 | — | Storms chained into a journey that gets harder |
 | **Layer 7: Finish** | Game | 34–36 | `loading-screen` | A title that plays itself, a loading screen, a tape to share |
 
-A reader meets something to dodge in the first unit of layer 1. Layers 1 to 4 rebuild the accepted prototype. Layers 5 to 7 are today's later units, in their present order.
+A reader meets something to dodge after five groundwork units, where today it takes eight. Layers 1 to 4 rebuild the accepted prototype. Layers 5 to 7 are today's later units, in their present order.
 
 ## What already exists
 
@@ -44,6 +44,8 @@ So the work is regrouping, not rewriting.
 
 - **An ending for each layer.** Today's units run on without a pause. Each layer needs a close that makes its game feel finished: a result, a way to play again and its "Make it yours" ideas. I have not checked each stage's program against that, and some may already have it.
 - **An opening for each layer** that says what the reader has and what comes next, so a reader can arrive at a layer directly.
+- **Layer 1 on the ROM's clock.** The owner agreed on 9 December 2026 to teach the frame clock after layer 1. The three programs for units 9 to 11 are reworked to pace themselves with the clock Meet Assembly teaches, and the clock course then gives the reader's own game its own interrupt.
+- **Meteors in three sizes,** each with its own hit box, as the owner decided on 9 December 2026. The course is laid out and checked again. Which layer first shows more than one size is still to be placed.
 - **The two courses' frames.** Units 1 to 5 and 6 to 8 become courses under the [course specification](../../../../specifications/course.md), with checked stages.
 - **Addresses.** Every published unit address must still resolve after the regrouping.
 - **The tree.** One production becomes two courses and seven layers.
@@ -64,7 +66,6 @@ This is my reading. The judgement is the owner's.
 ## Open questions
 
 - **The look.** A visual review on 1 December 2026 found an empty black playfield, an unframed status area, a plain font and one small meteor shape. The owner chose on 9 December 2026 to give the 48K game an art pass. A first [art board](art-board/README.md) is drawn and awaits the owner's judgement; it lists what the new look would cost.
-- **The frame clock.** Units 6 to 8 build a private interrupt. Meet Assembly's revision borrows the ROM's clock. Is "Your own frame clock" a course of its own, the opening of layer 1, or unnecessary until a later layer?
 - **Sound.** Layer 5 teaches beeper effects inside the game. The tree also has a proposed Beeper Sounds course. Which teaches effects?
 - **How far the first slice goes.** The slice the owner will play as a reader could stop at layer 4, the accepted game.
 - **Garage Door.** It followed the first game and claimed the frame clock, drawing budgets and a loading screen, which Meteor Storm teaches. The owner said on 9 December 2026 that it has not yet proven its worth. Its place waits on a played prototype.
