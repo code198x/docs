@@ -161,7 +161,8 @@ These techniques aren't in the tree yet, and the new tracks teach them:
    - Decision 4 says a returning game is judged against the four tests. The layer map sets out the case; the owner's check of it is that judgement.
    - **Garage Door is unproven.** The owner, 2026-12-09: it "has not yet proven its worth". Its brief stays agreed for now, but it keeps its place only if a prototype is played and liked.
    - **A rough prototype comes before a brief.** An hour's play of Orchard settled what three stress passes could not. Step 4 below changes to match.
-   - **Open:** the look of the 48K game, which a review on 2026-12-01 found short of the bar; and how the tree splits Meteor Storm's one production into courses and layers, with which techniques.
+   - **Settled on 2026-12-09:** the owner approved a new look by playing a prototype of it, with rocks in three sizes that each have their own hit box, and 10 points for each rock passed. The frame clock is taught after layer 1. Layer 5 keeps beeper effects. The first slice stops at layer 4.
+   - **Open:** where the layers teach the new look; and how the tree splits Meteor Storm's one production into courses and layers, with which techniques.
 
 ## Work, in order
 

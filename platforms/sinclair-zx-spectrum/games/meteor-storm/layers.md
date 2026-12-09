@@ -67,7 +67,7 @@ This is my reading. The judgement is the owner's.
 ## Open questions
 
 - **The look.** A visual review on 1 December 2026 found an empty black playfield, an unframed status area, a plain font and one small meteor shape. The owner chose on 9 December 2026 to give the 48K game an art pass. The owner approved the [art board](art-board/README.md), and then a playable prototype of it, on 9 December 2026. The layers now have to teach that look: the starfield, the panel and its track, our own font and its print routine, and the title's large name each need a place in the map.
-- **Sound.** Layer 5 teaches beeper effects inside the game. The tree also has a proposed Beeper Sounds course. Which teaches effects?
-- **How far the first slice goes.** The slice the owner will play as a reader could stop at layer 4, the accepted game.
+- **Sound: settled on 9 December 2026.** Layer 5 keeps beeper effects, taught inside the game. The proposed Beeper Sounds course narrows to the title tune.
+- **The first slice: settled on 9 December 2026.** It stops at layer 4, the game the owner accepted. Layers 5 to 7 stay published as they are until the slice has been read.
 - **Garage Door.** It followed the first game and claimed the frame clock, drawing budgets and a loading screen, which Meteor Storm teaches. The owner said on 9 December 2026 that it has not yet proven its worth. Its place waits on a played prototype.
 - **Starlings.** It was to introduce object pools, which layer 2 teaches. It keeps formations and fixed-point motion.
