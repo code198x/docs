@@ -19,7 +19,7 @@ Continuous movement, velocity, gravity, jumps, physics and steering.
 | BASIC velocity and gravity | Sinclair BASIC | BASIC keyboard polling | Snow Day |
 | BASIC rectangle contact | Sinclair BASIC | BASIC keyboard polling | Snow Day |
 | BASIC heading and velocity | Sinclair BASIC | BASIC velocity and gravity | Snow Day |
-| Collision | Z80 assembly | Pixel sprites, Keyboard input | Meteor Storm |
+| Collision | Z80 assembly | Pixel sprites, Keyboard input | Meteor Storm, Meteor Storm, in layers |
 | Fixed point motion | Z80 assembly | Collision, Fixed point numbers | Starlings |
 | Formations | Z80 assembly | Object pools, Collision | Starlings |
 | Projectiles | Z80 assembly | Object pools, Collision | Skyliner |
@@ -43,7 +43,7 @@ Characters, pixels, sprites, masks, colour limits, scrolling, layers, projection
 | BASIC rotating vector art | Sinclair BASIC | BASIC pixel coordinates | *open slot* |
 | BASIC drawn titles | Sinclair BASIC | BASIC custom characters | Characters of Your Own |
 | Screen bytes | Z80 assembly | Z80 registers memory | Meet Assembly, Meet Assembly, rewritten |
-| Pixel sprites | Z80 assembly | Screen bytes | Meteor Storm |
+| Pixel sprites | Z80 assembly | Screen bytes | Meteor Storm, A sprite at any pixel |
 | Sprite bytes | Z80 assembly |  | A sprite the Spectrum can show |
 | Attribute art | Z80 assembly | Sprite bytes | A sprite the Spectrum can show |
 | Sprite masks | Z80 assembly | Sprite bytes | A sprite the Spectrum can show |
@@ -116,7 +116,7 @@ Variables, arrays, records, pools, memory layout, encoding, compression and pagi
 | BASIC circular storage | Sinclair BASIC |  | The Exchange |
 | Z80 registers memory | Z80 assembly, Spectrum Next: Z80N assembly |  | Meet Assembly, Meet Assembly, rewritten, Meet the Next |
 | Debugging with evidence | Z80 assembly | Z80 registers memory | Meet Assembly, Meet Assembly, rewritten |
-| Object pools | Z80 assembly | Z80 registers memory | Meteor Storm |
+| Object pools | Z80 assembly | Z80 registers memory | Meteor Storm, Meteor Storm, in layers |
 | Rotation tables | Z80 assembly | Z80 registers memory | Salvage |
 | 128K paging | Z80 assembly | Z80 registers memory | The 128K |
 | Compressed levels (needs source) | Z80 assembly | Text compression, World data | Packing Data |
@@ -233,8 +233,8 @@ Frame clocks, interrupts, budgets, contention, beam timing, and processors that 
 | BASIC clocked movement | Sinclair BASIC | BASIC keyboard polling | Two Moons |
 | BASIC independent countdowns | Sinclair BASIC | BASIC clocked movement | Two Moons |
 | Frame interrupts | Z80 assembly | Z80 registers memory | Meet Assembly, Meet Assembly, rewritten |
-| Frame clock | Z80 assembly | Frame interrupts | Meteor Storm |
-| Drawing budgets | Z80 assembly | Frame clock, Pixel sprites | Meteor Storm |
+| Frame clock | Z80 assembly | Frame interrupts | Meteor Storm, Meteor Storm, in layers |
+| Drawing budgets | Z80 assembly | Frame clock, Pixel sprites | Meteor Storm, Meteor Storm, in layers |
 | Frame budget profiling | Z80 assembly | Drawing budgets | The Frame Budget |
 | Contended memory | Z80 assembly | Frame budget profiling | Timing to the Cycle |
 | Cycle exact timing | Z80 assembly | Contended memory | Timing to the Cycle |
@@ -420,6 +420,8 @@ flowchart TD
   assembly_meet_assembly["Meet Assembly"]
   assembly_meteor_storm["Meteor Storm"]
   assembly_meet_assembly_rewritten["Meet Assembly, rewritten"]
+  assembly_pixel_sprites[["A sprite at any pixel"]]
+  assembly_meteor_storm_layers["Meteor Storm, in layers"]
   assembly_sprites[["A sprite the Spectrum can show"]]
   assembly_beeper_sounds[["Beeper Sounds"]]
   assembly_garage_door["Garage Door"]
@@ -451,6 +453,8 @@ flowchart TD
   assembly_tape[["Tape"]]
   assembly_free_trade["Free Trade"]
   assembly_meet_assembly --> assembly_meteor_storm
+  assembly_meet_assembly --> assembly_pixel_sprites
+  assembly_pixel_sprites --> assembly_meteor_storm_layers
   assembly_meteor_storm -.-> assembly_beeper_sounds
   assembly_meteor_storm --> assembly_garage_door
   assembly_meet_assembly --> assembly_garage_door
@@ -522,6 +526,8 @@ flowchart TD
 | Meet Assembly | teaching | Published | Where the data lives, Drawing the screen, Input, Time and coordination |  | Z80 registers memory, Screen bytes, Keyboard input, Frame interrupts, Debugging with evidence |
 | Meteor Storm | game | Published | Drawing the screen, Where the data lives, Moving in real time, Time and coordination, Sound, Beyond the machine | Meet Assembly | Pixel sprites, Object pools, Collision, Frame clock, Drawing budgets, Beeper effects, Loading screen |
 | Meet Assembly, rewritten | teaching | Proposal | Where the data lives, Drawing the screen, Input, Time and coordination, The system underneath |  | Z80 registers memory, Screen bytes, Keyboard input, Frame interrupts, ROM routines, Debugging with evidence |
+| A sprite at any pixel | course | Agreed | Drawing the screen | Meet Assembly | Pixel sprites |
+| Meteor Storm, in layers | game | Agreed | Moving in real time, Time and coordination, Where the data lives | A sprite at any pixel | Collision, Frame clock, Object pools, Drawing budgets |
 | A sprite the Spectrum can show | course | Agreed | Drawing the screen |  | Sprite bytes, Attribute art, Sprite masks |
 | Beeper Sounds | course | Proposal | Sound | Meteor Storm (derived) | Beeper title tune |
 | Garage Door | game | Agreed | Numbers | Meteor Storm, Meet Assembly, A sprite the Spectrum can show, Beeper Sounds | Decimal scores |
@@ -557,6 +563,8 @@ Notes:
 
 - **Meteor Storm**: The first assembly game. It was set to retire under the [lineup plan](../../plans/2026-12-04-spectrum-lineup-replacement.md); on 9 December 2026 the owner brought it back (decision 7), to be built in layers so that something to dodge arrives early. The [layer map](games/meteor-storm/layers.md) is a proposal. Until it is agreed, this one production stands for the whole published game and every technique it teaches today.
 - **Meet Assembly, rewritten**: On 8 December 2026 the owner agreed to revise the published lessons instead of rewriting them: trim lesson 1 to a recap of the languages course, add checked stages, add a lesson on ROM routines, and lead into Meteor Storm. The earlier intent was a rewrite that set up exactly what Garage Door needs: machine code, binary and hex, registers and memory, flags and jumps, DJNZ, the stack, addressing modes, the screen, the keyboard, HALT, ROM routines and debugging with evidence.
+- **A sprite at any pixel**: Machine course, agreed on 9 December 2026 as the first piece of the Meteor Storm slice. Five stages take one row of the ship from a shift to a sprite that moves a pixel at a time across a field of stars. The published Meteor Storm still teaches pixel sprites in its first five units, and keeps the technique in the tree until the slice replaces it; the tree's checks do not let a published game build on a course that is not yet published. Runs on: 48K. [Proposal](courses/pixel-sprites/brief.md).
+- **Meteor Storm, in layers**: The first slice of the layered game, agreed on 9 December 2026: layers 1 to 4 of the [layer map](games/meteor-storm/layers.md), ending with the game the owner approved by play. It is built beside the published Meteor Storm and replaces it once it is done, so both are in the tree until then and both name these techniques. The frame clock is taught by a course of its own after layer 1; until the tree splits the slice into its courses and layers, this entry carries it. [Proposal](games/meteor-storm/layers.md).
 - **A sprite the Spectrum can show**: Asset course, agreed on 3 December 2026 for the course pilot. Six stages take supplied art from bytes through the one-ink-one-paper cell rule, imported PNGs and masks to a masked sprite on the page's Spectrum. It is designed around its techniques, not one game. Garage Door is the first game it feeds. Runs on: 48K. [Proposal](courses/sprites/brief.md).
 - **Beeper Sounds**: Asset course: a beeper title tune. Beeper effects are taught by Meteor Storm today; where they sit once it is layered is open.
 - **Garage Door**: On the core path. Agreed on 4 December 2026 under the [lineup plan](../../plans/2026-12-04-spectrum-lineup-replacement.md), then as its first game; since 9 December 2026 it follows Meteor Storm. The owner said that day that it has not yet proven its worth: it keeps its place only if a prototype is played and liked. Its brief is agreed for now and still claims pixel sprites, collision, the frame clock, drawing budgets and a loading screen, which Meteor Storm teaches. A tennis ball against chalk targets on a garage door, with the house windows just above. [Proposal](games/garage-door/brief.md).
