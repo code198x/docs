@@ -63,7 +63,7 @@ This is my reading. The judgement is the owner's.
 
 ## Open questions
 
-- **The look.** A visual review on 1 December 2026 found an empty black playfield, an unframed status area, a plain font and one small meteor shape. Layering changes the teaching and leaves the look alone. Does the 48K game get an art pass, and before or after the regrouping?
+- **The look.** A visual review on 1 December 2026 found an empty black playfield, an unframed status area, a plain font and one small meteor shape. The owner chose on 9 December 2026 to give the 48K game an art pass. A first [art board](art-board/README.md) is drawn and awaits the owner's judgement; it lists what the new look would cost.
 - **The frame clock.** Units 6 to 8 build a private interrupt. Meet Assembly's revision borrows the ROM's clock. Is "Your own frame clock" a course of its own, the opening of layer 1, or unnecessary until a later layer?
 - **Sound.** Layer 5 teaches beeper effects inside the game. The tree also has a proposed Beeper Sounds course. Which teaches effects?
 - **How far the first slice goes.** The slice the owner will play as a reader could stop at layer 4, the accepted game.
