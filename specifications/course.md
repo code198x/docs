@@ -71,7 +71,7 @@ Not every challenge is answered with code. The owner said so on 9 December 2026.
 
 A stage has one challenge that decides whether it is passed. That challenge may be a question. A stage with a coded challenge may also open with a question that asks the learner to predict what they are about to see; it does not count towards passing.
 
-One kind of question is agreed:
+Two kinds of question are built:
 
 - **Multiple choice.** A prompt and a few choices, one of them right. Each wrong choice is a mistake a learner might plausibly make, as a wrong solution is for a coded check, and each has its own explanation of why it is wrong. A choice that nobody would pick is not a choice. [Curriculum design](curriculum.md#checking-understanding) warns that recognising an answer is not the whole of understanding, so a course is never questions alone.
 
@@ -83,11 +83,12 @@ One kind of question is agreed:
 - A question has no "Show me". A wrong answer already explains itself and gives a fresh version, so revealing the answer would only mean giving up on that version.
 - A question that opens a coded stage records nothing, so it may be answered as often as the learner likes.
 
+- **Typed value.** The learner works a number out and types it, in decimal or in hex with a `$`. The answer has to be produced, not recognised. Each mistake worth expecting is a wrong number with its own explanation; any other wrong number gets a nudge that does not give the answer away. So far these are practice only: a few sit in a lesson before its challenge, so a sum is done by hand before the code does it. They record nothing and can be tried freely. The owner agreed them on 9 December 2026 for the pixel sprite course's address stage.
+
 These kinds are proposals. Each is built when a course's brief first needs it:
 
 | Kind | The learner | Suits |
 |---|---|---|
-| Typed value | Types a number, in decimal, hex or binary | "What is in A afterwards?" An answer the learner must produce, not recognise |
 | Put in order | Arranges the shuffled lines of a short routine | A sequence that matters, such as remove, move, draw. The check runs the result |
 | Fill the gap | Types the one instruction or number missing from a program | The step before writing a routine unaided. The check runs the result |
 | Find the fault | Picks the line of a short listing that is wrong | Reading code, and the mistakes a technique invites |
