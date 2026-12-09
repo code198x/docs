@@ -42,6 +42,8 @@ Each stage has:
 6. **"Show me".** The last rung of the hints: on a coded stage it appears once the final hint has been taken, not beside the check from the start. The owner agreed this on 9 December 2026; before then it was always on show, which invited a tired learner to skip the thinking. A question has no "Show me", because a wrong answer already explains itself. It reveals a working answer with a short explanation of why it works. Checking that answer unchanged says it works but doesn't pass the stage: it stays shown until the learner changes the answer or writes their own.
 7. **Move on.** The learner can always go to the next stage without passing. The stage is then marked as shown or skipped, not passed.
 
+**Show sums on addresses in decimal and hex, side by side.** The owner agreed this on 9 December 2026. A learner works the sum out in decimal and sees the same sum in hex beside it, so hex becomes familiar without anyone having to calculate in it. Where hex makes a pattern plain, such as a step that changes one digit, say so.
+
 A stage may later gain a short video. The written explanation stays complete without it, and every video has captions and a transcript.
 
 A stage has a stable id, written in the course's brief. The id never changes once the stage is published, even if the stage is rewritten.
