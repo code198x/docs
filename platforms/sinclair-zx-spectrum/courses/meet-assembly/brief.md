@@ -51,7 +51,8 @@ From lessons 1 and 2.
    - **Wrong solutions:** changing the port number; changing nothing.
 2. **`source-becomes-bytes`: source becomes bytes.**
    - **Idea:** the assembler turns each instruction into bytes, and the processor only ever sees the bytes.
-   - **Challenge:** a question. "Which bytes does `ld a,4` become?" Fresh versions use other values and `out ($fe),a`.
+   - **Also says:** there are three routes to the same processor. An assembler encodes the instructions we choose. A compiler chooses the instructions for us. BASIC is read, as it runs, by an interpreter in the ROM, and the interpreter is itself machine code. The page points to the Foundations module From source to silicon for more, and does not depend on it.
+   - **Challenge:** a question. "Which bytes does `ld a,4` become?" Fresh versions use other values and `out ($fe),a`, and one asks: "When you `RUN` a BASIC program, what does the processor execute?" The answer is the interpreter's machine code, not the program.
    - **Why a question:** the skill is reading the pairing, not typing it.
 3. **`a-byte-becomes-pixels`: a byte becomes pixels.**
    - **Idea:** one byte in screen memory is eight pixels, a bit for each. The byte lives in memory at an address; A only carried it there.
@@ -126,7 +127,7 @@ From lessons 6 and 7.
 
 | Lesson | Stages | Anything not carried over |
 |---|---|---|
-| 1. Change the border | 1, 2 | Host and target computers: the setup guide covers them. |
+| 1. Change the border | 1, 2 | Host and target computers: the setup guide covers them. The passage on compilers and the BASIC interpreter is kept, in stage 2. |
 | 2. A byte becomes pixels | 3, 4 | Nothing. |
 | 3. Build an eight-row shape | 5, 6 | The misplaced row to investigate. Faults wait for [Find the fault](../find-the-fault/brief.md). |
 | 4. Draw with a counted loop | 7 | The replay of each write, unless the page's figure carries over. |
