@@ -50,6 +50,12 @@ Each stage has:
 - **Never needed.** The stage teaches enough to pass its own challenge. A base lesson is not a tree edge, is not checked and does not appear in a track's list.
 - **Both ways.** The base lesson may end by pointing at the stages that use its idea, so a reader of Foundations has a way into a track.
 
+**Each stage has an estimated level, from 1 to 5.** The owner asked for this on 10 December 2026. Level 1 is the easiest. A course's stage list shows the level as five pips beside the stage's time, and says in words that it is an estimate.
+
+- **The brief sets it.** The level is a judgement of how hard the stage's challenge is for a learner who has done what the course assumes.
+- **One scale for the whole site.** Level 1 is the minimum anywhere, so a learner can compare a stage in one course with a stage in another. Every stage published by 10 December 2026 is level 1.
+- **Evidence corrects it.** The [trial before publishing](#before-a-course-is-published) records where readers used "Show me" and where a check rejected a correct answer. A stage that proves harder or easier than its level is given a new one.
+
 A stage may later gain a short video. The written explanation stays complete without it, and every video has captions and a transcript.
 
 A stage has a stable id, written in the course's brief. The id never changes once the stage is published, even if the stage is rewritten.
@@ -173,7 +179,7 @@ A course's brief lives at `platforms/<system>/courses/<slug>/brief.md` and recor
 - **Assumes:** the tree edges it relies on, if any.
 - **Models:** the machine models the checks run on, such as the 128K and +2A for paging.
 - **Theme:** a sentence, if the course has one.
-- **Stages:** for each, its stable id, the idea, the challenge, the check, the wrong solutions the tests use, and the base lesson it names, if any.
+- **Stages:** for each, its stable id, the idea, the challenge, the check, the wrong solutions the tests use, its estimated level, and the base lesson it names, if any.
 - **Capabilities:** the packages its checks need, and whether each is released.
 
 The course is a production of kind `course` in the system's skill tree. It introduces techniques like any other production, and the games it feeds point their `after` edges at it.

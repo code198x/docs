@@ -34,6 +34,8 @@ A learner who finishes can say:
 
 Five stages, one for each lesson, with no arcs. Stage ids are stable once published. Each stage is the lesson as it stands, with its pictures, and ends in one question. A question has fresh versions, as the [course specification](../../../specifications/course.md#questions) describes, and each wrong answer says why it is wrong and where the lesson covers it.
 
+Every stage is level 1 of 5, an estimate, as the [course specification](../../../specifications/course.md#stages) describes.
+
 The questions ask what follows from a limit, not for a figure to be remembered. Where a version needs a figure, the question supplies it.
 
 1. **`a-machine-from-1982`: a machine from 1982.**

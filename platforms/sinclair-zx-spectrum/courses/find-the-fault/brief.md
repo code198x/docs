@@ -22,7 +22,7 @@ A learner who finishes can find the first wrong step in a program that misbehave
 
 ## Stages
 
-Two stages in one arc, `find-the-fault`. Stage ids are stable once published. Each stage runs longer than the five minutes of a stage elsewhere, by my estimate about fifteen, and the contents page says so.
+Two stages in one arc, `find-the-fault`. Stage ids are stable once published. Each stage runs longer than the five minutes of a stage elsewhere, by my estimate about fifteen, and the contents page says so. Their levels, from 1 to 5, are estimated when they are built.
 
 1. **`the-wrong-branch`: the wrong branch.**
    - **Idea:** the method above, one step at a time.
