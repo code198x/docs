@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Agreed by the owner on 10 December 2026. Nothing here is built yet. |
+| **Status** | Agreed by the owner on 10 December 2026. The first arc and its practice challenge are built as a draft, on the site's development server only. Nothing is published. |
 | **Strand** | Machine |
 | **Feeds** | [Find the fault](../find-the-fault/brief.md), [A sprite at any pixel](../pixel-sprites/brief.md) and [Meteor Storm](../../games/meteor-storm/layers.md). It is the opening course of the Spectrum assembly track. |
 | **Assumes** | Nothing. Neither BASIC nor Foundations is required. |
@@ -35,7 +35,7 @@ These are what the sprite course and Meteor Storm assume: registers, screen and 
 
 Thirteen stages in three arcs. Stage ids are stable once published. Each stage has two to four hints.
 
-**Levels are not yet estimated.** Each stage and practice challenge is given a level from 1 to 5 when it is built, as the [course specification](../../../specifications/course.md#stages) describes.
+**Levels are estimated as each stage is built.** Each stage and practice challenge is given a level from 1 to 5, as the [course specification](../../../specifications/course.md#stages) describes. In the first arc, stages 1 to 3 are level 1: each changes one number, or answers a question. Stage 4 and the practice challenge are level 2, because the learner writes instructions of their own.
 
 **Each arc is a finish.** It ends on something the learner can see: a coloured cell, their own character drawn twice, a character they can steer. Wherever the course's progress is shown as lamps, on the progress page and in the track's list, the lamps stand in three groups, one for each arc, so a finished arc reads as finished. The contents page lists the stages under their arcs, as the [course specification](../../../specifications/course.md#where-a-course-lives) requires, and each stage's address carries its arc.
 
@@ -192,7 +192,9 @@ Stages 1, 6, 10 and 11 name none. The other lessons are in Foundations.
 - a starting program, a finished one and the wrong solutions for each coded stage;
 - a figure of the stack for stage 8;
 - the three practice challenges, each with a check, a finished program and its wrong solutions;
-- arcs on the site. The one published course has none, so the course page, its addresses, the progress page and the track's list do not know about arcs yet.
+- arcs in the track's list. The course page, its addresses and the progress page have them; the track's list shows a bar for each course, with no groups;
+- a picture of each stage for the contents list;
+- a magnified view of the eight pixels for stage 3, which are small on the screen.
 
 ## Decisions
 
