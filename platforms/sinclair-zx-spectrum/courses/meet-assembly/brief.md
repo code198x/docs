@@ -123,6 +123,26 @@ From lessons 6 and 7.
     - **Check:** the check holds <kbd>P</kbd> for sixty frames and accepts one move either side of the count wanted, since a correct program may count from either end of the interval.
     - **Wrong solutions:** a move every frame; a counting loop with no `HALT`; switching interrupts off.
 
+## Practice challenges
+
+Three, one at the end of each arc, as the [course specification](../../../specifications/course.md#practice-challenges) proposes. That section is itself a proposal, so these wait on it. The owner said on 10 December 2026 that an opening module may have practice challenges and that each may have a lamp. Each lamp stands at the end of its arc's group and looks different from a stage's. The course is passed without them.
+
+1. **`a-cell-of-your-own`, after arc 1.**
+   - **Starts from:** an empty editor, with the line that says where the program begins.
+   - **Challenge:** make the border cyan, and put a striped byte, `%10101010`, at the top-left of the screen in white ink on red paper.
+   - **Check:** the border, the pixel byte at 16384 (`$4000`) and the colour byte at 22528 (`$5800`).
+   - **Wrong solutions:** ink and paper the wrong way round; the colour byte written to the pixel address.
+2. **`a-row-of-five`, after arc 2.**
+   - **Starts from:** an empty editor, with the line that says where the program begins.
+   - **Challenge:** draw a character of your own in five cells side by side.
+   - **Check:** five neighbouring cells hold the same eight rows, at least eight pixels are lit, and the cells either side are empty.
+   - **Wrong solutions:** five drawings on top of each other; rows one byte apart instead of 256.
+3. **`up-and-down`, after arc 3.**
+   - **Starts from:** the drawing routine and character from arc 2, and nothing else. This is the course's hardest challenge, and the page says so.
+   - **Challenge:** move the character a row at a time with <kbd>Q</kbd> and <kbd>A</kbd>, within the top eight rows, with no trail, paced by the frame.
+   - **Check:** the check holds each key, reads the position, and counts the cells that hold the character at each end.
+   - **Wrong solutions:** a move of one cell sideways instead of one row; no guard at the top row; a trail.
+
 ## Base lessons the stages name
 
 A stage may name one base lesson, as the [course specification](../../../specifications/course.md#stages) allows. None is needed to pass. Each was matched on the lesson's published title and description, and is read in full before the stage is built.
@@ -167,6 +187,7 @@ Stages 1, 4, 6, 10, 11 and 13 name none.
 
 - a starting program, a finished one and the wrong solutions for each coded stage;
 - a figure of the stack for stage 8;
+- the three practice challenges, each with a check, a finished program and its wrong solutions, once the specification's proposal is agreed;
 - arcs on the site. The one published course has none, so the course page, its addresses, the progress page and the track's list do not know about arcs yet.
 
 ## Decisions

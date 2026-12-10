@@ -277,7 +277,8 @@ Every stage starts from supplied code and changes one thing. Nothing asks a lear
 - Each has a check and passes the same [three-solution tests](#testing-checks) as a stage. Hints are offered as on a stage.
 - They are not stages. A course is passed without them, and a technique counts as learned without them.
 
-*Open:* whether a practice challenge has a lamp of its own, and whether an opening module has any.
+- **An opening module may have them.** The owner said on 10 December 2026 that he does not object.
+- **Each has a lamp.** The owner agreed this on 10 December 2026. A practice lamp looks different from a stage's lamp and is named as practice to a screen reader, so a course with every stage passed reads as passed whether or not its practice lamps are lit.
 
 ### Other solutions after a pass
 
