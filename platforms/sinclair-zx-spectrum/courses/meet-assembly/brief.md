@@ -34,9 +34,9 @@ These are what the sprite course and Meteor Storm assume: registers, screen and 
 
 ## Arcs and stages
 
-Fourteen stages in four arcs. Stage ids are stable once published. Each stage has two to four hints.
+Fifteen stages in four arcs. Stage ids are stable once published. Each stage has two to four hints.
 
-**The first twelve stages add or change; none asks the learner to find a fault.** Every coded stage starts from a supplied program that runs and is correct as far as it goes, and the challenge names what is missing. Finding a fault is its own skill, and the fourth arc teaches it.
+**The first thirteen stages add or change; none asks the learner to find a fault.** Every coded stage starts from a supplied program that runs and is correct as far as it goes, and the challenge names what is missing. Finding a fault is its own skill, and the fourth arc teaches it.
 
 ### Arc 1, `first-instructions`: first instructions
 
@@ -83,47 +83,54 @@ From lessons 3, 4 and 5.
    - **Wrong solutions:** moving DE on by one; moving only HL.
 8. **`call-a-routine`: call a drawing routine.**
    - **Idea:** `CALL` runs a routine and `RET` comes back, by way of an address kept on the stack; the routine says what it needs and what it changes.
+   - **Opens with:** a question beside a figure of the stack while the routine runs: "Which address is waiting on it?"
    - **Challenge:** the program draws the character once. Call the routine again to draw a second, four cells to the right.
    - **Check:** both cells hold the character.
    - **Wrong solutions:** calling twice with the same address; `JP` in place of `CALL`.
 
 ### Arc 3, `make-it-move`: make it move
 
-From lessons 6 and 7. In stages 9 to 11 one press makes one move; the supplied program waits for both keys to be released before it accepts another, and stage 9 says so.
+From lessons 6 and 7.
 
 9. **`read-a-key`: read a key.**
    - **Idea:** a key reads as a bit that is 0 while it is held, and a mask picks that bit out.
-   - **Challenge:** <kbd>P</kbd> already moves the character right. Make <kbd>O</kbd> move it left.
-   - **Check:** the check presses each key and reads the position after each.
-   - **Wrong solutions:** testing the same bit twice; a left move that adds.
-10. **`erase-then-draw`: erase, then draw.**
+   - **Challenge:** the character sits still for this stage. Holding <kbd>P</kbd> already turns the border green. Make <kbd>O</kbd> turn it red.
+   - **Check:** the check holds each key, then neither, and reads the border each time.
+   - **Wrong solutions:** testing the same bit twice; treating 1 as held.
+10. **`one-press-one-move`: one press, one move.**
+    - **Idea:** the loop reads the keys thousands of times a second, so a held key is many readings. A byte in memory remembers whether the keys have been released since the last move.
+    - **Sees early:** one tap of <kbd>P</kbd> smears the character across the screen. The page says the pictures left behind are the next stage's business.
+    - **Challenge:** the program already sets the byte when both keys are released. Add the test that takes a move only when the byte is set, and clears it.
+    - **Check:** the check holds <kbd>P</kbd> for ten frames and expects one move, releases, and repeats for <kbd>O</kbd>.
+    - **Wrong solutions:** clearing the byte without testing it; testing it for one key only.
+11. **`erase-then-draw`: erase, then draw.**
     - **Idea:** moving is three steps: clear the old cell, store the new position, draw.
-    - **Sees early:** the supplied program stores and draws only, so each move leaves the old picture behind. The page shows this before the challenge and says the step is missing by design.
+    - **Sees early:** each move still leaves the old picture behind, because the program stores and draws only.
     - **Challenge:** add the call that clears the old cell before the position changes.
     - **Check:** after three moves each way, only one cell holds the character.
     - **Wrong solutions:** clearing after the position changes, which wipes the new cell; clearing the whole row.
-11. **`stay-on-the-screen`: stay on the screen.**
+12. **`stay-on-the-screen`: stay on the screen.**
     - **Idea:** compare before changing: a position that would leave the row is not stored. The comparison sets a flag, and the jump reads it.
     - **Challenge:** the left edge is already guarded. Guard the right edge the same way.
     - **Check:** the check presses <kbd>P</kbd> forty times, then <kbd>O</kbd> forty times, and reads the position at each end.
     - **Wrong solutions:** stopping one cell short; a guard that also blocks the move back.
-12. **`a-clock-for-movement`: give movement a clock.**
+13. **`a-clock-for-movement`: give movement a clock.**
     - **Idea:** `HALT` waits for the next frame, fifty times a second, and only returns because the ROM's interrupt is switched on. Counting frames sets the pace.
     - **Opens with:** a question on why a counting loop is a poor clock.
-    - **Challenge:** the character now moves while a key is held, once every frame, too fast to control. Make it move once every six frames.
-    - **Check:** the check holds <kbd>P</kbd> for sixty frames and accepts nine to eleven moves, since a correct program may count from either end of the interval.
+    - **Challenge:** the character now moves while a key is held, once every frame, too fast to control. Make it move once every six frames. Fresh versions ask for three or twelve, so a learner who tries again feels the difference.
+    - **Check:** the check holds <kbd>P</kbd> for sixty frames and accepts one move either side of the count wanted, since a correct program may count from either end of the interval.
     - **Wrong solutions:** a move every frame; a counting loop with no `HALT`; switching interrupts off.
 
 ### Arc 4, `find-the-fault`: find the fault
 
-From lesson 8. Each stage gives a faulty copy of the stage 12 program and the page's debugger. These two run longer than five minutes, and the contents page says so.
+From lesson 8. Each stage gives a faulty copy of the stage 13 program and the page's debugger. These two run longer than five minutes, and the contents page says so.
 
-13. **`the-wrong-branch`: the wrong branch.**
+14. **`the-wrong-branch`: the wrong branch.**
     - **Idea:** a method. Reproduce the fault, choose an explanation that can be tested, stop before the work in question, predict, and compare with what the machine did.
     - **Guided:** the page walks the method one step at a time, as case 1 of the lesson does now.
     - **Challenge:** right movement works and left does not. Repair it with the smallest change.
     - **Check:** both keys move the character, and it stops at both edges.
-14. **`the-old-picture`: the old picture.**
+15. **`the-old-picture`: the old picture.**
     - **Idea:** a correct position does not show that the old picture was cleared. Test each claim on its own evidence.
     - **Unguided:** the method is listed once; the steps are the learner's.
     - **Challenge:** the character leaves a trail although the program does clear the old cell. Find why, and repair it.
@@ -137,14 +144,14 @@ From lesson 8. Each stage gives a faulty copy of the stage 12 program and the pa
 | 2. A byte becomes pixels | 3, 4 | Nothing. |
 | 3. Build an eight-row shape | 5, 6 | The misplaced row to investigate. Faults wait for arc 4. |
 | 4. Draw with a counted loop | 7 | The replay of each write, unless the page's figure carries over. |
-| 5. Call a drawing routine | 8 | The stack gets one sentence, not an inspection. |
-| 6. Move your character | 9, 10, 11 | Writing the release-before-next-press rule. The learner reads it; the program supplies it. |
-| 7. Give movement a clock | 12 | Comparing three, six and twelve frames, and `IM 1` and `IY` by name. The stage says the ROM's interrupt must stay on. |
-| 8. Find the first wrong step | 13, 14 | Nothing. |
+| 5. Call a drawing routine | 8 | Nothing. The stack is a figure and a question, not a debugger inspection. |
+| 6. Move your character | 9, 10, 11, 12 | Nothing. |
+| 7. Give movement a clock | 13 | `IM 1` and `IY` by name. They go to the course Your own frame clock, planned after [Meteor Storm](../../games/meteor-storm/layers.md)'s first layer, where the learner sets up an interrupt of their own. |
+| 8. Find the first wrong step | 14, 15 | Nothing. |
 
 ## What it leaves for later
 
-- **A private interrupt routine.** The clock borrows the ROM's, as the lessons do now.
+- **A private interrupt routine, and `IM 1` and `IY` by name.** The clock borrows the ROM's, as the lessons do now. Your own frame clock teaches the rest.
 - **Pixel movement.** The character moves a cell at a time. [A sprite at any pixel](../pixel-sprites/brief.md) follows.
 - **Building a tape on your own computer.** The setup guide covers it; no stage depends on it.
 
@@ -162,12 +169,12 @@ From lesson 8. Each stage gives a faulty copy of the stage 12 program and the pa
 
 The owner said on 10 December 2026 that he was inclined to take these. They are settled when he approves this brief.
 
-- **Twelve stages, not ten.** Stage 2 is the course's one pure question, and stage 6 is where the character becomes the learner's own.
-- **The debugging lesson becomes a fourth arc of two stages**, one for each faulty program. One long thirteenth stage would break the five-minute shape, and a course of its own would be too thin.
+- **No stage is folded into a neighbour.** Stage 2 is the course's one pure question, and stage 6 is where the character becomes the learner's own.
+- **Nothing the lessons taught is dropped without a home.** The owner asked on 10 December for the four pieces the first revision left out to be put back: a stage for one move per press, a stack question on stage 8, the three intervals as fresh versions of stage 13, and the interrupt names in Your own frame clock.
+- **The debugging lesson becomes a fourth arc of two stages**, one for each faulty program. One long closing stage would break the five-minute shape, and a course of its own would be too thin.
 - **Old ticks are not carried over.** A tick was never a check. The course starts as new, the progress page says so once, and a learner who knows the material can skip a stage.
-- **The old addresses redirect.** The module's address goes to the course's contents page, and each lesson to the first stage that covers it: lesson 1 to stage 1, 2 to 3, 3 to 5, 4 to 7, 5 to 8, 6 to 9, 7 to 12 and 8 to 13.
+- **The old addresses redirect.** The module's address goes to the course's contents page, and each lesson to the first stage that covers it: lesson 1 to stage 1, 2 to 3, 3 to 5, 4 to 7, 5 to 8, 6 to 9, 7 to 13 and 8 to 14.
 
 ## Still open
 
-- **Whether stages 13 and 14 need more than the stepping debugger the lesson has now**, for example a check on the learner's stated first wrong step as well as on the repair.
-- **Whether the three-, six- and twelve-frame comparison** from lesson 7 is worth a second question on stage 12.
+- **Whether stages 14 and 15 need more than the stepping debugger the lesson has now**, for example a check on the learner's stated first wrong step as well as on the repair.
