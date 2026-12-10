@@ -44,6 +44,12 @@ Each stage has:
 
 **Show sums on addresses in decimal and hex, side by side.** The owner agreed this on 9 December 2026. A learner works the sum out in decimal and sees the same sum in hex beside it, so hex becomes familiar without anyone having to calculate in it. Where hex makes a pattern plain, such as a step that changes one digit, say so.
 
+**A stage may name one base lesson.** The owner agreed this on 10 December 2026. Foundations, Maths for Games and The Craft explain ideas that a stage can only touch, and until now a track pointed at them with one link to the whole of Foundations. A stage may name the one lesson that explains the idea behind it, at the foot of its explanation, in a sentence that says why to follow it, as the [curriculum specification](curriculum.md) asks of any link.
+
+- **One at most.** A stage with no fitting lesson names none.
+- **Never needed.** The stage teaches enough to pass its own challenge. A base lesson is not a tree edge, is not checked and does not appear in a track's list.
+- **Both ways.** The base lesson may end by pointing at the stages that use its idea, so a reader of Foundations has a way into a track.
+
 A stage may later gain a short video. The written explanation stays complete without it, and every video has captions and a transcript.
 
 A stage has a stable id, written in the course's brief. The id never changes once the stage is published, even if the stage is rewritten.
@@ -167,7 +173,7 @@ A course's brief lives at `platforms/<system>/courses/<slug>/brief.md` and recor
 - **Assumes:** the tree edges it relies on, if any.
 - **Models:** the machine models the checks run on, such as the 128K and +2A for paging.
 - **Theme:** a sentence, if the course has one.
-- **Stages:** for each, its stable id, the idea, the challenge, the check and the wrong solutions the tests use.
+- **Stages:** for each, its stable id, the idea, the challenge, the check, the wrong solutions the tests use, and the base lesson it names, if any.
 - **Capabilities:** the packages its checks need, and whether each is released.
 
 The course is a production of kind `course` in the system's skill tree. It introduces techniques like any other production, and the games it feeds point their `after` edges at it.
