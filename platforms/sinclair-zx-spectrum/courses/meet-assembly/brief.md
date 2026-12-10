@@ -4,11 +4,11 @@
 |---|---|
 | **Status** | Proposed, revised 10 December 2026. Nothing here is built. The owner asked for Meet Assembly to be gone back over once the first course, [A sprite at any pixel](../pixel-sprites/brief.md), was public, and on 10 December said he was inclined to take the four recommendations recorded under [Decisions](#decisions). |
 | **Strand** | Machine |
-| **Feeds** | [A sprite at any pixel](../pixel-sprites/brief.md) and [Meteor Storm](../../games/meteor-storm/layers.md). It is the opening course of the Spectrum assembly track. |
+| **Feeds** | [Find the fault](../find-the-fault/brief.md), [A sprite at any pixel](../pixel-sprites/brief.md) and [Meteor Storm](../../games/meteor-storm/layers.md). It is the opening course of the Spectrum assembly track. |
 | **Assumes** | Nothing. Neither BASIC nor Foundations is required. |
 | **Models** | 48K. |
 | **Theme** | None. The learner's own eight-row character runs through the second and third arcs. |
-| **Capabilities** | `@asm198x/z80` to assemble the learner's program, and `@emu198x/zx-spectrum` to run it, press its keys, step it and read its memory, registers, border and screen. The sprite course uses all of these today except stepping, which the published debugging lesson uses. |
+| **Capabilities** | `@asm198x/z80` to assemble the learner's program, and `@emu198x/zx-spectrum` to run it, press its keys and read its memory, border and screen. The sprite course uses all of these today. |
 | **Replaces** | The eight published [Meet Assembly lessons](../../assembly/meet-assembly.md), which stay live until this course replaces them. |
 
 ## Why change it
@@ -27,16 +27,15 @@ A learner who finishes can:
 - tell a register from a byte of memory, and a pixel byte from a colour byte;
 - draw an eight-row character with a counted loop, and call the routine that draws it;
 - read two keys, move a character without leaving a trail and keep it on the screen;
-- pace movement by the frame with `HALT`;
-- find the first wrong step in a program that misbehaves.
+- pace movement by the frame with `HALT`.
 
 These are what the sprite course and Meteor Storm assume: registers, screen and colour bytes, keys, and the ROM's frame clock.
 
 ## Arcs and stages
 
-Fifteen stages in four arcs. Stage ids are stable once published. Each stage has two to four hints.
+Thirteen stages in three arcs. Stage ids are stable once published. Each stage has two to four hints.
 
-**The first thirteen stages add or change; none asks the learner to find a fault.** Every coded stage starts from a supplied program that runs and is correct as far as it goes, and the challenge names what is missing. Finding a fault is its own skill, and the fourth arc teaches it.
+**Every stage adds or changes; none asks the learner to find a fault.** Every coded stage starts from a supplied program that runs and is correct as far as it goes, and the challenge names what is missing. Finding a fault is its own skill, and the course [Find the fault](../find-the-fault/brief.md) teaches it next.
 
 ### Arc 1, `first-instructions`: first instructions
 
@@ -121,49 +120,34 @@ From lessons 6 and 7.
     - **Check:** the check holds <kbd>P</kbd> for sixty frames and accepts one move either side of the count wanted, since a correct program may count from either end of the interval.
     - **Wrong solutions:** a move every frame; a counting loop with no `HALT`; switching interrupts off.
 
-### Arc 4, `find-the-fault`: find the fault
-
-From lesson 8. Each stage gives a faulty copy of the stage 13 program and the page's debugger. These two run longer than five minutes, and the contents page says so.
-
-14. **`the-wrong-branch`: the wrong branch.**
-    - **Idea:** a method. Reproduce the fault, choose an explanation that can be tested, stop before the work in question, predict, and compare with what the machine did.
-    - **Guided:** the page walks the method one step at a time, as case 1 of the lesson does now.
-    - **Challenge:** right movement works and left does not. Repair it with the smallest change.
-    - **Check:** both keys move the character, and it stops at both edges.
-15. **`the-old-picture`: the old picture.**
-    - **Idea:** a correct position does not show that the old picture was cleared. Test each claim on its own evidence.
-    - **Unguided:** the method is listed once; the steps are the learner's.
-    - **Challenge:** the character leaves a trail although the program does clear the old cell. Find why, and repair it.
-    - **Check:** after three moves each way, only one cell holds the character, and it stops at both edges.
-
 ## What the lessons taught and where it goes
 
 | Lesson | Stages | Anything not carried over |
 |---|---|---|
 | 1. Change the border | 1, 2 | Host and target computers: the setup guide covers them. |
 | 2. A byte becomes pixels | 3, 4 | Nothing. |
-| 3. Build an eight-row shape | 5, 6 | The misplaced row to investigate. Faults wait for arc 4. |
+| 3. Build an eight-row shape | 5, 6 | The misplaced row to investigate. Faults wait for [Find the fault](../find-the-fault/brief.md). |
 | 4. Draw with a counted loop | 7 | The replay of each write, unless the page's figure carries over. |
 | 5. Call a drawing routine | 8 | Nothing. The stack is a figure and a question, not a debugger inspection. |
 | 6. Move your character | 9, 10, 11, 12 | Nothing. |
 | 7. Give movement a clock | 13 | `IM 1` and `IY` by name. They go to the course Your own frame clock, planned after [Meteor Storm](../../games/meteor-storm/layers.md)'s first layer, where the learner sets up an interrupt of their own. |
-| 8. Find the first wrong step | 14, 15 | Nothing. |
+| 8. Find the first wrong step | None | All of it moves to [Find the fault](../find-the-fault/brief.md), the next course in the track. |
 
 ## What it leaves for later
 
+- **Finding a fault.** [Find the fault](../find-the-fault/brief.md) follows, with the debugger and the lesson's two faulty programs.
 - **A private interrupt routine, and `IM 1` and `IY` by name.** The clock borrows the ROM's, as the lessons do now. Your own frame clock teaches the rest.
 - **Pixel movement.** The character moves a cell at a time. [A sprite at any pixel](../pixel-sprites/brief.md) follows.
 - **Building a tape on your own computer.** The setup guide covers it; no stage depends on it.
 
 ## What already exists and what must be built
 
-**Exists:** seven checked programs and two faulty ones, from the published lessons: `first-program`, `one-byte`, `eight-rows`, `row-loop`, `draw-routine`, `move-character`, `clocked-character`, `debug-branch` and `debug-trail`. The lessons' byte-and-pixel figure, movement figure and debugger carry over as the thing a stage shows early.
+**Exists:** seven checked programs from the published lessons: `first-program`, `one-byte`, `eight-rows`, `row-loop`, `draw-routine`, `move-character` and `clocked-character`. The lessons' byte-and-pixel figure, movement figure carry over as the thing a stage shows early.
 
 **To build:**
 
 - a starting program, a finished one and the wrong solutions for each coded stage;
-- the debugger on a course page, with a check on the repaired program. The course page has no debugger today;
-- a note on the contents page beside any stage that runs longer than five minutes.
+- a figure of the stack for stage 8.
 
 ## Decisions
 
@@ -171,10 +155,6 @@ The owner said on 10 December 2026 that he was inclined to take these. They are 
 
 - **No stage is folded into a neighbour.** Stage 2 is the course's one pure question, and stage 6 is where the character becomes the learner's own.
 - **Nothing the lessons taught is dropped without a home.** The owner asked on 10 December for the four pieces the first revision left out to be put back: a stage for one move per press, a stack question on stage 8, the three intervals as fresh versions of stage 13, and the interrupt names in Your own frame clock.
-- **The debugging lesson becomes a fourth arc of two stages**, one for each faulty program. One long closing stage would break the five-minute shape, and a course of its own would be too thin.
+- **The debugging lesson becomes a course of its own**, [Find the fault](../find-the-fault/brief.md), next in the track. The owner agreed this on 10 December 2026. Its stages run long and need the debugger on a course page, which would hold up the other thirteen; and a later game can point back to a course more easily than to another course's last arc.
 - **Old ticks are not carried over.** A tick was never a check. The course starts as new, the progress page says so once, and a learner who knows the material can skip a stage.
-- **The old addresses redirect.** The module's address goes to the course's contents page, and each lesson to the first stage that covers it: lesson 1 to stage 1, 2 to 3, 3 to 5, 4 to 7, 5 to 8, 6 to 9, 7 to 13 and 8 to 14.
-
-## Still open
-
-- **Whether stages 14 and 15 need more than the stepping debugger the lesson has now**, for example a check on the learner's stated first wrong step as well as on the repair.
+- **The old addresses redirect.** The module's address goes to the course's contents page, and each lesson to the first stage that covers it: lesson 1 to stage 1, 2 to 3, 3 to 5, 4 to 7, 5 to 8, 6 to 9 and 7 to 13. Lesson 8 stays live at its own address until Find the fault is published, then redirects to that course.
