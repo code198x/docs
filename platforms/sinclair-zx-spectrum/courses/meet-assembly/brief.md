@@ -51,7 +51,7 @@ From lessons 1 and 2.
    - **Wrong solutions:** changing the port number; changing nothing.
 2. **`source-becomes-bytes`: source becomes bytes.**
    - **Idea:** the assembler turns each instruction into bytes, and the processor only ever sees the bytes.
-   - **Also says:** there are three routes to the same processor. An assembler encodes the instructions we choose. A compiler chooses the instructions for us. BASIC is read, as it runs, by an interpreter in the ROM, and the interpreter is itself machine code. The page points to the Foundations module From source to silicon for more, and does not depend on it.
+   - **Also says:** there are three routes to the same processor. An assembler encodes the instructions we choose. A compiler chooses the instructions for us. BASIC is read, as it runs, by an interpreter in the ROM, and the interpreter is itself machine code.
    - **Challenge:** a question. "Which bytes does `ld a,4` become?" Fresh versions use other values and `out ($fe),a`, and one asks: "When you `RUN` a BASIC program, what does the processor execute?" The answer is the interpreter's machine code, not the program.
    - **Why a question:** the skill is reading the pairing, not typing it.
 3. **`a-byte-becomes-pixels`: a byte becomes pixels.**
@@ -122,6 +122,22 @@ From lessons 6 and 7.
     - **Challenge:** the character now moves while a key is held, once every frame, too fast to control. Make it move once every six frames. Fresh versions ask for three or twelve, so a learner who tries again feels the difference.
     - **Check:** the check holds <kbd>P</kbd> for sixty frames and accepts one move either side of the count wanted, since a correct program may count from either end of the interval.
     - **Wrong solutions:** a move every frame; a counting loop with no `HALT`; switching interrupts off.
+
+## Base lessons the stages name
+
+A stage may name one base lesson, as the [course specification](../../../specifications/course.md#stages) allows. None is needed to pass. Each was matched on the lesson's published title and description, and is read in full before the stage is built.
+
+| Stage | Foundations module | Lesson | Why follow it |
+|---|---|---|---|
+| 2, source becomes bytes | From Source to Silicon | The Program Is Not What Runs | It follows assembly, compilation and interpretation from source to what the processor executes. |
+| 3, a byte becomes pixels | Counting in Twos | Ten Fingers, Two Wires | It shows how a row of eight switches spells a number. |
+| 5, eight rows | Counting in Twos | Four Bits at a Time | It explains hex, which makes the step of 256 (`$100`) plain. |
+| 7, counted loop | Repeating | Doing It Again | It covers a loop that runs a set number of times with a counter. |
+| 8, call a routine | Structure | A Job With a Name | It covers naming a piece of work once and calling it when needed. |
+| 9, read a key | Working the Bits | Switch by Switch | It covers keeping some bits of a byte and ignoring the rest. |
+| 12, stay on the screen | Decisions | Making a Choice | It covers testing a value and acting only if the test passes. |
+
+Stages 1, 4, 6, 10, 11 and 13 name none.
 
 ## What the lessons taught and where it goes
 
