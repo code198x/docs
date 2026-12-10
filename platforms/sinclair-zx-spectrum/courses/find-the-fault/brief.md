@@ -35,6 +35,10 @@ Two stages in one arc, `find-the-fault`. Stage ids are stable once published. Ea
    - **Challenge:** the character leaves a trail although the program does clear the old cell. Find why, and repair it.
    - **Check:** after three moves each way, only one cell holds the character, and it stops at both edges.
 
+## Base lesson the stages name
+
+Stage 1 names the Foundations lesson When It's Wrong, in the module Structure, which teaches finding out why a program misbehaves by looking at what it did. It is matched on the lesson's published description and is read in full before the stage is built. The stage does not depend on it.
+
 ## Where it sits in the track
 
 Straight after Meet Assembly and before [A sprite at any pixel](../pixel-sprites/brief.md). Neither the sprite course nor [Meteor Storm](../../games/meteor-storm/layers.md) requires it, so the track suggests it and does not gate on it.
