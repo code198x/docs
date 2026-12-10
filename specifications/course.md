@@ -257,3 +257,81 @@ A machine with two kinds of sprite, such as the Amiga's hardware sprites and BOB
 A track's opening module, such as Meet BASIC, Meet Assembly or Meet the Machine, is the first course of its track ([PROJECT.md](../PROJECT.md#entry-and-progression)), so it gains checked stages like any other course. The owner decided this on 2 December 2026. Opening modules keep their own length and pace, since they teach a whole first program rather than one skill, but each stage that ends in something the learner does ends in a check.
 
 Assembly modules gain checks once the pilot has proved the challenge component. BASIC has its own checker on the website, built on 2 December 2026 (pilot step 4b). The agreed BASIC rewrite still goes ahead without waiting: it gives each stage a clear finish a check can test, and Meet BASIC gains the checks as those stages are written.
+
+## Proposed additions
+
+**Status:** proposed, 10 December 2026. None of this is agreed or built, and nothing above depends on it. The owner compared courses with Code School, Treehouse, Pluralsight, Upcase and Exercism, and asked for the best of each to be written down here as proposals.
+
+Courses already share those platforms' core: short checked challenges in the browser, an ordered path that ends in a real project, a tree of skills, and a way to test out. Five pieces are missing.
+
+**All five work without accounts.** Progress stays in the learner's browser, as [Progress](#progress) says. The owner said on 10 December 2026 that the project is not ready for accounts and may never be, though he would like to explore them. Nothing here should need one, and nothing here should make one harder to add.
+
+### Practice challenges
+
+*From Exercism, which keeps exercises that teach a concept apart from exercises that practise it.*
+
+Every stage starts from supplied code and changes one thing. Nothing asks a learner to write a small program from an empty editor.
+
+- A course may end with two to four practice challenges. Each uses only what the course and its tree edges have taught.
+- The editor starts empty, or with only the lines the check needs, such as where the program starts.
+- Each has a check and passes the same [three-solution tests](#testing-checks) as a stage. Hints are offered as on a stage.
+- They are not stages. A course is passed without them, and a technique counts as learned without them.
+
+*Open:* whether a practice challenge has a lamp of its own, and whether an opening module has any.
+
+### Other solutions after a pass
+
+*From Exercism, which shows other people's solutions and named approaches once an exercise is solved.*
+
+A learner who passes sees only that they passed. The interesting part of this subject is that two correct programs cost different amounts.
+
+- When a coded stage is passed, the page shows our solution beside the learner's, and up to two alternatives where real ones exist.
+- Each carries its cost: bytes, and time where it matters. The costs are measured by the assembler and the emulator when the site is built, never written by hand. The learner's own program is measured the same way.
+- Each alternative passes the stage's check in CI, and has a sentence on when it is the better choice.
+- Nothing is shown before a pass, except to a learner who has taken "Show me".
+
+*Open:* whether the learner's cost is kept with their progress, so a later visit can show it.
+
+### Review of what was passed
+
+*From Upcase, whose flashcards brought earlier material back at intervals.*
+
+A passed stage is never visited again, and questions already have fresh versions that could be asked again.
+
+- The progress page offers a short review: a few questions drawn from courses the learner has passed, each in a fresh version.
+- The date of the last review of each course is stored in the browser beside its progress. Courses reviewed longest ago come first.
+- A wrong answer explains itself and links to the stage. It never takes a pass away.
+- Only questions are reviewed. Coded challenges belong to practice challenges.
+
+*Open:* how many questions a review holds, and whether courses with no question stage need review questions written for them.
+
+### Placement for a track
+
+*From Pluralsight, whose assessments tell a learner where to start a path.*
+
+A course can be tested out of, but a learner arriving at a track has to guess which courses to try that on.
+
+- A track may offer one placement: a short run of checks, one or two taken from each course's test-out route, in the track's order.
+- It ends by saying where to start, and why: the first course whose check was not passed.
+- It marks nothing as passed. A learner who wants the passes takes each course's test-out route, which the result links to.
+
+*Open:* whether a placement should mark courses passed when every check drawn from them passes.
+
+### Working in your own editor
+
+*From Exercism and Upcase, where learners worked in their own tools.*
+
+The check needs only the learner's source. Where it was typed does not matter.
+
+- **Open a file.** Each coded stage offers its starting program as a download, and takes a source file back by a button or by dropping it on the page. The page assembles it and runs the stage's check.
+- **Watch a file.** Where the browser allows, the learner picks their file once and the page checks it again each time it is saved. Other browsers keep to opening a file. The page says which it can do.
+- **Source, not a built program.** Several checks find places in a program by label, and a built tape has none.
+- **Our assembler's syntax.** The page assembles the file itself, so the source must suit the assembler the course names. The setup guide says which other assemblers accept the same source.
+
+*Not proposed:* checking from the command line. It would need the checks packaged to run outside the site, and without accounts a local pass could not reach the progress page. It is a question for Asm198x and Emu198x as much as for the site.
+
+### What is left out, and why
+
+- **Points, badges, streaks and penalties for hints.** Hints cost nothing, by the owner's decision of 9 December 2026, and no stage is timed.
+- **Video first.** A stage is complete in text. A video may be added to it.
+- **Mentoring and code review by people.** It was the best of Exercism and Upcase, and the project cannot staff it.
