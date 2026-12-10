@@ -53,7 +53,7 @@ byte, an attract mode and a loading screen. Unit 36 keeps and shares the game.
 ## Evidence
 
 A technique marked **needs source** depends on general knowledge that must be
-sourced into `198x/reference/` before a production that teaches it is agreed.
+backed by a published source before a production that teaches it is agreed.
 The map shows the mark beside each technique.
 
 ## Genres

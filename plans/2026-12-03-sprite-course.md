@@ -50,7 +50,7 @@ Each task is one PR, verified before the next starts.
 
 ### Build198x
 
-1. **Spectrum sprite profile.** `crates/mediaspec198x/src/lib.rs` gains the sprite profile type, and `sinclair_zx_spectrum.rs` its profile, with each fact citing `syntheses/sinclair-zx-spectrum/`.
+1. **Spectrum sprite profile.** `crates/mediaspec198x/src/lib.rs` gains the sprite profile type, and `sinclair_zx_spectrum.rs` its profile, with each fact citing a published source, such as Chris Smith, *The ZX Spectrum ULA: How to Design a Microcomputer* (ZX Design and Media, 2010).
    - *Verified by* `tests/source_facts.rs` and `tests/consistency.rs` covering the new profile.
 2. **Sprite encoder.** `crates/build198x-image-lint/src/lib.rs` (or a `sprite.rs` module beside it) gains `encode_sprite(machine, pixels, mask, options)`, which reads the machine's sprite profile and returns the three blocks for each frame. The options carry the frame size, which defaults to the whole image. It refuses art with any lint finding and returns the findings, so it never encodes art the Spectrum can't show. The width must be a multiple of 8, and so must the height when the sprite has attributes.
    - *Verified by* unit tests with hand-worked bytes: an 8×8 shape, a 16×16 two-ink sprite with its attributes, a mask, a mirrored shape whose bytes reverse bit order, a two-frame sheet whose frames come out in order, a sheet that doesn't divide into its frame size and is refused, and art with a `cell-colours` finding that is refused. Clippy clean.

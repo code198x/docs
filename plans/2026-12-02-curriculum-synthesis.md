@@ -47,7 +47,7 @@ Most conflicts trace to five choices. Settling these settles the rows that cite 
 | **D2** | Is there an order? | Projects in any order; missing skills picked up just in time | A track ladders up; a game's programs contain only taught code; courses in any order the tree allows (R, P) |
 | **D3** | What are branches named for? | Machine areas, crafts and tracks mixed: CPU, Display, Hardware helpers, Sound hardware, Art, Inside the Machine… | What programs do, never a machine's chips: fourteen family-wide branches (R) |
 | **D4** | What platform does the curriculum run on? | Optional accounts, sync, leaderboards, aggregate analytics, LTI, classroom mode, self-hosting | A static site published on a date gate; course progress in the browser, no accounts (P) |
-| **D5** | Can lessons depend on Studio198x? | Studio198x is the workbench for challenges, assets, music and compiler output | Studio198x is not started and gated on Asm198x maturity and a stable Emu198x debug surface ([studio198x-absorbs-forge198x.md](https://github.com/stevehill1981/198x/blob/main/decisions/studio198x-absorbs-forge198x.md) in the umbrella) |
+| **D5** | Can lessons depend on Studio198x? | Studio198x is the workbench for challenges, assets, music and compiler output | Studio198x is not started and gated on Asm198x maturity and a stable Emu198x debug surface (the umbrella's decision *Studio198x absorbs Forge198x* (private)) |
 
 ## Decided
 
@@ -134,7 +134,7 @@ Decided by the owner on 2 December 2026, choosing option C of three. The others 
 
 **What this settles.** T2: no. B2, B5, L6 and A2: built as packages when a lesson first needs them; the beeper views (B5) still need an owner. P step 5 leans towards Build198x's converter packaged for the browser, though the pilot decides.
 
-**What it changes in the records (step 4).** It binds siblings, so it goes into an umbrella decision as well as Code198x's records, linked from [studio198x-absorbs-forge198x.md](https://github.com/stevehill1981/198x/blob/main/decisions/studio198x-absorbs-forge198x.md).
+**What it changes in the records (step 4).** It binds siblings, so it goes into an umbrella decision as well as Code198x's records, linked from the umbrella's decision *Studio198x absorbs Forge198x* (private).
 
 ### The minor conflicts
 
@@ -145,7 +145,7 @@ Decided by the owner on 2 December 2026.
 | **H3** | The records' evidence rule stays, with N's tone. Present limits as decisions made under constraint, and record documented mistakes plainly, without blame or sensation. "Never as failures of individuals" is dropped, because sometimes the evidence shows one. |
 | **H6** | [game-studies.md](../specifications/game-studies.md)'s lines of enquiry stay. N's six parts become questions to consider, not a template. "Rebuild it" is added as an optional closing activity, in original code, where a technique suits it. |
 | **L2** | Modern links only where they illuminate, each labelled "same mechanism" or "same principle" (L1). The records' "no repetitive relevance sidebar" stands. |
-| **A10** | Two levels. Every checkpoint builds and passes its checks in CI, and so does every course's reference, alternative and wrong solution, as P step 4 plans. Full executable proofs stay where a claim is load-bearing, under [executable-curriculum-proofs.md](https://github.com/stevehill1981/198x/blob/main/decisions/executable-curriculum-proofs.md). |
+| **A10** | Two levels. Every checkpoint builds and passes its checks in CI, and so does every course's reference, alternative and wrong solution, as P step 4 plans. Full executable proofs stay where a claim is load-bearing, under the umbrella's decision *Executable curriculum proofs* (private). |
 | **T6** | "Every tool speaks MCP" is dropped as a claim. No new rule: Studio198x's "agent-native parity" covers it where it matters. |
 | **T11** | No spellbook. The owner wants the Pattern Library to stay valuable to someone who has taken no course. The library is written for a reader who has taken no course; any personal view of learned techniques is optional and never changes what the library shows. |
 | **Y5** | The owner intends to cover all of the roughly 160 catalogue systems eventually, and is happy for less familiar machines to come early, though they can be harder to start on. Region is not the ordering constraint; how practical a machine is to start on is: emulator support, a toolchain and primary sources. Machines from outside the US, UK and Japan can come early wherever they are practical. |
@@ -383,7 +383,7 @@ After the synthesis, on 2 December 2026:
 | A7 | Analysis tasks: port analysis, demake plans | N | New | |
 | A8 | Paper exercises: hand-tracing, number conversion, grid design | N, R | Same | R: shared units may produce a trace, diagram or paper experiment |
 | A9 | Failed checks give hints through Asm198x and Debug198x, linking to the lesson | N | New | Binds siblings |
-| A10 | Every lesson's reference solution tested in CI | N, R | Conflict, minor | R's [executable-curriculum-proofs.md](https://github.com/stevehill1981/198x/blob/main/decisions/executable-curriculum-proofs.md) rules out a proof for every unit; plain build checks already run per checkpoint. Settle which N means |
+| A10 | Every lesson's reference solution tested in CI | N, R | Conflict, minor | R's umbrella decision *Executable curriculum proofs* (private) rules out a proof for every unit; plain build checks already run per checkpoint. Settle which N means |
 | A11 | Quizzes and knowledge checks | N, R | Same | curriculum.md "Checking understanding" |
 
 ### Toolchain, Vault and Pattern Library
