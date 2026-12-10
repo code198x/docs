@@ -27,7 +27,7 @@ Meteor Storm's approved look has a field of stars behind the storm. A star is on
 
 ## Stages
 
-Stage ids are stable once published. Each stage starts from a supplied program that runs, so the learner changes one thing.
+Stage ids are stable once published. Each stage starts from a supplied program that runs, so the learner changes one thing. Every stage is level 1 of 5, an estimate, as the [course specification](../../../specifications/course.md#stages) describes.
 
 ### 1. `carry-a-pixel`: carry a pixel into the next byte
 
