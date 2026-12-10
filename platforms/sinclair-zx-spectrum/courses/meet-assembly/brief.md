@@ -157,7 +157,7 @@ A stage may name one base lesson, as the [course specification](../../../specifi
 | 8, call a routine | Structure | A Job With a Name | It covers naming a piece of work once and calling it when needed. |
 | 9, read a key | Working the Bits | Switch by Switch | It covers keeping some bits of a byte and ignoring the rest. |
 | 12, stay on the screen | Decisions | Making a Choice | It covers testing a value and acting only if the test passes. |
-| 13, a clock for movement | [Meet the Machine](../meet-the-machine/brief.md) | The Z80 Inside It | It shows how much work fits between two frames. |
+| 13, a clock for movement | [Meet the Machine](../meet-the-machine/brief.md) | Between two frames | It shows how much work fits between two frames. |
 
 Stages 1, 6, 10 and 11 name none. The other lessons are in Foundations.
 
