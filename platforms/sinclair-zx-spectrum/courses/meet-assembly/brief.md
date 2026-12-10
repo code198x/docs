@@ -35,7 +35,7 @@ These are what the sprite course and Meteor Storm assume: registers, screen and 
 
 Thirteen stages in three arcs. Stage ids are stable once published. Each stage has two to four hints.
 
-**Each arc is a finish.** It ends on something the learner can see: a coloured cell, their own character drawn twice, a character they can steer. Wherever the course's progress is shown as lamps, on the progress page and in the track's list, the lamps stand in three groups, one for each arc, so a finished arc reads as finished. The contents page lists the stages under their arcs, as the [course specification](../../../specifications/course.md#opening-modules) requires, and each stage's address carries its arc.
+**Each arc is a finish.** It ends on something the learner can see: a coloured cell, their own character drawn twice, a character they can steer. Wherever the course's progress is shown as lamps, on the progress page and in the track's list, the lamps stand in three groups, one for each arc, so a finished arc reads as finished. The contents page lists the stages under their arcs, as the [course specification](../../../specifications/course.md#where-a-course-lives) requires, and each stage's address carries its arc.
 
 **Every stage adds or changes; none asks the learner to find a fault.** Every coded stage starts from a supplied program that runs and is correct as far as it goes, and the challenge names what is missing. Finding a fault is its own skill, and the course [Find the fault](../find-the-fault/brief.md) teaches it next.
 
