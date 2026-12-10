@@ -270,11 +270,11 @@ A track's opening module, such as Meet BASIC, Meet Assembly or Meet the Machine,
 
 Assembly modules gain checks once the pilot has proved the challenge component. BASIC has its own checker on the website, built on 2 December 2026 (pilot step 4b). The agreed BASIC rewrite still goes ahead without waiting: it gives each stage a clear finish a check can test, and Meet BASIC gains the checks as those stages are written.
 
-## Proposed additions
+## Additions agreed on 10 December 2026
 
-**Status:** proposed, 10 December 2026. None of this is agreed or built, and nothing above depends on it. The owner compared courses with Code School, Treehouse, Pluralsight, Upcase and Exercism, and asked for the best of each to be written down here as proposals.
+**Status:** agreed by the owner on 10 December 2026. None of it is built. Practice challenges and opening a file are built first, with Meet Assembly; the others are built when a course needs them. The owner compared courses with Code School, Treehouse, Pluralsight, Upcase and Exercism, and asked for the best of each.
 
-Courses already share those platforms' core: short checked challenges in the browser, an ordered path that ends in a real project, a tree of skills, and a way to test out. Five pieces are missing.
+Courses already share those platforms' core: short checked challenges in the browser, an ordered path that ends in a real project, a tree of skills, and a way to test out. Five pieces were missing.
 
 **All five work without accounts.** Progress stays in the learner's browser, as [Progress](#progress) says. The owner said on 10 December 2026 that the project is not ready for accounts and may never be, though he would like to explore them. Nothing here should need one, and nothing here should make one harder to add.
 
@@ -303,7 +303,7 @@ A learner who passes sees only that they passed. The interesting part of this su
 - Each alternative passes the stage's check in CI, and has a sentence on when it is the better choice.
 - Nothing is shown before a pass, except to a learner who has taken "Show me".
 
-*Open:* whether the learner's cost is kept with their progress, so a later visit can show it.
+- The learner's cost is kept with their progress, so a later visit can show it.
 
 ### Review of what was passed
 
@@ -311,12 +311,12 @@ A learner who passes sees only that they passed. The interesting part of this su
 
 A passed stage is never visited again, and questions already have fresh versions that could be asked again.
 
-- The progress page offers a short review: a few questions drawn from courses the learner has passed, each in a fresh version.
+- The progress page offers a short review: five questions drawn from courses the learner has passed, each in a fresh version.
 - The date of the last review of each course is stored in the browser beside its progress. Courses reviewed longest ago come first.
 - A wrong answer explains itself and links to the stage. It never takes a pass away.
 - Only questions are reviewed. Coded challenges belong to practice challenges.
 
-*Open:* how many questions a review holds, and whether courses with no question stage need review questions written for them.
+- Every course has at least two review questions. A course with no question stage has them written for it.
 
 ### Placement for a track
 
@@ -326,9 +326,7 @@ A course can be tested out of, but a learner arriving at a track has to guess wh
 
 - A track may offer one placement: a short run of checks, one or two taken from each course's test-out route, in the track's order.
 - It ends by saying where to start, and why: the first course whose check was not passed.
-- It marks nothing as passed. A learner who wants the passes takes each course's test-out route, which the result links to.
-
-*Open:* whether a placement should mark courses passed when every check drawn from them passes.
+- It marks nothing as passed. A learner who wants the passes takes each course's test-out route, which the result links to. It draws too few checks from each course to count as a pass.
 
 ### Working in your own editor
 
@@ -341,7 +339,7 @@ The check needs only the learner's source. Where it was typed does not matter.
 - **Source, not a built program.** Several checks find places in a program by label, and a built tape has none.
 - **Our assembler's syntax.** The page assembles the file itself, so the source must suit the assembler the course names. The setup guide says which other assemblers accept the same source.
 
-*Not proposed:* checking from the command line. It would need the checks packaged to run outside the site, and without accounts a local pass could not reach the progress page. It is a question for Asm198x and Emu198x as much as for the site.
+*Not agreed:* checking from the command line. It would need the checks packaged to run outside the site, and without accounts a local pass could not reach the progress page. It is a question for Asm198x and Emu198x as much as for the site.
 
 ### What is left out, and why
 

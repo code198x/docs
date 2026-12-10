@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Proposed, 10 December 2026. Nothing here is built. The owner agreed on 10 December to move the debugging lesson out of [Meet Assembly](../meet-assembly/brief.md) into a course of its own. |
+| **Status** | Agreed by the owner on 10 December 2026. Nothing here is built yet. |
 | **Strand** | Machine |
 | **Feeds** | Every later course and game on the track. Any of them can send a learner back here. |
 | **Assumes** | [Meet Assembly](../meet-assembly/brief.md): the character that moves on <kbd>O</kbd> and <kbd>P</kbd>, paced by `HALT`. |
@@ -57,6 +57,9 @@ Two stages make a thin course. Each game could add a stage with a fault of its o
 - a check on the repaired program for each stage;
 - a note on the contents page that these stages run long.
 
-## Still open
+## Decisions
 
-- **Whether a stage checks the learner's stated first wrong step** as well as the repair. The lesson keeps the learner's prediction for comparison and marks nothing.
+The owner agreed these on 10 December 2026.
+
+- **A stage checks the repair only.** It does not mark the learner's stated first wrong step. A list of steps to choose from would give the answer away, and free text cannot be marked.
+- **Lesson 8's address redirects here** when the course is published.
