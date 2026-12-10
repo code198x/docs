@@ -147,17 +147,19 @@ Three, one at the end of each arc, as the [course specification](../../../specif
 
 A stage may name one base lesson, as the [course specification](../../../specifications/course.md#stages) allows. None is needed to pass. Each was matched on the lesson's published title and description, and is read in full before the stage is built.
 
-| Stage | Foundations module | Lesson | Why follow it |
+| Stage | Module | Lesson | Why follow it |
 |---|---|---|---|
 | 2, source becomes bytes | From Source to Silicon | The Program Is Not What Runs | It follows assembly, compilation and interpretation from source to what the processor executes. |
 | 3, a byte becomes pixels | Counting in Twos | Ten Fingers, Two Wires | It shows how a row of eight switches spells a number. |
+| 4, ink and paper | [Meet the Machine](../meet-the-machine/brief.md) | Two Colours Per Square | It shows what follows from one ink and one paper for each square. |
 | 5, eight rows | Counting in Twos | Four Bits at a Time | It explains hex, which makes the step of 256 (`$100`) plain. |
 | 7, counted loop | Repeating | Doing It Again | It covers a loop that runs a set number of times with a counter. |
 | 8, call a routine | Structure | A Job With a Name | It covers naming a piece of work once and calling it when needed. |
 | 9, read a key | Working the Bits | Switch by Switch | It covers keeping some bits of a byte and ignoring the rest. |
 | 12, stay on the screen | Decisions | Making a Choice | It covers testing a value and acting only if the test passes. |
+| 13, a clock for movement | [Meet the Machine](../meet-the-machine/brief.md) | The Z80 Inside It | It shows how much work fits between two frames. |
 
-Stages 1, 4, 6, 10, 11 and 13 name none.
+Stages 1, 6, 10 and 11 name none. The other lessons are in Foundations.
 
 ## What the lessons taught and where it goes
 

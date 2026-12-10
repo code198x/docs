@@ -44,7 +44,7 @@ Each stage has:
 
 **Show sums on addresses in decimal and hex, side by side.** The owner agreed this on 9 December 2026. A learner works the sum out in decimal and sees the same sum in hex beside it, so hex becomes familiar without anyone having to calculate in it. Where hex makes a pattern plain, such as a step that changes one digit, say so.
 
-**A stage may name one base lesson.** The owner agreed this on 10 December 2026. Foundations, Maths for Games and The Craft explain ideas that a stage can only touch, and until now a track pointed at them with one link to the whole of Foundations. A stage may name the one lesson that explains the idea behind it, at the foot of its explanation, in a sentence that says why to follow it, as the [curriculum specification](curriculum.md) asks of any link.
+**A stage may name one base lesson.** The owner agreed this on 10 December 2026. Foundations, Maths for Games, The Craft and a system's machine briefing, such as Meet the Machine, explain ideas that a stage can only touch, and until now a track pointed at them with one link to the whole of Foundations. A stage may name the one lesson, or stage of a briefing, that explains the idea behind it, at the foot of its explanation, in a sentence that says why to follow it, as the [curriculum specification](curriculum.md) asks of any link.
 
 - **One at most.** A stage with no fitting lesson names none.
 - **Never needed.** The stage teaches enough to pass its own challenge. A base lesson is not a tree edge, is not checked and does not appear in a track's list.
