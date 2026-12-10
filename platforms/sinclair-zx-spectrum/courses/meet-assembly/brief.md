@@ -35,6 +35,8 @@ These are what the sprite course and Meteor Storm assume: registers, screen and 
 
 Thirteen stages in three arcs. Stage ids are stable once published. Each stage has two to four hints.
 
+**Each arc is a finish.** It ends on something the learner can see: a coloured cell, their own character drawn twice, a character they can steer. Wherever the course's progress is shown as lamps, on the progress page and in the track's list, the lamps stand in three groups, one for each arc, so a finished arc reads as finished. The contents page lists the stages under their arcs, as the [course specification](../../../specifications/course.md#opening-modules) requires, and each stage's address carries its arc.
+
 **Every stage adds or changes; none asks the learner to find a fault.** Every coded stage starts from a supplied program that runs and is correct as far as it goes, and the challenge names what is missing. Finding a fault is its own skill, and the course [Find the fault](../find-the-fault/brief.md) teaches it next.
 
 ### Arc 1, `first-instructions`: first instructions
@@ -147,7 +149,8 @@ From lessons 6 and 7.
 **To build:**
 
 - a starting program, a finished one and the wrong solutions for each coded stage;
-- a figure of the stack for stage 8.
+- a figure of the stack for stage 8;
+- arcs on the site. The one published course has none, so the course page, its addresses, the progress page and the track's list do not know about arcs yet.
 
 ## Decisions
 
@@ -156,5 +159,6 @@ The owner said on 10 December 2026 that he was inclined to take these. They are 
 - **No stage is folded into a neighbour.** Stage 2 is the course's one pure question, and stage 6 is where the character becomes the learner's own.
 - **Nothing the lessons taught is dropped without a home.** The owner asked on 10 December for the four pieces the first revision left out to be put back: a stage for one move per press, a stack question on stage 8, the three intervals as fresh versions of stage 13, and the interrupt names in Your own frame clock.
 - **The debugging lesson becomes a course of its own**, [Find the fault](../find-the-fault/brief.md), next in the track. The owner agreed this on 10 December 2026. Its stages run long and need the debugger on a course page, which would hold up the other thirteen; and a later game can point back to a course more easily than to another course's last arc.
+- **One course, not three.** The owner asked on 10 December 2026 whether the arcs should be separate courses. They stay together: the arcs only run in order, nobody would start at the second or third, and the whole is about an hour. The lamps are grouped by arc to give each one its own finish.
 - **Old ticks are not carried over.** A tick was never a check. The course starts as new, the progress page says so once, and a learner who knows the material can skip a stage.
 - **The old addresses redirect.** The module's address goes to the course's contents page, and each lesson to the first stage that covers it: lesson 1 to stage 1, 2 to 3, 3 to 5, 4 to 7, 5 to 8, 6 to 9 and 7 to 13. Lesson 8 stays live at its own address until Find the fault is published, then redirects to that course.
