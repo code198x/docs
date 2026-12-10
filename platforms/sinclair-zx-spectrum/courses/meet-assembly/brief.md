@@ -2,13 +2,13 @@
 
 | | |
 |---|---|
-| **Status** | Proposed, 9 December 2026. Nothing here is agreed or built. The owner asked for Meet Assembly to be gone back over once the first course, [A sprite at any pixel](../pixel-sprites/brief.md), was public. |
+| **Status** | Proposed, revised 10 December 2026. Nothing here is built. The owner asked for Meet Assembly to be gone back over once the first course, [A sprite at any pixel](../pixel-sprites/brief.md), was public, and on 10 December said he was inclined to take the four recommendations recorded under [Decisions](#decisions). |
 | **Strand** | Machine |
 | **Feeds** | [A sprite at any pixel](../pixel-sprites/brief.md) and [Meteor Storm](../../games/meteor-storm/layers.md). It is the opening course of the Spectrum assembly track. |
 | **Assumes** | Nothing. Neither BASIC nor Foundations is required. |
 | **Models** | 48K. |
 | **Theme** | None. The learner's own eight-row character runs through the second and third arcs. |
-| **Capabilities** | `@asm198x/z80` to assemble the learner's program, and `@emu198x/zx-spectrum` to run it, press its keys and read its memory, border and screen. The sprite course uses all of these today. |
+| **Capabilities** | `@asm198x/z80` to assemble the learner's program, and `@emu198x/zx-spectrum` to run it, press its keys, step it and read its memory, registers, border and screen. The sprite course uses all of these today except stepping, which the published debugging lesson uses. |
 | **Replaces** | The eight published [Meet Assembly lessons](../../assembly/meet-assembly.md), which stay live until this course replaces them. |
 
 ## Why change it
@@ -26,13 +26,17 @@ A learner who finishes can:
 - write an instruction, assemble it and say which bytes it became;
 - tell a register from a byte of memory, and a pixel byte from a colour byte;
 - draw an eight-row character with a counted loop, and call the routine that draws it;
-- read two keys, keep a position within bounds and move a character without leaving a trail;
+- read two keys, move a character without leaving a trail and keep it on the screen;
 - pace movement by the frame with `HALT`;
 - find the first wrong step in a program that misbehaves.
 
+These are what the sprite course and Meteor Storm assume: registers, screen and colour bytes, keys, and the ROM's frame clock.
+
 ## Arcs and stages
 
-Twelve stages in three arcs of four. Stage ids are stable once published. Every coded stage starts from a supplied program that runs, so the learner changes one thing. Each stage has two to four hints.
+Fourteen stages in four arcs. Stage ids are stable once published. Each stage has two to four hints.
+
+**The first twelve stages add or change; none asks the learner to find a fault.** Every coded stage starts from a supplied program that runs and is correct as far as it goes, and the challenge names what is missing. Finding a fault is its own skill, and the fourth arc teaches it.
 
 ### Arc 1, `first-instructions`: first instructions
 
@@ -40,6 +44,7 @@ From lessons 1 and 2.
 
 1. **`change-the-border`: change the border.**
    - **Idea:** an instruction puts a number in the register A, and another sends A to the port that colours the border.
+   - **Also names:** the label, the `org` line and the loop that holds the program still, each in a sentence. The learner reads them here and writes them later.
    - **Challenge:** the program turns the border red. Make it green.
    - **Check:** the border is green when the program reaches its hold loop.
    - **Wrong solutions:** changing the port number; changing nothing.
@@ -48,13 +53,13 @@ From lessons 1 and 2.
    - **Challenge:** a question. "Which bytes does `ld a,4` become?" Fresh versions use other values and `out ($fe),a`.
    - **Why a question:** the skill is reading the pairing, not typing it.
 3. **`a-byte-becomes-pixels`: a byte becomes pixels.**
-   - **Idea:** one byte in screen memory is eight pixels, a bit for each.
+   - **Idea:** one byte in screen memory is eight pixels, a bit for each. The byte lives in memory at an address; A only carried it there.
    - **Sees early:** the byte in binary above its eight magnified pixels.
    - **Challenge:** the program lights the left four pixels at the top-left of the screen. Light the two at each end instead.
    - **Check:** the byte at 16384 (`$4000`) is `%11000011`. A failure shows the byte found beside the byte wanted.
 4. **`ink-and-paper`: ink and paper.**
    - **Idea:** a second byte, elsewhere in memory, colours the cell: its pixels use ink where a bit is 1 and paper where it is 0.
-   - **Challenge:** make the cell yellow on blue.
+   - **Challenge:** the program writes the pixel byte. Add the two instructions that make the cell yellow on blue.
    - **Check:** the colour byte at 22528 (`$5800`) has yellow ink and blue paper, and the pixel byte is unchanged.
 
 ### Arc 2, `draw-a-character`: draw a character
@@ -63,48 +68,79 @@ From lessons 3, 4 and 5.
 
 5. **`eight-rows`: build an eight-row shape.**
    - **Idea:** the row below a byte in the same cell is 256 (`$100`) further on.
-   - **Challenge:** the program draws a character, but one row lands in the wrong place. Put it right.
+   - **Challenge:** the program writes seven rows of a character, one instruction pair each. Write the eighth.
    - **Check:** the eight bytes of the cell match the character. A failure draws the cell found beside the cell wanted.
+   - **Wrong solutions:** the eighth row one byte further on instead of 256; the eighth row written over the seventh.
 6. **`make-it-yours`: make it yours.**
    - **Idea:** the picture is data, kept apart from the instructions that draw it.
    - **Challenge:** change the eight data bytes to draw a character of the learner's own.
-   - **Check:** the cell matches the learner's data, the data differs from the supplied character, and no row is empty.
+   - **Check:** the cell matches the learner's data, the data differs from the supplied character, and at least eight pixels are lit. Blank rows are allowed.
 7. **`counted-loop`: draw with a counted loop.**
    - **Idea:** B counts the turns, HL points at the data and DE at the screen; `DJNZ` goes round until B is zero.
-   - **Opens with:** a question on what HL, DE and B hold after one turn.
-   - **Challenge:** the loop stops after four rows. Make it draw all eight.
+   - **Opens with:** a question on what HL, DE and B hold after one turn. Fresh versions ask how many turns the loop takes when B starts at zero.
+   - **Challenge:** the loop copies one row and counts, but never moves on, so all eight rows land in the same place. Add the two steps that move HL and DE.
    - **Check:** the cell matches, and the loop wrote nothing below the eighth row.
+   - **Wrong solutions:** moving DE on by one; moving only HL.
 8. **`call-a-routine`: call a drawing routine.**
-   - **Idea:** `CALL` runs a routine and `RET` comes back; the routine says what it needs and what it changes.
+   - **Idea:** `CALL` runs a routine and `RET` comes back, by way of an address kept on the stack; the routine says what it needs and what it changes.
    - **Challenge:** the program draws the character once. Call the routine again to draw a second, four cells to the right.
    - **Check:** both cells hold the character.
    - **Wrong solutions:** calling twice with the same address; `JP` in place of `CALL`.
 
 ### Arc 3, `make-it-move`: make it move
 
-From lessons 6, 7 and 8.
+From lessons 6 and 7. In stages 9 to 11 one press makes one move; the supplied program waits for both keys to be released before it accepts another, and stage 9 says so.
 
 9. **`read-a-key`: read a key.**
-   - **Idea:** a key reads as a bit that is 0 while it is held.
+   - **Idea:** a key reads as a bit that is 0 while it is held, and a mask picks that bit out.
    - **Challenge:** <kbd>P</kbd> already moves the character right. Make <kbd>O</kbd> move it left.
    - **Check:** the check presses each key and reads the position after each.
-10. **`stay-on-the-screen`: stay on the screen.**
-    - **Idea:** compare before changing: a position that would leave the row is not stored.
-    - **Challenge:** the character runs off the right edge. Stop it at the last cell.
-    - **Check:** the check holds <kbd>P</kbd> for forty presses, then <kbd>O</kbd> for forty, and reads the position at each end.
-11. **`erase-then-draw`: erase, then draw.**
+   - **Wrong solutions:** testing the same bit twice; a left move that adds.
+10. **`erase-then-draw`: erase, then draw.**
     - **Idea:** moving is three steps: clear the old cell, store the new position, draw.
-    - **Challenge:** the character leaves a trail. Clear the cell it left.
-    - **Check:** after three moves, only one cell holds the character.
+    - **Sees early:** the supplied program stores and draws only, so each move leaves the old picture behind. The page shows this before the challenge and says the step is missing by design.
+    - **Challenge:** add the call that clears the old cell before the position changes.
+    - **Check:** after three moves each way, only one cell holds the character.
+    - **Wrong solutions:** clearing after the position changes, which wipes the new cell; clearing the whole row.
+11. **`stay-on-the-screen`: stay on the screen.**
+    - **Idea:** compare before changing: a position that would leave the row is not stored. The comparison sets a flag, and the jump reads it.
+    - **Challenge:** the left edge is already guarded. Guard the right edge the same way.
+    - **Check:** the check presses <kbd>P</kbd> forty times, then <kbd>O</kbd> forty times, and reads the position at each end.
+    - **Wrong solutions:** stopping one cell short; a guard that also blocks the move back.
 12. **`a-clock-for-movement`: give movement a clock.**
-    - **Idea:** `HALT` waits for the next frame, fifty times a second. Counting frames sets the pace.
+    - **Idea:** `HALT` waits for the next frame, fifty times a second, and only returns because the ROM's interrupt is switched on. Counting frames sets the pace.
     - **Opens with:** a question on why a counting loop is a poor clock.
-    - **Challenge:** the character moves every frame while a key is held, too fast to control. Make it move once every six frames.
-    - **Check:** the check holds <kbd>P</kbd> for sixty frames and expects ten moves.
+    - **Challenge:** the character now moves while a key is held, once every frame, too fast to control. Make it move once every six frames.
+    - **Check:** the check holds <kbd>P</kbd> for sixty frames and accepts nine to eleven moves, since a correct program may count from either end of the interval.
+    - **Wrong solutions:** a move every frame; a counting loop with no `HALT`; switching interrupts off.
 
-## The debugging lesson
+### Arc 4, `find-the-fault`: find the fault
 
-Lesson 8, "Find the first wrong step", teaches a method with the page's debugger and two faulty programs. I propose it stays as the course's closing page, after stage 12, with one checked challenge: repair the second faulty program, checked at both edges of the screen. It would be a thirteenth stage, `find-the-wrong-step`, longer than the rest. The alternative is to move it out as a short course of its own, "Find the fault", which later games could also lead to.
+From lesson 8. Each stage gives a faulty copy of the stage 12 program and the page's debugger. These two run longer than five minutes, and the contents page says so.
+
+13. **`the-wrong-branch`: the wrong branch.**
+    - **Idea:** a method. Reproduce the fault, choose an explanation that can be tested, stop before the work in question, predict, and compare with what the machine did.
+    - **Guided:** the page walks the method one step at a time, as case 1 of the lesson does now.
+    - **Challenge:** right movement works and left does not. Repair it with the smallest change.
+    - **Check:** both keys move the character, and it stops at both edges.
+14. **`the-old-picture`: the old picture.**
+    - **Idea:** a correct position does not show that the old picture was cleared. Test each claim on its own evidence.
+    - **Unguided:** the method is listed once; the steps are the learner's.
+    - **Challenge:** the character leaves a trail although the program does clear the old cell. Find why, and repair it.
+    - **Check:** after three moves each way, only one cell holds the character, and it stops at both edges.
+
+## What the lessons taught and where it goes
+
+| Lesson | Stages | Anything not carried over |
+|---|---|---|
+| 1. Change the border | 1, 2 | Host and target computers: the setup guide covers them. |
+| 2. A byte becomes pixels | 3, 4 | Nothing. |
+| 3. Build an eight-row shape | 5, 6 | The misplaced row to investigate. Faults wait for arc 4. |
+| 4. Draw with a counted loop | 7 | The replay of each write, unless the page's figure carries over. |
+| 5. Call a drawing routine | 8 | The stack gets one sentence, not an inspection. |
+| 6. Move your character | 9, 10, 11 | Writing the release-before-next-press rule. The learner reads it; the program supplies it. |
+| 7. Give movement a clock | 12 | Comparing three, six and twelve frames, and `IM 1` and `IY` by name. The stage says the ROM's interrupt must stay on. |
+| 8. Find the first wrong step | 13, 14 | Nothing. |
 
 ## What it leaves for later
 
@@ -112,13 +148,26 @@ Lesson 8, "Find the first wrong step", teaches a method with the page's debugger
 - **Pixel movement.** The character moves a cell at a time. [A sprite at any pixel](../pixel-sprites/brief.md) follows.
 - **Building a tape on your own computer.** The setup guide covers it; no stage depends on it.
 
-## What already exists
+## What already exists and what must be built
 
-Seven checked programs and two faulty ones, from the published lessons: `first-program`, `one-byte`, `eight-rows`, `row-loop`, `draw-routine`, `move-character`, `clocked-character`, `debug-branch` and `debug-trail`. The stages start from them. Each stage needs a starting program, a finished one and its wrong solutions. The lessons' byte-and-pixel figure, movement figure and debugger carry over as the thing a stage shows early.
+**Exists:** seven checked programs and two faulty ones, from the published lessons: `first-program`, `one-byte`, `eight-rows`, `row-loop`, `draw-routine`, `move-character`, `clocked-character`, `debug-branch` and `debug-trail`. The lessons' byte-and-pixel figure, movement figure and debugger carry over as the thing a stage shows early.
 
-## For the owner to decide
+**To build:**
 
-- **Twelve stages in three arcs, or fewer.** Stages 2 and 6 could fold into their neighbours, which gives ten.
-- **Where the debugging lesson goes:** a thirteenth stage, or a course of its own.
-- **What happens to lessons already ticked.** A tick is not a pass, so I propose the old ticks are not carried over: the course starts as new, and the progress page says so once.
-- **The old addresses.** Each of the eight lesson addresses would redirect to the first stage that covers it.
+- a starting program, a finished one and the wrong solutions for each coded stage;
+- the debugger on a course page, with a check on the repaired program. The course page has no debugger today;
+- a note on the contents page beside any stage that runs longer than five minutes.
+
+## Decisions
+
+The owner said on 10 December 2026 that he was inclined to take these. They are settled when he approves this brief.
+
+- **Twelve stages, not ten.** Stage 2 is the course's one pure question, and stage 6 is where the character becomes the learner's own.
+- **The debugging lesson becomes a fourth arc of two stages**, one for each faulty program. One long thirteenth stage would break the five-minute shape, and a course of its own would be too thin.
+- **Old ticks are not carried over.** A tick was never a check. The course starts as new, the progress page says so once, and a learner who knows the material can skip a stage.
+- **The old addresses redirect.** The module's address goes to the course's contents page, and each lesson to the first stage that covers it: lesson 1 to stage 1, 2 to 3, 3 to 5, 4 to 7, 5 to 8, 6 to 9, 7 to 12 and 8 to 13.
+
+## Still open
+
+- **Whether stages 13 and 14 need more than the stepping debugger the lesson has now**, for example a check on the learner's stated first wrong step as well as on the repair.
+- **Whether the three-, six- and twelve-frame comparison** from lesson 7 is worth a second question on stage 12.
