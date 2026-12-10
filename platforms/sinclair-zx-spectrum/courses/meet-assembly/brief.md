@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Proposed, revised 10 December 2026. Nothing here is built. The owner asked for Meet Assembly to be gone back over once the first course, [A sprite at any pixel](../pixel-sprites/brief.md), was public, and on 10 December said he was inclined to take the four recommendations recorded under [Decisions](#decisions). |
+| **Status** | Agreed by the owner on 10 December 2026. Nothing here is built yet. |
 | **Strand** | Machine |
 | **Feeds** | [Find the fault](../find-the-fault/brief.md), [A sprite at any pixel](../pixel-sprites/brief.md) and [Meteor Storm](../../games/meteor-storm/layers.md). It is the opening course of the Spectrum assembly track. |
 | **Assumes** | Nothing. Neither BASIC nor Foundations is required. |
@@ -125,7 +125,7 @@ From lessons 6 and 7.
 
 ## Practice challenges
 
-Three, one at the end of each arc, as the [course specification](../../../specifications/course.md#practice-challenges) proposes. That section is itself a proposal, so these wait on it. The owner said on 10 December 2026 that an opening module may have practice challenges and that each may have a lamp. Each lamp stands at the end of its arc's group and looks different from a stage's. The course is passed without them.
+Three, one at the end of each arc, as the [course specification](../../../specifications/course.md#practice-challenges) describes. Each lamp stands at the end of its arc's group and looks different from a stage's. The course is passed without them.
 
 1. **`a-cell-of-your-own`, after arc 1.**
    - **Starts from:** an empty editor, with the line that says where the program begins.
@@ -189,12 +189,12 @@ Stages 1, 6, 10 and 11 name none. The other lessons are in Foundations.
 
 - a starting program, a finished one and the wrong solutions for each coded stage;
 - a figure of the stack for stage 8;
-- the three practice challenges, each with a check, a finished program and its wrong solutions, once the specification's proposal is agreed;
+- the three practice challenges, each with a check, a finished program and its wrong solutions;
 - arcs on the site. The one published course has none, so the course page, its addresses, the progress page and the track's list do not know about arcs yet.
 
 ## Decisions
 
-The owner said on 10 December 2026 that he was inclined to take these. They are settled when he approves this brief.
+The owner agreed these on 10 December 2026.
 
 - **No stage is folded into a neighbour.** Stage 2 is the course's one pure question, and stage 6 is where the character becomes the learner's own.
 - **Nothing the lessons taught is dropped without a home.** The owner asked on 10 December for the four pieces the first revision left out to be put back: a stage for one move per press, a stack question on stage 8, the three intervals as fresh versions of stage 13, and the interrupt names in Your own frame clock.

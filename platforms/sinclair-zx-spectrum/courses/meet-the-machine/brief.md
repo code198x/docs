@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Proposed, 10 December 2026. Nothing here is built. The owner asked on 10 December for the machine briefing to be connected to the tracks, and agreed to a brief for a course of questions. |
+| **Status** | Agreed by the owner on 10 December 2026. Nothing here is built yet. |
 | **Strand** | Machine |
 | **Feeds** | Both Spectrum tracks: [Meet Assembly](../meet-assembly/brief.md) and Meet BASIC. Neither requires it. |
 | **Assumes** | Nothing. |
@@ -60,7 +60,7 @@ The questions ask what follows from a limit, not for a figure to be remembered. 
 
 ## Where it appears
 
-- **At the top of both track lists.** I propose it is shown as the first row of the Spectrum's BASIC and assembly lists, marked as optional and as shared between them. A pass shows in both.
+- **At the top of both track lists.** It is shown as the first row of the Spectrum's BASIC and assembly lists, marked as optional and as shared between them. A pass shows in both.
 - **Named by stages.** A stage on either track may name one of these lessons as its base lesson, as the [course specification](../../../specifications/course.md#stages) allows. Meet Assembly names two: `two-colours-per-square` from its stage on ink and paper, and `between-two-frames` from its stage on the clock.
 - **Pointing forward.** Each stage here may end by naming the stages on either track that use its idea.
 
@@ -74,8 +74,10 @@ The questions ask what follows from a limit, not for a figure to be remembered. 
 - a course with no coded stage. The one published course has a question stage, so the parts exist;
 - a row in a track's list for a course that lives on another track. The list reads one track's catalogue today.
 
-## For the owner to decide
+## Decisions
 
-- **Where it appears.** The first row of both track lists, optional and shared, as proposed above; or its own track only, as now.
-- **What happens to lessons already ticked.** As for Meet Assembly, I propose the old ticks are not carried over.
-- **The old addresses.** Each of the five lesson addresses would redirect to its stage.
+The owner agreed these on 10 December 2026.
+
+- **It is the first row of both track lists,** optional and shared.
+- **Old ticks are not carried over.** A tick was never a check.
+- **The old addresses redirect.** Each of the five lesson addresses goes to its stage, and the module's address to the course's contents page.
