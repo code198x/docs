@@ -40,14 +40,14 @@ A game for the VIC-20 or MSX must not call ROM routines that the free replacemen
 | Commodore 64 | Starfield, rebuilt | Plan agreed; the art and prototype can start |
 | BBC Micro | Fairway | Agreed as the first game; needs its brief |
 | Master System | Full House: a ghost secretly saves a terrible play | Chosen by the owner on 16 December 2026; needs its brief |
-| MSX | The Fifth Guest: hide in crowds you make yourself | Proposed |
-| VIC-20 | The Last Biscuit: take it without being seen to want it | Proposed |
-| Amstrad CPC | Naptime: babysit a toddler forty metres tall | Proposed |
-| Atari ST | Topple: a domino record attempt, with a cat | Proposed |
+| MSX | The Fifth Guest: hide in crowds you make yourself | Chosen by the owner on 16 December 2026; needs its brief |
+| VIC-20 | The Last Biscuit: take it without being seen to want it | Chosen by the owner on 16 December 2026; needs its brief |
+| Amstrad CPC | Naptime: babysit a toddler forty metres tall | Chosen by the owner on 16 December 2026; needs its brief |
+| Atari ST | Topple: a domino record attempt, with a cat | Chosen by the owner on 16 December 2026; needs its brief |
 
 Flock's and Starfield's lessons wait for earlier games in their tracks. This plan proposes finishing the two games first and teaching them later.
 
-The four proposed games were each picked from three concepts and await the owner's choice. All start small: one screen or one idea, finished properly.
+The five newly chosen games were each picked from three concepts. The owner called the last four fine for now, so each still has to prove itself as a prototype. All start small: one screen or one idea, finished properly.
 
 ## Order of work
 
