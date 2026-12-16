@@ -219,7 +219,7 @@ Two, both optional and both started from an empty program.
 
 ## Checks
 
-The [course specification](../../../../specifications/course.md#opening-modules) asks for stages that the learner's browser checks. A preview that does this for the BBC Micro is ready for review on the website. No course uses it yet.
+The [course specification](../../../../specifications/course.md#opening-modules) asks for stages that the learner's browser checks. The website can do this for the BBC Micro. Two trial stages are on the development server's stage preview page, and the owner tried them on 16 December 2026. No course uses it yet.
 
 **What a stage does.** A BBC Micro sits beside the listing. "Run and check" starts the program where the learner can see it and type into it. A second BBC, out of sight, runs the same program and is checked. Two stages from this brief are built: a simple version of 3, `name-a-job`, and 9, `keep-it-to-yourself`. On 16 December 2026 the first verdict took just over a second in Chromium on the owner's Mac, including starting the machine, and later ones under a second. A phone hasn't been timed.
 
@@ -277,6 +277,5 @@ These claims in the stages were also tried on the same machine: calling a proced
 
 ## Questions for the owner
 
-1. **Checks:** should the lessons use them as the preview shows? Recommended. The course then meets the specification for anyone with the three ROM files. Everyone else can read it but not check their work.
-2. **End on a small game?** The [ladder](../../basic/ladder.md#open-questions) left this open. Recommended: Shove gives the procedures and functions something to be for.
-3. **The two projects:** are the night train and Shove the right ones?
+1. **End on a small game?** The [ladder](../../basic/ladder.md#open-questions) left this open. Recommended: Shove gives the procedures and functions something to be for.
+2. **The two projects:** are the night train and Shove the right ones?
