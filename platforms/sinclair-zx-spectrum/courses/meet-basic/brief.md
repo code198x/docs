@@ -104,46 +104,54 @@ A harbour at night in characters: a moon, boats, a lit window that flashes, and 
 - **Check:** a cell with `FLASH` on, ink yellow, paper blue and `BRIGHT` on.
 - **Wrong solutions:** `FLASH` on but not bright; yellow paper on blue ink (swapped).
 
+### 10. `whole-postcard`: the last thing drawn wins
+
+- **Idea:** when two lines print in the same place, the one that ran last is seen, so the background goes first and small details last. `CLS` comes before everything.
+- **Challenge:** a supplied program draws the whole harbour in daylight, with the tower printed over its own window. Make it night, light the window and print a greeting.
+- **Check:** most of the screen and the border are black or blue, a lit cell flashes, nothing is drawn in its own paper colour, there is a greeting, and the waves, a boat and the lighthouse are all still there. Where each part goes is the learner's choice.
+- **Wrong solutions:** the window's line still before the tower's; `CLS` at the end; the border left white; ink the same as paper; no greeting.
+- **Why it is here:** stages 5 to 9 are separate small programs, so without it the learner never has the postcard the arc promises. Added on 16 December 2026.
+
 ## Arc 3: Bust (`bust`)
 
 Two players take turns at one keyboard. Roll a die as often as you dare to build a turn total, then bank it; roll a one and the turn's total is lost. First to 50 wins. It honours the traditional dice game also known as Pig, which is in the public domain.
 
-### 10. `names`: asking and keeping an answer
+### 11. `names`: asking and keeping an answer
 
 - **Idea:** `INPUT` waits for the player to type; text goes in a string variable such as `n$`.
 - **Challenge:** ask for both players' names and greet them together.
 - **Check:** typed answers `Ada` and `Alan`; both names on the screen afterwards.
 - **Wrong solutions:** one name asked twice into the same variable; a numeric variable for a name (report 2, which the check explains).
 
-### 11. `rolling`: a random roll
+### 12. `rolling`: a random roll
 
 - **Idea:** `RND` gives a number from 0 up to but not including 1, so `INT (RND*6)+1` is a die. `RANDOMIZE` starts the sequence somewhere new.
 - **Challenge:** print sixty rolls.
 - **Check:** sixty numbers on the screen, every one from 1 to 6, with at least one 1 and one 6.
 - **Wrong solutions:** `INT (RND*6)` (a 0 appears); `RND*6+1` (fractions).
 
-### 12. `bust-or-bank`: a decision
+### 13. `bust-or-bank`: a decision
 
 - **Idea:** `IF…THEN` does the rest of the line only when the condition is true; `AND` and `OR` combine conditions.
 - **Challenge:** after each roll, add it to the turn total, or lose the total on a 1.
 - **Check:** the program prints each roll and its running total; the check types "roll" answers and confirms every total follows the rule from the rolls printed.
 - **Wrong solutions:** a 1 added to the total instead of losing it; the total lost but the 1 then added.
 
-### 13. `turns`: repeating, counting, winning
+### 14. `turns`: repeating, counting, winning
 
 - **Idea:** `GO TO` repeats; counters and two scores keep the game's state; a condition ends it.
 - **Challenge:** turn the roll into a game: roll or bank each go, swap players on bank or bust, first to 50 wins.
 - **Check:** with typed answers that bank every roll, the game alternates players, keeps both scores, and announces a winner when one reaches 50.
 - **Wrong solutions:** the turn total not reset after banking; the game going on past 50.
 
-### 14. `draw-the-die`: a job written once
+### 15. `draw-the-die`: a job written once
 
 - **Idea:** `GO SUB` runs a group of lines and `RETURN` comes back, so a job written once can be used from anywhere.
 - **Challenge:** draw the die face for each roll with block characters, from one subroutine.
 - **Check:** after a roll, the die area shows the pips for the number printed beside it.
 - **Wrong solutions:** pips that don't match the roll; the die drawn but the program stopping with report 7 (`RETURN` without `GO SUB`) because the subroutine is fallen into.
 
-### 15. `rattle`: a sound
+### 16. `rattle`: a sound
 
 - **Idea:** `BEEP length,pitch` plays a note, and the program waits while it sounds.
 - **Challenge:** a short rattle when the die rolls, and a low note on a bust.
@@ -153,35 +161,35 @@ Two players take turns at one keyboard. Roll a die as often as you dare to build
 
 A walker crosses a bounded field, and the program keeps going whether or not a key is pressed. It stops one step short of a game on purpose: Jam Jar adds what's at stake.
 
-### 16. `polling`: not waiting
+### 17. `polling`: not waiting
 
 - **Idea:** `INKEY$` is the key held right now, or `""` if none; unlike `INPUT`, it doesn't wait.
 - **Challenge:** a counter that keeps counting on screen, and shows the key held while one is down.
 - **Check:** the counter rises over the run; while P is held the screen shows `p`, and after it's let go it doesn't.
 - **Wrong solutions:** `INPUT` in the loop (the counter stops); the key read once before the loop.
 
-### 17. `walker`: erase and redraw
+### 18. `walker`: erase and redraw
 
 - **Idea:** the update loop: read the key, work out the new place, erase the old, draw the new, go round again.
 - **Challenge:** a walker that moves left and right with O and P.
 - **Check:** holding P moves the walker right by several cells, and no copy is left behind.
 - **Wrong solutions:** no erase (a trail); the walker moved by `INPUT` (it waits).
 
-### 18. `edges`: staying on the screen
+### 19. `edges`: staying on the screen
 
 - **Idea:** a position outside the screen stops the program with a report, so the walker must check its edges.
 - **Challenge:** keep the walker inside columns 0 to 31, whatever the player holds.
 - **Check:** holding P for longer than the screen is wide leaves the walker at column 31 with no report; the same for O and column 0.
 - **Wrong solutions:** no check (report B or 5); stopping at 30.
 
-### 19. `true-is-one`: a comparison is a number
+### 20. `true-is-one`: a comparison is a number
 
 - **Idea:** `(x=31)` is 1 when true and 0 when false, so it can go anywhere a number can: `BRIGHT (x=31)`, or `LET x=x+(k$="p")-(k$="o")`.
 - **Challenge:** a lamp in the corner glows bright only while the walker is at either edge, in one `PRINT`.
 - **Check:** with the walker at an edge, the lamp's cell is bright; away from both edges, it isn't.
 - **Wrong solutions:** the lamp bright at one edge only; the lamp never turned off.
 
-### 20. `ready-steady`: waiting for a key properly
+### 21. `ready-steady`: waiting for a key properly
 
 - **Idea:** to wait for a fresh press, first wait until no key is held, then until one is. `PAUSE 0` returns at once if a key is already down, so a held key skips the wait.
 - **Challenge:** put a "press a key" screen before the walk that holds even when the player is still holding a key as it appears.
@@ -192,9 +200,9 @@ A walker crosses a bounded field, and the program keeps going whether or not a k
 
 | Capability | Needed by | State |
 |---|---|---|
-| Typed `INPUT` answers, screen text, attributes, border, variables, report | Stages 1–3, 5–14 | Built (course pilot step 4b). |
-| **Held keys during a check's run:** a check's `run` lists keys to hold and release at given frames, so polling programs can be driven | Stages 16–20 | Built on 8 December 2026 in the website's course runner (`run.keys`), on branch `feat/course-checks-keys-and-beeper`; not yet merged. |
-| **The beeper heard by a check:** whether, and roughly at what pitch, the program sounded | Stage 15 | Built on 8 December 2026 in the same website branch (`run.listen` and `machine.sound()`, giving each note's start, length and pitch), from the browser package's audio. The owner asked for it because later courses will need it too. |
+| Typed `INPUT` answers, screen text, attributes, border, variables, report | Stages 1–3, 5–15 | Built (course pilot step 4b). |
+| **Held keys during a check's run:** a check's `run` lists keys to hold and release at given frames, so polling programs can be driven | Stages 17–21 | Built on 8 December 2026 in the website's course runner (`run.keys`), on branch `feat/course-checks-keys-and-beeper`; not yet merged. |
+| **The beeper heard by a check:** whether, and roughly at what pitch, the program sounded | Stage 16 | Built on 8 December 2026 in the same website branch (`run.listen` and `machine.sound()`, giving each note's start, length and pitch), from the browser package's audio. The owner asked for it because later courses will need it too. |
 | **Tape saving on the page's Spectrum** | Stage 4 | Asked of Emu198x as [emu198x#2608](https://github.com/emu198x/emu198x/issues/2608): its core already records a `SAVE`, and the browser package needs to hand it back as a `.tap`. The website then checks the save by loading it into a fresh machine. Until it ships, the stage works in the documented emulator. |
 
 ## The published Meet BASIC
@@ -207,7 +215,7 @@ The fifteen published units map onto the new stages as follows (by their titles;
 | 2. Remember a name; keep the program | `keep-it` and `names` |
 | 3. Ask, then use the answer | `names` |
 | 4. A story worth sharing | Retired; its personalisation moves into Bust |
-| 5–8. Give a useful clue; Keep guessing; Choose a new secret; Feedback and another round | Retired with Lucky Number; `RND`, `IF` and repetition move to Bust, stages 11–13 |
+| 5–8. Give a useful clue; Keep guessing; Choose a new secret; Feedback and another round | Retired with Lucky Number; `RND`, `IF` and repetition move to Bust, stages 12–14 |
 | 9–10. Choose an answer; Give the answer a rhythm | Retired with Oracle Stone; sound moves to `rattle` |
 | 11. Write the repeated job once | `draw-the-die` |
 | 12. Put it somewhere | Postcard, `print-at` |
@@ -223,6 +231,6 @@ As the [course specification](../../../../specifications/course.md#before-a-cour
 
 The owner answered the open questions on 8 December 2026:
 
-1. **Twenty stages** are about right for an opening module.
-2. **The two ideas move from Jam Jar:** "a comparison is worth 1 or 0" and "waiting for a key properly" are taught here, in stages 19 and 20, and [Jam Jar's brief](../../games/jam-jar/brief.md#learning-and-connections) assumes them.
+1. **Twenty stages** are about right for an opening module. A twenty-first, `whole-postcard`, was agreed on 16 December 2026.
+2. **The two ideas move from Jam Jar:** "a comparison is worth 1 or 0" and "waiting for a key properly" are taught here, in stages 20 and 21, and [Jam Jar's brief](../../games/jam-jar/brief.md#learning-and-connections) assumes them.
 3. **The checker gains all three capabilities:** held keys, the beeper and tape saving, because later courses will need them too.
