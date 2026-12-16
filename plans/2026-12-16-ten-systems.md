@@ -39,12 +39,15 @@ A game for the VIC-20 or MSX must not call ROM routines that the free replacemen
 | Amiga | Flock, the herding game | Plan agreed; the art and prototype can start |
 | Commodore 64 | Starfield, rebuilt | Plan agreed; the art and prototype can start |
 | BBC Micro | Fairway | Agreed as the first game; needs its brief |
-| Master System | To be chosen from three concepts | Full House recommended |
-| MSX, VIC-20, Amstrad CPC, Atari ST | None yet | Three concepts each, then one choice |
+| Master System | Full House: a ghost secretly saves a terrible play | Chosen by the owner on 16 December 2026; needs its brief |
+| MSX | The Fifth Guest: hide in crowds you make yourself | Proposed |
+| VIC-20 | The Last Biscuit: take it without being seen to want it | Proposed |
+| Amstrad CPC | Naptime: babysit a toddler forty metres tall | Proposed |
+| Atari ST | Topple: a domino record attempt, with a cat | Proposed |
 
 Flock's and Starfield's lessons wait for earlier games in their tracks. This plan proposes finishing the two games first and teaching them later.
 
-The four without a game start small: one screen or one idea, finished properly.
+The four proposed games were each picked from three concepts and await the owner's choice. All start small: one screen or one idea, finished properly.
 
 ## Order of work
 
