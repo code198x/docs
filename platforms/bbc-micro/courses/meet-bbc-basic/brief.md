@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Agreed by the owner on 16 December 2026, including the two projects and ending on a small game. Both projects are [prototyped](#prototypes) and run on a Model B in Emu198x. Writing starts with arc 1. |
+| **Status** | Agreed by the owner on 16 December 2026, including the two projects and ending on a small game. Both projects are [prototyped](#prototypes) and run on a Model B in Emu198x. Arc 1 is drafted on the website's development server and waits for the owner and a first reader to try it. |
 | **Kind** | The BBC BASIC track's opening course. It keeps an opening course's own length and pace, so it has three arcs and eighteen stages. |
 | **Feeds** | *Fairway*, the golf game, which is agreed as the next step but has no brief yet. |
 | **Assumes** | Nothing. A learner can start here with no programming. |
@@ -58,7 +58,8 @@ The arc ends with a program that has taught the machine one new word, saved on t
 - **Idea:** type a command, press RETURN, and it happens at once. `MODE 1` clears the screen and allows four colours; `COLOUR 1` changes the next text to red.
 - **Challenge:** at the prompt, print your name in red on a yellow screen.
 - **Check:** MODE 1, with red text on a yellow background that fills the screen.
-- **Wrong solutions:** `COLOUR 130` without `CLS`, so only new text is on yellow; text and background the same colour.
+- **On the page:** there is no listing. The learner writes the lines to type, and the page types them at the prompt one at a time, where they can watch. The check does the same on a machine of its own.
+- **Wrong solutions:** `COLOUR 130` without `CLS`, so only new text is on yellow; text and background the same colour; `MODE 1` last, which undoes the colours; `COLOR`; a name with no quotation marks.
 
 ### 2. `stored-lines`: a program
 
@@ -80,7 +81,9 @@ The arc ends with a program that has taught the machine one new word, saved on t
 - **Idea:** `SAVE "SIGN"` records the program on tape. `CHAIN "SIGN"` loads and runs it. A tape name can't have a space in it.
 - **Challenge:** save the sign, switch the machine off and on, and bring it back.
 - **Check:** the program in memory after loading is the one that was saved.
-- **Depends on:** saving a tape from the player on the page, which is [not yet checked](#still-to-check).
+- **On the page:** the learner writes the lines to type, as in stage 1. The page presses RETURN when the machine says `RECORD then RETURN`. Once the program is saved, it switches the machine off and on with the tape wound back, then types the rest. The save and the load are real, and together take about 20 seconds to watch. The check's own machine takes about five.
+- **Wrong solutions:** saved and never loaded; loaded and never saved; a different name; `RUN` instead of loading; a name with no quotation marks.
+- **A space in the name** isn't an error. `SAVE "WET SIGN"` saves as `WET`, and `CHAIN "WET SIGN"` finds it.
 
 ## Arc 2: Night train (`night-train`)
 
@@ -219,7 +222,7 @@ Two, both optional and both started from an empty program.
 
 ## Checks
 
-The [course specification](../../../../specifications/course.md#opening-modules) asks for stages that the learner's browser checks. The website can do this for the BBC Micro. Two trial stages are on the development server's stage preview page, and the owner tried them on 16 December 2026. No course uses it yet.
+The [course specification](../../../../specifications/course.md#opening-modules) asks for stages that the learner's browser checks. The website can do this for the BBC Micro. Two trial stages are on the development server's stage preview page, and the owner tried them on 16 December 2026. Arc 1 uses it now.
 
 **What a stage does.** A BBC Micro sits beside the listing. "Run and check" starts the program where the learner can see it and type into it. A second BBC, out of sight, runs the same program and is checked. Two stages from this brief are built: a simple version of 3, `name-a-job`, and 9, `keep-it-to-yourself`. On 16 December 2026 the first verdict took just over a second in Chromium on the owner's Mac, including starting the machine, and later ones under a second. A phone hasn't been timed.
 
@@ -230,7 +233,7 @@ The [course specification](../../../../specifications/course.md#opening-modules)
 | Whether the program has stopped, the error and its line | BASIC's record of the last error |
 | The notes being played | The operating system's sound workspace |
 
-A check can also answer `INPUT`, hold keys down, and type a command at the prompt once the program has ended. Before the program runs, the page points out a space after `PROC` or `FN`.
+A check can also answer `INPUT`, hold keys down, and type a command at the prompt once the program has ended. Or it can type the learner's own lines at the prompt, and switch the machine off and on once one of them has saved a program. Before the program runs, the page points out a space after `PROC` or `FN`.
 
 **These addresses belong to MOS 1.20 and BASIC II.** The page knows its files by their contents and refuses any other version, rather than marking a good program wrong.
 
@@ -264,7 +267,6 @@ These claims in the stages were also tried on the same machine: calling a proced
 - **Nobody has played Shove by hand.** The speed of the bar and the length of the slide are first guesses. Play it before stage 11 is written.
 - **The sound has not been listened to.**
 - **Three words that no stage teaches.** Shove writes its messages with `STR$`, `LEN` and `SPC`. Either stage 17 teaches them, or the messages are rewritten with plain `PRINT`.
-- **Saving from the page's player.** Loading works there. Saving isn't tried, and Emu198x can [record a damaged first block](https://github.com/emu198x/acorn-bbc-micro/issues/8). Stage 4 waits on both.
 - **Coins on a line.** The coin's yellow square covers part of the line it rests on. Decide whether that reads clearly, or whether the line should show through.
 - **Sources.** The stages cite the machine's behaviour as seen. The lessons need citations to the 1982 *BBC Microcomputer System User Guide*, and a source for the history and rules of shove ha'penny.
 - **A getting-started page** for the BBC: which files a visitor needs, how to open them in the player, and typing on a keyboard without the BBC's own keys.
