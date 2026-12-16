@@ -131,8 +131,8 @@ see below.
   Lookout is the right capstone. Perimeter, a wireframe defence shooter, was the first
   sketch. It was replaced because it would sit beside Spectrum rung 18's 3D
   combat.
-- **Meet BBC BASIC.** As with Spectrum Meet Assembly, decide whether the
-  introduction ends in a small game of its own.
+- **Meet BBC BASIC.** Its [proposed brief](../courses/meet-bbc-basic/brief.md)
+  ends in a small game of its own, *Shove*. Not yet agreed.
 - **Pattern style.** Keep numbered-line patterns and teach the bridge, or
   author structured companions for the patterns the track uses.
 - **An assembly track.** This ladder brings assembly in through BASIC. Whether
