@@ -109,7 +109,7 @@ A train stands on its rails, some windows lit and some dark. The learner chooses
 
 ### 8. `how-many`: ask, then count
 
-- **Idea:** `INPUT "How many carriages",carriages%` waits for an answer and keeps it. A loop can run to it, and work out each place: `2+8*n%`.
+- **Idea:** `INPUT "How many carriages",carriages%` waits for an answer and keeps it. A loop can run to it, and work out each place: `1+8*n%`. Four carriages just fit: start one column further right, and the last one's edge spills on to the next row.
 - **Challenge:** ask for a number from 1 to 4 and draw that many carriages behind the engine. `PROCcarriage` here is a plain one with no windows, so no loop hides inside it.
 - **Check:** for each answer, that many carriages, evenly spaced.
 - **Wrong solutions:** all the carriages in one place; one too many.
@@ -219,21 +219,26 @@ Two, both optional and both started from an empty program.
 
 ## Checks
 
-The [course specification](../../../../specifications/course.md#opening-modules) asks for stages that the learner's browser checks. The website can't do that for the BBC Micro yet. The owner is open to adding it, depending on the effort.
+The [course specification](../../../../specifications/course.md#opening-modules) asks for stages that the learner's browser checks. A preview that does this for the BBC Micro is ready for review on the website. No course uses it yet.
 
-**It has been tried, and it works.** On 16 December 2026 a short script used the published `@emu198x/player` 0.56.0 package to start a Model B, put a program in memory, run it, then read the screen's text and BASIC's variables. It told the finished train from the one without the `LOCAL` line in `PROCcarriage`: both held `carriages% = 3`, and the faulty one had drawn one carriage. Starting the machine, running the program and reading the result took about four seconds under Node. A browser wasn't timed.
+**What a stage does.** A BBC Micro sits beside the listing. "Run and check" starts the program where the learner can see it and type into it. A second BBC, out of sight, runs the same program and is checked. Two stages from this brief are built: a simple version of 3, `name-a-job`, and 9, `keep-it-to-yourself`. On 16 December 2026 the first verdict took just over a second in Chromium on the owner's Mac, including starting the machine, and later ones under a second. A phone hasn't been timed.
 
-| Needed | Today | Work |
-|---|---|---|
-| Read and write the machine's memory | Written, and awaiting an Emu198x release. The trial had to dig memory out of a saved state. | Nearly done |
-| Turn a listing into a stored program in the page | Written, and awaiting a Build198x release. It lints the listing too, so a space after `PROC` is caught before the program runs. | Nearly done |
-| A view of the BBC for checks: screen text, colours, variables, the last error, notes played | The checks read a Spectrum only. The trial has the first version of screen text and integer variables. | Medium |
-| A BBC stage on the page | The stage component is built around the Spectrum | Medium: a BBC beside the listing, and a place to add ROM files |
-| Tests of every stage's right and wrong answers | The Spectrum's run in CI with its ROM | Small to write, but CI can't hold the BBC ROMs, so these would run locally before each release |
+| What a check can read | Where it comes from |
+|---|---|
+| The text on the screen, and the colours of each character | The screen's memory and the machine's own character shapes |
+| BASIC's variables | BASIC's own lists of them |
+| Whether the program has stopped, the error and its line | BASIC's record of the last error |
+| The notes being played | The operating system's sound workspace |
+
+A check can also answer `INPUT`, hold keys down, and type a command at the prompt once the program has ended. Before the program runs, the page points out a space after `PROC` or `FN`.
+
+**These addresses belong to MOS 1.20 and BASIC II.** The page knows the two files by their contents and refuses any other version, rather than marking a good program wrong.
+
+**Tests.** Every stage's right and wrong answers run on the real ROMs. CI can't hold those, so it skips them. Run them locally before publishing a BBC lesson.
 
 **The limit is the ROMs, not the checking.** We have found no permission to supply MOS 1.20 or BASIC II, and no public record of who holds their copyright now. A visitor must add their own files before any check can run, and they would do that once per browser. Anyone without them can read the course but not check their work.
 
-**Proposal: build the checks, but don't hold the course for them.** Write each stage with a clear finish that a learner can judge by eye, and test every answer in Emu198x before publishing. If the checks are ready first, the course opens with them. If not, they are added later and the stages keep their ids. Publishing before they exist is an exception to the specification and needs the owner's agreement.
+**Still write each stage with a clear finish that a learner can judge by eye.** Someone without the ROM files has no other way to tell.
 
 The lessons must also work for someone with no ROM files. Each stage therefore shows its program, its result and, where timing matters, a recording.
 
@@ -270,6 +275,6 @@ These claims in the stages were also tried on the same machine: calling a proced
 
 ## Questions for the owner
 
-1. **Checks:** build them, and publish without them if the course is ready first? Recommended, for the reasons [above](#checks).
+1. **Checks:** should the lessons use them as the preview shows? Recommended. The course then meets the specification for anyone with the two ROM files. Everyone else can read it but not check their work.
 2. **End on a small game?** The [ladder](../../basic/ladder.md#open-questions) left this open. Recommended: Shove gives the procedures and functions something to be for.
 3. **The two projects:** are the night train and Shove the right ones?
