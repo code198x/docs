@@ -39,7 +39,7 @@ A game for the VIC-20 or MSX must not call ROM routines that the free replacemen
 | Amiga | Flock, the herding game | Plan agreed; the art and prototype can start |
 | Commodore 64 | Starfield, rebuilt | Plan agreed; the art and prototype can start |
 | BBC Micro | Fairway | Agreed as the first game; needs its brief |
-| Master System | Full House: a ghost secretly saves a terrible play | Chosen by the owner on 16 December 2026; needs its brief |
+| Master System | Full House: a ghost secretly saves a terrible play | Chosen by the owner on 16 December 2026; one scene built and its brief drafted |
 | MSX | The Fifth Guest: hide in crowds you make yourself | Chosen by the owner on 16 December 2026; needs its brief |
 | VIC-20 | The Last Biscuit: take it without being seen to want it | Chosen by the owner on 16 December 2026; needs its brief |
 | Amstrad CPC | Naptime: babysit a toddler forty metres tall | Chosen by the owner on 16 December 2026; needs its brief |
