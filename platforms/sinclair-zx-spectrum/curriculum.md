@@ -453,6 +453,7 @@ flowchart TD
   assembly_tape[["Tape"]]
   assembly_free_trade["Free Trade"]
   assembly_meet_assembly --> assembly_meteor_storm
+  assembly_pixel_sprites --> assembly_meteor_storm
   assembly_meet_assembly --> assembly_pixel_sprites
   assembly_pixel_sprites --> assembly_meteor_storm_layers
   assembly_meteor_storm -.-> assembly_beeper_sounds
@@ -467,7 +468,7 @@ flowchart TD
   assembly_sprites --> assembly_animation
   assembly_animation --> assembly_outer_hull
   assembly_meet_assembly -.-> assembly_outer_hull
-  assembly_meteor_storm -.-> assembly_outer_hull
+  assembly_pixel_sprites -.-> assembly_outer_hull
   assembly_outer_hull -.-> assembly_firedamp
   assembly_meteor_storm -.-> assembly_frame_budget
   assembly_outer_hull -.-> assembly_spoil
@@ -524,9 +525,9 @@ flowchart TD
 | Production | Kind | Status | Branches | Follows | Introduces |
 |---|---|---|---|---|---|
 | Meet Assembly | teaching | Published | Where the data lives, Drawing the screen, Input, Time and coordination |  | Z80 registers memory, Screen bytes, Keyboard input, Frame interrupts, Debugging with evidence |
-| Meteor Storm | game | Published | Drawing the screen, Where the data lives, Moving in real time, Time and coordination, Sound, Beyond the machine | Meet Assembly | Pixel sprites, Object pools, Collision, Frame clock, Drawing budgets, Beeper effects, Loading screen |
+| Meteor Storm | game | Published | Drawing the screen, Where the data lives, Moving in real time, Time and coordination, Sound, Beyond the machine | Meet Assembly, A sprite at any pixel | Pixel sprites, Object pools, Collision, Frame clock, Drawing budgets, Beeper effects, Loading screen |
 | Meet Assembly, rewritten | teaching | Proposal | Where the data lives, Drawing the screen, Input, Time and coordination, The system underneath |  | Z80 registers memory, Screen bytes, Keyboard input, Frame interrupts, ROM routines, Debugging with evidence |
-| A sprite at any pixel | course | Agreed | Drawing the screen | Meet Assembly | Pixel sprites |
+| A sprite at any pixel | course | Published | Drawing the screen | Meet Assembly | Pixel sprites |
 | Meteor Storm, in layers | game | Agreed | Moving in real time, Time and coordination, Where the data lives | A sprite at any pixel | Collision, Frame clock, Object pools, Drawing budgets |
 | A sprite the Spectrum can show | course | Agreed | Drawing the screen |  | Sprite bytes, Attribute art, Sprite masks |
 | Beeper Sounds | course | Proposal | Sound | Meteor Storm (derived) | Beeper title tune |
@@ -535,7 +536,7 @@ flowchart TD
 | Chance | course | Proposal | Numbers | Meet Assembly (derived) | Fair random generator |
 | Starlings | game | Proposal | Moving in real time | Meteor Storm (derived), Numbers Without Decimals (derived) | Formations, Fixed point motion |
 | Animating a sprite | course | Proposal | Drawing the screen | A sprite the Spectrum can show | Sprite sheets, Sprite animation |
-| Outer Hull | game | Proposal | Drawing the screen, Input, Interfaces | Animating a sprite, Meet Assembly (derived), Meteor Storm (derived) | Tile maps, Masked sprites, Attribute clash handling, Joystick interfaces, Menus and options |
+| Outer Hull | game | Proposal | Drawing the screen, Input, Interfaces | Animating a sprite, Meet Assembly (derived), A sprite at any pixel (derived) | Tile maps, Masked sprites, Attribute clash handling, Joystick interfaces, Menus and options |
 | Firedamp | game | Proposal | Reading a world | Outer Hull (derived) | World data, Persistent state |
 | The Frame Budget | course | Proposal | Time and coordination | Meteor Storm (derived) | Frame budget profiling |
 | Spoil | game | Proposal | Drawing the screen, Beyond the machine | Outer Hull (derived), The Frame Budget (derived), Firedamp (derived), Meet Assembly, rewritten (derived) | Dirty rectangles, Back buffer, Tape save |
@@ -563,7 +564,7 @@ Notes:
 
 - **Meteor Storm**: The first assembly game. It was set to retire under the [lineup plan](../../plans/2026-12-04-spectrum-lineup-replacement.md); on 9 December 2026 the owner brought it back (decision 7), to be built in layers so that something to dodge arrives early. The [layer map](games/meteor-storm/layers.md) is a proposal. Until it is agreed, this one production stands for the whole published game and every technique it teaches today.
 - **Meet Assembly, rewritten**: On 8 December 2026 the owner agreed to revise the published lessons instead of rewriting them: trim lesson 1 to a recap of the languages course, add checked stages, add a lesson on ROM routines, and lead into Meteor Storm. The earlier intent was a rewrite that set up exactly what Garage Door needs: machine code, binary and hex, registers and memory, flags and jumps, DJNZ, the stack, addressing modes, the screen, the keyboard, HALT, ROM routines and debugging with evidence.
-- **A sprite at any pixel**: Machine course, agreed on 9 December 2026 as the first piece of the Meteor Storm slice. Five stages take one row of the ship from a shift to a sprite that moves a pixel at a time across a field of stars. The published Meteor Storm still teaches pixel sprites in its first five units, and keeps the technique in the tree until the slice replaces it; the tree's checks do not let a published game build on a course that is not yet published. Runs on: 48K. [Proposal](courses/pixel-sprites/brief.md).
+- **A sprite at any pixel**: Machine course, agreed on 9 December 2026 as the first piece of the Meteor Storm slice. Five stages take one row of the ship from a shift to a sprite that moves a pixel at a time across a field of stars. It is published, and Meteor Storm now follows it. Meteor Storm still teaches pixel sprites in its first five units, and keeps the technique in the tree until the slice replaces it. Runs on: 48K. [Proposal](courses/pixel-sprites/brief.md).
 - **Meteor Storm, in layers**: The first slice of the layered game, agreed on 9 December 2026: layers 1 to 4 of the [layer map](games/meteor-storm/layers.md), ending with the game the owner approved by play. It is built beside the published Meteor Storm and replaces it once it is done, so both are in the tree until then and both name these techniques. The frame clock is taught by a course of its own after layer 1; until the tree splits the slice into its courses and layers, this entry carries it. [Proposal](games/meteor-storm/layers.md).
 - **A sprite the Spectrum can show**: Asset course, agreed on 3 December 2026 for the course pilot. Six stages take supplied art from bytes through the one-ink-one-paper cell rule, imported PNGs and masks to a masked sprite on the page's Spectrum. It is designed around its techniques, not one game. Garage Door is the first game it feeds. Runs on: 48K. [Proposal](courses/sprites/brief.md).
 - **Beeper Sounds**: Asset course: a beeper title tune. Beeper effects are taught by Meteor Storm today; where they sit once it is layered is open.
