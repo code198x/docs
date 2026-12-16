@@ -2,13 +2,13 @@
 
 | | |
 |---|---|
-| **Status** | Proposal, 16 December 2026, for the owner's agreement. Its two longer projects are [prototyped](#prototypes) and run on a Model B in Emu198x. No lesson is written. |
+| **Status** | Agreed by the owner on 16 December 2026, including the two projects and ending on a small game. Both projects are [prototyped](#prototypes) and run on a Model B in Emu198x. Writing starts with arc 1. |
 | **Kind** | The BBC BASIC track's opening course. It keeps an opening course's own length and pace, so it has three arcs and eighteen stages. |
 | **Feeds** | *Fairway*, the golf game, which is agreed as the next step but has no brief yet. |
 | **Assumes** | Nothing. A learner can start here with no programming. |
 | **Models** | BBC Micro Model B, MOS 1.20, BASIC II, loading from tape. |
 | **Theme** | None across the course. Each arc is a small project: a sign, a night train and a pub game. |
-| **Checks** | The website can't check a BBC program yet. A trial shows it's possible. The brief proposes [building the checks without holding the course for them](#checks). |
+| **Checks** | In the browser, for a visitor with [three ROM files of their own](#checks). |
 
 ## The idea
 
@@ -274,8 +274,3 @@ These claims in the stages were also tried on the same machine: calling a proced
 - **Meet BASIC** (Spectrum) has a title card, a postcard, the dice game Bust and a walker. No project here repeats one.
 - **Skyline**, the C64's retained plan, builds towers with lit windows from screen memory. The night train also lights windows, but its subject is named jobs with parameters.
 - **Fairway** is also aim and commit. Shove has one dimension, one choice and no scenery. It stands as a small game without Fairway, and gives a golfer nothing they need beyond procedures and functions.
-
-## Questions for the owner
-
-1. **End on a small game?** The [ladder](../../basic/ladder.md#open-questions) left this open. Recommended: Shove gives the procedures and functions something to be for.
-2. **The two projects:** are the night train and Shove the right ones?
