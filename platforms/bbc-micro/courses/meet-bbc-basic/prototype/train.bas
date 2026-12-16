@@ -2,9 +2,9 @@
    20 MODE 1
    30 carriages%=RND(3)+1
    40 PROCrails(20)
-   50 PROCengine(2,20)
+   50 PROCengine(1,20)
    60 FOR n%=1 TO carriages%
-   70 PROCcarriage(2+8*n%,20)
+   70 PROCcarriage(1+8*n%,20)
    80 NEXT
    90 PRINT TAB(0,24);
   100 END
