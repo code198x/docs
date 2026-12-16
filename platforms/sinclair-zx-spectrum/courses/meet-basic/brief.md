@@ -61,9 +61,11 @@ The first thing typed changes the whole machine. The arc ends with a stored prog
 
 ### 4. `keep-it`: saving and loading
 
-- **Idea:** `SAVE "card"` writes the program to tape; `LOAD ""` brings it back after a reset. A saved program is not an emulator snapshot.
-- **Challenge:** save the title card, reset the Spectrum, load it and run it.
-- **Check:** needs tape saving on the page's Spectrum ([Capabilities](#capabilities)). Until then the stage is done in the documented emulator, with the reopened program as the evidence, and counts as passed when the learner says it loaded.
+- **Idea:** `SAVE "card"` records the program on tape; `LOAD ""` brings it back into memory after the Spectrum has been switched off, and `RUN` shows it. A saved program is not an emulator snapshot.
+- **Challenge:** save the title card, get it back and run it. The editor holds commands instead of a program, and the page types them at the Spectrum's prompt. It works the tape recorder, and switches the Spectrum off and on as soon as something has been saved.
+- **Check:** the card was saved, the program in memory after the switch is the one that was saved, and it has been run. The check loads the tape into a fresh machine, so only a real recording passes.
+- **Wrong solutions:** loading with nothing saved; running without loading; loading without running; a name without quotation marks; loading a name that isn't on the tape.
+- **Keeping it:** the learner can download the tape they made. Every other stage's listing can be downloaded as a tape as well, so the postcard and Bust can be kept.
 
 ## Arc 2: Postcard (`postcard`)
 
@@ -214,7 +216,7 @@ A walker crosses a bounded field, and the program keeps going whether or not a k
 | Typed `INPUT` answers, screen text, attributes, border, variables, report | Stages 1–3, 5–17 | Built (course pilot step 4b). `run.reply`, added on 16 December 2026, answers for as long as a program asks, for a game whose length the dice decide. |
 | **Held keys during a check's run:** a check's `run` lists keys to hold and release at given frames, so polling programs can be driven | Stages 18–22 | Built on 8 December 2026 in the website's course runner (`run.keys`). |
 | **The beeper heard by a check:** whether, and roughly at what pitch, the program sounded | Stage 17 | Built on 8 December 2026 in the same place (`run.listen` and `machine.sound()`, giving each note's start, length and pitch), from the browser package's audio. The owner asked for it because later courses will need it too. |
-| **Tape saving on the page's Spectrum** | Stage 4 | Built on 16 December 2026 in Emu198x ([emu198x#2814](https://github.com/emu198x/emu198x/pull/2814)), for the release after 0.60.0: `savedTape()` hands back what `SAVE` wrote as a `.tap`. The stage itself is not built yet. |
+| **Tape saving on the page's Spectrum** | Stage 4 | Built on 16 December 2026. Emu198x 0.61.0 hands back what `SAVE` wrote as a `.tap` (`savedTape()`, [emu198x#2814](https://github.com/emu198x/emu198x/pull/2814)), and a check with `run.prompt` types commands instead of running a listing. |
 
 ## The published Meet BASIC
 
