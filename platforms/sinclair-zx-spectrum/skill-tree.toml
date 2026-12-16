@@ -1410,7 +1410,7 @@ kind = "game"
 track = "assembly"
 status = "published"
 introduces = ["pixel-sprites", "object-pools", "collision", "frame-clock", "drawing-budgets", "beeper-effects", "loading-screen"]
-after = [{ production = "assembly/meet-assembly", thread = "Where the data lives", why = "use the registers, memory addresses, calls and branches from Meet Assembly" }]
+after = [{ production = "assembly/meet-assembly", thread = "Where the data lives", why = "use the registers, memory addresses, calls and branches from Meet Assembly" }, { production = "assembly/pixel-sprites", why = "builds the ship and the stars the game opens with" }]
 note = "The first assembly game. It was set to retire under the [lineup plan](../../plans/2026-12-04-spectrum-lineup-replacement.md); on 9 December 2026 the owner brought it back (decision 7), to be built in layers so that something to dodge arrives early. The [layer map](games/meteor-storm/layers.md) is a proposal. Until it is agreed, this one production stands for the whole published game and every technique it teaches today."
 
 [[production]]
@@ -1427,12 +1427,12 @@ id = "assembly/pixel-sprites"
 name = "A sprite at any pixel"
 kind = "course"
 track = "assembly"
-status = "agreed"
+status = "published"
 proposal = "courses/pixel-sprites/brief.md"
 models = ["48k"]
 introduces = ["pixel-sprites"]
-after = [{ production = "assembly/meet-assembly", thread = "Drawing the screen", why = "use the screen bytes, keys and frame wait from Meet Assembly" }]
-note = "Machine course, agreed on 9 December 2026 as the first piece of the Meteor Storm slice. Five stages take one row of the ship from a shift to a sprite that moves a pixel at a time across a field of stars. The published Meteor Storm still teaches pixel sprites in its first five units, and keeps the technique in the tree until the slice replaces it; the tree's checks do not let a published game build on a course that is not yet published."
+after = [{ production = "assembly/meet-assembly", why = "uses registers, writing bytes to the screen, reading keys and HALT" }]
+note = "Machine course, agreed on 9 December 2026 as the first piece of the Meteor Storm slice. Five stages take one row of the ship from a shift to a sprite that moves a pixel at a time across a field of stars. It is published, and Meteor Storm now follows it. Meteor Storm still teaches pixel sprites in its first five units, and keeps the technique in the tree until the slice replaces it."
 
 [[production]]
 id = "assembly/meteor-storm-layers"
