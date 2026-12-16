@@ -238,7 +238,7 @@ A check can also answer `INPUT`, hold keys down, and type a command at the promp
 
 **Tests.** Every stage's right and wrong answers run on the real ROMs. CI can't hold those, so it skips them. Run them locally before publishing a BBC lesson.
 
-**The limit is the ROMs, not the checking.** We have found no permission to supply MOS 1.20 or BASIC II, and no public record of who holds their copyright now. The SAA5050's characters came from Mullard, the chip's maker, so leave from Acorn's successors wouldn't cover them. A visitor must add their own files before any check can run, and they would do that once per browser. Anyone without them can read the course but not check their work.
+**The limit is the ROMs, not the checking.** We have found no permission to supply MOS 1.20 or BASIC II, and no public record of who holds their copyright now. The SAA5050's characters came from Mullard, the chip's maker, so permission from whoever holds Acorn's rights may not cover them. We haven't looked into who owns them. A visitor must add their own files before any check can run, and they would do that once per browser. Anyone without them can read the course but not check their work.
 
 **Still write each stage with a clear finish that a learner can judge by eye.** Someone without the ROM files has no other way to tell.
 
