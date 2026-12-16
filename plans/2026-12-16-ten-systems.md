@@ -58,7 +58,7 @@ Tools come just ahead of the game that needs them: Master System tiles first, th
 
 Drop systems in this order: Atari ST, VIC-20, Amstrad CPC, MSX, Master System. The first four and the BBC Micro are kept. A dropped system keeps whatever tools were built and comes back after April.
 
-The scarce thing is the owner's time to play and judge ten games, not the building. Two or three are ready to play at once at most.
+The limit is the owner's time to play and judge ten games, not the building, so no more than two or three should wait for a playtest at once.
 
 ## What waits
 
