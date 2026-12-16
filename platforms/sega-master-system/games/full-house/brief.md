@@ -4,7 +4,7 @@ Format: [Game brief](../../../../specifications/brief.md)
 
 | | |
 |---|---|
-| **Status** | Proposal for review, 16 December 2026. The owner chose the concept that day. One scene is built and waits for its first playtest, and the rest of this brief depends on the result. |
+| **Status** | Agreed, 16 December 2026. The owner approved the game once one scene was built. The six nights and the stage outline below are the plan; each night is settled as it's built and played. |
 | **System / track** | Sega Master System / Z80 assembly (PasmoNext syntax) |
 | **Position** | The machine's first game. A short introduction to the machine comes before it and needs its own brief. |
 | **Target** | Master System, first or second model, 60 Hz or 50 Hz; one or two standard pads; a plain cartridge |
@@ -66,7 +66,7 @@ Six nights, each about two minutes long, with a new play each night:
 | [StageHand](https://crudeoil.itch.io/stagehand) (Crude Oil, about 2023) | A stagehand keeps a show running, and stage light is the rule. | Their actors must stay in the light. Our ghost must stay out of it. |
 | [Phantom](https://rawg.io/games/phantom-itch-phantomgame) (2019) | You are a ghost in a theatre. | Theirs wants revenge on the cast. Ours wants them to do well. |
 
-*The Show Must Go On!* is close enough to play before this brief is agreed, and to credit if the game goes ahead. "Full House" is a common phrase; the search found no theatre game using it.
+*The Show Must Go On!* is close enough to play before the second night is built, and to credit in the game. "Full House" is a common phrase; the search found no theatre game using it.
 
 **Inside Code198x:**
 - [Night Patrol](../../../sinclair-zx-spectrum/games/night-patrol/brief.md) is also about not being seen. There you cross a map past guards. Here one light follows a script, and you can steer it.
@@ -125,7 +125,7 @@ Sources: Sega, *Software Reference Manual for the Sega Mark III Console*, displa
 
 ## Runnable development sequence
 
-A first outline. It changes after the playtest.
+A first outline. It changes as each night is played.
 
 | Stage | Playable or inspectable result | New idea | How to check it |
 |---|---|---|---|
@@ -161,7 +161,7 @@ A first outline. It changes after the playtest.
 
 So hiding pays, helping pays more, and ignoring the light loses. No run missed a frame. This doesn't show that it's fun.
 
-**The first playtest asks:**
+**Each playtest asks:**
 1. Does the player laugh?
 2. Do they hide without being told to?
 3. Do they use the boo?
