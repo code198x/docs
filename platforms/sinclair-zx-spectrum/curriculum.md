@@ -386,7 +386,7 @@ flowchart TD
 
 Notes:
 
-- **Meet BASIC, rewritten**: The opening course rewritten so it sets up exactly what Jam Jar needs. A [fresh design](basic/meet-basic-fresh.md) and its [course brief](courses/meet-basic/brief.md), with twenty-one checked stages, are proposed: Hello, Spectrum; Postcard; Bust; and Keep Moving, which ends with the update loop and keyboard polling (taken over from Hoard on 2026-12-07).
+- **Meet BASIC, rewritten**: The opening course rewritten so it sets up exactly what Jam Jar needs. A [fresh design](basic/meet-basic-fresh.md) and its [course brief](courses/meet-basic/brief.md), with twenty-two checked stages, are proposed: Hello, Spectrum; Postcard; Bust; and Keep Moving, which ends with the update loop and keyboard polling (taken over from Hoard on 2026-12-07).
 - **Characters of Your Own**: Asset course: 8×8 designs with BIN and POKE USR, figures built from several characters, and readable colour.
 - **Sound Effects**: Asset course: BEEP pitch and length, short effects that don't stall play, and knowing when to stay quiet.
 - **Jam Jar**: The first BASIC game since 7 December 2026, replacing Hoard after both were prototyped and played (lineup plan decision 5). A jam jar of firefly light, filled before dark so a little sister scared of the dark can sleep. [Brief](games/jam-jar/brief.md) agreed 2026-12-08 after two stress passes; [prototype](games/jam-jar/prototype.md) 3d accepted.
