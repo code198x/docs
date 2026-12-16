@@ -49,7 +49,7 @@ Across a game, the chain multiplier pulls them towards riskier, faster play. The
   - Like any critter, a hop that ducks untouched is a miss, so the finale always ends.
   - Its shortest time up is never shorter than round 8's plain critters', which the playtest proves reachable between the two farthest holes.
   - It's drawn at the hole positions from the same table as the other critters, with a larger fixed shape. The third game makes characters built from many sprites general.
-  - Whether it stays depends on how it looks on the art board.
+  - It stays. The owner approved it on the [art board](art-board/README.md) on 16 December 2026.
 - **Overtime.**
   - After the finale, play continues with no round limit, until the fifth miss.
   - The round tables repeat, mirrored left to right, and each pass is faster than the last, so overtime always ends.
@@ -99,7 +99,7 @@ Across a game, the chain multiplier pulls them towards riskier, faster play. The
     - The finale critter is four sprites wide. While it's up, at most one decoy shares its row.
   - **Fairness.** Two critters on opposite sides at speed may be unreachable. The playtest sets each round's table, and the tables can widen the gap between pops.
   - **Overtime that is memorised.** Fixed tables, mirrored, may become rote for the best players. Rising speed ends every run, so the high score still measures skill. Random overtime is a natural exercise once the next game teaches random numbers.
-  - **A finale that teaches early.** The big critter is drawn the way game 3 teaches in general. If the art board shows it needs free movement, it waits for game 3, and round 8 ends on a hard mixed round instead.
+  - **A finale that teaches early.** The big critter is drawn the way game 3 teaches in general. The art board shows it as a fixed shape at each hole, so it needs no free movement.
   - **Tune rounds that feel unfair.** A tune's rhythm may be faster than its pops can be reached. The tunes are written for the hole layout and playtested.
 
 ### Nearest authored games
@@ -185,7 +185,7 @@ Pop-up belongs to the whack-a-mole genre. Its critters, garden, hole layout, tun
 ## Graphics, sound and content
 
 - **Supplied assets:** the lessons supply the field, the critters, the star, the pips and the font, with their PNG sources. The learner may replace any of them, within the budgets below; the lessons explain how once graphics conversion is taught.
-- **Look:** the Dash [art board](../dash/art-board/README.md) sets the drawing style: bold outlines, flat colour, small repeating patterns. A vegetable patch with soil mounds for holes, each labelled with its button: an arrow, B or A. The critters, including the four types and the finale critter, are designed on Pop-up's own art board. They're original, read apart by shape as well as colour, and are checked against well-known games before they're frozen.
+- **Look:** the Dash [art board](../dash/art-board/README.md) sets the drawing style: bold outlines, flat colour, small repeating patterns. A vegetable patch with soil mounds for holes, each labelled with its button: an arrow, B or A. The critters, including the four types and the finale critter, are designed on Pop-up's own [art board](art-board/README.md), approved on 16 December 2026. They're original, read apart by shape as well as colour, and are checked against well-known games before they're frozen.
 - **Budgets:**
 
   | Limit | Notes |

@@ -1,6 +1,6 @@
 # Pop-up art board
 
-A proposed look for [Pop-up](../brief.md). It's a standalone NES program that shows the vegetable patch, every critter in every pose, the dimmed button labels and the finale critter. It isn't the game: nothing reads the controller. The owner hasn't agreed the look yet.
+The agreed look for [Pop-up](../brief.md). It's a standalone NES program that shows the vegetable patch, every critter in every pose, the dimmed button labels and the finale critter. It isn't the game: nothing reads the controller. The owner approved the look, and the finale critter, on 16 December 2026.
 
 ![Four screens: a digger up, three critters on one row, dimmed labels, and the finale critter sharing a row with a digger](screens.png)
 
@@ -47,7 +47,6 @@ emu198x-nes --rom board.nes
 
 ## To settle
 
-- **Does the finale critter stay?** The brief leaves that to this board.
 - **The points are examples.** The board shows 10 and 50 to keep the brief's five-to-one ratio; the brief sets no values.
 - **The critters haven't been checked against well-known games yet.** The brief asks for that before they're frozen.
 - **The dimmed labels are a second screen here.** The game would rewrite the labels' tiles instead, and that hasn't been timed.
