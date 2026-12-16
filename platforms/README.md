@@ -45,6 +45,7 @@ These are proposals for owner review. None of them changes a lineup, commissions
 | Commodore Amiga | [Copperplate](commodore-amiga/games/copperplate/brief.md) | 40K intro demo to replace the How the Copper Works interval |
 | NES | [Family BASIC feasibility](nintendo-entertainment-system/basic/family-basic-feasibility.md) | Support-surface questions only; not a lineup proposal |
 | BBC Micro | [BBC BASIC ladder](bbc-micro/basic/ladder.md) | New-system track sequence; the first three steps are agreed, the rest is proposed. The [Meet BBC BASIC brief](bbc-micro/courses/meet-bbc-basic/brief.md) awaits agreement. [Support surface](bbc-micro/support-surface.md) records what works today |
+| Master System | [Full House](sega-master-system/games/full-house/brief.md) | First game for the machine: a ghost keeps a terrible play going. One-scene prototype awaits its playtest |
 | Atari 2600 | [Assembly course proposal](atari-2600/assembly/course-proposal.md) | Introductory module and eight games agreed in principle. Checkpoint designs and target configurations for review |
 
 The [lineup overlap review](../audit/2026-11-lineup-overlap/REPORT.md) compares coming-soon slots across all nine tracks and recommends swaps, differentiations, drops and renames that keep each slot's technique.
