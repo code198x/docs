@@ -16,6 +16,7 @@ native run.
 |---|---|---|
 | Website system entry | `tier: next`, `emu198x: true`; `devReady` is absent, so no end-to-end build route is recorded | [`bbc-micro.yaml`](https://github.com/code198x/website/blob/main/src/content/systems/bbc-micro.yaml) |
 | Emulator | Emu198x has a BBC Micro runtime with profiles and cassette tests. The pattern inventory treats these as starting sources, not proof that a given program runs | [Pattern Library inventory](../../audit/2026-10-19-pattern-library/README.md) |
+| Build route | `build198x basic --machine acorn-bbc-micro` turns a listing into a UEF tape. A tape built this way ran on a Model B in Emu198x 0.56.0 and in the website's player on 16 December 2026 | [Build198x](https://github.com/build198x/build198x#basic-listings) |
 | Native execution | A Model B caller using MOS `OSBYTE 19` ran natively in the game-loop slice. The Acorn examples were loaded by typing a generated numbered BASIC loader, not from a prepared tape or disc image | [Game loops](../../guides/game-loops.md) |
 | Patterns | BBC BASIC patterns in six categories (AI, audio, framework, input, physics, rendering) and assembly patterns in four. The BASIC patterns use numbered lines and `GOSUB` | [BBC patterns](https://github.com/code198x/website/tree/main/src/content/patterns/bbc-micro) |
 | Captures for studies | The Elite study's captures were made in jsbeeb with a B-DFS1.2 configuration, not in Emu198x | [Elite evidence](../../studies/elite/evidence.md) |
@@ -42,20 +43,33 @@ exact versions in the Emu198x profile are to verify.
 
 ## What must be established before lesson development
 
-1. **Build route.** `build198x basic` checks Sinclair BASIC listings against
-   the machine's own `LIST` ([unit specification](../../specifications/unit.md)).
-   BBC BASIC tokenising, its `LIST` spacing rules and the line-number form for
-   `PROC`-heavy programs need the same treatment, or a recorded alternative
-   (to verify what Build198x already supports).
-2. **Media.** Build a UEF or CSW tape image, and possibly an SSD disc image,
-   that a learner loads with `CHAIN""` (or `*RUN`). Qualify this in Emu198x
-   rather than relying on a typed loader.
-3. **Emulator qualification.** Name the profile (MOS and BASIC versions,
-   PAL), and qualify keyboard scanning with negative `INKEY`, `*FX19` pacing,
-   the four-channel sound generator with `ENVELOPE`, MODE 7 teletext
-   rendering, and CRTC screen-start changes for double buffering.
-   Lookout depends on the last one.
-4. **Firmware for the browser player.** The Spectrum player waits on the
+1. **Build route: done, 16 December 2026.** `build198x basic` builds a BBC
+   BASIC listing into a tape. Its `basic lint` checks the listing against what
+   the machine's own `LIST` shows. The tokeniser is tested against what the
+   BASIC II ROM stored and listed for 583 typed lines. Write listings as
+   `LIST` shows them: the number in five columns, then the line as typed,
+   because BASIC II stores and lists every space.
+2. **Media: done for tape.** `build198x` writes a UEF tape that loads with
+   `CHAIN ""`. A BBC tape can't start itself, so a lesson has to tell the
+   reader to type that. Tape names can't contain spaces. A disc image is not
+   built and not needed yet.
+3. **Emulator qualification: partly done.** These ran on Emu198x 0.56.0's
+   Model B with MOS 1.20 and BASIC II, on 16 December 2026:
+   - negative `INKEY` saw a held key;
+   - 100 calls to `*FX19` took 199 hundredths of a second, as 50 frames a
+     second should;
+   - `SOUND` with `ENVELOPE` produced sound, which nobody has yet listened
+     to;
+   - MODE 7 showed coloured text.
+
+   Still to check: how the sound compares with the machine's, MODE 7
+   double-height text, and CRTC screen-start changes for double buffering.
+   Lookout depends on the last one, not the first three steps. Saving to tape
+   in the emulator can damage the first block
+   ([report](https://github.com/emu198x/acorn-bbc-micro/issues/8)); loading
+   is not affected.
+4. **Firmware for the browser player.** For now the visitor supplies the BBC's ROMs from their own files. They
+   stay in the browser. The Spectrum player waits on the
    `EMU198X_SPECTRUM_48K_ROM_B64` secret, and
    [launch readiness](../../launch-readiness.md) asks for other machines'
    firmware to be checked against permitted distribution. The BBC needs MOS
