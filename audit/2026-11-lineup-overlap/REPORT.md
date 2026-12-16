@@ -69,7 +69,7 @@ Each slot carries a distinct technique, but six tracks reaching for the same gam
 | Bouncer | swap | **Shooting gallery** with a joystick crosshair: sprite-to-sprite collision is the whole game |
 | Brick Basher | swap | **Pinball**: reflection angles, collision normals from the character playfield, table features in place of power-ups. Pinball is unplaced on the Spectrum ladder; choose one home |
 | Shatter Point | swap | **Rhythm action**: Copper-split lanes and Paula sample triggers carry both techniques |
-| Bounce Back | swap | **Crazy golf**: one smooth ball, flicker-free redraw, music bed (subject to the AMOS course brief) |
+| Bounce Back | swap | **Not golf:** the owner gave golf to the BBC Micro on 16 December 2026, so this slot needs another game with one smooth ball, flicker-free redraw and a music bed (subject to the AMOS course brief) |
 | Fracture Point | swap | **Tile-matching**: each 16×16 piece takes one attribute palette, so the grid is the rules |
 
 ### Maze chase (7 entries, all coming-soon)
@@ -273,7 +273,7 @@ The charter makes [finished demos and tools](../../PROJECT.md#what-makes-a-finis
 | Amiga assembly | Signal | swap | Air-traffic control | Hand-driven hardware sprites |
 | Amiga assembly | Gobble | swap | Team sport | Blitter tiles, agent behaviours |
 | Amiga assembly | Crypt | differentiate, rename | Puzzle-adventure | Room structures, Copper transitions |
-| AMOS | Bounce Back | swap | Crazy golf | Double-buffering, music bed |
+| AMOS | Bounce Back | swap | To choose (golf went to the BBC Micro) | Double-buffering, music bed |
 | AMOS | Warren | differentiate | Player pursues | Linked screens, chase AI |
 | AMOS | Dungeon Doors | swap | Management game with a save | Room data, save/load |
 | AMOS | Block Drop | drop | — | Optional bonus |

@@ -31,14 +31,14 @@ exact versions in the Emu198x profile are to verify.
   program (to verify against the User Guide).
 - **BASIC II.** This is the commonly shipped version and includes `OPENUP` and
   `OSCLI` (to verify). BASIC IV belongs to the Master and stays a relative.
-- **Cassette first.** A Model B without a disc filing system starts BASIC
+- **Cassette first** (owner, 16 December 2026). A Model B without a disc filing system starts BASIC
   programs at `PAGE` &E00. Acorn DFS raises `PAGE` to &1900, about 2.8K less
   (to verify). That matters for Lookout's two screen buffers. The difference
   is itself a lesson, so disc can come in later as a contrast once its
   emulation and image building are qualified. Chime Box's files use `OPENOUT`
   and `BPUT#`, which work on tape and on disc.
-- **Disc stays open.** Many schools used disc drives (to verify). If the
-  owner prefers disc for convenience, the cost is the `PAGE` change above.
+- **Disc can come later.** Many schools used disc drives (to verify). The
+  cost is the `PAGE` change above.
 
 ## What must be established before lesson development
 

@@ -1,15 +1,13 @@
 # BBC Micro BASIC — technique ladder
 
-**Status:** Proposal. The owner has chosen the BBC Micro as the next new
-system to propose a track for. The sequence below is not agreed: under the
-[content factory's track line](../../../plans/2026-11-06-content-factory.md),
-the owner agrees a track's sequence before any brief or lesson work. Rungs are
-then agreed one at a time, and an agreed rung may gain a
-[brief](../../../specifications/brief.md). Genres and titles are suggestions,
+**Status:** The first three steps are agreed for now (owner, 16 December
+2026), in this order: *Meet BBC BASIC*, *Fairway*, *Tideline*. Each needs its own
+agreed [brief](../../../specifications/brief.md) before it is built. Everything
+after *Tideline* is still a proposal, and its genres and titles are suggestions,
 not commissioned games. Per the [charter](../../../PROJECT.md#public-presentation-and-publishing),
 nothing here appears on the site until it is agreed. What the family can
 build, run and publish for the BBC today is recorded separately in
-[support surface](../support-surface.md); no rung can start before those gaps close.
+[support surface](../support-surface.md).
 
 ## Why the BBC Micro, and why BASIC
 
@@ -42,9 +40,9 @@ needs it. There are no fixed counts. Most readers stop somewhere on the
 ladder; each production stands on its own. The capstone gathers the track.
 
 Every rung is a [finished production, not a tech demo](../../../PROJECT.md#entry-and-progression):
-a full game or, where one fits, a finished tool. BASIC games meet
-[early-release polish](../../../PROJECT.md#what-makes-a-finished-game) (1982 to
-1983 for this machine), not late-1980s polish. The one exception is rung 0, an
+a full game or, where one fits, a finished tool. BASIC games aim at
+[the best pure-BASIC games](../../../PROJECT.md#what-makes-a-finished-game) of
+the machine's mid-to-late 1980s. The one exception is rung 0, an
 introduction in the shape of the published Spectrum and C64 on-ramps.
 
 **Distinct** records the nearest existing game or retained proposal, checked
@@ -129,15 +127,12 @@ see below.
 
 ## Open questions
 
-- **Agree the sequence.** Which rungs, in which order, and whether Lookout is
-  the right capstone. Perimeter, a wireframe defence shooter, was the first
+- **The rest of the sequence.** Rungs 3 to 6, in which order, and whether
+  Lookout is the right capstone. Perimeter, a wireframe defence shooter, was the first
   sketch. It was replaced because it would sit beside Spectrum rung 18's 3D
   combat.
 - **Meet BBC BASIC.** As with Spectrum Meet Assembly, decide whether the
   introduction ends in a small game of its own.
-- **Configuration.** Tape-first on a Model B is proposed in
-  [support surface](../support-surface.md#target-configuration). Confirm it, or
-  choose disc.
 - **Pattern style.** Keep numbered-line patterns and teach the bridge, or
   author structured companions for the patterns the track uses.
 - **An assembly track.** This ladder brings assembly in through BASIC. Whether
