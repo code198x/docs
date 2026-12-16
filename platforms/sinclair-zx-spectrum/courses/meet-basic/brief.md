@@ -137,59 +137,70 @@ Two players take turns at one keyboard. Roll a die as often as you dare to build
 - **Check:** the program prints each roll and its running total; the check types "roll" answers and confirms every total follows the rule from the rolls printed.
 - **Wrong solutions:** a 1 added to the total instead of losing it; the total lost but the 1 then added.
 
-### 14. `turns`: repeating, counting, winning
+### 14. `roll-again`: going back
 
-- **Idea:** `GO TO` repeats; counters and two scores keep the game's state; a condition ends it.
-- **Challenge:** turn the roll into a game: roll or bank each go, swap players on bank or bust, first to 50 wins.
-- **Check:** with typed answers that bank every roll, the game alternates players, keeps both scores, and announces a winner when one reaches 50.
-- **Wrong solutions:** the turn total not reset after banking; the game going on past 50.
+- **Idea:** `GO TO` carries on from another line, so a turn can last as long as the player wants. After `THEN` it goes only when the condition is true.
+- **Challenge:** a supplied turn rolls once and asks once. Make `ENTER` roll again and `b` end the turn.
+- **Check:** it rolls three more times, then banks. The points kept are the sum of the rolls on the screen.
+- **Wrong solutions:** going back whatever the answer; going back far enough to lose the total; going back only to the line that prints the roll.
+- **Why it is here:** `turns` first asked for repeating, two scores, swapping players and winning together. Split on 16 December 2026, so that each stage has one idea.
 
-### 15. `draw-the-die`: a job written once
+### 15. `turns`: two players and a winner
+
+- **Idea:** a number says whose turn it is, and `LET p=3-p` swaps it. `OR` ends the game when either score reaches 50.
+- **Challenge:** in a supplied game the first player has every turn and nobody wins. Swap the players, and go to the lines that name the winner.
+- **Check:** it plays a whole game, banking every roll. Turns alternate, each bank adds one roll, and the game stops at 50 and names the right player.
+- **Wrong solutions:** the turn total not reset after banking; the game going on past 50; the players swapped before the winner is named; two `IF` lines that swap and swap back.
+
+### 16. `draw-the-die`: a job written once
 
 - **Idea:** `GO SUB` runs a group of lines and `RETURN` comes back, so a job written once can be used from anywhere.
-- **Challenge:** draw the die face for each roll with block characters, from one subroutine.
-- **Check:** after a roll, the die area shows the pips for the number printed beside it.
-- **Wrong solutions:** pips that don't match the roll; the die drawn but the program stopping with report 7 (`RETURN` without `GO SUB`) because the subroutine is fallen into.
+- **Challenge:** a supplied subroutine draws a die, but nothing uses it and it lacks two groups of pips. Call it after each roll, and add them.
+- **Check:** the pips match the number printed beside them for every roll, with all six faces seen.
+- **Wrong solutions:** pips that don't match the roll; the program stopping with report 7 (`RETURN` without `GO SUB`), because the subroutine is fallen into or reached with `GO TO`.
 
-### 16. `rattle`: a sound
+### 17. `rattle`: a sound
 
 - **Idea:** `BEEP length,pitch` plays a note, and the program waits while it sounds.
-- **Challenge:** a short rattle when the die rolls, and a low note on a bust.
-- **Check:** needs the beeper to be heard by a check ([Capabilities](#capabilities)). Until then, the check runs the program and confirms it still plays correctly, and the learner listens.
+- **Challenge:** the whole game is supplied. Give every roll a short rattle, and a bust a low note.
+- **Check:** it plays and listens. Every roll makes a sound, and a bust has a note lower than any a good roll makes.
+- **Wrong solutions:** silent rolls; the low note on every roll; a bust with a high note.
+
+`RANDOMIZE` comes after the first `INPUT` in every Bust program. It works from how long the machine has been on, so without a person's timing before it, a fresh Spectrum gives the same rolls every time. Pressing ENTER within about three seconds of switching on always gives a first roll of 1, for the same reason.
 
 ## Arc 4: Keep Moving (`keep-moving`)
 
 A walker crosses a bounded field, and the program keeps going whether or not a key is pressed. It stops one step short of a game on purpose: Jam Jar adds what's at stake.
 
-### 17. `polling`: not waiting
+### 18. `polling`: not waiting
 
 - **Idea:** `INKEY$` is the key held right now, or `""` if none; unlike `INPUT`, it doesn't wait.
 - **Challenge:** a counter that keeps counting on screen, and shows the key held while one is down.
 - **Check:** the counter rises over the run; while P is held the screen shows `p`, and after it's let go it doesn't.
 - **Wrong solutions:** `INPUT` in the loop (the counter stops); the key read once before the loop.
 
-### 18. `walker`: erase and redraw
+### 19. `walker`: erase and redraw
 
 - **Idea:** the update loop: read the key, work out the new place, erase the old, draw the new, go round again.
 - **Challenge:** a walker that moves left and right with O and P.
 - **Check:** holding P moves the walker right by several cells, and no copy is left behind.
 - **Wrong solutions:** no erase (a trail); the walker moved by `INPUT` (it waits).
 
-### 19. `edges`: staying on the screen
+### 20. `edges`: staying on the screen
 
 - **Idea:** a position outside the screen stops the program with a report, so the walker must check its edges.
 - **Challenge:** keep the walker inside columns 0 to 31, whatever the player holds.
 - **Check:** holding P for longer than the screen is wide leaves the walker at column 31 with no report; the same for O and column 0.
 - **Wrong solutions:** no check (report B or 5); stopping at 30.
 
-### 20. `true-is-one`: a comparison is a number
+### 21. `true-is-one`: a comparison is a number
 
 - **Idea:** `(x=31)` is 1 when true and 0 when false, so it can go anywhere a number can: `BRIGHT (x=31)`, or `LET x=x+(k$="p")-(k$="o")`.
 - **Challenge:** a lamp in the corner glows bright only while the walker is at either edge, in one `PRINT`.
 - **Check:** with the walker at an edge, the lamp's cell is bright; away from both edges, it isn't.
 - **Wrong solutions:** the lamp bright at one edge only; the lamp never turned off.
 
-### 21. `ready-steady`: waiting for a key properly
+### 22. `ready-steady`: waiting for a key properly
 
 - **Idea:** to wait for a fresh press, first wait until no key is held, then until one is. `PAUSE 0` returns at once if a key is already down, so a held key skips the wait.
 - **Challenge:** put a "press a key" screen before the walk that holds even when the player is still holding a key as it appears.
@@ -200,10 +211,10 @@ A walker crosses a bounded field, and the program keeps going whether or not a k
 
 | Capability | Needed by | State |
 |---|---|---|
-| Typed `INPUT` answers, screen text, attributes, border, variables, report | Stages 1–3, 5–15 | Built (course pilot step 4b). |
-| **Held keys during a check's run:** a check's `run` lists keys to hold and release at given frames, so polling programs can be driven | Stages 17–21 | Built on 8 December 2026 in the website's course runner (`run.keys`), on branch `feat/course-checks-keys-and-beeper`; not yet merged. |
-| **The beeper heard by a check:** whether, and roughly at what pitch, the program sounded | Stage 16 | Built on 8 December 2026 in the same website branch (`run.listen` and `machine.sound()`, giving each note's start, length and pitch), from the browser package's audio. The owner asked for it because later courses will need it too. |
-| **Tape saving on the page's Spectrum** | Stage 4 | Asked of Emu198x as [emu198x#2608](https://github.com/emu198x/emu198x/issues/2608): its core already records a `SAVE`, and the browser package needs to hand it back as a `.tap`. The website then checks the save by loading it into a fresh machine. Until it ships, the stage works in the documented emulator. |
+| Typed `INPUT` answers, screen text, attributes, border, variables, report | Stages 1–3, 5–17 | Built (course pilot step 4b). `run.reply`, added on 16 December 2026, answers for as long as a program asks, for a game whose length the dice decide. |
+| **Held keys during a check's run:** a check's `run` lists keys to hold and release at given frames, so polling programs can be driven | Stages 18–22 | Built on 8 December 2026 in the website's course runner (`run.keys`). |
+| **The beeper heard by a check:** whether, and roughly at what pitch, the program sounded | Stage 17 | Built on 8 December 2026 in the same place (`run.listen` and `machine.sound()`, giving each note's start, length and pitch), from the browser package's audio. The owner asked for it because later courses will need it too. |
+| **Tape saving on the page's Spectrum** | Stage 4 | Built on 16 December 2026 in Emu198x ([emu198x#2814](https://github.com/emu198x/emu198x/pull/2814)), for the release after 0.60.0: `savedTape()` hands back what `SAVE` wrote as a `.tap`. The stage itself is not built yet. |
 
 ## The published Meet BASIC
 
@@ -215,7 +226,7 @@ The fifteen published units map onto the new stages as follows (by their titles;
 | 2. Remember a name; keep the program | `keep-it` and `names` |
 | 3. Ask, then use the answer | `names` |
 | 4. A story worth sharing | Retired; its personalisation moves into Bust |
-| 5–8. Give a useful clue; Keep guessing; Choose a new secret; Feedback and another round | Retired with Lucky Number; `RND`, `IF` and repetition move to Bust, stages 12–14 |
+| 5–8. Give a useful clue; Keep guessing; Choose a new secret; Feedback and another round | Retired with Lucky Number; `RND`, `IF` and repetition move to Bust, stages 12–15 |
 | 9–10. Choose an answer; Give the answer a rhythm | Retired with Oracle Stone; sound moves to `rattle` |
 | 11. Write the repeated job once | `draw-the-die` |
 | 12. Put it somewhere | Postcard, `print-at` |
@@ -231,6 +242,6 @@ As the [course specification](../../../../specifications/course.md#before-a-cour
 
 The owner answered the open questions on 8 December 2026:
 
-1. **Twenty stages** are about right for an opening module. A twenty-first, `whole-postcard`, was agreed on 16 December 2026.
-2. **The two ideas move from Jam Jar:** "a comparison is worth 1 or 0" and "waiting for a key properly" are taught here, in stages 20 and 21, and [Jam Jar's brief](../../games/jam-jar/brief.md#learning-and-connections) assumes them.
+1. **Twenty stages** are about right for an opening module. A twenty-first, `whole-postcard`, was agreed on 16 December 2026. `roll-again` was split from `turns` the same day, which makes twenty-two.
+2. **The two ideas move from Jam Jar:** "a comparison is worth 1 or 0" and "waiting for a key properly" are taught here, in stages 21 and 22, and [Jam Jar's brief](../../games/jam-jar/brief.md#learning-and-connections) assumes them.
 3. **The checker gains all three capabilities:** held keys, the beeper and tape saving, because later courses will need them too.

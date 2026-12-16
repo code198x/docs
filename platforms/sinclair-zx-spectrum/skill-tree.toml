@@ -1218,7 +1218,7 @@ kind = "teaching"
 track = "basic"
 status = "proposal"
 introduces = ["basic-variables-and-input", "basic-strings", "basic-selective-redraw", "basic-saving-a-program", "basic-game-loop", "basic-keyboard-polling"]
-note = "The opening course rewritten so it sets up exactly what Jam Jar needs. A [fresh design](basic/meet-basic-fresh.md) and its [course brief](courses/meet-basic/brief.md), with twenty-one checked stages, are proposed: Hello, Spectrum; Postcard; Bust; and Keep Moving, which ends with the update loop and keyboard polling (taken over from Hoard on 2026-12-07)."
+note = "The opening course rewritten so it sets up exactly what Jam Jar needs. A [fresh design](basic/meet-basic-fresh.md) and its [course brief](courses/meet-basic/brief.md), with twenty-two checked stages, are proposed: Hello, Spectrum; Postcard; Bust; and Keep Moving, which ends with the update loop and keyboard polling (taken over from Hoard on 2026-12-07)."
 
 [[production]]
 id = "basic/characters-of-your-own"
