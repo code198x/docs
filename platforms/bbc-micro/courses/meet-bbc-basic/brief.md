@@ -125,7 +125,7 @@ A train stands on its rails, some windows lit and some dark. The learner chooses
 
 ![The finished night train: an engine and three carriages, some windows lit](prototype/train.png)
 
-![The same program without its LOCAL line: one carriage, and no error](prototype/train-without-local.png)
+![The same program without the LOCAL line in PROCcarriage: one carriage, and no error](prototype/train-without-local.png)
 
 ### 10. `lit-or-dark`: chance and choice
 
@@ -221,17 +221,17 @@ Two, both optional and both started from an empty program.
 
 The [course specification](../../../../specifications/course.md#opening-modules) asks for stages that the learner's browser checks. The website can't do that for the BBC Micro yet. The owner is open to adding it, depending on the effort.
 
-**It has been tried, and it works.** On 16 December 2026 a short script used the published `@emu198x/player` 0.56.0 package to start a Model B, put a program in memory, run it, then read the screen's text and BASIC's variables. It told the finished train from the one without `LOCAL`: both held `carriages% = 3`, and the faulty one had drawn one carriage. Starting the machine, running the program and reading the result took about four seconds under Node. A browser wasn't timed.
+**It has been tried, and it works.** On 16 December 2026 a short script used the published `@emu198x/player` 0.56.0 package to start a Model B, put a program in memory, run it, then read the screen's text and BASIC's variables. It told the finished train from the one without the `LOCAL` line in `PROCcarriage`: both held `carriages% = 3`, and the faulty one had drawn one carriage. Starting the machine, running the program and reading the result took about four seconds under Node. A browser wasn't timed.
 
 | Needed | Today | Work |
 |---|---|---|
-| Read the machine's memory | The player package has no call for it. The trial dug it out of a saved state, which isn't fit for use. | Small: one call in the browser package, then a release |
-| Turn a listing into a stored program in the page | `build198x basic` does it on the command line | Small: expose it in `@build198x/web`, then a release |
+| Read and write the machine's memory | Written, and awaiting an Emu198x release. The trial had to dig memory out of a saved state. | Nearly done |
+| Turn a listing into a stored program in the page | Written, and awaiting a Build198x release. It lints the listing too, so a space after `PROC` is caught before the program runs. | Nearly done |
 | A view of the BBC for checks: screen text, colours, variables, the last error, notes played | The checks read a Spectrum only. The trial has the first version of screen text and integer variables. | Medium |
 | A BBC stage on the page | The stage component is built around the Spectrum | Medium: a BBC beside the listing, and a place to add ROM files |
 | Tests of every stage's right and wrong answers | The Spectrum's run in CI with its ROM | Small to write, but CI can't hold the BBC ROMs, so these would run locally before each release |
 
-**The limit is the ROMs, not the checking.** We have found no permission to supply MOS 1.20 or BASIC II. A visitor must add their own files before any check can run, and they would do that once per browser. Anyone without them can read the course but not check their work.
+**The limit is the ROMs, not the checking.** We have found no permission to supply MOS 1.20 or BASIC II, and no public record of who holds their copyright now. A visitor must add their own files before any check can run, and they would do that once per browser. Anyone without them can read the course but not check their work.
 
 **Proposal: build the checks, but don't hold the course for them.** Write each stage with a clear finish that a learner can judge by eye, and test every answer in Emu198x before publishing. If the checks are ready first, the course opens with them. If not, they are added later and the stages keep their ids. Publishing before they exist is an exception to the specification and needs the owner's agreement.
 
@@ -243,7 +243,7 @@ Both were built with `build198x basic` 0.7.0 and loaded from tape on 16 December
 
 | Program | Size | What was seen |
 |---|---|---|
-| [Night train](prototype/train.bas) | 37 lines, 696 bytes | Draws as intended. Without its `LOCAL` line it draws one carriage, with no error. |
+| [Night train](prototype/train.bas) | 37 lines, 696 bytes | Draws as intended. Without the `LOCAL` line in `PROCcarriage` it draws one carriage, with no error. |
 | [Shove](prototype/shove.bas) | 92 lines, 1,857 bytes | A whole game plays to a result, and the scores match the coins. Before `*FX 15,1` was added, a key pressed early shoved the next player's coin. |
 
 MODE 1 leaves 8,702 bytes for a program and its variables, so both have plenty of room.
