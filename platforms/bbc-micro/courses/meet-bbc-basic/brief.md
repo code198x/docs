@@ -8,7 +8,7 @@
 | **Assumes** | Nothing. A learner can start here with no programming. |
 | **Models** | BBC Micro Model B, MOS 1.20, BASIC II, loading from tape. |
 | **Theme** | None across the course. Each arc is a small project: a sign, a night train and a pub game. |
-| **Checks** | The website can't check a BBC program yet. The brief proposes [publishing first without automatic checks](#checks). |
+| **Checks** | The website can't check a BBC program yet. A trial shows it's possible. The brief proposes [building the checks without holding the course for them](#checks). |
 
 ## The idea
 
@@ -69,11 +69,11 @@ The arc ends with a program that has taught the machine one new word, saved on t
 
 ### 3. `name-a-job`: a procedure
 
-- **Idea:** `DEF PROCsign` starts a job, `ENDPROC` ends it, and `PROCsign` does it. Try it at the prompt before running anything.
+- **Idea:** `DEF PROCsign` starts a job, `ENDPROC` ends it, and `PROCsign` does it. Try it at the prompt before running anything. The name joins straight on to `PROC`, with no space, because BASIC takes the very next character as its start. The space after `DEF` is only for reading.
 - **Sees early:** typing a word the machine doesn't know gives `No such FN/PROC`. Three lines later the same word works.
 - **Challenge:** turn the sign into `PROCsign`, then write a program that shows it twice.
 - **Check:** the sign appears twice, and typing `PROCsign` at the prompt shows it once more.
-- **Wrong solutions:** no `END` before the `DEF`, so the program runs on into the procedure and stops with `No PROC`; the sign's lines copied twice, with no procedure.
+- **Wrong solutions:** a space before the name. `PROC sign` gives `Bad call`, and `DEF PROC sign` is stored without complaint but then `PROCsign` gives `No such FN/PROC`. Neither mentions the space, so the stage's hint must. Also no `END` before the `DEF`, so the program runs on into the procedure and stops with `No PROC`; the sign's lines copied twice, with no procedure.
 
 ### 4. `keep-it`: save and load
 
@@ -219,17 +219,21 @@ Two, both optional and both started from an empty program.
 
 ## Checks
 
-The [course specification](../../../../specifications/course.md#opening-modules) asks for stages that the learner's browser checks. For the BBC Micro that isn't possible yet. Three things are missing:
+The [course specification](../../../../specifications/course.md#opening-modules) asks for stages that the learner's browser checks. The website can't do that for the BBC Micro yet. The owner is open to adding it, depending on the effort.
 
-| Missing | Today |
-|---|---|
-| A BBC Micro package for the website, like `@emu198x/zx-spectrum`, that runs a program, presses keys and reads the screen and variables | Emu198x has the machine, and the site's player runs it. No package exists on npm. |
-| BBC BASIC tokenising in the browser | `build198x basic` does it on the command line. The browser package doesn't. |
-| The machine's ROMs | The visitor supplies their own files. We have found no permission to supply MOS 1.20 or BASIC II. |
+**It has been tried, and it works.** On 16 December 2026 a short script used the published `@emu198x/player` 0.56.0 package to start a Model B, put a program in memory, run it, then read the screen's text and BASIC's variables. It told the finished train from the one without `LOCAL`: both held `carriages% = 3`, and the faulty one had drawn one carriage. Starting the machine, running the program and reading the result took about four seconds under Node. A browser wasn't timed.
 
-**Proposal: publish first with checks the learner makes themselves.** Every stage above has a clear finish and a check written as an outcome. The lesson shows what a finished screen looks like and says how to tell. We test each stage's answer, a different correct answer and the wrong solutions in Emu198x before publishing, as we would for an automatic check. When the missing parts exist, the same checks move into the browser and the stages keep their ids.
+| Needed | Today | Work |
+|---|---|---|
+| Read the machine's memory | The player package has no call for it. The trial dug it out of a saved state, which isn't fit for use. | Small: one call in the browser package, then a release |
+| Turn a listing into a stored program in the page | `build198x basic` does it on the command line | Small: expose it in `@build198x/web`, then a release |
+| A view of the BBC for checks: screen text, colours, variables, the last error, notes played | The checks read a Spectrum only. The trial has the first version of screen text and integer variables. | Medium |
+| A BBC stage on the page | The stage component is built around the Spectrum | Medium: a BBC beside the listing, and a place to add ROM files |
+| Tests of every stage's right and wrong answers | The Spectrum's run in CI with its ROM | Small to write, but CI can't hold the BBC ROMs, so these would run locally before each release |
 
-It is an exception to the specification, so it needs the owner's agreement. Waiting instead would hold the course behind a new package and a question about ROMs that may have no answer.
+**The limit is the ROMs, not the checking.** We have found no permission to supply MOS 1.20 or BASIC II. A visitor must add their own files before any check can run, and they would do that once per browser. Anyone without them can read the course but not check their work.
+
+**Proposal: build the checks, but don't hold the course for them.** Write each stage with a clear finish that a learner can judge by eye, and test every answer in Emu198x before publishing. If the checks are ready first, the course opens with them. If not, they are added later and the stages keep their ids. Publishing before they exist is an exception to the specification and needs the owner's agreement.
 
 The lessons must also work for someone with no ROM files. Each stage therefore shows its program, its result and, where timing matters, a recording.
 
@@ -266,6 +270,6 @@ These claims in the stages were also tried on the same machine: calling a proced
 
 ## Questions for the owner
 
-1. **Publish without automatic checks at first?** Recommended, for the reasons [above](#checks).
+1. **Checks:** build them, and publish without them if the course is ready first? Recommended, for the reasons [above](#checks).
 2. **End on a small game?** The [ladder](../../basic/ladder.md#open-questions) left this open. Recommended: Shove gives the procedures and functions something to be for.
 3. **The two projects:** are the night train and Shove the right ones?
