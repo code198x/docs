@@ -232,11 +232,13 @@ The [course specification](../../../../specifications/course.md#opening-modules)
 
 A check can also answer `INPUT`, hold keys down, and type a command at the prompt once the program has ended. Before the program runs, the page points out a space after `PROC` or `FN`.
 
-**These addresses belong to MOS 1.20 and BASIC II.** The page knows the two files by their contents and refuses any other version, rather than marking a good program wrong.
+**These addresses belong to MOS 1.20 and BASIC II.** The page knows its files by their contents and refuses any other version, rather than marking a good program wrong.
+
+**A third file draws the text.** A BBC starts in `MODE 7`, where the SAA5050 teletext chip draws the characters from shapes of its own. Without that file the program runs but its text can't be seen, so a stage asks for all three.
 
 **Tests.** Every stage's right and wrong answers run on the real ROMs. CI can't hold those, so it skips them. Run them locally before publishing a BBC lesson.
 
-**The limit is the ROMs, not the checking.** We have found no permission to supply MOS 1.20 or BASIC II, and no public record of who holds their copyright now. A visitor must add their own files before any check can run, and they would do that once per browser. Anyone without them can read the course but not check their work.
+**The limit is the ROMs, not the checking.** We have found no permission to supply MOS 1.20 or BASIC II, and no public record of who holds their copyright now. The SAA5050's characters came from Mullard, the chip's maker, so leave from Acorn's successors wouldn't cover them. A visitor must add their own files before any check can run, and they would do that once per browser. Anyone without them can read the course but not check their work.
 
 **Still write each stage with a clear finish that a learner can judge by eye.** Someone without the ROM files has no other way to tell.
 
@@ -275,6 +277,6 @@ These claims in the stages were also tried on the same machine: calling a proced
 
 ## Questions for the owner
 
-1. **Checks:** should the lessons use them as the preview shows? Recommended. The course then meets the specification for anyone with the two ROM files. Everyone else can read it but not check their work.
+1. **Checks:** should the lessons use them as the preview shows? Recommended. The course then meets the specification for anyone with the three ROM files. Everyone else can read it but not check their work.
 2. **End on a small game?** The [ladder](../../basic/ladder.md#open-questions) left this open. Recommended: Shove gives the procedures and functions something to be for.
 3. **The two projects:** are the night train and Shove the right ones?
