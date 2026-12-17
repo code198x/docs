@@ -54,6 +54,8 @@ Keep meaningful intermediate states using the sample repository’s existing `st
 
 The website’s `scripts/build-artefacts.sh` builds and stages downloads. Source Makefiles and capture manifests specify individual builds. Record tool versions and target configuration when reporting validation. Keep reproducible source in Git and publish generated outputs through the build path; remove existing tracked binaries only after verifying equivalent builds and downloads.
 
+The versions of Asm198x and Build198x that build the samples are in the website's `scripts/sample-tools/Cargo.toml`. The code samples' checks build everything with the same script and versions, so a sample that needs a newer tool waits for that file to move. Dependabot opens a pull request for each release. It merges itself if no published program changes; otherwise its comment lists the programs that do, and a person decides.
+
 `AssembleAndRun` supplies the Spectrum assembly loop with the family tools. `NesAssembleAndRun` supplies an editable ca65-dialect NES example, compiling with Asm198x's 6502 WASM build and running the resulting cartridge in the shared Emu198x player. Both read maintained source from code-samples. Cartridge downloads from the NES editor assemble its current text; errors retain the running program and identify the source line. Units that provide their own player declare `inlinePlayer: true` to omit the generic end-of-lesson launcher. Browser components complement local build instructions and downloads; they do not establish support for another language or system.
 
 ## Capture and execution
