@@ -177,44 +177,46 @@ A walker crosses a bounded field, and the program keeps going whether or not a k
 ### 18. `polling`: not waiting
 
 - **Idea:** `INKEY$` is the key held right now, or `""` if none; unlike `INPUT`, it doesn't wait.
-- **Challenge:** a counter that keeps counting on screen, and shows the key held while one is down.
-- **Check:** the counter rises over the run; while P is held the screen shows `p`, and after it's let go it doesn't.
-- **Wrong solutions:** `INPUT` in the loop (the counter stops); the key read once before the loop.
+- **Challenge:** a supplied program counts, but stops to ask a question each time round. Make it look for a key without waiting.
+- **Check:** the count rises with no key held, and goes on rising; while P is held the screen shows `p`, and after it's let go it doesn't.
+- **Wrong solutions:** `INPUT` in the loop (the counter stops); `PAUSE 0` in the loop; the key read once before the loop; the last key left on the screen.
 
 ### 19. `walker`: erase and redraw
 
 - **Idea:** the update loop: read the key, work out the new place, erase the old, draw the new, go round again.
-- **Challenge:** a walker that moves left and right with O and P.
-- **Check:** holding P moves the walker right by several cells, and no copy is left behind.
-- **Wrong solutions:** no erase (a trail); the walker moved by `INPUT` (it waits).
+- **Challenge:** a supplied walker goes right with P and leaves a copy at every step. Rub out the old one, and make O walk left.
+- **Check:** holding P moves the walker right by several cells and O brings it back, with no copy left behind either way.
+- **Wrong solutions:** no erase, or erasing too late (a trail); only P working; the keys the wrong way round; the walker moved by `INPUT` (it waits).
+- **An empty loop slows it down.** Without one, the loop takes about a frame and a half and the walker crosses the screen in under a second.
 
 ### 20. `edges`: staying on the screen
 
-- **Idea:** a position outside the screen stops the program with a report, so the walker must check its edges.
+- **Idea:** check a position before using it. At the right, `PRINT AT` column 32 stops the program. At the left, the ROM takes no notice of the minus sign, so column -1 is drawn at column 1 and the walker turns round. (This brief first said both edges stop with a report. Run on the 48K ROM, the left one doesn't.)
 - **Challenge:** keep the walker inside columns 0 to 31, whatever the player holds.
-- **Check:** holding P for longer than the screen is wide leaves the walker at column 31 with no report; the same for O and column 0.
-- **Wrong solutions:** no check (report B or 5); stopping at 30.
+- **Check:** holding P for longer than the screen is wide leaves the walker at column 31 with the program still running; the same for O and column 0.
+- **Wrong solutions:** no check at the right, or at the left; stopping at 30; checking after drawing.
+- **A key still held after the program stops is typed,** which wipes the report away at once. The lesson says so, and the check doesn't rely on the report.
 
 ### 21. `true-is-one`: a comparison is a number
 
-- **Idea:** `(x=31)` is 1 when true and 0 when false, so it can go anywhere a number can: `BRIGHT (x=31)`, or `LET x=x+(k$="p")-(k$="o")`.
-- **Challenge:** a lamp in the corner glows bright only while the walker is at either edge, in one `PRINT`.
+- **Idea:** `(x=31)` is 1 when true and 0 when false, so it can go anywhere a number can: `BRIGHT (x=31)`, or `LET n=x+(k$="p")-(k$="o")`.
+- **Challenge:** a supplied lamp is bright all the time. Make it bright only while the walker is at either edge.
 - **Check:** with the walker at an edge, the lamp's cell is bright; away from both edges, it isn't.
-- **Wrong solutions:** the lamp bright at one edge only; the lamp never turned off.
+- **Wrong solutions:** the lamp bright at one edge only; never turned off; never lit; the wrong way round.
 
 ### 22. `ready-steady`: waiting for a key properly
 
 - **Idea:** to wait for a fresh press, first wait until no key is held, then until one is. `PAUSE 0` returns at once if a key is already down, so a held key skips the wait.
-- **Challenge:** put a "press a key" screen before the walk that holds even when the player is still holding a key as it appears.
-- **Check:** with P held as the screen appears, the program is still waiting; after P is let go and pressed again, the walk starts.
-- **Wrong solutions:** `PAUSE 0`; a loop that waits only for a press.
+- **Challenge:** the walk starts with a message and goes back to it at the far side, where P is still held and the message is skipped. Make it wait.
+- **Check:** the walker crosses with P held, and the message stays while P is down and after it's let go; the next press starts the walk.
+- **Wrong solutions:** a loop that waits only for a press; `PAUSE 0`; waiting only for the key to be let go; the two waits in the wrong order.
 
 ## Capabilities
 
 | Capability | Needed by | State |
 |---|---|---|
 | Typed `INPUT` answers, screen text, attributes, border, variables, report | Stages 1–3, 5–17 | Built (course pilot step 4b). `run.reply`, added on 16 December 2026, answers for as long as a program asks, for a game whose length the dice decide. |
-| **Held keys during a check's run:** a check's `run` lists keys to hold and release at given frames, so polling programs can be driven | Stages 18–22 | Built on 8 December 2026 in the website's course runner (`run.keys`). |
+| **Held keys during a check's run:** a check's `run` lists keys to hold and release at given frames, so polling programs can be driven | Stages 18–22 | Built on 8 December 2026 in the website's course runner (`run.keys`). `run.looks`, added on 17 December 2026, reads the screen on given frames during the run, because these programs never end. The stage's page has buttons for the same keys, for phones. |
 | **The beeper heard by a check:** whether, and roughly at what pitch, the program sounded | Stage 17 | Built on 8 December 2026 in the same place (`run.listen` and `machine.sound()`, giving each note's start, length and pitch), from the browser package's audio. The owner asked for it because later courses will need it too. |
 | **Tape saving on the page's Spectrum** | Stage 4 | Built on 16 December 2026. Emu198x 0.61.0 hands back what `SAVE` wrote as a `.tap` (`savedTape()`, [emu198x#2814](https://github.com/emu198x/emu198x/pull/2814)), and a check with `run.prompt` types commands instead of running a listing. |
 
