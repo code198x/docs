@@ -4,7 +4,7 @@ Format: [Game brief](../../../../specifications/brief.md)
 
 | | |
 |---|---|
-| **Status** | Proposal. The owner approved the one-scene prototype on 16 December 2026. Everything beyond that scene is new here and hasn't been built or agreed. |
+| **Status** | Agreed, 17 December 2026, after the owner approved the one-scene prototype. The five parties and the stage outline below are the plan; nothing beyond the prototype's scene is built, and each party is settled as it's built and played. |
 | **System / track** | MSX / Z80 assembly (PasmoNext syntax) |
 | **Position** | The machine's first game. A short introduction to the machine comes before it and needs its own brief. |
 | **Assumes** | The introduction to the machine. No earlier game. |
