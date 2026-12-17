@@ -74,6 +74,7 @@ Six nights, each about two minutes long, with a new play each night. Only the fi
 - [Night Patrol](../../../sinclair-zx-spectrum/games/night-patrol/brief.md) is about not being seen. There you cross a map past guards. Here you hide only until your cue.
 - Commedia, a held idea in the game catalogue, is also about performing a play. There the performances are battles. Here the danger is being too good.
 - [The Fifth Guest](../../../msx/games/the-fifth-guest/brief.md) is about hiding inside a crowd you gather. Here the crowd is watching you.
+- [The Last Biscuit](../../../commodore-vic-20/games/the-last-biscuit/brief.md) shares an idea: there, too, eyes go to whoever is speaking. There, steering them is the whole game and being seen loses. Here the light mostly follows a script, and being seen at the right moment wins. Keep it that way in later nights.
 
 ## Why this machine
 

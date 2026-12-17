@@ -17,6 +17,9 @@ The [Spectrum curriculum map](sinclair-zx-spectrum/curriculum.md) shows every Sp
 | NES | [Dash](nintendo-entertainment-system/games/dash/brief.md) | Rebuild agreed 1 December 2026 as a scrolling cross-country race on NROM; [plan](../plans/2026-12-01-dash-rebuild.md) and [art board](nintendo-entertainment-system/games/dash/art-board/README.md); the current 17 lessons stay published until it lands |
 | Master System | [Full House](sega-master-system/games/full-house/brief.md) | Agreed 17 December 2026 as the machine's first game: a real ghost plays the ghost in a play. One scene built; no lessons |
 | MSX | [The Fifth Guest](msx/games/the-fifth-guest/brief.md) | Agreed 17 December 2026 as the machine's first game: steal from a hotel's parties by hiding in crowds. One scene built; no lessons |
+| VIC-20 | [The Last Biscuit](commodore-vic-20/games/the-last-biscuit/brief.md) (working title) | Proposal, 17 December 2026: take the last biscuit while the talk keeps everybody's eyes elsewhere. One table built; no lessons |
+| Amstrad CPC | [Naptime](amstrad-cpc/games/naptime/brief.md) | Proposal, 17 December 2026: babysit a toddler forty metres tall. One street built and approved; no lessons |
+| Atari ST | [Wet Cement](atari-st/games/wet-cement/brief.md) | Proposal, 17 December 2026: guard and mend a square of cement until it sets. One job built; no lessons |
 
 | ZX Spectrum | [Tail Chase](sinclair-zx-spectrum/games/tail-chase/brief.md) | Native prototype accepted; [execution record](sinclair-zx-spectrum/games/tail-chase/prototype.md); [twelve checkpoints and ten published lessons](sinclair-zx-spectrum/games/tail-chase/lessons.md) |
 
