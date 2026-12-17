@@ -101,6 +101,12 @@ Dates must have evidence. Omit or use the schema's nullable field when unknown; 
 
 `released` is the year of the earliest documented public availability: the first time the public could buy, download or watch the work. A later official date, a regional launch or a publisher's announcement belongs in the prose. *Diablo* was on sale on the American West Coast on 31 December 1996, and Blizzard's official date was 3 January 1997, so its entry says `released: 1996` and its prose gives both. When the evidence allows more than one year for any dated field, as an age reported in a single interview does for a birth year, leave the field unstated and give the range in the prose. Additional structured fields, including publishers and hardware relationships, must match the actual schema and distinguish an entity from its parent organisation.
 
+### What other tools read
+
+Each reviewed entry's page also describes itself in schema.org terms: what it is about, its dates and the sources it cites. `src/lib/vault-structured-data.ts` in the website builds this from the frontmatter, so writers have nothing extra to fill in.
+
+A date is included only when `sources` names a source under that date's own field. `released: 1984` with evidence only under `context` leaves the year out. Notes and page numbers are never included.
+
 ## Writing and evidence
 
 Start with what the subject is and why it matters here. Let the structure follow the material: short entries need not repeat a long template, and a complex subject may need several focused sections. Use useful images and sound where rights, provenance and technical quality allow. Captions explain what the reader can learn from them.
