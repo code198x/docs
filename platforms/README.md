@@ -16,6 +16,7 @@ The [Spectrum curriculum map](sinclair-zx-spectrum/curriculum.md) shows every Sp
 | ZX Spectrum | [Touchdown](sinclair-zx-spectrum/games/touchdown/brief.md) | Moving lander and landscape scope agreed; [six-stage prototype](sinclair-zx-spectrum/games/touchdown/prototype.md) played; [eleven-lesson brief](sinclair-zx-spectrum/games/touchdown/lesson-brief.md) proposed for review |
 | NES | [Dash](nintendo-entertainment-system/games/dash/brief.md) | Rebuild agreed 1 December 2026 as a scrolling cross-country race on NROM; [plan](../plans/2026-12-01-dash-rebuild.md) and [art board](nintendo-entertainment-system/games/dash/art-board/README.md); the current 17 lessons stay published until it lands |
 | Master System | [Full House](sega-master-system/games/full-house/brief.md) | Agreed 16 December 2026 as the machine's first game: a ghost keeps a terrible play going. One scene built; no lessons |
+| MSX | [The Fifth Guest](msx/games/the-fifth-guest/brief.md) | Agreed 17 December 2026 as the machine's first game: steal from a hotel's parties by hiding in crowds. One scene built; no lessons |
 
 | ZX Spectrum | [Tail Chase](sinclair-zx-spectrum/games/tail-chase/brief.md) | Native prototype accepted; [execution record](sinclair-zx-spectrum/games/tail-chase/prototype.md); [twelve checkpoints and ten published lessons](sinclair-zx-spectrum/games/tail-chase/lessons.md) |
 
@@ -45,7 +46,6 @@ These are proposals for owner review. None of them changes a lineup, commissions
 | Commodore 64 | [Meet the Machine briefing](commodore-64/machine/proposal.md) | Shared `machine` track, modelled on the Spectrum's |
 | Commodore Amiga | [Copperplate](commodore-amiga/games/copperplate/brief.md) | 40K intro demo to replace the How the Copper Works interval |
 | NES | [Family BASIC feasibility](nintendo-entertainment-system/basic/family-basic-feasibility.md) | Support-surface questions only; not a lineup proposal |
-| MSX | [The Fifth Guest](msx/games/the-fifth-guest/brief.md) | The machine's first game: steal from a hotel's parties by hiding in crowds. The one-scene prototype is approved; the other four parties are proposed |
 | BBC Micro | [BBC BASIC ladder](bbc-micro/basic/ladder.md) | New-system track sequence; the first three steps are agreed, the rest is proposed. The [Meet BBC BASIC brief](bbc-micro/courses/meet-bbc-basic/brief.md) is agreed, and its first four stages are drafted. [Support surface](bbc-micro/support-surface.md) records what works today |
 | Atari 2600 | [Assembly course proposal](atari-2600/assembly/course-proposal.md) | Introductory module and eight games agreed in principle. Checkpoint designs and target configurations for review |
 
