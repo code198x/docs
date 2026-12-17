@@ -56,7 +56,7 @@ The prototype's scene can be won in about 22 seconds, so it needs more to do. **
 - **Losing yourself may annoy rather than amuse.** It's the joke and the danger. If playtesters give up, your shadow or a wobbling glass can mark the spot.
 - **Carrying one thing at a time may feel like repetition.** The host must change between trips. If he doesn't change enough, cut to one prize and one extra.
 - **Some emulators can show every sprite.** With that setting on, you never vanish. The page should say so.
-- **It's one of three new games about not being seen,** with Full House and The Last Biscuit. See below.
+- **It's one of three new games about not being seen,** with Full House and Oh, Do Have It. See below.
 
 ### Nearest games
 
@@ -72,7 +72,7 @@ No game called The Fifth Guest turned up, and none that uses the sprite limit as
 
 **Inside Code198x:**
 - [Full House](../../../sega-master-system/games/full-house/brief.md): you hide behind scenery between cues, then step into the light on purpose. Here the hiding place is people, it moves, and it hides you from yourself.
-- The Last Biscuit, a prototype for the VIC-20: you stay put and steer people's eyes by talking. Here you move through a building and steer their feet.
+- [Oh, Do Have It](../../../commodore-vic-20/games/oh-do-have-it/brief.md), for the VIC-20: you stay put and steer people's eyes by talking. Here you move through a building and steer their feet.
 - [Night Patrol](../../../sinclair-zx-spectrum/games/night-patrol/brief.md): you cross a map past guards and avoid everyone. Here you need company.
 
 ## Why this machine

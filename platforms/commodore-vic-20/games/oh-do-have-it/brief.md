@@ -1,16 +1,16 @@
-# The Last Biscuit (working title) — Brief
+# Oh, Do Have It — Brief
 
 Format: [Game brief](../../../../specifications/brief.md)
 
 | | |
 |---|---|
-| **Status** | Proposal, 17 December 2026. The owner played the one-table prototype and it stays for now. The five tables, the new name and the stage outline below need agreement. |
+| **Status** | Agreed for now, 17 December 2026, after the owner played the one-table prototype. The five tables and the stage outline below are the plan. Any of it may change or be dropped once it's been played. |
 | **System / track** | VIC-20 / 6502 assembly (ACME syntax) |
 | **Position** | The machine's first game. A short introduction to the machine comes before it and needs its own brief. |
 | **Assumes** | The introduction to the machine. No earlier game. |
 | **Target** | Unexpanded VIC-20, 50 Hz or 60 Hz; one joystick; a cartridge |
-| **Implementation state** | [One-table prototype](https://github.com/code198x/code-samples/tree/main/commodore-vic-20/assembly/the-last-biscuit/prototype) in code-samples. No lessons. |
-| **Name** | *The Last Biscuit* is already a [2025 game](https://hytreofeth.itch.io/the-last-biscuit). Proposed: ***Oh, Do Have It***, the line that ends the game. A web search found no game called that. |
+| **Implementation state** | [One-table prototype](https://github.com/code198x/code-samples/tree/main/commodore-vic-20/assembly/oh-do-have-it/prototype) in code-samples. No lessons. |
+| **Name** | The line that ends the game. It was first called *The Last Biscuit*, which is already a [2025 game](https://hytreofeth.itch.io/the-last-biscuit). One web search found no game called *Oh, Do Have It*. |
 
 ## Experience and scope
 
@@ -66,7 +66,7 @@ The prototype has one table, and later teas only give you less warning. That isn
 |---|---|---|
 | [Popcorn Thief](https://idawn.itch.io/popcorn-thief) | **The closest.** Your hand creeps towards food, and you stop when somebody turns round. | There one rival watches. Here you have three, and you move their eyes by talking to them. |
 | [Grandma Saw That](https://lagged.com/en/g/grandma-saw-that) | Tricks at the table while Grandma looks away | There you have thirty seconds to empty your plate. |
-| [The Last Biscuit](https://hytreofeth.itch.io/the-last-biscuit) (2025) | The name, and one biscuit | There you slap other people's hands away. |
+| [The Last Biscuit](https://hytreofeth.itch.io/the-last-biscuit) (2025) | This game's first name, and one biscuit | There you slap other people's hands away. |
 | [Tea with Manners](https://goblincookies.itch.io/tea-with-manners) | Being polite while wanting the sweets | There you draw cards, and the host judges you at the end. |
 
 It honours the playground game of creeping up while somebody's back is turned.
@@ -167,7 +167,7 @@ The averages are the same at 50 Hz and 60 Hz, though the 60 Hz version runs abou
 
 **What would change this design:** if eyebrows are missed, make the whole head move. If table 2 feels the same as table 1, cut the game to three tables.
 
-**Still to do:** agree a name, run it on a real VIC-20, and build table 2 before anything else.
+**Still to do:** run it on a real VIC-20, and build table 2 before anything else.
 
 ## Make it yours
 

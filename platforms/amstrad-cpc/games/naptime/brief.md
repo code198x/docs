@@ -4,7 +4,7 @@ Format: [Game brief](../../../../specifications/brief.md)
 
 | | |
 |---|---|
-| **Status** | Proposal, 17 December 2026. The owner approved the one-street prototype. The week of jobs and the stage outline below are new and need agreement. |
+| **Status** | Agreed for now, 17 December 2026, after the owner approved the one-street prototype. The week of jobs and the stage outline below are the plan. Any of it may change or be dropped once it's been played. |
 | **System / track** | Amstrad CPC / Z80 assembly (PasmoNext syntax) |
 | **Position** | The machine's first game. A short introduction to the machine comes before it and needs its own brief. |
 | **Assumes** | The introduction to the machine. No earlier game. |
