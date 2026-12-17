@@ -52,7 +52,7 @@ note = "What the Spectrum is and why it shaped everything written for it. Every 
 [[track]]
 id = "basic"
 name = "Sinclair BASIC"
-note = "Meet BASIC and fifteen published games. On 4 December 2026 the owner replaced the lineup with a track designed from nothing, under the [lineup plan](../../plans/2026-12-04-spectrum-lineup-replacement.md). The published games stay until the games that replace them ship, then retire with redirects. Hoard is the first new game, and Meet BASIC is rewritten to lead into it."
+note = "Meet BASIC and fifteen published games. On 4 December 2026 the owner replaced the lineup with a track designed from nothing, under the [lineup plan](../../plans/2026-12-04-spectrum-lineup-replacement.md). The published games stay until the games that replace them ship, then retire with redirects. Jam Jar is the first new game, and the Meet BASIC course published on 17 December 2026 leads into it."
 
 [[track]]
 id = "assembly"
@@ -1032,10 +1032,13 @@ note = "Five units, linked from the Spectrum system page and both track pages."
 [[production]]
 id = "basic/meet-basic"
 name = "Meet BASIC"
-kind = "teaching"
+kind = "course"
 track = "basic"
 status = "published"
-introduces = ["basic-variables-and-input", "basic-saving-a-program"]
+proposal = "courses/meet-basic/brief.md"
+models = ["48k"]
+introduces = ["basic-variables-and-input", "basic-strings", "basic-selective-redraw", "basic-saving-a-program", "basic-game-loop", "basic-keyboard-polling"]
+note = "The opening course: twenty-two checked stages in four arcs, Hello, Spectrum; Postcard; Bust; and Keep Moving, which ends with the update loop and keyboard polling. It replaced the fifteen original lessons on 17 December 2026. It sets up what Jam Jar needs; until Jam Jar has lessons, it leads to Bright Spark."
 
 [[production]]
 id = "basic/bright-spark"
@@ -1212,15 +1215,6 @@ track = "basic"
 status = "published"
 
 [[production]]
-id = "basic/meet-basic-rewritten"
-name = "Meet BASIC, rewritten"
-kind = "teaching"
-track = "basic"
-status = "proposal"
-introduces = ["basic-variables-and-input", "basic-strings", "basic-selective-redraw", "basic-saving-a-program", "basic-game-loop", "basic-keyboard-polling"]
-note = "The opening course rewritten so it sets up exactly what Jam Jar needs. A [fresh design](basic/meet-basic-fresh.md) and its [course brief](courses/meet-basic/brief.md), with twenty-two checked stages, are proposed: Hello, Spectrum; Postcard; Bust; and Keep Moving, which ends with the update loop and keyboard polling (taken over from Hoard on 2026-12-07)."
-
-[[production]]
 id = "basic/characters-of-your-own"
 name = "Characters of Your Own"
 kind = "course"
@@ -1245,7 +1239,7 @@ kind = "game"
 track = "basic"
 status = "agreed"
 introduces = ["basic-score-and-retry", "basic-object-arrays", "basic-serving-in-turn"]
-after = [{ production = "basic/meet-basic-rewritten", thread = "Where the data lives", why = "build on the loop, keyboard polling and variables Meet BASIC ends with" }]
+after = [{ production = "basic/meet-basic", thread = "Where the data lives", why = "build on the loop, keyboard polling and variables Meet BASIC ends with" }]
 note = "The first BASIC game since 7 December 2026, replacing Hoard after both were prototyped and played (lineup plan decision 5). A jam jar of firefly light, filled before dark so a little sister scared of the dark can sleep. [Brief](games/jam-jar/brief.md) agreed 2026-12-08 after two stress passes; [prototype](games/jam-jar/prototype.md) 3d accepted."
 
 [[production]]

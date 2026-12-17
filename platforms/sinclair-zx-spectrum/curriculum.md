@@ -36,7 +36,7 @@ Characters, pixels, sprites, masks, colour limits, scrolling, layers, projection
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
 | Attribute colour | Machine briefing |  | Meet the Machine |
-| BASIC selective redraw | Sinclair BASIC |  | Meet BASIC, rewritten |
+| BASIC selective redraw | Sinclair BASIC |  | Meet BASIC |
 | BASIC custom characters | Sinclair BASIC | BASIC selective redraw | Characters of Your Own |
 | BASIC tiles and overlay | Sinclair BASIC | BASIC custom characters | Lamplighter |
 | BASIC pixel coordinates | Sinclair BASIC | BASIC selective redraw | Snow Day |
@@ -111,7 +111,7 @@ Variables, arrays, records, pools, memory layout, encoding, compression and pagi
 |---|---|---|---|
 | Z80 overview | Machine briefing |  | Meet the Machine |
 | Memory map | Machine briefing |  | Meet the Machine |
-| BASIC variables and input | Sinclair BASIC |  | Meet BASIC, Meet BASIC, rewritten |
+| BASIC variables and input | Sinclair BASIC |  | Meet BASIC |
 | BASIC object arrays | Sinclair BASIC | BASIC game loop | Jam Jar |
 | BASIC circular storage | Sinclair BASIC |  | The Exchange |
 | Z80 registers memory | Z80 assembly, Spectrum Next: Z80N assembly |  | Meet Assembly, Meet Assembly, rewritten, Meet the Next |
@@ -133,7 +133,7 @@ Game loops, turns, update order, game rules, scoring, economies and fairness.
 
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
-| BASIC game loop | Sinclair BASIC | BASIC variables and input | Meet BASIC, rewritten |
+| BASIC game loop | Sinclair BASIC | BASIC variables and input | Meet BASIC |
 | BASIC score and retry | Sinclair BASIC | BASIC game loop | Jam Jar |
 | BASIC ordered rules | Sinclair BASIC | BASIC game loop | Two Moons |
 | BASIC update order | Sinclair BASIC | BASIC ordered rules | Wire |
@@ -149,7 +149,7 @@ Reading the player: keyboards, joysticks, paddles, light guns, analogue sticks, 
 
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
-| BASIC keyboard polling | Sinclair BASIC | BASIC game loop | Meet BASIC, rewritten |
+| BASIC keyboard polling | Sinclair BASIC | BASIC game loop | Meet BASIC |
 | BASIC buffered input | Sinclair BASIC | BASIC keyboard polling | Reading the Keyboard |
 | Keyboard input | Z80 assembly | Z80 registers memory | Meet Assembly, Meet Assembly, rewritten |
 | Joystick interfaces | Z80 assembly | Keyboard input | Outer Hull |
@@ -176,7 +176,7 @@ Strings, printing and wrapping text, parsing commands, dictionaries, dialogue, t
 
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
-| BASIC strings | Sinclair BASIC | BASIC variables and input | Meet BASIC, rewritten |
+| BASIC strings | Sinclair BASIC | BASIC variables and input | Meet BASIC |
 | BASIC string slicing | Sinclair BASIC | BASIC strings | Stop Press |
 | Printing text | Z80 assembly | Screen bytes | Survey |
 | Two word parser (needs source) | Z80 assembly | Keyboard input | *open slot* |
@@ -278,7 +278,7 @@ Tape, disks, loaders, peripherals, networks and sharing work between machines.
 | Technique | Track | Builds on | Taught in |
 |---|---|---|---|
 | Spectrum history | Machine briefing |  | Meet the Machine |
-| BASIC saving a program | Sinclair BASIC |  | Meet BASIC, Meet BASIC, rewritten |
+| BASIC saving a program | Sinclair BASIC |  | Meet BASIC |
 | BASIC saving data to tape | Sinclair BASIC | BASIC saving a program | Keeping Data |
 | SD storage esxDOS | Sinclair BASIC | BASIC saving a program | Graph Paper |
 | Loading screen | Z80 assembly | Screen bytes | Meteor Storm |
@@ -310,13 +310,12 @@ Notes:
 
 ### Sinclair BASIC
 
-Meet BASIC and fifteen published games. On 4 December 2026 the owner replaced the lineup with a track designed from nothing, under the [lineup plan](../../plans/2026-12-04-spectrum-lineup-replacement.md). The published games stay until the games that replace them ship, then retire with redirects. Hoard is the first new game, and Meet BASIC is rewritten to lead into it.
+Meet BASIC and fifteen published games. On 4 December 2026 the owner replaced the lineup with a track designed from nothing, under the [lineup plan](../../plans/2026-12-04-spectrum-lineup-replacement.md). The published games stay until the games that replace them ship, then retire with redirects. Jam Jar is the first new game, and the Meet BASIC course published on 17 December 2026 leads into it.
 
 ```mermaid
 flowchart TD
-  basic_meet_basic["Meet BASIC"]
+  basic_meet_basic[["Meet BASIC"]]
   basic_basic_reference["Sinclair BASIC reference lessons"]
-  basic_meet_basic_rewritten["Meet BASIC, rewritten"]
   basic_characters_of_your_own[["Characters of Your Own"]]
   basic_sound_effects[["Sound Effects"]]
   basic_jam_jar["Jam Jar"]
@@ -336,23 +335,23 @@ flowchart TD
   basic_changes["Changes"]
   basic_ten_lines["Ten Lines"]
   basic_the_exchange["The Exchange"]
-  basic_meet_basic_rewritten -.-> basic_characters_of_your_own
-  basic_meet_basic_rewritten --> basic_jam_jar
+  basic_meet_basic -.-> basic_characters_of_your_own
+  basic_meet_basic --> basic_jam_jar
   basic_meet_basic -.-> basic_keeping_data
-  basic_meet_basic_rewritten -.-> basic_two_moons
+  basic_meet_basic -.-> basic_two_moons
   basic_keeping_data -.-> basic_two_moons
-  basic_meet_basic_rewritten -.-> basic_reading_the_keyboard
+  basic_meet_basic -.-> basic_reading_the_keyboard
   basic_reading_the_keyboard --> basic_wire
   basic_two_moons -.-> basic_wire
   basic_jam_jar --> basic_graph_paper
   basic_characters_of_your_own -.-> basic_graph_paper
-  basic_meet_basic_rewritten -.-> basic_snow_day
+  basic_meet_basic -.-> basic_snow_day
   basic_meet_basic -.-> basic_gully
   basic_wire -.-> basic_gully
-  basic_meet_basic_rewritten -.-> basic_stop_press
+  basic_meet_basic -.-> basic_stop_press
   basic_characters_of_your_own -.-> basic_lamplighter
   basic_sound_effects -.-> basic_fete
-  basic_meet_basic_rewritten -.-> basic_fete
+  basic_meet_basic -.-> basic_fete
   basic_keeping_data -.-> basic_tafl
   basic_keeping_data -.-> basic_tea_race
   basic_keeping_data -.-> basic_great_fire
@@ -361,22 +360,21 @@ flowchart TD
 
 | Production | Kind | Status | Branches | Follows | Introduces |
 |---|---|---|---|---|---|
-| Meet BASIC | teaching | Published | Where the data lives, Beyond the machine |  | BASIC variables and input, BASIC saving a program |
+| Meet BASIC | course | Published | Where the data lives, Words and text, Drawing the screen, Beyond the machine, Rules and their order, Input |  | BASIC variables and input, BASIC strings, BASIC selective redraw, BASIC saving a program, BASIC game loop, BASIC keyboard polling |
 | Sinclair BASIC reference lessons | reference | Published |  |  |  |
-| Meet BASIC, rewritten | teaching | Proposal | Where the data lives, Words and text, Drawing the screen, Beyond the machine, Rules and their order, Input |  | BASIC variables and input, BASIC strings, BASIC selective redraw, BASIC saving a program, BASIC game loop, BASIC keyboard polling |
-| Characters of Your Own | course | Proposal | Drawing the screen | Meet BASIC, rewritten (derived) | BASIC custom characters, BASIC drawn titles |
+| Characters of Your Own | course | Proposal | Drawing the screen | Meet BASIC (derived) | BASIC custom characters, BASIC drawn titles |
 | Sound Effects | course | Proposal | Sound |  | BASIC beep |
-| Jam Jar | game | Agreed | Rules and their order, Where the data lives, Time and coordination | Meet BASIC, rewritten | BASIC score and retry, BASIC object arrays, BASIC serving in turn |
+| Jam Jar | game | Agreed | Rules and their order, Where the data lives, Time and coordination | Meet BASIC | BASIC score and retry, BASIC object arrays, BASIC serving in turn |
 | Keeping Data | course | Proposal | Reading a world, Beyond the machine | Meet BASIC (derived) | BASIC terrain array, BASIC two dimensional board, BASIC saving data to tape |
-| Two Moons | game | Proposal | Time and coordination, Rules and their order, Reading a world | Meet BASIC, rewritten (derived), Keeping Data (derived) | BASIC clocked movement, BASIC ordered rules, BASIC safe grid changes, BASIC independent countdowns, BASIC map collision |
-| Reading the Keyboard | course | Proposal | Input | Meet BASIC, rewritten (derived) | BASIC buffered input |
+| Two Moons | game | Proposal | Time and coordination, Rules and their order, Reading a world | Meet BASIC (derived), Keeping Data (derived) | BASIC clocked movement, BASIC ordered rules, BASIC safe grid changes, BASIC independent countdowns, BASIC map collision |
+| Reading the Keyboard | course | Proposal | Input | Meet BASIC (derived) | BASIC buffered input |
 | Wire | game | Proposal | Reading a world, Rules and their order | Reading the Keyboard, Two Moons (derived) | BASIC grid occupancy, BASIC update order |
 | Graph Paper | tool | Proposal | Interfaces, Beyond the machine | Jam Jar, Characters of Your Own (derived) | BASIC editable input, BASIC on machine editor, SD storage esxDOS |
-| Snow Day | game | Proposal | Drawing the screen, Moving in real time | Meet BASIC, rewritten (derived) | BASIC pixel coordinates, BASIC velocity and gravity, BASIC heading and velocity, BASIC rectangle contact |
+| Snow Day | game | Proposal | Drawing the screen, Moving in real time | Meet BASIC (derived) | BASIC pixel coordinates, BASIC velocity and gravity, BASIC heading and velocity, BASIC rectangle contact |
 | Gully | game | Proposal | Interfaces, Rules and their order | Meet BASIC (derived), Wire (derived) | BASIC number editing, BASIC resource budgets |
-| Stop Press | game | Proposal | Words and text | Meet BASIC, rewritten (derived) | BASIC string slicing |
+| Stop Press | game | Proposal | Words and text | Meet BASIC (derived) | BASIC string slicing |
 | Lamplighter | game | Proposal | Drawing the screen, Minds | Characters of Your Own (derived) | BASIC tiles and overlay, BASIC independent patrol, BASIC sightlines |
-| Fete | game | Proposal | Sound | Sound Effects (derived), Meet BASIC, rewritten (derived) | BASIC sound in play |
+| Fete | game | Proposal | Sound | Sound Effects (derived), Meet BASIC (derived) | BASIC sound in play |
 | Tafl | game | Proposal | Minds | Keeping Data (derived) | BASIC rule based opponent |
 | Tea Race | game | Proposal | Reading a world | Keeping Data (derived) | BASIC rooms and connections |
 | Great Fire | game | Proposal | Reading a world | Keeping Data (derived) | BASIC retained clues |
@@ -386,7 +384,7 @@ flowchart TD
 
 Notes:
 
-- **Meet BASIC, rewritten**: The opening course rewritten so it sets up exactly what Jam Jar needs. A [fresh design](basic/meet-basic-fresh.md) and its [course brief](courses/meet-basic/brief.md), with twenty-two checked stages, are proposed: Hello, Spectrum; Postcard; Bust; and Keep Moving, which ends with the update loop and keyboard polling (taken over from Hoard on 2026-12-07).
+- **Meet BASIC**: The opening course: twenty-two checked stages in four arcs, Hello, Spectrum; Postcard; Bust; and Keep Moving, which ends with the update loop and keyboard polling. It replaced the fifteen original lessons on 17 December 2026. It sets up what Jam Jar needs; until Jam Jar has lessons, it leads to Bright Spark. Runs on: 48K. [Proposal](courses/meet-basic/brief.md).
 - **Characters of Your Own**: Asset course: 8×8 designs with BIN and POKE USR, figures built from several characters, and readable colour.
 - **Sound Effects**: Asset course: BEEP pitch and length, short effects that don't stall play, and knowing when to stay quiet.
 - **Jam Jar**: The first BASIC game since 7 December 2026, replacing Hoard after both were prototyped and played (lineup plan decision 5). A jam jar of firefly light, filled before dark so a little sister scared of the dark can sleep. [Brief](games/jam-jar/brief.md) agreed 2026-12-08 after two stress passes; [prototype](games/jam-jar/prototype.md) 3d accepted.

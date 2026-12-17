@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Proposal, 8 December 2026, with the owner's answers to its open questions recorded the same day (see [Decisions](#decisions)). It turns the [fresh Meet BASIC design](../../basic/meet-basic-fresh.md) into checked stages, as the [course specification](../../../../specifications/course.md#opening-modules) asks of an opening module, and is step 6 of the [lineup plan](../../../../plans/2026-12-04-spectrum-lineup-replacement.md#work-in-order). |
+| **Status** | Published on 17 December 2026, replacing the fifteen original lessons. Proposed on 8 December 2026, with the owner's answers to its open questions recorded the same day (see [Decisions](#decisions)). It turns the [fresh Meet BASIC design](../../basic/meet-basic-fresh.md) into checked stages, as the [course specification](../../../../specifications/course.md#opening-modules) asks of an opening module, and is step 6 of the [lineup plan](../../../../plans/2026-12-04-spectrum-lineup-replacement.md#work-in-order). |
 | **Kind** | The BASIC track's opening module: its first course. It keeps an opening module's own length and pace, so it has four short projects rather than four to eight stages, and each stage that ends in something the learner does ends in a check. |
 | **Feeds** | [Jam Jar](../../games/jam-jar/brief.md), agreed on 8 December 2026. Meet BASIC sets up exactly what Jam Jar assumes, and no more. |
 | **Assumes** | Nothing. A learner can start here with no programming. |
@@ -241,6 +241,13 @@ Each retired address redirects to the stage nearest its idea, in the same change
 ## Before it is published
 
 As the [course specification](../../../../specifications/course.md#before-a-course-is-published) requires: the brief agreed, every check passing its three-solution tests in CI, the capabilities it relies on released and pinned, the owner and at least one new reader through it, and Jam Jar linking to it. Opening-module checks from the agreed BASIC rewrite also apply: one documented path from opening the emulator to running, editing, saving and reopening the first program; held-key checks; screens inspected and audio heard.
+
+On 17 December 2026 the owner, satisfied with the course, decided to publish it without waiting for Jam Jar, which has no lessons yet. Two of the conditions above are therefore still owed:
+
+- **Jam Jar links to the course, and the course to Jam Jar,** when Jam Jar's lessons are published. Until then the course leads to Bright Spark, the first game that names it.
+- **A new reader works through it.** Record where they use "show me" and where a check rejects a correct answer.
+
+The original lessons' addresses redirect to the nearest stage. Ticks from those lessons are kept on the progress page but are not passes. Keeping a tape as a file, and typing on the Spectrum's keyboard, moved to the Spectrum setup guide, which the games link to.
 
 ## Decisions
 

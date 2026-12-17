@@ -81,7 +81,8 @@ On 4 December 2026 the owner agreed the [lineup plan](plans/2026-12-04-spectrum-
 
 - [ ] **Garage Door,** unproven (the owner, 9 December 2026): it keeps its place after Meteor Storm only if a prototype is played and liked. Build a rough native prototype before any more work on its brief to its [brief](platforms/sinclair-zx-spectrum/games/garage-door/brief.md), agreed for now on 4 December 2026, then a stress pass against it that attacks soft and hard shots, the fixed serves and the one-week arc first (plan step 4).
 - [ ] **Hoard,** the first BASIC game: the same, once Garage Door's prototype is under way (plan step 5).
-- [ ] **Rewrite the Meet Assembly and Meet BASIC briefs** to lead into the new first games (plan step 6).
+- [x] **Meet BASIC:** the [course](platforms/sinclair-zx-spectrum/courses/meet-basic/brief.md) that leads into Jam Jar was published on 17 December 2026 (plan step 6).
+- [ ] **Rewrite the Meet Assembly brief** to lead into the new first game (plan step 6).
 
 ## Proposal for an Atari 2600 assembly course
 

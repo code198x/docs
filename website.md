@@ -144,7 +144,7 @@ See the [implementation record](platforms/sinclair-zx-spectrum/assembly/meet-ass
 
 ## Editable BASIC browser lessons
 
-`BasicAndRun.astro` is approved for normal builds in one Meet BASIC and one Sonar lesson. The installed 0.4.0 package supplies its APIs; `SPECTRUM_WEB_PACKAGE` is only
+`BasicAndRun.astro` is approved for normal builds. It is on the BASIC first-session page, the Build page, two Sonar lessons and Locksmith. The installed 0.4.0 package supplies its APIs; `SPECTRUM_WEB_PACKAGE` is only
 needed to try further unpublished emulator changes. See
 the [trial record](platforms/sinclair-zx-spectrum/basic/browser-trial.md) for scope,
 execution evidence, keyboard behaviour, remaining limits and repeatable checks.
