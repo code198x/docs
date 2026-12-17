@@ -229,7 +229,7 @@ This charter is the current Code198x direction under the family [Principles](PRI
 
 The user selected [Dice Roller](platforms/sinclair-zx-spectrum/games/dice-roller/brief.md), the final unchanged published BASIC project, for a compact probability experiment. Its live native prototype and [five-stage teaching sequence](platforms/sinclair-zx-spectrum/games/dice-roller/lesson-brief.md) are approved. Its five lessons are published as the opening probability experiment in Maths for Games. The Spectrum program and 35 native execution groups are unchanged; production, browser, accessibility and live checks pass. Former lesson URLs redirect to the new Maths pages.
 
-The user-approved [editable BASIC browser integrations](platforms/sinclair-zx-spectrum/basic/browser-trial.md) are published in Meet BASIC and Sonar with no build flag. They use the browser API released with Meet Assembly. A whole-course BASIC retrofit remains a separate decision.
+The user-approved [editable BASIC browser integrations](platforms/sinclair-zx-spectrum/basic/browser-trial.md) are published in the BASIC first session and Sonar with no build flag. They use the browser API released with Meet Assembly. Meet BASIC is now a [course](platforms/sinclair-zx-spectrum/courses/meet-basic/brief.md) whose stages have their own checked editor. A retrofit of the BASIC games remains a separate decision.
 
 ## Meet Assembly publication
 

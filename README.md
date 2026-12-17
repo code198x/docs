@@ -62,8 +62,7 @@ verification and how to add activities after the first learner observations.
 
 The [Spectrum curriculum map](platforms/sinclair-zx-spectrum/curriculum.md) is the single view of every Spectrum track, rendered from the [Spectrum skill tree](platforms/sinclair-zx-spectrum/skill-tree.toml) on the family-wide [skill branches](specifications/skill-branches.toml). The [NES curriculum map](platforms/nintendo-entertainment-system/curriculum.md) does the same for the NES.
 
-The [Spectrum Meet BASIC specification](platforms/sinclair-zx-spectrum/basic/meet-basic.md) defines the agreed introduction through short projects and its relationship to the first substantial games.
-Its [lesson and source mapping](platforms/sinclair-zx-spectrum/basic/meet-basic-plan.md) identifies reusable material, new checkpoints, verification and route migration work.
+The [Spectrum Meet BASIC course brief](platforms/sinclair-zx-spectrum/courses/meet-basic/brief.md) defines the published opening course, its stages and its checks.
 
 The [Spectrum BASIC course review](platforms/sinclair-zx-spectrum/basic/course-review.md) records the agreed navigation groups and recommendations for the remaining games and proposals.
 

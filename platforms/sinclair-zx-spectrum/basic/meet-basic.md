@@ -1,6 +1,6 @@
 # Meet BASIC
 
-**Status: agreed module direction; all fifteen lessons published. The [lesson, source and verification record](meet-basic-plan.md) documents the completed sequence.**
+**Status: superseded on 17 December 2026 by the [Meet BASIC course](../courses/meet-basic/brief.md), which replaced the fifteen lessons this page describes. The [lesson, source and verification record](meet-basic-plan.md) documents that earlier sequence.**
 
 Meet BASIC is the guided introduction to programming in Sinclair BASIC on the ZX Spectrum. It teaches through short projects, combining the useful existing primer and early programs rather than placing both sequences one after the other. Apply the [curriculum specification](../../../specifications/curriculum.md) and [unit guidance](../../../specifications/unit.md).
 
