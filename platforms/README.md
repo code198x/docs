@@ -45,6 +45,7 @@ These are proposals for owner review. None of them changes a lineup, commissions
 | Commodore 64 | [Meet the Machine briefing](commodore-64/machine/proposal.md) | Shared `machine` track, modelled on the Spectrum's |
 | Commodore Amiga | [Copperplate](commodore-amiga/games/copperplate/brief.md) | 40K intro demo to replace the How the Copper Works interval |
 | NES | [Family BASIC feasibility](nintendo-entertainment-system/basic/family-basic-feasibility.md) | Support-surface questions only; not a lineup proposal |
+| MSX | [The Fifth Guest](msx/games/the-fifth-guest/brief.md) | The machine's first game: steal from a hotel's parties by hiding in crowds. The one-scene prototype is approved; the other four parties are proposed |
 | BBC Micro | [BBC BASIC ladder](bbc-micro/basic/ladder.md) | New-system track sequence; the first three steps are agreed, the rest is proposed. The [Meet BBC BASIC brief](bbc-micro/courses/meet-bbc-basic/brief.md) is agreed, and its first four stages are drafted. [Support surface](bbc-micro/support-surface.md) records what works today |
 | Atari 2600 | [Assembly course proposal](atari-2600/assembly/course-proposal.md) | Introductory module and eight games agreed in principle. Checkpoint designs and target configurations for review |
 
