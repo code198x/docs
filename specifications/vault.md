@@ -107,6 +107,12 @@ Each reviewed entry's page also describes itself in schema.org terms: what it is
 
 A date is included only when `sources` names a source under that date's own field. `released: 1984` with evidence only under `context` leaves the year out. Notes and page numbers are never included.
 
+### Lasting addresses
+
+Other sites cite Vault articles by address, and each reviewed article shows readers how. When an entry changes category or slug, or is merged into another, keep its old address as a redirect in the same change: add it to `src/lib/vault-moved-redirects.mjs` in the website. Never give an old address to a different subject.
+
+The "last changed" date in the citation line comes from Git. Writers don't set it.
+
 ## Writing and evidence
 
 Start with what the subject is and why it matters here. Let the structure follow the material: short entries need not repeat a long template, and a complex subject may need several focused sections. Use useful images and sound where rights, provenance and technical quality allow. Captions explain what the reader can learn from them.
