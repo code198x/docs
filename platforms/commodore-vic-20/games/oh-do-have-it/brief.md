@@ -9,7 +9,7 @@ Format: [Game brief](../../../../specifications/brief.md)
 | **Position** | The machine's first game. A short introduction to the machine comes before it and needs its own brief. |
 | **Assumes** | The introduction to the machine. No earlier game. |
 | **Target** | Unexpanded VIC-20, 50 Hz or 60 Hz; one joystick; a cartridge |
-| **Implementation state** | [One-table prototype](https://github.com/code198x/code-samples/tree/main/commodore-vic-20/assembly/oh-do-have-it/prototype) in code-samples. No lessons. |
+| **Implementation state** | [Prototype](https://github.com/code198x/code-samples/tree/main/commodore-vic-20/assembly/oh-do-have-it/prototype) of the first two tables in code-samples. Nobody but scripted players has tried the second. No lessons. |
 | **Name** | The line that ends the game. It was first called *The Last Biscuit*, which is already a [2025 game](https://hytreofeth.itch.io/the-last-biscuit). One web search found no game called *Oh, Do Have It*. |
 
 ## Experience and scope
@@ -29,19 +29,24 @@ You've come to tea. One biscuit is left, everybody wants it, and nobody may be s
 
 ### The whole game
 
-The prototype has one table, and later teas only give you less warning. That isn't enough. **Each table needs a guest who breaks something you've learned to rely on:**
+Less warning at each new tea isn't enough. **Each table needs a guest who breaks something you've learned to rely on:**
 
 | Table | Who's there | What stops working |
 |---|---|---|
-| 1. Gran's | Gran tells long stories, your aunt is brief, and the vicar wants the biscuit too. The prototype's table. | Nothing. This is where you learn. |
-| 2. Next door | A couple who finish each other's sentences | Asking one sets the other talking, so the eyes go where you didn't send them. |
+| 1. Gran's | Gran tells long stories, your aunt is brief, and the vicar wants the biscuit too. | Nothing. This is where you learn. |
+| 2. Next door | A couple who finish each other's sentences, and their very polite punk lodger | Freezing. Every interruption sends all the eyes across the biscuit. See below. |
 | 3. School | The headteacher, who asks you the questions | You can't always choose when to speak. Her eyebrow means your hand must be back already. |
 | 4. The engagement party | A dog under the tablecloth | Freezing isn't safe. A still hand smells of biscuit. |
 | 5. The palace | The Queen of somewhere very small | You don't reach at all. See below. |
 
+**Next door, you stir.** A still hand survives one interruption but not two in quick succession. So you have to change how the couple talk:
+- Ask the *other* one "Is that right?" and they get crosser. Cross people go on for longer. At the third time they have a row, and see nothing else at all.
+- Let each line land first, or you're told off. That also gives you time to read it.
+- A row upsets the lodger, who then can't look away from the biscuit until you say something kind.
+
 **The last table turns the rule round.** The Queen wants the biscuit and mustn't be seen wanting it. It's her hand creeping across the cloth, and you do nothing but talk. If she gets there, she breaks it in two and slides you half. Nobody saw.
 
-- **A pot of tea is the clock.** Today, somebody who pulls back at every eyebrow can sit there for ever. When the pot is empty, tea is over and the biscuit goes back in the tin.
+- **A pot of tea is the clock.** When it's empty, tea is over and you go home without a biscuit. It works next door. Gran's still needs one, because somebody who pulls back at every eyebrow can sit there for ever.
 - Between tables you see the tin. It holds whatever you got away with.
 - **Session:** about two minutes a table, so about ten minutes to the end. This is an estimate.
 - **Finished-game promise:** five tables, an ending, and music and sound throughout.
@@ -54,7 +59,8 @@ The prototype has one table, and later teas only give you less warning. That isn
 
 ### Risks
 
-- **It may be too slight.** It's the strangest and smallest of the new games, and the owner kept it only for now. Table 2 is the test: if it feels like table 1 with new hats, stop there, and make a short game with two tables and the Queen.
+- **It may be too slight.** It's the strangest and smallest of the new games, and the owner kept it only for now. Table 2 is the test, and it's built. What wins at Gran's never wins there, so the rules are different. Whether it *feels* different needs a person. If it feels like table 1 with new hats, stop there, and make a short game with two tables and the Queen.
+- **A solved table.** Once you know how to start a row, every tea next door goes much the same way. That's fine for a table you visit once, and one more reason not to repeat it.
 - **It's one joke.** The faces and the lines have to keep being funny. Every table needs questions and answers of its own.
 - **Reading faces at this size.** Nobody has yet confirmed that the eyebrows read clearly to a new player.
 
@@ -68,6 +74,8 @@ The prototype has one table, and later teas only give you less warning. That isn
 | [Grandma Saw That](https://lagged.com/en/g/grandma-saw-that) | Tricks at the table while Grandma looks away | There you have thirty seconds to empty your plate. |
 | [The Last Biscuit](https://hytreofeth.itch.io/the-last-biscuit) (2025) | This game's first name, and one biscuit | There you slap other people's hands away. |
 | [Tea with Manners](https://goblincookies.itch.io/tea-with-manners) | Being polite while wanting the sweets | There you draw cards, and the host judges you at the end. |
+
+For table 2, two more searches looked for a game where you set people arguing as cover. None does. The nearest are [The Dinner Table](https://moreelen.itch.io/the-dinner-table), where your replies change the mood among old friends, and [Intrigue](https://memphis-game-developers.itch.io/intrigue), where you pick guests' pockets at a dinner party.
 
 It honours the playground game of creeping up while somebody's back is turned.
 
@@ -101,12 +109,12 @@ Source: Commodore, *VIC-20 Programmer's Reference Guide*, 1982, on programmable 
 
 **Authoring work:** the introduction to the machine; Pattern Library entries for animating with redrawn characters and for a conversation table.
 
-**Would it be worth making if no later game existed?** Only if table 2 works. That's why it comes first.
+**Would it be worth making if no later game existed?** Only if table 2 is fun for a person, and not only different on paper.
 
 ## Target and tools
 
 - **Runtime hardware:** an unexpanded VIC-20 and a joystick.
-- **Size:** the prototype nearly fills an 8 KB cartridge, with about 1,400 bytes left. Five tables won't fit. The machine also allows ROM at addresses 8192 to 32767, so the game needs a larger cartridge. It still starts from the part at 40960, where the machine looks for one. Aim for 16 KB.
+- **Size:** each prototype table nearly fills an 8 KB cartridge of its own. Together they would need an estimated 11 KB, because they share the code and some art. Five tables won't fit in 8 KB. The machine also allows ROM at addresses 8192 to 32767, so the game needs a larger cartridge. It still starts from the part at 40960, where the machine looks for one. Aim for 16 KB.
 - **Assembler:** Asm198x in its ACME dialect.
 - **Graphics:** the prototype converts its own art with a script. The course needs a VIC-20 character converter in Build198x.
 - **Emulator:** Emu198x. The cartridge calls nothing in Commodore's ROMs, so a few lines of our own start-up code can stand in for them and visitors need no files. The website's player doesn't include that yet.
@@ -146,7 +154,7 @@ A first outline. It changes as each table is played.
 
 ## Verification and finishing
 
-**Checked so far**, with scripted players over 36 games:
+**Checked so far at Gran's**, with scripted players over 36 games:
 
 | Player | Biscuits, on average |
 |---|---|
@@ -156,6 +164,19 @@ A first outline. It changes as each table is played.
 | Changes the subject at every eyebrow | 0 |
 | Careful, with slow reactions | 2.7 |
 | Careful, with quick reactions | 4.7 |
+
+**And next door**, over 48 games:
+
+| Player | Biscuits, on average |
+|---|---|
+| Does nothing, or grabs | 0 |
+| Plays as at Gran's | 0 |
+| Never stops asking | 0 |
+| Stirs up rows, but ignores the lodger | 0 |
+| Stirs with care, reacting in half a second | 6, the most allowed |
+| The same, reacting in 0.8 seconds | 0 |
+
+The first version of table 2 failed this test: playing as at Gran's won every time. That's why freezing stopped being safe.
 
 The averages are the same at 50 Hz and 60 Hz, though the 60 Hz version runs about a fifth faster. The finished game should run at one speed on both. It also starts with Commodore's own ROMs.
 
@@ -167,7 +188,7 @@ The averages are the same at 50 Hz and 60 Hz, though the 60 Hz version runs abou
 
 **What would change this design:** if eyebrows are missed, make the whole head move. If table 2 feels the same as table 1, cut the game to three tables.
 
-**Still to do:** run it on a real VIC-20, and build table 2 before anything else.
+**Still to do:** have a person play table 2, and run both on a real VIC-20.
 
 ## Make it yours
 
