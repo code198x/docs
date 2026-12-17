@@ -71,7 +71,7 @@ The prototype's scene can be won in about 22 seconds, so it needs more to do. **
 No game called The Fifth Guest turned up, and none that uses the sprite limit as a hiding place. *The 7th Guest* (1993) is the nearest name.
 
 **Inside Code198x:**
-- [Full House](../../../sega-master-system/games/full-house/brief.md): you hide behind scenery, from a light that follows a script. Here the hiding place is people, it moves, and it hides you from yourself.
+- [Full House](../../../sega-master-system/games/full-house/brief.md): you hide behind scenery between cues, then step into the light on purpose. Here the hiding place is people, it moves, and it hides you from yourself.
 - The Last Biscuit, a prototype for the VIC-20: you stay put and steer people's eyes by talking. Here you move through a building and steer their feet.
 - [Night Patrol](../../../sinclair-zx-spectrum/games/night-patrol/brief.md): you cross a map past guards and avoid everyone. Here you need company.
 
