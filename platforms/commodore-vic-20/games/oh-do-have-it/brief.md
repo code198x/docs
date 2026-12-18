@@ -4,7 +4,7 @@ Format: [Game brief](../../../../specifications/brief.md)
 
 | | |
 |---|---|
-| **Status** | Agreed for now, 17 December 2026, after the owner played the one-table prototype. The five tables and the stage outline below are the plan. Any of it may change or be dropped once it's been played. |
+| **Status** | Agreed for now, 17 December 2026, after the owner played the one-table prototype. Table 2 accepted on 18 December 2026. The five tables and the stage outline below are the plan. Any of it may change or be dropped once it's been played. |
 | **System / track** | VIC-20 / 6502 assembly (ACME syntax) |
 | **Position** | The machine's first game. A short introduction to the machine comes before it and needs its own brief. |
 | **Assumes** | The introduction to the machine. No earlier game. |
@@ -59,7 +59,7 @@ Less warning at each new tea isn't enough. **Each table needs a guest who breaks
 
 ### Risks
 
-- **It may be too slight.** It's the strangest and smallest of the new games, and the owner kept it only for now. Table 2 is the test, and it's built. What wins at Gran's never wins there, so the rules are different. Whether it *feels* different needs a person. If it feels like table 1 with new hats, stop there, and make a short game with two tables and the Queen.
+- **It may be too slight.** It's the strangest and smallest of the new games, and the owner kept it only for now. Table 2 was the test. What wins at Gran's never wins there, so the rules are different, and on 18 December 2026 the owner accepted it and kept the five-table plan. If later play shows it feels like table 1 with new hats, stop there, and make a short game with two tables and the Queen.
 - **A solved table.** Once you know how to start a row, every tea next door goes much the same way. That's fine for a table you visit once, and one more reason not to repeat it.
 - **It's one joke.** The faces and the lines have to keep being funny. Every table needs questions and answers of its own.
 - **Reading faces at this size.** Nobody has yet confirmed that the eyebrows read clearly to a new player.
