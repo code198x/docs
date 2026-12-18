@@ -9,7 +9,7 @@ Format: [Game brief](../../../../specifications/brief.md)
 | **Position** | The machine's first game. A short introduction to the machine comes before it and needs its own brief. |
 | **Assumes** | The introduction to the machine. No earlier game. |
 | **Target** | Any MSX, from the first models on, at 50 Hz or 60 Hz; keyboard or one joystick; a plain cartridge |
-| **Implementation state** | [One-scene prototype](https://github.com/code198x/code-samples/tree/main/msx/assembly/the-fifth-guest/prototype) in code-samples. No lessons. |
+| **Implementation state** | [Prototype](https://github.com/code198x/code-samples/tree/main/msx/assembly/the-fifth-guest/prototype) of the first party's first two trips in code-samples. No lessons. |
 
 ## Experience and scope
 
@@ -45,6 +45,16 @@ The prototype's scene can be won in about 22 seconds, so it needs more to do. **
 - **Session:** about two to three minutes a party, so ten to fifteen minutes to the end. This is an estimate, not a measurement.
 - **Finished-game promise:** five parties, an ending, a shelf that shows how well you did, and music and sound throughout.
 
+### The second trip
+
+The prototype's second trip is for the dog's present. The host suspects something:
+
+- He waits by the front door. His guests are heading upstairs, so you slip in among them.
+- He glances round twice as often.
+- He has heard about the bells. A bell brings him at once, running, and he looks about. Then he breaks up the gathering: "MOVE ALONG, PLEASE."
+
+So on the first trip a bell makes a crowd to hide in. On the second it sends the host somewhere, and the crowd it brings doesn't last. Scripted players who play as on the first trip never get out. A person still has to say whether it feels different.
+
 ### Left out
 
 - A second player. You'd both count as guests, so you'd hide each other by accident.
@@ -54,7 +64,7 @@ The prototype's scene can be won in about 22 seconds, so it needs more to do. **
 ### Risks
 
 - **Losing yourself may annoy rather than amuse.** It's the joke and the danger. If playtesters give up, your shadow or a wobbling glass can mark the spot.
-- **Carrying one thing at a time may feel like repetition.** The host must change between trips. If he doesn't change enough, cut to one prize and one extra.
+- **Carrying one thing at a time may feel like repetition.** The host must change between trips. If he doesn't change enough, cut to one prize and one extra. The second trip is built to test this: see "The second trip" below.
 - **Some emulators can show every sprite.** With that setting on, you never vanish. The page should say so.
 - **It's one of three new games about not being seen,** with Full House and Oh, Do Have It. See below.
 
@@ -110,7 +120,7 @@ Source: ASCII Corporation, *MSX2 Technical Handbook*, 1987, chapter 4, sprite mo
 ## Target and tools
 
 - **Runtime hardware:** any MSX with a cartridge slot. A joystick is optional.
-- **Size:** the prototype fills about 15 KB of a 32 KB cartridge. Whether five parties fit depends on how well each hotel's picture packs, so the second party must measure it.
+- **Size:** the prototype fills about 16 KB of a 32 KB cartridge. About 6 KB of that is the hotel's picture. Whether five parties fit depends on how well each hotel's picture packs, so the second party must measure it.
 - **Assembler:** Asm198x in its PasmoNext dialect.
 - **Graphics:** the prototype converts its own art with a script. The course needs a tile and sprite converter in Build198x.
 - **Emulator:** Emu198x, with the free C-BIOS start-up ROM, so visitors need no files. The website's player doesn't include C-BIOS yet.
@@ -118,7 +128,7 @@ Source: ASCII Corporation, *MSX2 Technical Handbook*, 1987, chapter 4, sprite mo
 ## Graphics, sound and content
 
 - **Look:** a grand hotel cut open like a doll's house, in greens, brass and cream.
-- **Budgets:** one colour for each sprite, so every guest needs a clear outline and a colour of their own. The prototype uses 39 of 64 sprite shapes. New guests replace old ones between parties.
+- **Budgets:** one colour for each sprite, so every guest needs a clear outline and a colour of their own. The prototype uses 40 of 64 sprite shapes. New guests replace old ones between parties.
 - **Words:** short and polite. "SO SORRY. PRIVATE PARTY."
 - **Sound:** bells, footsteps, a bark, and a small tune for each party. When you vanish, the tune should change, so you can hear what you can't see.
 - **Accessibility:** vanishing needs its own sound as well as its absence from the picture. The child points rather than relying on colour.
@@ -147,7 +157,7 @@ A first outline. It changes as each party is played.
 
 ## Verification and finishing
 
-**Checked so far**, with scripted players on a 50 Hz Toshiba HX-10 in Emu198x:
+**Checked so far**, with scripted players on a 50 Hz Toshiba HX-10 in Emu198x. The first trip:
 
 | Player | Out with the cake |
 |---|---|
@@ -156,7 +166,18 @@ A first outline. It changes as each party is played.
 | Rings each bell and waits for a crowd | 5 of 8 |
 | Watches the host and uses the crowd | 7 of 8 |
 
-So the crowd matters. Over 22,861 hidden frames, the rule and the display never disagreed. The prototype also starts on four other models, one of them 60 Hz.
+So the crowd matters. The second trip:
+
+| Player | Out with the present |
+|---|---|
+| Rushes | 0 of 8 |
+| Plays as on the first trip | 0 of 8 |
+| Never rings a bell | 5 of 8, slowly |
+| Rings a bell, then slips away | 8 of 8 |
+
+What worked before fails, so the trips really are different. The second is also more predictable: the player who slips away wins in much the same way every time, in about 21 seconds.
+
+The first version of the second trip failed this test. With the host standing at the door all the time, the upper floors were safe, and every careful player won every visit. Over 58,486 hidden frames on both trips, the rule and the display never disagreed. Both trips also start on five other models, one of them 60 Hz.
 
 **Each playtest asks:**
 1. Does the player work out the vanishing without being told?
@@ -166,7 +187,7 @@ So the crowd matters. Over 22,861 hidden frames, the rule and the display never 
 
 **What would change this design:** if nobody rings a bell on purpose, the crowds form too easily by themselves. If the third trip bores people, each party keeps one prize. If the reversal in the last party confuses people, end on the fourth.
 
-**Still to do:** run it on a real MSX, check the balance at 60 Hz, and build the second trip before any new party.
+**Still to do:** have a person play both trips, run it on a real MSX and check the balance at 60 Hz. Then build the third trip, before any new party.
 
 ## Make it yours
 
