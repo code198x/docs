@@ -109,7 +109,6 @@ The C and R numbers group related progression work; each checkbox is an independ
 
 The progression additions (C01–C04, C06–C09d and R2–R4e) were published with website PR #449 on 23 September 2026 at the owner's request, together with the four Game Feel controls-and-response lessons. Several had not completed the review their records call for:
 
-- [ ] **Bright Spark:** confirm muted readability of labels, asterisks and result text during play and replay (C01), and review units 02/04/06/07 in the rendered site, distinguishing audible trials from paper exercises (R1).
 - [ ] **R4e:** review the tune-sequencer pattern's contracts against the Flock 17/18, Starfield 17 and Dash 17 players ([evidence](specifications/experiments/audio-progression.md#sequencer-contract-review)).
 - [ ] **C09c:** review Dash unit 17's complete-request companion ([evidence](../code-samples/nintendo-entertainment-system/assembly/dash/unit-17/handoff/README.md)).
 - [ ] **R5 — Game Feel:** review the four controls-and-response lessons before adding more Game Feel content ([coverage map](specifications/craft-coverage.md)).
