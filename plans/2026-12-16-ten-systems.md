@@ -1,6 +1,6 @@
 # A playable game on ten systems by April 2027
 
-**Status:** the owner asked on 16 December 2026 for all six next systems to join the first four by April 2027. The targets, dates and games below are a proposal for review. The games marked "agreed" already have an agreed brief or plan; nothing else here is commissioned.
+**Adopted on 21 December 2026.** By April 2027 we aim to have one playable game and a first session on each of ten systems. We will test the prototypes before committing to the full games.
 
 ## What counts as in
 
@@ -40,20 +40,20 @@ A game for the VIC-20 or MSX must not call ROM routines that the free replacemen
 | Commodore 64 | Starfield, rebuilt | Plan agreed; the art and prototype can start |
 | BBC Micro | Fairway | Agreed as the first game; needs its brief |
 | Master System | Full House: a ghost secretly saves a terrible play | Approved by the owner on 16 December 2026, with one scene built; brief agreed |
-| MSX | The Fifth Guest: hide in crowds you make yourself | Approved by the owner on 16 December 2026, with one scene built; needs its brief |
+| MSX | The Fifth Guest | [Brief agreed](../platforms/msx/games/the-fifth-guest/brief.md). Both trips through the first party are playable. The second still needs a human playtest and a 60 Hz balance check. |
 | VIC-20 | The Last Biscuit: take it without being seen to want it | Chosen by the owner on 16 December 2026; needs its brief |
-| Amstrad CPC | Naptime: babysit a toddler forty metres tall | Chosen by the owner on 16 December 2026; needs its brief |
+| Amstrad CPC | Naptime | One-street prototype approved and [brief agreed](../platforms/amstrad-cpc/games/naptime/brief.md) on 17 December. |
 | Atari ST | Topple: a domino record attempt, with a cat | Chosen by the owner on 16 December 2026; needs its brief |
 
-Flock's and Starfield's lessons wait for earlier games in their tracks. This plan proposes finishing the two games first and teaching them later.
+Flock's and Starfield's lessons wait for earlier games in their tracks. We will finish the two games first and teach them later.
 
-The five newly chosen games were each picked from three concepts. The owner has since approved Full House and The Fifth Guest with one scene of each built. The other three still have to prove themselves as prototypes. All start small: one screen or one idea, finished properly.
+Full House, The Fifth Guest and Naptime have playable prototypes. The Last Biscuit and Topple still need to prove their ideas on screen.
 
 ## Order of work
 
-1. **By 31 January: ten playable prototypes.** The owner plays each one. A game that isn't fun by then is replaced by a smaller one, not repaired for months.
-2. **By 28 February: ten finished games** on the site, with screenshots and downloads.
-3. **March: first sessions, fixes and testing with people who haven't seen the site.**
+1. **By 31 January, ten playable prototypes.** Play each one and replace any that fall flat with a smaller game.
+2. **By 28 February, ten finished games** on the site, with screenshots and downloads.
+3. **In March**, finish the first sessions, fix problems and test with people who have never used the site.
 
 Tools come just ahead of the game that needs them: Master System tiles first, then the MSX and VIC-20 in the player, then CPC tapes or disks, then the ST.
 
@@ -61,7 +61,7 @@ Tools come just ahead of the game that needs them: Master System tiles first, th
 
 Drop systems in this order: Atari ST, VIC-20, Amstrad CPC, MSX, Master System. The first four and the BBC Micro are kept. A dropped system keeps whatever tools were built and comes back after April.
 
-The limit is the owner's time to play and judge ten games, not the building, so no more than two or three should wait for a playtest at once.
+Keep the playtest queue to two or three games so each gets time for a fair trial.
 
 ## What waits
 
