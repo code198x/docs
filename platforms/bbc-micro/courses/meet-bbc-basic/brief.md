@@ -58,7 +58,7 @@ The arc ends with a program that has taught the machine one new word, saved on t
 - **Idea:** type a command, press RETURN, and it happens at once. `MODE 1` clears the screen and allows four colours; `COLOUR 1` changes the next text to red.
 - **Challenge:** at the prompt, print your name in red on a yellow screen.
 - **Check:** MODE 1, with red text on a yellow background that fills the screen.
-- **On the page:** there is no listing. The learner writes the lines to type, and the page types them at the prompt one at a time, where they can watch. The check does the same on a machine of its own.
+- **On the page:** there is no listing. The learner types straight into the BBC, and "Check" judges that machine as it stands. A mistake gets the BBC's own answer and can be put right: only the outcome counts.
 - **Wrong solutions:** `COLOUR 130` without `CLS`, so only new text is on yellow; text and background the same colour; `MODE 1` last, which undoes the colours; `COLOR`; a name with no quotation marks.
 
 ### 2. `stored-lines`: a program
@@ -81,9 +81,11 @@ The arc ends with a program that has taught the machine one new word, saved on t
 - **Idea:** `SAVE "SIGN"` records the program on tape. `CHAIN "SIGN"` loads and runs it. A tape name can't have a space in it.
 - **Challenge:** save the sign, switch the machine off and on, and bring it back.
 - **Check:** the program in memory after loading is the one that was saved.
-- **On the page:** the learner writes the lines to type, as in stage 1. The page presses RETURN when the machine says `RECORD then RETURN`. Once the program is saved, it switches the machine off and on with the tape wound back, then types the rest. The save and the load are real, and the whole thing takes about 30 seconds to watch. The check's own machine takes a few.
-- **The tape in view:** under the screen, the page shows what is in the memory, what is on the tape and what the recorder is doing, with an arrow for the way the program is being copied. The owner found the stage hard without it. Afterwards the learner can wind the tape back, or switch the machine off and on, and type for themselves.
-- **Wrong solutions:** saved and never loaded; loaded and never saved; a different name; `RUN` instead of loading; a name with no quotation marks.
+- **On the page:** the learner types into the BBC, as in stage 1, and works a cassette recorder under the screen: Record, Play, Wind back, and a switch for the BBC itself. The save and the load are real, and take about ten seconds each.
+- **The tape in view:** the page shows what is in the memory, what is on the tape and what the recorder is doing, with an arrow for the way the program is being copied. The recorder is as strict as a real one. Nothing is saved unless Record is down, and nothing is found unless the tape is wound back and playing. The page says which of those is wrong.
+- **One simplification:** each save replaces what was on the tape, even if it wasn't wound back first.
+- **Wrong solutions:** never saved; saved and never loaded; not switched off in between, or switched off too soon; Record not pressed; the tape not wound back, or not playing; a different name; `RUN` instead of loading; a name with no quotation marks.
+- **Why it changed:** the owner found the first version hard to follow, because the page typed the lines and worked the tape itself. They also wanted to type into the BBC, which that version didn't check.
 - **A space in the name** isn't an error. `SAVE "WET SIGN"` saves as `WET`, and `CHAIN "WET SIGN"` finds it.
 
 ## Arc 2: Night train (`night-train`)
@@ -239,7 +241,7 @@ The [course specification](../../../../specifications/course.md#opening-modules)
 | Whether the program has stopped, the error and its line | BASIC's record of the last error |
 | The notes being played | The operating system's sound workspace |
 
-A check can also answer `INPUT`, run the program again with other answers, hold keys down, look at the screen while the program runs, and type a command at the prompt once the program has ended. It can put lines of its own, numbered below 10, in front of the learner's program. Or it can type the learner's own lines at the prompt, and switch the machine off and on once one of them has saved a program. Before the program runs, the page points out a space after `PROC` or `FN`.
+A check can also answer `INPUT`, run the program again with other answers, hold keys down, look at the screen while the program runs, and type a command at the prompt once the program has ended. It can put lines of its own, numbered below 10, in front of the learner's program. In stages 1 and 4 there is no listing: the check is given a copy of the learner's own machine, with a note of each line typed and the error it gave. Before the program runs, the page points out a space after `PROC` or `FN`.
 
 **These addresses belong to MOS 1.20 and BASIC II.** The page knows its files by their contents and refuses any other version, rather than marking a good program wrong.
 
