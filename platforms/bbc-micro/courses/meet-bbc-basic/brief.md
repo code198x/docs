@@ -33,7 +33,7 @@ A learner who finishes can make, run, change, save and debug a small BBC BASIC p
 - `INKEY(n)`, the keyboard queue, and emptying it;
 - `SOUND`, for single notes and noise.
 
-Shove's prototype also uses `STR$`, `LEN` and `SPC` to write its messages; see [Still to check](#still-to-check).
+Shove's prototype also uses `STR$`, `LEN` and `SPC` to write its messages. The stages don't: each message is a plain `PRINT` with spaces on the end to rub out the one before.
 
 **Left to the games that need them:** `MOVE`, `DRAW` and `PLOT`, and `SIN` and `COS` (Fairway); `VDU 23` characters, `GCOL` and negative `INKEY` (Tideline); MODE 7's colour codes, `ENVELOPE`, arrays and `DATA` (later, undecided).
 
@@ -142,7 +142,11 @@ A train stands on its rails, some windows lit and some dark. The learner chooses
 
 The course ends on a finished game for two players at one keyboard. Shove ha'penny is a traditional pub game: push a coin up a board and stop it between two lines. Here a bar grows and shrinks, a key press shoves the coin with that much force, and the coin slides, slows and stops. Beds score 1 to 5, a coin on a line scores nothing, and a coin off the end loses 5. Ten coins, five each, and the higher score wins.
 
-Each game's board is polished a little differently, so the first coins are for finding out how far a shove goes.
+Each game's board is polished a little differently, so the first coins are for finding out how far a shove goes. "Run and check" starts a new machine, which always picks the same first polish. The page says so, and has the learner type `RUN` for another board.
+
+The owner played the prototype on 24 December 2026 and was happy with the speed of the bar and the length of the slide. The stages' programs are laid out differently, so their numbers were set to match those speeds: `INKEY(2)` for the bar, and `40/(end%-x%+4)` for the slide's wait.
+
+The real game usually has nine beds, five coins a turn and a chalk mark for each coin that scores. The page says that Shove is a simpler game with rules of its own.
 
 ![A finished game of Shove: coins at rest on a yellow board](prototype/shove.png)
 
@@ -162,7 +166,7 @@ Each game's board is polished a little differently, so the first coins are for f
 
 ### 13. `a-bar-that-moves`: a key, or no key
 
-- **Idea:** `INKEY(3)` waits three hundredths of a second for a key. If none comes it gives -1, and the program gets on with something else. That is how a game keeps moving while it waits for you.
+- **Idea:** `INKEY(2)` waits two hundredths of a second for a key. If none comes it gives -1, and the program gets on with something else. That is how a game keeps moving while it waits for you.
 - **Challenge:** a supplied bar only grows when a key is pressed, because it uses `GET`. Make it move by itself and stop on a key.
 - **Check:** with no key, the bar keeps moving both ways; a key stops it where it is.
 - **Wrong solutions:** `GET` left in; the bar running off the screen because it never turns back.
@@ -179,7 +183,7 @@ Each game's board is polished a little differently, so the first coins are for f
 
 - **Idea:** a procedure does something; a function answers a question. `DEF FNdistance(power%)` gives back how far. Try it at the prompt: `PRINT FNdistance(20)`.
 - **Challenge:** twice the force should carry a coin four times as far. Write `FNdistance`, using the board's `polish`.
-- **Check:** the answers for several forces, and a coin that stops there.
+- **Check:** the answers for several forces and a second polish, and a coin that stops there.
 - **Wrong solutions:** distance that grows evenly with force; a procedure used where an answer is wanted.
 
 ### 16. `which-bed`: working out a score
@@ -193,7 +197,7 @@ Each game's board is polished a little differently, so the first coins are for f
 
 - **Idea:** the main program is now a dozen short lines that read like the rules. `turn% MOD 2` says whose go it is.
 - **Challenge:** play ten coins, keep both scores and announce the winner.
-- **Check:** a scripted game of ten shoves gives the right scores and result, including a draw.
+- **Check:** three games: a win for each player and a draw. The check doesn't play them on the bar. It puts a `PROCshove` of its own in front of the learner's, and BASIC uses the first one it finds, so it can deal the scores.
 - **Wrong solutions:** one player taking every turn; the scores swapped.
 
 ### 18. `knock-and-clatter`: sound
@@ -207,10 +211,10 @@ The finished game is complete here.
 
 ## Practice challenges
 
-Two, both optional and both started from an empty program.
+Two, both optional. The first starts from an empty program, and the second from the finished game.
 
 1. **`a-picture-of-your-own`, after arc 2:** draw a scene from one procedure with at least two parameters, used at least three times. The procedure is called `PROCshape(x%,y%)`, so that the check can type it at the prompt in two places and look for the same shape in the picture.
-2. **`against-the-board`, after arc 3:** a game for one player. Reach 15 in as few coins as possible, on a board whose polish changes each game.
+2. **`against-the-board`, after arc 3:** a game for one player. Reach 15 in as few coins as possible, on a board whose polish changes each game. The program ends by saying how many coins it took, such as `9 coins`. One of the check's games needs more coins than the board has rows.
 
 ## Make it yours
 
@@ -223,7 +227,7 @@ Two, both optional and both started from an empty program.
 
 ## Checks
 
-The [course specification](../../../../specifications/course.md#opening-modules) asks for stages that the learner's browser checks. The website can do this for the BBC Micro. Two trial stages are on the development server's stage preview page, and the owner tried them on 16 December 2026. Arcs 1 and 2 use it now.
+The [course specification](../../../../specifications/course.md#opening-modules) asks for stages that the learner's browser checks. The website can do this for the BBC Micro. Two trial stages are on the development server's stage preview page, and the owner tried them on 16 December 2026. Every stage uses it now.
 
 **What a stage does.** A BBC Micro sits beside the listing. "Run and check" starts the program where the learner can see it and type into it. A second BBC, out of sight, runs the same program and is checked. Two stages from this brief are built: a simple version of 3, `name-a-job`, and 9, `keep-it-to-yourself`. On 16 December 2026 the first verdict took just over a second in Chromium on the owner's Mac, including starting the machine, and later ones under a second. A phone hasn't been timed.
 
@@ -234,7 +238,7 @@ The [course specification](../../../../specifications/course.md#opening-modules)
 | Whether the program has stopped, the error and its line | BASIC's record of the last error |
 | The notes being played | The operating system's sound workspace |
 
-A check can also answer `INPUT`, run the program again with other answers, hold keys down, and type a command at the prompt once the program has ended. Or it can type the learner's own lines at the prompt, and switch the machine off and on once one of them has saved a program. Before the program runs, the page points out a space after `PROC` or `FN`.
+A check can also answer `INPUT`, run the program again with other answers, hold keys down, look at the screen while the program runs, and type a command at the prompt once the program has ended. It can put lines of its own, numbered below 10, in front of the learner's program. Or it can type the learner's own lines at the prompt, and switch the machine off and on once one of them has saved a program. Before the program runs, the page points out a space after `PROC` or `FN`.
 
 **These addresses belong to MOS 1.20 and BASIC II.** The page knows its files by their contents and refuses any other version, rather than marking a good program wrong.
 
@@ -265,12 +269,8 @@ These claims in the stages were also tried on the same machine: calling a proced
 
 ## Still to check
 
-- **Nobody has played Shove by hand.** The speed of the bar and the length of the slide are first guesses. Play it before stage 11 is written.
-- **The sound has not been listened to.**
-- **Arc 2 with a learner.** Its stages and checks run on the real ROMs, but nobody new to programming has tried them.
-- **Three words that no stage teaches.** Shove writes its messages with `STR$`, `LEN` and `SPC`. Either stage 17 teaches them, or the messages are rewritten with plain `PRINT`.
-- **Coins on a line.** The coin's yellow square covers part of the line it rests on. Decide whether that reads clearly, or whether the line should show through.
-- **Sources.** The stages cite the machine's behaviour as seen. The lessons need citations to the 1982 *BBC Microcomputer System User Guide*, and a source for the history and rules of shove ha'penny.
+- **The owner hasn't listened to the sound.** The stage pages have none, so stage 18 has a recording with sound. The pitches in it were measured, and are the ones the program asks for.
+- **The course with a learner.** Its stages and checks run on the real ROMs, but nobody new to programming has tried them.
 - **A getting-started page** for the BBC: which files a visitor needs, how to open them in the player, and typing on a keyboard without the BBC's own keys.
 
 ## Distinct from
