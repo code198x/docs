@@ -271,7 +271,7 @@ These claims in the stages were also tried on the same machine: calling a proced
 
 - **The owner hasn't listened to the sound.** The stage pages have none, so stage 18 has a recording with sound. The pitches in it were measured, and are the ones the program asks for.
 - **The course with a learner.** Its stages and checks run on the real ROMs, but nobody new to programming has tried them.
-- **A getting-started page** for the BBC: which files a visitor needs, how to open them in the player, and typing on a keyboard without the BBC's own keys.
+- **The getting-started page** is on the development server beside the course. When the course is published, move it to `/systems/bbc-micro/getting-started/`.
 
 ## Distinct from
 
