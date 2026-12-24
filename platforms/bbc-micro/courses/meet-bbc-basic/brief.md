@@ -81,7 +81,8 @@ The arc ends with a program that has taught the machine one new word, saved on t
 - **Idea:** `SAVE "SIGN"` records the program on tape. `CHAIN "SIGN"` loads and runs it. A tape name can't have a space in it.
 - **Challenge:** save the sign, switch the machine off and on, and bring it back.
 - **Check:** the program in memory after loading is the one that was saved.
-- **On the page:** the learner writes the lines to type, as in stage 1. The page presses RETURN when the machine says `RECORD then RETURN`. Once the program is saved, it switches the machine off and on with the tape wound back, then types the rest. The save and the load are real, and together take about 20 seconds to watch. The check's own machine takes about five.
+- **On the page:** the learner writes the lines to type, as in stage 1. The page presses RETURN when the machine says `RECORD then RETURN`. Once the program is saved, it switches the machine off and on with the tape wound back, then types the rest. The save and the load are real, and the whole thing takes about 30 seconds to watch. The check's own machine takes a few.
+- **The tape in view:** under the screen, the page shows what is in the memory, what is on the tape and what the recorder is doing, with an arrow for the way the program is being copied. The owner found the stage hard without it. Afterwards the learner can wind the tape back, or switch the machine off and on, and type for themselves.
 - **Wrong solutions:** saved and never loaded; loaded and never saved; a different name; `RUN` instead of loading; a name with no quotation marks.
 - **A space in the name** isn't an error. `SAVE "WET SIGN"` saves as `WET`, and `CHAIN "WET SIGN"` finds it.
 
