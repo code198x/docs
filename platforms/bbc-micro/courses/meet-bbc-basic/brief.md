@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Agreed by the owner on 16 December 2026, including the two projects and ending on a small game. Both projects are [prototyped](#prototypes) and run on a Model B in Emu198x. Arc 1 is drafted on the website's development server and waits for the owner and a first reader to try it. |
+| **Status** | Agreed by the owner on 16 December 2026, including the two projects and ending on a small game. Both projects are [prototyped](#prototypes) and run on a Model B in Emu198x. Arcs 1 and 2 are drafted on the website's development server and wait for the owner and a first reader to try them. |
 | **Kind** | The BBC BASIC track's opening course. It keeps an opening course's own length and pace, so it has three arcs and eighteen stages. |
 | **Feeds** | *Fairway*, the golf game, which is agreed as the next step but has no brief yet. |
 | **Assumes** | Nothing. A learner can start here with no programming. |
@@ -47,7 +47,7 @@ Estimates on the site's one-to-five scale, to be corrected by the trial before p
 | 2 | 7, 8, 10, 11, 13, 14, 18 |
 | 3 | 9, 12, 15, 16, 17, and both practice challenges |
 
-Hints are written with each stage. No supplied program uses anything the learner hasn't met: before stage 9, the engine and the carriages are drawn with plain `PRINT TAB` lines, and the loop-driven `PROCblock` in the prototype arrives in stage 10.
+Hints are written with each stage. No supplied program uses anything the learner hasn't met: the engine and the carriages are drawn with plain `PRINT TAB` lines all through arc 2. The prototype's loop-driven `PROCblock` isn't used: it needs `SPC`, which no stage teaches, and a loop inside a loop.
 
 ## Arc 1: A word of your own (`a-word-of-your-own`)
 
@@ -105,16 +105,16 @@ A train stands on its rails, some windows lit and some dark. The learner chooses
 
 ### 7. `a-word-with-numbers`: parameters
 
-- **Idea:** `DEF PROCcarriage(x%,y%)` is a word that needs to be told where. `PROCcarriage(10,20)` draws one there.
-- **Challenge:** a supplied `PROCcarriage` always draws in the same place. Make it take its place, then draw two at the prompt, side by side.
-- **Check:** two whole carriages at the places given.
+- **Idea:** `DEF PROCcarriage(x%,y%)` is a word that needs to be told where. `PROCcarriage(9,16)` draws one with its top left corner there.
+- **Challenge:** a supplied `PROCcarriage` always draws in the same place. Make it take its place, then have the program draw two, side by side.
+- **Check:** two whole carriages at the places given, and a third where the check asks for one at the prompt.
 - **Wrong solutions:** the parameter named but the old number still used inside; a call with no numbers, which gives `Arguments`.
 
 ### 8. `how-many`: ask, then count
 
 - **Idea:** `INPUT "How many carriages",carriages%` waits for an answer and keeps it. A loop can run to it, and work out each place: `1+8*n%`. Four carriages just fit: start one column further right, and the last one's edge spills on to the next row.
 - **Challenge:** ask for a number from 1 to 4 and draw that many carriages behind the engine. `PROCcarriage` here is a plain one with no windows, so no loop hides inside it.
-- **Check:** for each answer, that many carriages, evenly spaced.
+- **Check:** the program is run three times, with the answers 3, 1 and 4. Each gives that many carriages, evenly spaced.
 - **Wrong solutions:** all the carriages in one place; one too many.
 
 ### 9. `keep-it-to-yourself`: `LOCAL`
@@ -134,7 +134,8 @@ A train stands on its rails, some windows lit and some dark. The learner chooses
 
 - **Idea:** `RND(2)` is 1 or 2, chosen by the machine. `IF…THEN…ELSE` does one thing or the other.
 - **Challenge:** light each window, or leave it dark, by chance.
-- **Check:** over several runs every window is lit or dark, and both happen.
+- **Check:** over two trains of four carriages, every window is lit or dark, both happen, and neither a carriage nor a train is all one choice.
+- **The first train is always the same.** A BBC Micro picks the same numbers in the same order each time it is switched on, and "Run and check" starts a new machine. The page says so, and has the learner type `RUN` for another train.
 - **Wrong solutions:** one choice made for the whole train; `RND(2)=0`, which never happens.
 
 ## Arc 3: Shove (`shove`)
@@ -208,7 +209,7 @@ The finished game is complete here.
 
 Two, both optional and both started from an empty program.
 
-1. **`a-picture-of-your-own`, after arc 2:** draw a scene from one procedure with at least two parameters, used at least three times.
+1. **`a-picture-of-your-own`, after arc 2:** draw a scene from one procedure with at least two parameters, used at least three times. The procedure is called `PROCshape(x%,y%)`, so that the check can type it at the prompt in two places and look for the same shape in the picture.
 2. **`against-the-board`, after arc 3:** a game for one player. Reach 15 in as few coins as possible, on a board whose polish changes each game.
 
 ## Make it yours
@@ -222,7 +223,7 @@ Two, both optional and both started from an empty program.
 
 ## Checks
 
-The [course specification](../../../../specifications/course.md#opening-modules) asks for stages that the learner's browser checks. The website can do this for the BBC Micro. Two trial stages are on the development server's stage preview page, and the owner tried them on 16 December 2026. Arc 1 uses it now.
+The [course specification](../../../../specifications/course.md#opening-modules) asks for stages that the learner's browser checks. The website can do this for the BBC Micro. Two trial stages are on the development server's stage preview page, and the owner tried them on 16 December 2026. Arcs 1 and 2 use it now.
 
 **What a stage does.** A BBC Micro sits beside the listing. "Run and check" starts the program where the learner can see it and type into it. A second BBC, out of sight, runs the same program and is checked. Two stages from this brief are built: a simple version of 3, `name-a-job`, and 9, `keep-it-to-yourself`. On 16 December 2026 the first verdict took just over a second in Chromium on the owner's Mac, including starting the machine, and later ones under a second. A phone hasn't been timed.
 
@@ -233,7 +234,7 @@ The [course specification](../../../../specifications/course.md#opening-modules)
 | Whether the program has stopped, the error and its line | BASIC's record of the last error |
 | The notes being played | The operating system's sound workspace |
 
-A check can also answer `INPUT`, hold keys down, and type a command at the prompt once the program has ended. Or it can type the learner's own lines at the prompt, and switch the machine off and on once one of them has saved a program. Before the program runs, the page points out a space after `PROC` or `FN`.
+A check can also answer `INPUT`, run the program again with other answers, hold keys down, and type a command at the prompt once the program has ended. Or it can type the learner's own lines at the prompt, and switch the machine off and on once one of them has saved a program. Before the program runs, the page points out a space after `PROC` or `FN`.
 
 **These addresses belong to MOS 1.20 and BASIC II.** The page knows its files by their contents and refuses any other version, rather than marking a good program wrong.
 
@@ -266,6 +267,7 @@ These claims in the stages were also tried on the same machine: calling a proced
 
 - **Nobody has played Shove by hand.** The speed of the bar and the length of the slide are first guesses. Play it before stage 11 is written.
 - **The sound has not been listened to.**
+- **Arc 2 with a learner.** Its stages and checks run on the real ROMs, but nobody new to programming has tried them.
 - **Three words that no stage teaches.** Shove writes its messages with `STR$`, `LEN` and `SPC`. Either stage 17 teaches them, or the messages are rewritten with plain `PRINT`.
 - **Coins on a line.** The coin's yellow square covers part of the line it rests on. Decide whether that reads clearly, or whether the line should show through.
 - **Sources.** The stages cite the machine's behaviour as seen. The lessons need citations to the 1982 *BBC Microcomputer System User Guide*, and a source for the history and rules of shove ha'penny.
