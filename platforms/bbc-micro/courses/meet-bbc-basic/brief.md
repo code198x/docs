@@ -63,7 +63,7 @@ The arc ends with a program that has taught the machine one new word, saved on t
 
 ### 2. `stored-lines`: a program
 
-- **Idea:** a line with a number is kept, not done. `RUN` does the lines in number order. Counting in tens leaves room between them. A misspelt command gives `Mistake at line 20`, which says where to look.
+- **Idea:** a line with a number is kept, not done. `RUN` does the lines in number order. Counting in tens leaves room between them. A misspelt command gives `Mistake at line 20`, which says where to look. Typing a line again replaces it, its number alone deletes it, and `LIST` shows the program.
 - **Challenge:** a supplied three-line sign has a misspelt command and is missing its middle line. Mend it.
 - **Check:** the sign's lines appear in order and the program ends without an error.
 - **Wrong solutions:** the new line numbered after the last; the spelling left.
@@ -138,14 +138,14 @@ A train stands on its rails, some windows lit and some dark. The learner chooses
 - **Idea:** `RND(2)` is 1 or 2, chosen by the machine. `IF…THEN…ELSE` does one thing or the other.
 - **Challenge:** light each window, or leave it dark, by chance.
 - **Check:** over two trains of four carriages, every window is lit or dark, both happen, and neither a carriage nor a train is all one choice.
-- **The first train is always the same.** A BBC Micro picks the same numbers in the same order each time it is switched on, and "Run and check" starts a new machine. The page says so, and has the learner type `RUN` for another train.
+- **The first train is always the same.** A BBC Micro picks the same numbers in the same order each time it is switched on. The page says so, and has the learner run the program again for another train.
 - **Wrong solutions:** one choice made for the whole train; `RND(2)=0`, which never happens.
 
 ## Arc 3: Shove (`shove`)
 
 The course ends on a finished game for two players at one keyboard. Shove ha'penny is a traditional pub game: push a coin up a board and stop it between two lines. Here a bar grows and shrinks, a key press shoves the coin with that much force, and the coin slides, slows and stops. Beds score 1 to 5, a coin on a line scores nothing, and a coin off the end loses 5. Ten coins, five each, and the higher score wins.
 
-Each game's board is polished a little differently, so the first coins are for finding out how far a shove goes. "Run and check" starts a new machine, which always picks the same first polish. The page says so, and has the learner type `RUN` for another board.
+Each game's board is polished a little differently, so the first coins are for finding out how far a shove goes. A machine that has just been switched on always picks the same first polish. Running the program again gives another board.
 
 The owner played the prototype on 24 December 2026 and was happy with the speed of the bar and the length of the slide. The stages' programs are laid out differently, so their numbers were set to match those speeds: `INKEY(2)` for the bar, and `40/(end%-x%+4)` for the slide's wait.
 
@@ -232,7 +232,7 @@ Two, both optional. The first starts from an empty program, and the second from 
 
 The [course specification](../../../../specifications/course.md#opening-modules) asks for stages that the learner's browser checks. The website can do this for the BBC Micro. Two trial stages are on the development server's stage preview page, and the owner tried them on 16 December 2026. Every stage uses it now.
 
-**What a stage does.** A BBC Micro sits beside the listing. "Run and check" starts the program where the learner can see it and type into it. A second BBC, out of sight, runs the same program and is checked. Two stages from this brief are built: a simple version of 3, `name-a-job`, and 9, `keep-it-to-yourself`. On 16 December 2026 the first verdict took just over a second in Chromium on the owner's Mac, including starting the machine, and later ones under a second. A phone hasn't been timed.
+**What a stage does.** A BBC Micro sits beside the listing, and the two hold one program. A line typed on the BBC appears in the listing, and a change to the listing goes into the BBC's memory once the learner stops typing. That way what they type on the screen counts, and `LIST`, retyping a line and deleting one by its number all do something useful, while a long program can still be read and edited as ordinary text. "Run" stops whatever is going and types `RUN`. "Check" runs the program on a second BBC, out of sight, and leaves the learner's alone. The machine stays on throughout; "Start again" gives a new one. Two stages from this brief are built: a simple version of 3, `name-a-job`, and 9, `keep-it-to-yourself`. On 16 December 2026 the first verdict took just over a second in Chromium on the owner's Mac, including starting the machine, and later ones under a second. A phone hasn't been timed.
 
 | What a check can read | Where it comes from |
 |---|---|
