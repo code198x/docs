@@ -240,7 +240,7 @@ Each retired address redirects to the stage nearest its idea, in the same change
 
 ## Before it is published
 
-As the [course specification](../../../../specifications/course.md#before-a-course-is-published) requires: the brief agreed, every check passing its three-solution tests in CI, the capabilities it relies on released and pinned, the owner and at least one new reader through it, and Jam Jar linking to it. Opening-module checks from the agreed BASIC rewrite also apply: one documented path from opening the emulator to running, editing, saving and reopening the first program; held-key checks; screens inspected and audio heard.
+As the [course specification](../../../../specifications/course.md#before-a-course-is-published) requires: the brief agreed, every check passing its three-solution tests in CI, the capabilities it relies on released and pinned, the owner through it, and Jam Jar linking to it. Opening-module checks from the agreed BASIC rewrite also apply: one documented path from opening the emulator to running, editing, saving and reopening the first program; held-key checks; screens inspected and audio heard.
 
 On 17 December 2026 the owner, satisfied with the course, decided to publish it without waiting for Jam Jar, which has no lessons yet. Two of the conditions above are therefore still owed:
 

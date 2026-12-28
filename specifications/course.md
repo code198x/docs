@@ -54,7 +54,7 @@ Each stage has:
 
 - **The brief sets it.** The level is a judgement of how hard the stage's challenge is for a learner who has done what the course assumes.
 - **One scale for the whole site.** Level 1 is the minimum anywhere, so a learner can compare a stage in one course with a stage in another. Every stage published by 10 December 2026 is level 1.
-- **Evidence corrects it.** The [trial before publishing](#before-a-course-is-published) records where readers used "Show me" and where a check rejected a correct answer. A stage that proves harder or easier than its level is given a new one.
+- **Evidence corrects it.** Readers' feedback after publishing shows where they needed "Show me" and where a check rejected a correct answer. A stage that proves harder or easier than its level is given a new one.
 
 A stage may later gain a short video. The written explanation stays complete without it, and every video has captions and a transcript.
 
@@ -267,7 +267,7 @@ A machine with two kinds of sprite, such as the Amiga's hardware sprites and BOB
 - The brief is agreed, including any theme.
 - Every check passes its three-solution tests in CI, and every "show me" passes its own check.
 - Every capability it needs is released, with an exact version pinned by the website.
-- The owner has worked through the course, and at least one reader who didn't write it has tried it. Record where they used "show me" and where a check rejected a correct answer.
+- The owner has worked through the course. It doesn't wait for a trial by another reader: the owner decided on 28 December 2026 to rely on readers' feedback once a course is out.
 - The games it feeds link to it, and it links to them.
 
 ## Opening modules
