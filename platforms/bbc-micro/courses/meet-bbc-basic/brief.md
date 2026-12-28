@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Agreed by the owner on 16 December 2026, including the two projects and ending on a small game. Both projects are [prototyped](#prototypes) and run on a Model B in Emu198x. Arcs 1 and 2 are drafted on the website's development server and wait for the owner and a first reader to try them. |
+| **Status** | Agreed by the owner on 16 December 2026, including the two projects and ending on a small game. Both projects are [prototyped](#prototypes) and run on a Model B in Emu198x. All three arcs are built. On 28 December 2026 the owner asked for the course to be prepared for publishing. |
 | **Kind** | The BBC BASIC track's opening course. It keeps an opening course's own length and pace, so it has three arcs and eighteen stages. |
 | **Feeds** | *Fairway*, the golf game, which is agreed as the next step but has no brief yet. |
 | **Assumes** | Nothing. A learner can start here with no programming. |
@@ -39,7 +39,7 @@ Shove's prototype also uses `STR$`, `LEN` and `SPC` to write its messages. The s
 
 ## Levels
 
-Estimates on the site's one-to-five scale, to be corrected by the trial before publishing.
+Estimates on the site's one-to-five scale, to be corrected by readers' feedback.
 
 | Level | Stages |
 |---|---|
@@ -273,8 +273,6 @@ These claims in the stages were also tried on the same machine: calling a proced
 ## Still to check
 
 - **The owner hasn't listened to the sound.** The stage pages have none, so stage 18 has a recording with sound. The pitches in it were measured, and are the ones the program asks for.
-- **The course with a learner.** Its stages and checks run on the real ROMs, but nobody new to programming has tried them.
-- **The getting-started page** is on the development server beside the course. When the course is published, move it to `/systems/bbc-micro/getting-started/`.
 
 ## Distinct from
 
