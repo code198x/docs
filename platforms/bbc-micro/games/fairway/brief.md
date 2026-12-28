@@ -4,7 +4,7 @@ Format: [Game brief](../../../../specifications/brief.md)
 
 | | |
 |---|---|
-| **Status** | Proposal, 28 December 2026. The owner agreed a golf game for this step on 16 December. This one is golf's rougher relative, and needs agreeing before a prototype. |
+| **Status** | Agreed by the owner on 28 December 2026, to be tested by a two-player prototype of one route before any lesson is written. *Fairway* is a working title. |
 | **System / track** | BBC Micro / BBC BASIC |
 | **Position** | The track's first full game, after *Meet BBC BASIC* |
 | **Assumes** | [Meet BBC BASIC](../../courses/meet-bbc-basic/brief.md), or the same grasp of procedures, functions, loops and decisions. No earlier game. |
@@ -186,7 +186,7 @@ Practice challenges, such as drawing a landmark of your own, fall between these.
 
 **What would change this design:** if everyone bids the same number, add a price for losing a low bid. If nobody enjoys the reply, give it after every fourth stroke. If three screens feel long, shorten the routes before cutting any.
 
-**First step after agreement:** a prototype of one route for two players, with the bid and the reply. It needs to be played before any lesson is written.
+**First step:** a prototype of one route for two players, with the bid and the reply. It needs to be played before any lesson is written.
 
 ## Make it yours
 
