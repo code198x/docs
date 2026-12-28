@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Agreed by the owner on 16 December 2026, including the two projects and ending on a small game. Both projects are [prototyped](#prototypes) and run on a Model B in Emu198x. All three arcs are built. On 28 December 2026 the owner asked for the course to be prepared for publishing. |
+| **Status** | Agreed by the owner on 16 December 2026, including the two projects and ending on a small game. Both projects are [prototyped](#prototypes) and run on a Model B in Emu198x. All three arcs are built. [Published](https://code198x.com/systems/bbc-micro/basic/meet-bbc-basic/) on 28 December 2026. |
 | **Kind** | The BBC BASIC track's opening course. It keeps an opening course's own length and pace, so it has three arcs and eighteen stages. |
 | **Feeds** | *Fairway*, the golf game, which is agreed as the next step but has no brief yet. |
 | **Assumes** | Nothing. A learner can start here with no programming. |
