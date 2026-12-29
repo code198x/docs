@@ -40,14 +40,14 @@ A game for the VIC-20 or MSX must not call ROM routines that the free replacemen
 | Commodore 64 | Starfield, rebuilt | Plan agreed; the art and prototype can start |
 | BBC Micro | Fairway | Agreed as the first game; needs its brief |
 | Master System | Full House: a ghost secretly saves a terrible play | Approved by the owner on 16 December 2026, with one scene built; brief agreed |
-| MSX | The Fifth Guest | [Brief agreed](../platforms/msx/games/the-fifth-guest/brief.md). Both trips through the first party are playable. The second still needs a human playtest and a 60 Hz balance check. |
+| MSX | To be chosen | [The Fifth Guest](../platforms/msx/games/the-fifth-guest/brief.md) was dropped on 29 December 2026: the owner played it twice and couldn't follow it. The replacement should lean less on the machine's sprite limit. |
 | VIC-20 | The Last Biscuit: take it without being seen to want it | Chosen by the owner on 16 December 2026; needs its brief |
 | Amstrad CPC | Naptime | One-street prototype approved and [brief agreed](../platforms/amstrad-cpc/games/naptime/brief.md) on 17 December. |
 | Atari ST | Topple: a domino record attempt, with a cat | Chosen by the owner on 16 December 2026; needs its brief |
 
 Flock's and Starfield's lessons wait for earlier games in their tracks. We will finish the two games first and teach them later.
 
-Full House, The Fifth Guest and Naptime have playable prototypes. The Last Biscuit and Topple still need to prove their ideas on screen.
+Full House and Naptime have playable prototypes, and The Fifth Guest had one until it was dropped. The Last Biscuit and Topple still need to prove their ideas on screen.
 
 ## Order of work
 
