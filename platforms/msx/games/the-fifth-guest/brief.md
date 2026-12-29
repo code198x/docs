@@ -49,7 +49,7 @@ The prototype's scene can be won in about 22 seconds, so it needs more to do. **
 
 The prototype's second trip is for the dog's present. The host suspects something:
 
-- He waits by the front door. His guests are heading upstairs, so you slip in among them.
+- He waits by the front door, looking into the hotel. You arrive behind him, and when a guest comes down the stairs you vanish and can slip past.
 - He glances round twice as often.
 - He has heard about the bells. A bell brings him at once, running, and he looks about. Then he breaks up the gathering: "MOVE ALONG, PLEASE."
 
@@ -63,7 +63,7 @@ So on the first trip a bell makes a crowd to hide in. On the second it sends the
 
 ### Risks
 
-- **Losing yourself may annoy rather than amuse.** It's the joke and the danger. If playtesters give up, your shadow or a wobbling glass can mark the spot.
+- **Losing yourself may annoy rather than amuse.** It's the joke and the danger. The first person to play it (the owner, 29 December 2026) didn't understand the game at all: they thought their player had gone behind the stairs, because nothing said what had happened. The prototype now shows a white arrow above the crowd while you're hidden, states the rule on the title, says so the first time you vanish, and never starts a trip with you hidden. People on the stairs now stand in the doorway, and the doorways are no longer black, so nobody seems to vanish into them.
 - **Carrying one thing at a time may feel like repetition.** The host must change between trips. If he doesn't change enough, cut to one prize and one extra. The second trip is built to test this: see "The second trip" below.
 - **Some emulators can show every sprite.** With that setting on, you never vanish. The page should say so.
 - **It's one of three new games about not being seen,** with Full House and Oh, Do Have It. See below.
@@ -128,7 +128,7 @@ Source: ASCII Corporation, *MSX2 Technical Handbook*, 1987, chapter 4, sprite mo
 ## Graphics, sound and content
 
 - **Look:** a grand hotel cut open like a doll's house, in greens, brass and cream.
-- **Budgets:** one colour for each sprite, so every guest needs a clear outline and a colour of their own. The prototype uses 40 of 64 sprite shapes. New guests replace old ones between parties.
+- **Budgets:** one colour for each sprite, so every guest needs a clear outline and a colour of their own. The prototype uses 41 of 64 sprite shapes. New guests replace old ones between parties.
 - **Words:** short and polite. "SO SORRY. PRIVATE PARTY."
 - **Sound:** bells, footsteps, a bark, and a small tune for each party. When you vanish, the tune should change, so you can hear what you can't see.
 - **Accessibility:** vanishing needs its own sound as well as its absence from the picture. The child points rather than relying on colour.
@@ -163,7 +163,7 @@ A first outline. It changes as each party is played.
 |---|---|
 | Stands still | 0 of 8 |
 | Rushes | 1 of 8 |
-| Rings each bell and waits for a crowd | 5 of 8 |
+| Rings each bell and waits for a crowd | 4 of 8 |
 | Watches the host and uses the crowd | 7 of 8 |
 
 So the crowd matters. The second trip:
@@ -172,12 +172,12 @@ So the crowd matters. The second trip:
 |---|---|
 | Rushes | 0 of 8 |
 | Plays as on the first trip | 0 of 8 |
-| Never rings a bell | 5 of 8, slowly |
+| Never rings a bell | 7 of 8, slowly |
 | Rings a bell, then slips away | 8 of 8 |
 
-What worked before fails, so the trips really are different. The second is also more predictable: the player who slips away wins in much the same way every time, in about 21 seconds.
+What worked before fails, so the trips really are different. The second is also more predictable: the player who slips away wins in much the same way every time, in about 22 seconds. These players read the game's memory, so they say nothing about whether a person can follow it.
 
-The first version of the second trip failed this test. With the host standing at the door all the time, the upper floors were safe, and every careful player won every visit. Over 58,486 hidden frames on both trips, the rule and the display never disagreed. Both trips also start on five other models, one of them 60 Hz.
+The first version of the second trip failed this test. With the host standing at the door all the time, the upper floors were safe, and every careful player won every visit. Over 55,223 hidden frames on both trips, the rule and the display never disagreed. Both trips also start on five other models, one of them 60 Hz.
 
 **Each playtest asks:**
 1. Does the player work out the vanishing without being told?
@@ -187,7 +187,7 @@ The first version of the second trip failed this test. With the host standing at
 
 **What would change this design:** if nobody rings a bell on purpose, the crowds form too easily by themselves. If the third trip bores people, each party keeps one prize. If the reversal in the last party confuses people, end on the fourth.
 
-**Still to do:** have a person play both trips, run it on a real MSX and check the balance at 60 Hz. Then build the third trip, before any new party.
+**Still to do:** have a person play both trips again, now the rule is shown, run it on a real MSX and check the balance at 60 Hz. Then build the third trip, before any new party.
 
 ## Make it yours
 
