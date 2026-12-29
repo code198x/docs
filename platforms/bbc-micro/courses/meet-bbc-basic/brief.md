@@ -272,7 +272,7 @@ These claims in the stages were also tried on the same machine: calling a proced
 
 ## Still to check
 
-- **The owner hasn't listened to the sound.** The stage pages have none, so stage 18 has a recording with sound. The pitches in it were measured, and are the ones the program asks for.
+- **The owner hasn't listened to stage 18's sound.** Each BBC stage has a **Sound** switch, off until it is ticked, and stage 18 also has a recording for comparison. The pitches in the recording were measured, and are the ones the program asks for.
 
 ## Distinct from
 
