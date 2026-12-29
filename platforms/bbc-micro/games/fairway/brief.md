@@ -4,12 +4,23 @@ Format: [Game brief](../../../../specifications/brief.md)
 
 | | |
 |---|---|
-| **Status** | Agreed by the owner on 28 December 2026, to be tested by a two-player prototype of one route before any lesson is written. *Fairway* is a working title. |
+| **Status** | **Dropped** by the owner on 29 December 2026, after playing two prototypes. Kept as a record: see [Why it was dropped](#why-it-was-dropped). |
 | **System / track** | BBC Micro / BBC BASIC |
 | **Position** | The track's first full game, after *Meet BBC BASIC* |
 | **Assumes** | [Meet BBC BASIC](../../courses/meet-bbc-basic/brief.md), or the same grasp of procedures, functions, loops and decisions. No earlier game. |
 | **Target** | Model B, MOS 1.20, BASIC II, keyboard, loading from tape |
 | **Implementation state** | None. The bidding has been simulated and two speeds measured: see [Verification](#verification-and-finishing). |
+
+## Why it was dropped
+
+The owner played two versions and found each one not bad, but nothing special.
+
+- **Version 1** was one route for two players. The ground was so gentle that 40 degrees was always a good enough shot, and one person had to play both sides.
+- **Version 2** added a computer rival, woods to clear, a bridge to go under and pits that needed a steep shot. The verdict didn't change.
+
+Sharing a ball and bidding for it are good rules, but the thing a player does every few seconds is still to pick an angle and stop a bar. The brief was also written before anyone had played the idea. The replacement starts with rough versions to play, and only the chosen one gets a brief.
+
+The closed [pull request](https://github.com/code198x/code-samples/pull/521) has both versions.
 
 ## Experience and scope
 

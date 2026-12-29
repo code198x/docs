@@ -38,7 +38,7 @@ A game for the VIC-20 or MSX must not call ROM routines that the free replacemen
 | NES | Pop-up | Brief and art board agreed |
 | Amiga | Flock, the herding game | Plan agreed; the art and prototype can start |
 | Commodore 64 | Starfield, rebuilt | Plan agreed; the art and prototype can start |
-| BBC Micro | Fairway | Agreed as the first game; needs its brief |
+| BBC Micro | To be chosen | *Fairway* was dropped on 29 December after two prototypes |
 | Master System | Full House: a ghost secretly saves a terrible play | Approved by the owner on 16 December 2026, with one scene built; brief agreed |
 | MSX | To be chosen | [The Fifth Guest](../platforms/msx/games/the-fifth-guest/brief.md) was dropped on 29 December 2026: the owner played it twice and couldn't follow it. The replacement should lean less on the machine's sprite limit. |
 | VIC-20 | The Last Biscuit: take it without being seen to want it | Chosen by the owner on 16 December 2026; needs its brief |

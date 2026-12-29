@@ -1,7 +1,10 @@
 # BBC Micro BASIC — technique ladder
 
 **Status:** The first three steps are agreed for now (owner, 16 December
-2026), in this order: *Meet BBC BASIC*, *Fairway*, *Tideline*. Each needs its own
+2026), in this order: *Meet BBC BASIC*, *Fairway*, *Tideline*. *Fairway* was
+[dropped](../games/fairway/brief.md#why-it-was-dropped) on 29 December 2026, and
+its replacement isn't chosen yet; what this page says about it still describes
+what that step has to teach. Each needs its own
 agreed [brief](../../../specifications/brief.md) before it is built. Everything
 after *Tideline* is still a proposal, and its genres and titles are suggestions,
 not commissioned games. Per the [charter](../../../PROJECT.md#public-presentation-and-publishing),
