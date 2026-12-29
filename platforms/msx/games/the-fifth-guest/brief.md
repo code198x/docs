@@ -4,7 +4,7 @@ Format: [Game brief](../../../../specifications/brief.md)
 
 | | |
 |---|---|
-| **Status** | Agreed, 17 December 2026, after the owner approved the one-scene prototype. The five parties and the stage outline below are the plan; nothing beyond the prototype's scene is built, and each party is settled as it's built and played. |
+| **Status** | **Dropped, 29 December 2026.** The owner played the prototype's two trips and couldn't follow the game: what to do, why you vanish, what the host does or what the bells are for. Showing the rule on screen (an arrow while you're hidden, the rule on the title, a message the first time) didn't fix it, and that attempt stays on the branch `feat/fifth-guest-second-trip` in code-samples. The MSX gets a different game, one that leans less on the machine's sprite limit. This brief is kept as a record. |
 | **System / track** | MSX / Z80 assembly (PasmoNext syntax) |
 | **Position** | The machine's first game. A short introduction to the machine comes before it and needs its own brief. |
 | **Assumes** | The introduction to the machine. No earlier game. |
